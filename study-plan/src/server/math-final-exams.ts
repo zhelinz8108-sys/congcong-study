@@ -3,7 +3,7 @@ import { brotliDecompressSync } from "node:zlib";
 import type { PoolClient } from "pg";
 import { pool } from "@/lib/db";
 import assessmentAsset from "@/data/math-final-assessment.json";
-import { finalExamNames, type ExamState, type ExamValues } from "@/lib/math-final-exams";
+import { finalExamNames, questionAnswered, type ExamState, type ExamValues, type ExamSummary } from "@/lib/math-final-exams";
 import { readReviewFile } from "./grade-six-reviews";
 import { gradeExam, type ExamGrade, type ExamPaper } from "./math-final-grading";
 
@@ -20,11 +20,18 @@ export async function getExamPaper(number: number) {
 }
 
 type RecordRow = { paper: number; answers: ExamValues; revision: number; grade: ExamGrade | null; submitted_at: Date | null };
-type SummaryRow = { paper: number; score: number | null };
+type SummaryRow = Pick<ExamSummary, "paper" | "score">;
 function missingTable(error: unknown) { return (error as { code?: string })?.code === "42P01"; }
-export async function examSummary(student: string): Promise<SummaryRow[]> {
+export async function examSummary(student: string, includeProgress = false): Promise<ExamSummary[]> {
   try {
-    return (await pool.query<SummaryRow>("SELECT paper, (grade->>'score')::int AS score FROM math_final_papers WHERE student_id=$1 ORDER BY paper", [student])).rows;
+    const { rows } = await pool.query<SummaryRow & { draft: ExamValues | null }>(
+      `SELECT paper, (grade->>'score')::int AS score, CASE WHEN $2::boolean AND grade IS NULL THEN answers END AS draft
+       FROM math_final_papers WHERE student_id=$1 ORDER BY paper`, [student, includeProgress]);
+    return Promise.all(rows.map(async ({ paper, score, draft }) => {
+      if (!draft) return { paper, score, answered: score === null ? 0 : 50 };
+      const { questions } = await getExamPaper(paper);
+      return { paper, score, answered: questions.filter(q => questionAnswered(q, draft)).length };
+    }));
   } catch (error) { if (missingTable(error)) return []; throw error; }
 }
 export function mayDownloadExam(id: string, rows: SummaryRow[]) {

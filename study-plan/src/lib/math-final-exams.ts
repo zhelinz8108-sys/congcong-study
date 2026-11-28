@@ -14,6 +14,7 @@ export function finalExamPdf(number: number, edition: FinalExamEdition) {
 
 export const finalExamGroups = [[0, 12], [12, 26], [26, 32], [32, 38], [38, 43], [43, 50]] as const;
 export const finalExamQuestionPoints = 2;
+export type ExamSummary = { paper: number; score: number | null; answered: number };
 export type ExamValues = Record<string, string>;
 export type ExamField = {
   id: string;

@@ -8,6 +8,11 @@ export async function verifyMathFinalExams(base, headers) {
   assert.equal(home.status, 200);
   const listing = await home.text();
   assert.ok(listing.includes(`href="${files}student?download=1"`));
+  assert.ok(listing.includes('class="exam-cover-go"') && listing.includes('aria-label="按作答状态筛选"'));
+  const cover = await get("/math-final/geometry-desk.webp", { headers: { ...headers, Range: "bytes=0-11" } });
+  assert.equal(cover.status, 206);
+  assert.equal(cover.headers.get("content-type"), "image/webp");
+  assert.equal(Buffer.from(await cover.arrayBuffer()).toString("ascii", 8, 12), "WEBP");
   let finished = 0;
   for (let number = 1; number <= 10; number++) {
     const path = directory + "/" + number;
@@ -21,6 +26,8 @@ export async function verifyMathFinalExams(base, headers) {
     assert.ok(article.includes("<mfrac>") && article.includes("<svg") && article.includes('class="draw-layer"'));
     assert.ok((article.match(/type="radio"/g) ?? []).length >= 60 && article.includes('name="field-50.'));
     const submitted = html.includes('aria-label="考试成绩"');
+    assert.ok(html.includes('<dialog') && html.includes('aria-labelledby="sheet-title"') && html.includes('aria-label="第 50 题，'));
+    assert.equal(html.includes('aria-label="逐题作答"'), !submitted);
     if (submitted) finished++;
     assert.equal((article.match(/class="exam-feedback /g) ?? []).length, submitted ? 50 : 0);
     assert.equal(html.includes(`href="${files}answers-${number}?download=1"`), submitted);

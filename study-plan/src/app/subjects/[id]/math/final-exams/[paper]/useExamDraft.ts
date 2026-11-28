@@ -81,8 +81,15 @@ export function useExamDraft(number: number, student: string, initial: ExamState
       setReady(true);
     });
     const reconnect = () => { void enqueue(false); };
+    const saveOnHide = () => { if (document.visibilityState === "hidden") reconnect(); };
     window.addEventListener("online", reconnect);
-    return () => { mounted = false; clearTimeout(timer.current); window.removeEventListener("online", reconnect); };
+    document.addEventListener("visibilitychange", saveOnHide);
+    return () => {
+      mounted = false; clearTimeout(timer.current);
+      window.removeEventListener("online", reconnect);
+      document.removeEventListener("visibilitychange", saveOnHide);
+      if (dirty.current) void enqueue(false);
+    };
   }, [enqueue, initial, storageKey]);
   function change(id: string, value: string) {
     if (closing.current || cloud.current.submittedAt || paused.current) return;

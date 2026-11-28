@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/grade-six-reviews/**": ["./content/grade-six-reviews/*.encrypted.json"],
     "/subjects/*/math/atlas": ["./content/grade-six-reviews/math-reader.encrypted.json"],
+    "/subjects/*/math/final-exams": ["./content/grade-six-reviews/math-final-assessment.encrypted.json"],
     "/subjects/*/math/final-exams/*": ["./content/grade-six-reviews/math-final-assessment.encrypted.json"],
     "/api/math/final-exams/*": ["./content/grade-six-reviews/math-final-assessment.encrypted.json"],
     "/subjects/*/english/atlas": ["./content/grade-six-reviews/english-atlas-reader.encrypted.json"],

@@ -30,7 +30,7 @@ export function FamilyProfileBar({ initialProfile }: FamilyProfileBarProps) {
   }
 
   return (
-    <div className="fixed right-4 top-4 z-50 flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-2 text-xs font-bold text-slate-700 shadow-lg shadow-slate-900/5 backdrop-blur">
+    <div className="family-profile-bar fixed right-4 top-4 z-50 flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-2 text-xs font-bold text-slate-700 shadow-lg shadow-slate-900/5 backdrop-blur">
       <span className="rounded-full bg-blue-600 px-2 py-1 text-white">{profile.name}</span>
       <span className="hidden text-slate-400 sm:inline">小朋友档案</span>
       <button

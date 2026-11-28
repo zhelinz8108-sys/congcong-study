@@ -1,7 +1,9 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { finalExamGroups, finalExamPdf, finalExamQuestionPoints, finalExamSections, questionAnswered, type ExamField, type ExamQuestion, type ExamState } from "@/lib/math-final-exams";
+import AnswerSheet from "./AnswerSheet";
 import ExamDrawing from "./ExamDrawing";
 import { useExamDraft } from "./useExamDraft";
 
@@ -14,7 +16,7 @@ function Field({ field, value, locked, change }: { field: ExamField; value: stri
         <input type={multiple ? "checkbox" : "radio"} name={id} value={option.value}
           checked={multiple ? selected.includes(option.value) : value === option.value}
           onChange={event => change(multiple ? (event.target.checked ? [...selected, option.value] : selected.filter(item => item !== option.value)).join(",") : option.value)} />
-        {field.label === "选择答案" && <b>{option.value}.</b>}<span dangerouslySetInnerHTML={{ __html: option.html }} />
+        {field.label === "选择答案" && <b aria-hidden="true">{option.value}</b>}<span dangerouslySetInnerHTML={{ __html: option.html }} />
       </label>)}
     </fieldset>;
   }
@@ -32,45 +34,95 @@ function ReferenceValue({ value }: { value: string }) {
     <span>{fraction[1]}{fraction[2]}</span><span>{fraction[3]}</span>
   </span>;
 }
-export default function PaperForm({ number, student, initial, questions, directory }: {
-  number: number; student: string; initial: ExamState; questions: ExamQuestion[]; directory: string;
+export default function PaperForm({ number, student, initial, questions, directory, children }: {
+  number: number; student: string; initial: ExamState; questions: ExamQuestion[]; directory: string; children: ReactNode;
 }) {
+  const router = useRouter();
   const draft = useExamDraft(number, student, initial);
   const { values, result } = draft;
+  const answered = questions.map(q => questionAnswered(q, values));
+  const missing = answered.indexOf(false), count = answered.filter(Boolean).length;
+  const [current, setCurrent] = useState(() => Math.max(0, questions.findIndex(q => !questionAnswered(q, initial.values))));
   const [onlyWrong, setOnlyWrong] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { if (result && !initial.submittedAt) resultHeading.current?.focus(); }, [result, initial.submittedAt]);
-  const answered = questions.map(q => questionAnswered(q, values)), count = answered.filter(Boolean).length;
-  const missing = answered.indexOf(false) + 1;
+  const hydrated = useRef(false);
   const locked = !!result || draft.sending || draft.conflict || !draft.ready;
   const correct = result?.marks?.filter(m => m.correct).length ?? 0;
+  const group = finalExamGroups.findIndex(([a,b]) => current >= a && current < b);
+  function openSheet() { if (!dialog.current?.open) dialog.current?.showModal(); }
+  function go(index: number, updateAddress = true) {
+    setCurrent(index);
+    setOnlyWrong(false);
+    if (updateAddress) window.history.replaceState(window.history.state, "", "#q"+(index+1));
+    requestAnimationFrame(() => {
+      const item = document.getElementById("q"+(index+1));
+      if (!item) return;
+      item.focus({preventScroll:true});
+      if (item.getBoundingClientRect().top < 0 || item.getBoundingClientRect().top > innerHeight * .55) {
+        item.scrollIntoView({block:"start",behavior:"instant"});
+      }
+    });
+  }
+  useEffect(() => {
+    if (!draft.ready) return;
+    function readAddress() {
+      const hash = window.location.hash;
+      const q = /^#q([1-9]\d?)$/.exec(hash), section = /^#part-([1-6])$/.exec(hash);
+      if (q && Number(q[1]) <= 50) go(Number(q[1])-1, false);
+      else if (section) go(finalExamGroups[Number(section[1])-1][0], false);
+      else if (hash === "#exam-submit") openSheet();
+    }
+    let mounted = true;
+    queueMicrotask(() => {
+      if (!mounted || hydrated.current) return;
+      hydrated.current = true;
+      if (window.location.hash) readAddress();
+      else if (!result && missing >= 0) setCurrent(missing);
+    });
+    window.addEventListener("hashchange", readAddress);
+    return () => { mounted = false; window.removeEventListener("hashchange", readAddress); };
+  }, [draft.ready, result, missing]);
+  useEffect(() => {
+    if (result && !initial.submittedAt) {
+      dialog.current?.close();
+      window.history.replaceState(window.history.state, "", "#results");
+      resultHeading.current?.focus();
+    }
+  }, [result, initial.submittedAt]);
   return <>
-    <p className="exam-note">圆周率取 3.14，要求用 π 表示时保留 π。多项作答全部正确得 2 分。</p>
-    {result ? <section className="exam-score" aria-label="考试成绩">
-      <h2 ref={resultHeading} tabIndex={-1}>得分 <strong>{result.score}</strong> / 100</h2>
-      <p>答对 {correct} 题，答错 {50-correct} 题。</p>
-      <div className="exam-tools"><button type="button" aria-pressed={onlyWrong} disabled={correct === 50} onClick={() => setOnlyWrong(!onlyWrong)}>{onlyWrong ? "显示全部题目" : "只看错题"}</button>
-        <a href={finalExamPdf(number,"answers")} download>下载本卷答案解析</a></div>
-    </section> : <div className="exam-progress">
-      <div><strong>已答 {count} / 50 题</strong><span role="status">{draft.saving || (initial.revision ? "已保存" : "")}</span></div>
-      <progress value={count} max={50} aria-label="整卷作答进度" />
-      <div className="exam-progress-links">{missing > 0 && <a href={"#q"+missing}>前往首道未答题</a>}<a href="#exam-submit">前往交卷</a>
-        <a href={finalExamPdf(number,"student")} download>打印试卷</a></div>
-    </div>}
-    <nav className="exam-sections" aria-label="题型导航">{finalExamSections.map((s,k) => {
-      const [a,b] = finalExamGroups[k];
-      return !onlyWrong || result?.marks?.slice(a,b).some(m => !m.correct) ? <a key={s} href={"#part-"+(k+1)}>{s}</a> : null;
-    })}</nav>
-    <form onSubmit={event => { event.preventDefault(); if (count === 50) void draft.submit(); }}>
+    <nav className="exam-breadcrumb" aria-label="返回"><Link href={directory} prefetch={false} onNavigate={event => {
+      if (!result) {
+        event.preventDefault();
+        void draft.retry().then(() => router.push(directory));
+      }
+    }}>← 全部试卷</Link></nav>
+    {children}
+    {result ? <section className="exam-score" aria-label="考试成绩" id="results">
+      <div className="exam-score-main"><div className="exam-score-ring" style={{"--score": (result.score ?? 0)+"%"} as CSSProperties}>
+        <h2 ref={resultHeading} tabIndex={-1}><strong>{result.score}</strong><span> / 100 分</span></h2>
+      </div><div><h3>本卷成绩</h3><p>答对 {correct} 题 · 答错 {50-correct} 题</p><small>已交卷 · 答案已锁定</small></div></div>
+      <div className="exam-tools"><button type="button" onClick={openSheet}>答题卡</button>
+        <button type="button" aria-pressed={onlyWrong} disabled={correct === 50} onClick={() => setOnlyWrong(!onlyWrong)}>{onlyWrong ? "显示全部题目" : "只看错题"}</button>
+        <a href={finalExamPdf(number,"answers")} download>下载本卷答案解析 ↓</a></div>
+    </section> : <section className="exam-progress" aria-label="作答进度">
+      <div className="exam-progress-top"><div><strong>已答 {count}</strong><span> / 50 题</span></div>
+        <button type="button" className="sheet-trigger" onClick={openSheet}><i className="grid-icon" aria-hidden="true"/>答题卡</button></div>
+      <progress value={count} max={50} aria-label="整卷作答进度"/>
+      <div className="exam-progress-meta"><span role="status">{draft.saving || (initial.revision ? "已保存" : "作答时自动保存")}</span>
+        <span>草稿可修改 · 交卷后锁定</span></div>
+    </section>}
+    <form onSubmit={e => e.preventDefault()}>
       <article className="exam-sheet" aria-label="在线试卷">
         {finalExamGroups.map(([a,b],k) => {
           if (onlyWrong && result?.marks?.slice(a,b).every(m => m.correct)) return null;
-          return <section id={"part-"+(k+1)} key={k}>
-            <header><h2>{finalExamSections[k]}</h2><span>{b-a} 题 · {(b-a)*finalExamQuestionPoints} 分</span></header>
+          return <section id={"part-"+(k+1)} key={k} hidden={!result && k !== group}>
+            {result && <header className="review-section"><h2>{finalExamSections[k]}</h2><span>{b-a} 题 · {(b-a)*finalExamQuestionPoints} 分</span></header>}
             <ol start={a+1}>{questions.slice(a,b).map((question,j) => {
               const n = a+j+1, mark = result?.marks?.[n-1], workId = "work."+n;
               if (onlyWrong && mark?.correct) return null;
-              return <li key={n} id={"q"+n} value={n}>
+              return <li id={"q"+n} key={n} value={n} tabIndex={-1} hidden={!result && n !== current+1}>
+                <div className="question-line"><span>第 <b>{String(n).padStart(2,"0")}</b> 题</span><i/> {finalExamSections[k]}<small>2 分</small></div>
                 <div className="exam-stem" dangerouslySetInnerHTML={{ __html: question.stem }} />
                 {question.grid ? <ExamDrawing question={question} values={values} locked={locked} change={draft.change} />
                   : question.figure && <figure dangerouslySetInnerHTML={{ __html: question.figure }} />}
@@ -90,15 +142,21 @@ export default function PaperForm({ number, student, initial, questions, directo
           </section>;
         })}
       </article>
-      {!result && <section className="exam-submit" id="exam-submit">
-        <h2>提交整卷</h2>
-        <p>{missing ? <>还差 {50-count} 题。<a href={"#q"+missing}>去做第 {missing} 题</a></> : "50 题已答完，交卷后锁定本卷作答。"}</p>
-        <button className="exam-primary" type="submit" disabled={locked || count !== 50}>{draft.sending ? "正在交卷…" : "交卷并查看成绩"}</button>
-      </section>}
+      {!result && <nav className="question-pager" aria-label="逐题作答">
+        <button type="button" className="exam-secondary" disabled={current === 0 || draft.sending} onClick={() => go(current-1)}>← 上一题</button>
+        {current < 49 ? <button type="button" className="exam-primary" disabled={draft.sending} onClick={() => go(current+1)}>下一题 →</button>
+          : <button type="button" className="exam-primary" disabled={locked} onClick={openSheet}>{count === 50 ? "检查并交卷" : "检查未答题"} →</button>}
+      </nav>}
     </form>
+    {!result && <div className="exam-utilities"><details><summary>试卷说明</summary><p>每题 2 分。多项作答全部正确得分。圆周率取 3.14，要求用 π 表示时保留 π。</p></details>
+      <a href={finalExamPdf(number,"student")} download>打印本卷 ↓</a>
+      {count === 50 && current !== 49 && <button type="button" onClick={openSheet}>检查并交卷 →</button>}</div>}
     {draft.failure && <aside role="alert" className="exam-save-error">{draft.failure}
       {draft.conflict ? <><button type="button" onClick={() => draft.resolve(true)}>保留我的修改</button><button type="button" onClick={() => draft.resolve(false)}>采用云端作答</button></>
         : <button type="button" onClick={() => void draft.retry()}>重试保存</button>}</aside>}
-    <nav className="exam-end"><Link href={directory} prefetch={false}>← 全部试卷</Link><a href="#part-1" onClick={() => setOnlyWrong(false)}>回到试卷开头 ↑</a></nav>
+    <AnswerSheet dialog={dialog} answered={answered} current={current} marks={result?.marks} locked={locked} onSelect={go} onSubmit={() => {
+      dialog.current?.close(); void draft.submit();
+    }}/>
+    {result && <nav className="exam-end"><Link href={directory} prefetch={false}>← 全部试卷</Link><a href="#results">回到成绩 ↑</a></nav>}
   </>;
 }

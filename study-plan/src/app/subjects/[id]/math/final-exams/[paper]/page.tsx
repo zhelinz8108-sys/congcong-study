@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { FAMILY_ACCESS_COOKIE, STUDENT_PROFILE_COOKIE, parseStudentProfileCookie, verifyFamilyAccessToken } from "@/lib/family-access";
@@ -25,10 +24,10 @@ export default async function FinalExamPaper({ params }: PaperProps) {
   const directory = `/subjects/${encodeURIComponent(id)}/math/final-exams`;
   return (
     <main className="final-exams exam-reader">
-      <nav aria-label="返回"><Link href={directory} prefetch={false}>← 全部试卷</Link></nav>
-      <header className="exam-title"><h1>期末模拟 · {finalExamNames[number - 1]}</h1>
-        <p>六年级上册数学 · 50 题 · 每题 2 分 · 满分 100 分</p></header>
-      <PaperForm key={student + number} number={number} student={student} questions={book.questions} initial={initial} directory={directory} />
+      <PaperForm key={student + number} number={number} student={student} questions={book.questions} initial={initial} directory={directory}>
+        <header className="exam-reader-title"><p className="reader-course">六年级上册数学 · 期末模拟</p>
+          <h1>模拟{finalExamNames[number - 1]}</h1><p className="reader-spec">50 题<span>·</span>每题 2 分<span>·</span>满分 100 分</p></header>
+      </PaperForm>
     </main>
   );
 }

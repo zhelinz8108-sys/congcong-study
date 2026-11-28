@@ -793,12 +793,13 @@ def main():
     parser.add_argument('--apply-astra', action='store_true')
     parser.add_argument('--apply-short-choices', action='store_true')
     parser.add_argument('--apply-vocab', action='store_true')
-    parser.add_argument('--recompress-release-archive', action='store_true')
+    parser.add_argument('--recompress-release-archive', nargs='?', choices=VOCAB_BASE_COMMITS,
+                        const='060b04a07bc3c1e9ef4dd2d51665d4b9623b039c')
     parser.add_argument('--verify-vocab-plan', action='store_true')
     parser.add_argument('--verify', action='store_true')
     parser.add_argument('--restore')
     args = parser.parse_args()
-    require(sum([args.apply, args.apply_astra, args.apply_short_choices, args.apply_vocab, args.recompress_release_archive, args.verify_vocab_plan, args.verify, bool(args.restore)]) == 1, 'Select exactly one operation')
+    require(sum([args.apply, args.apply_astra, args.apply_short_choices, args.apply_vocab, bool(args.recompress_release_archive), args.verify_vocab_plan, args.verify, bool(args.restore)]) == 1, 'Select exactly one operation')
     require(os.geteuid() == 0, 'Preserving file ownership requires root')
     if args.verify or args.restore:
         folder = Path(__file__).resolve().parent
@@ -822,9 +823,7 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         source_code = globals().get('_SOURCE') or Path(__file__).read_text()
         if args.recompress_release_archive:
-            # The live inventory shows this reviewed archive is still gzip. The
-            # preceding e00733cf archive has already been verified and converted.
-            archive, = preflight_vocab_base_archives(('f262dc6438e48d3992f1abe2d0e291ff3108b222',))
+            archive, = preflight_vocab_base_archives((args.recompress_release_archive,))
             folder, manifest = archive
             recompress_vocab_base(folder, manifest, source_code)
             print(json.dumps({'verifiedArchiveFormat': 'xz', 'rootFreeMiB': shutil.disk_usage(RELEASES).free // 1024**2}), flush=True)
