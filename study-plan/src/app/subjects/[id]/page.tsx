@@ -962,6 +962,14 @@ export default function SubjectPage() {
             })()}
           </div>
 
+          <Link
+            href={`/subjects/${id}/english/grammar`}
+            className="flex items-center justify-between rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-lg font-semibold text-amber-900 transition-colors hover:bg-amber-100 focus-visible:outline-2"
+          >
+            <span className="flex items-center gap-2"><span aria-hidden="true">📖</span>语法</span>
+            <span aria-hidden="true" className="text-sm font-normal text-stone-400">→</span>
+          </Link>
+
           <div className="bg-white rounded-2xl border border-teal-200 overflow-hidden">
             <Link
               href={`/subjects/${id}/english/six-knowledge`}

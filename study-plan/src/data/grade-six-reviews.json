@@ -45,5 +45,13 @@
     "type": "application/zip",
     "sha256": "f653ef0523364a7efdf7646c32b08c97a3081a1cfbd6e1e5422d1363a83a9620",
     "parts": 2
+  },
+  {
+    "id": "school-grammar",
+    "filename": "小学与初中英语语法（看图读例句）.pdf",
+    "type": "application/pdf",
+    "sha256": "047040ea416ddfea309d1f187a56c2e5a66131df0b0153b03a4a725795421f89",
+    "readerSha256": "e66289a19337146aaf1c0eaca967ace97f09432fcd77c7709dd516b731b434b9",
+    "pageCount": 42
   }
 ]

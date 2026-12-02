@@ -75,6 +75,10 @@ export function getEnglishAtlasPages() {
   return readAtlasPages("english-atlas");
 }
 
+export function getSchoolGrammarPages() {
+  return readAtlasPages("school-grammar");
+}
+
 export async function readFinalExamPdf(id: string) {
   const match = /^math-final-(student|answers)-(\d+)$/.exec(id);
   const number = match && finalExamNumber(match[2]);
