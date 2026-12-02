@@ -53,7 +53,7 @@
 .sg .sg-rule { margin: 4px 0 8px; }
 .sg .sg-diagram { margin: 7px 0 9px; line-height: 1; }
 .sg .sg-diagram svg { display: block; width: 100%; height: auto; max-width: 640px; overflow: visible; user-select: text; -webkit-user-select: text; }
-.sg .sg-diagram text { cursor: text; user-select: text; -webkit-user-select: text; }
+.sg .sg-diagram text { font-family: "Instrument Sans", Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; cursor: text; user-select: text; -webkit-user-select: text; }
 .sg .sg-diagram .sg-vsmall { display: none; }
 .sg .sg-example { padding-left: 12px; border-left: 3px solid #9b7355; }
 .sg .sg-example .sg-en { margin: 2px 0 1px; font-size: 1.24em; }
@@ -81,6 +81,9 @@
 .sg .sg-ref .sg-inline { display: inline; }
 .sg .sg-term { color: var(--sg-green); font-weight: 700; margin-right: .4em; }
 .sg .sg-xrefs a { display: inline-block; margin-right: 7px; }
+@media(max-width:1160px) {
+  .sg { padding-top: max(62px, calc(env(safe-area-inset-top, 0px) + 58px)); }
+}
 @media(max-width:540px) {
   .sg .sg-diagram .sg-vlarge { display: none; }
   .sg .sg-diagram .sg-vsmall { display: block; width: 100%; max-width: 395px; }
