@@ -1,5 +1,6 @@
 "use client";
 
+import { AnnualKnowledgeLink } from "@/components/annual-knowledge-link";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import index from "@/data/chinese-six-index.json";
@@ -39,6 +40,7 @@ export default function ChineseSixHub({ subjectId }: { subjectId: string }) {
           <div><strong>4</strong><span>学习板块</span></div>
         </div>
       </header>
+      <AnnualKnowledgeLink subjectId={subjectId} subject="chinese" />
       <div className={styles.tabs} role="tablist" aria-label="学习板块">
         {SIX_MODULES.map(tab => <button key={tab.key} className={styles.tab} role="tab" aria-selected={module === tab.key} aria-controls="six-items" id={`tab-${tab.key}`} onClick={() => { setModule(tab.key); setGroup(""); setQuery(""); }}>
           {tab.name}<small>{items.filter(i => i.module === tab.key).length}</small>

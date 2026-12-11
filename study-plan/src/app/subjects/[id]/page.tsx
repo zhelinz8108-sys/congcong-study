@@ -1,5 +1,6 @@
 "use client";
 
+import { AnnualKnowledgeLink } from "@/components/annual-knowledge-link";
 import { GradeSixReview } from "@/components/grade-six-review";
 
 import { useEffect, useState, useCallback, useRef } from "react";
@@ -970,6 +971,7 @@ export default function SubjectPage() {
             <span aria-hidden="true" className="text-sm font-normal text-stone-400">→</span>
           </Link>
 
+          <AnnualKnowledgeLink subjectId={id} subject="english" />
           <div className="bg-white rounded-2xl border border-teal-200 overflow-hidden">
             <Link
               href={`/subjects/${id}/english/six-knowledge`}
@@ -1082,6 +1084,7 @@ export default function SubjectPage() {
               </span>
             </div>
           </Link>
+          <AnnualKnowledgeLink subjectId={id} subject="chinese" />
           <Link
             href={`/subjects/${id}/chinese/six`}
             className="block rounded-lg border border-rose-200 bg-white p-5 shadow-sm transition-colors hover:border-rose-300 hover:bg-rose-50"

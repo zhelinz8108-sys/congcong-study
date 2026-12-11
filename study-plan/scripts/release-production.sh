@@ -106,6 +106,33 @@ for (const [subject, id, visible, removed] of [
   for (const suffix of removed) assert.ok(!navigation.includes('}' + suffix + '`'), `Unexpected ${subject} home link: ${suffix}`);
   console.log(`${subject} homepage navigation verified.`);
 }
+const catalogueResponse = await fetch(base + '/api/subjects', {headers, signal: AbortSignal.timeout(20000)});
+assert.equal(catalogueResponse.status, 200);
+const catalogue = await catalogueResponse.json();
+for (const [subject, name, existingHub, count, sample, expectedRows] of [
+  ['chinese', '语文', 'six', 45, 'word-index-01', 9],
+  ['english', '英语', 'six-knowledge', 55, 'level-two-01', 60],
+]) {
+  const id = catalogue.find(entry => entry.name === name)?.id;
+  assert.ok(id, 'Missing subject homepage: ' + name);
+  const home = '/subjects/' + id + '/' + subject;
+  const directory = home + '/annual-knowledge';
+  const read = async (route, family = true) => {
+    const response = await fetch(base + route, {headers: family ? headers : {}, signal: AbortSignal.timeout(20000)});
+    assert.equal(response.status, 200, route);
+    return response.text();
+  };
+  assert.ok((await read(home + '/' + existingHub)).includes('href="' + directory + '"'), 'Missing annual knowledge entrance: ' + subject);
+  const index = await read(directory);
+  assert.equal((index.match(/data-annual-chapter="/g) || []).length, count, directory);
+  const chapter = await read(directory + '/' + sample);
+  const article = chapter.match(/<article [^>]*data-annual-section="[^"]+"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(article, 'Missing native annual chapter: ' + subject);
+  assert.equal((article.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1].match(/<tr>/g) || []).length, expectedRows, sample);
+  assert.doesNotMatch(article, /<(iframe|embed|object)\b/i);
+  assert.doesNotMatch(await read(directory + '/' + sample, false), /data-annual-section|data-annual-chapter/);
+  console.log('Annual native knowledge verified on port ' + port + ': ' + directory + ' (' + count + ' chapters)');
+}
 assert.equal((await fetch(base + '/practice-reports/rounds', {signal: AbortSignal.timeout(10000)})).status, 401);
 const reportPage = await fetch(base + '/practice-reports', {headers, signal: AbortSignal.timeout(10000)});
 assert.equal(reportPage.status, 200);

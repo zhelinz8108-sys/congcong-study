@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     parallelServerBuildTraces: false,
   } : undefined,
   outputFileTracingIncludes: {
+    "/subjects/*/chinese/annual-knowledge/**": ["./content/grade-six-reviews/wuxi-annual-chinese.encrypted.json"],
+    "/subjects/*/english/annual-knowledge/**": ["./content/grade-six-reviews/wuxi-annual-english.encrypted.json"],
     "/api/grade-six-reviews/**": ["./content/grade-six-reviews/*.encrypted.json"],
     "/subjects/*/math/atlas": ["./content/grade-six-reviews/math-reader.encrypted.json"],
     "/subjects/*/math/final-exams": ["./content/grade-six-reviews/math-final-assessment.encrypted.json"],

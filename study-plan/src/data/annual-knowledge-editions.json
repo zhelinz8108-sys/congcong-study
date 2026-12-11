@@ -1,0 +1,12 @@
+{
+  "chinese": {
+    "id": "wuxi-annual-chinese",
+    "sha256": "3ac04c256f4e72a0d23e742ec3c1f8a84ad2be2c7fc807377eab1e05787cc021",
+    "sections": 45
+  },
+  "english": {
+    "id": "wuxi-annual-english",
+    "sha256": "fe091447bc975b256363114f61e1e9f0f0aa760a581e78b68592c13d42b26174",
+    "sections": 55
+  }
+}
