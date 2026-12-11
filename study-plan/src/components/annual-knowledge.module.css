@@ -11,7 +11,7 @@
   --line: #e6ced1;
 }
 .page { background: #fafaf8; min-height: 100vh; }
-.wrap { width: min(100%, 56rem); margin: 0 auto; padding: 1rem clamp(.85rem, 3vw, 2rem) 4rem; }
+.wrap { width: min(100%, 56rem); margin: 0 auto; padding: 4.25rem clamp(.85rem, 3vw, 2rem) 4rem; }
 .entry {
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: 1rem 1.25rem; margin: 0 0 .75rem; background: var(--wash); color: var(--tone);
