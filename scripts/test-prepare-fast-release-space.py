@@ -373,4 +373,39 @@ with tempfile.TemporaryDirectory() as directory:
         expect_rejected(lambda: helper.prune_duplicates(live, releases, backups, device, lambda: 0, 4096), root)
     checks.append('directory-that-becomes-nonempty-after-planning-cannot-be-removed')
 
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory); live, releases, backups, protected, older, _ = fixture(root)
+    stage = releases / helper.INTERRUPTED_SEED
+    write(stage / 'package.json', 'synthetic package')
+    for version in (live, protected, stage):
+        write(version / 'content/tracked.json', 'seeded' * 5000)
+    write(stage / 'content/new.encrypted.json', 'unique encrypted upload')
+    write(stage / 'src/source.ts', 'a changed source')
+    device = live.stat().st_dev
+    budget = sum(row['allocated'] for row in helper.duplicate_plan(live, releases, device)[0])
+    free = lambda: 0 if (stage / 'content/tracked.json').exists() else budget + 1
+    run = lambda: helper.prune_duplicates(live, releases, backups, device, free, budget + 1)
+    with patch.object(helper, 'assert_inactive'):
+        expect_rejected(run, root)
+        checksum = helper.hashlib.sha256(b'synthetic package').hexdigest()
+        with patch.object(helper, 'SEED_PACKAGE_SHA256', checksum):
+            for marker in ('.next', '.env.local', 'node_modules', 'release-metadata.json', '.data'):
+                write(stage / marker, 'not an unused checkout')
+                expect_rejected(run, root)
+                (stage / marker).unlink()
+            backup = backups / ('before-main-' + helper.INTERRUPTED_SEED)
+            backup.mkdir()
+            expect_rejected(run, root)
+            backup.rmdir()
+            with patch.object(helper, 'assert_inactive', side_effect=lambda path:
+                              helper.require(path != stage, 'Busy failed upload')):
+                expect_rejected(run, root)
+            retained = snapshot(live), snapshot(protected)
+            run()
+            assert not (stage / 'content/tracked.json').exists()
+            assert (stage / 'content/new.encrypted.json').read_text() == 'unique encrypted upload'
+            assert (stage / 'src/source.ts').read_text() == 'a changed source'
+            assert retained == (snapshot(live), snapshot(protected))
+            checks.append('interrupted-seed-only-inactive-unbuilt-checkout-and-triple-verified-copies')
+
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))

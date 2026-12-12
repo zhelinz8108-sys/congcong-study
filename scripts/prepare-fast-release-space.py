@@ -23,6 +23,9 @@ LOCK = Path('/run/study-plan-release/lock')
 COMMIT = 'ceb6d63fe5c556274feabb4b0bc7d8bdd24f6bba'
 PROTECTED = 'previous-' + COMMIT + '-48806987962-1'
 OLDER = 'previous-bedf9ccae91490bdd1cbc917af82225ec778eeeb-46858495741-2'
+# The PEP upload lost its connection after seeding but before build or activation.
+INTERRUPTED_SEED = '13673194050036093ecc68b578223a553ddc097e-48915898908-1'
+SEED_PACKAGE_SHA256 = '79299b9d0f500bae4c11da6c38e252038aa29486fa710f1ad14e62f16645a4b7'
 EARLIER_DUPLICATES = 'previous-0add12fc94fdb6c2e0337dfd3b5eaadd4fe51a6d-44058067878-1'
 DUPLICATE_RELEASES = (
     'previous-d349180828f6028a502acf6f54b3a4074fcf378c-46177230389-1',
@@ -344,11 +347,35 @@ def empty_source_directories(older, device):
     return plan
 
 
+def verify_interrupted_seed(releases, backups, device):
+    stage = releases / INTERRUPTED_SEED
+    no_links(stage)
+    require(stage.is_dir() and stage.stat().st_dev == device, 'Invalid interrupted seed directory')
+    require(not os.path.lexists(backups / ('before-main-' + INTERRUPTED_SEED)),
+            'The interrupted seed has a backup record')
+    require(not any(p.name.startswith(('.env', '.next')) or
+                    p.name in ('.data', 'node_modules', 'release-metadata.json') for p in stage.iterdir()),
+            'The interrupted seed contains release state')
+    require(hashlib.sha256(read_regular(stage / 'package.json')).hexdigest() == SEED_PACKAGE_SHA256,
+            'Interrupted seed does not match the reviewed checkout')
+    assert_inactive(stage)
+
+
 def prune_duplicates(live, releases, backups, device, available, target, apply=True):
     validate_layout(live, releases, backups)
     roots = [releases / OLDER, live, releases / PROTECTED]
     plans, skipped = duplicate_plan(live, releases, device)
     capacity = sum(row['allocated'] for row in plans)
+    stage = releases / INTERRUPTED_SEED
+    if capacity < target - available() and os.path.lexists(stage):
+        verify_interrupted_seed(releases, backups, device)
+        # Use the same three independent SHA-256 checks as for obsolete copies.
+        # New or partially transferred materials have no match and stay intact.
+        extra, extra_skipped = duplicate_plan(live, releases, device, INTERRUPTED_SEED)
+        plans.extend(extra)
+        capacity += sum(row['allocated'] for row in extra)
+        skipped += extra_skipped
+        roots.append(stage)
     for release in DUPLICATE_RELEASES:
         if capacity >= target - available():
             break
@@ -366,7 +393,7 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
     directories = []
     if capacity < target - available():
         for older in roots:
-            if older.parent == releases and older.name != PROTECTED:
+            if older.parent == releases and older.name not in (PROTECTED, INTERRUPTED_SEED):
                 directories.extend(empty_source_directories(older, device))
     directory_bytes = sum(allocated for _, _, allocated in directories)
     metrics = {'duplicateCandidates': len(plans), 'duplicateCandidateMiB': capacity // 1024**2,
@@ -376,6 +403,8 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         return metrics
     if capacity + directory_bytes < max(0, target - available()):
         raise InsufficientCapacity('Verified duplicate capacity is insufficient; no duplicate files were removed', **metrics)
+    if stage in roots:
+        verify_interrupted_seed(releases, backups, device)
     removed = 0
     for plan in plans:
         if available() >= target:
