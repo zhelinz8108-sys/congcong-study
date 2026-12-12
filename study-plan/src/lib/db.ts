@@ -27,9 +27,8 @@ type Order = {
 
 const globalForPg = globalThis as unknown as { studyPlanPgPool?: Pool };
 
-export const pool =
-  globalForPg.studyPlanPgPool ??
-  new Pool({
+function createPool() {
+  const database = new Pool({
     connectionString: process.env.DATABASE_URL,
     host: process.env.PGHOST ?? "127.0.0.1",
     port: Number(process.env.PGPORT ?? 5432),
@@ -38,11 +37,16 @@ export const pool =
     password: process.env.PGPASSWORD,
     max: 10,
     idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 10_000,
   });
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPg.studyPlanPgPool = pool;
+  // pg discards failed idle clients itself. Handle the event to prevent a
+  // disconnected idle socket from crashing unrelated requests.
+  database.on("error", () => console.error("PostgreSQL idle connection lost"));
+  return database;
 }
+
+// Server bundles for different routes may each evaluate this module.
+export const pool = globalForPg.studyPlanPgPool ??= createPool();
 
 function quoteIdentifier(identifier: string) {
   if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(identifier)) {
@@ -211,8 +215,9 @@ class PgQueryBuilder {
       sql += ` ORDER BY ${orderSql}`;
     }
 
-    if (!wantsHeadCount && this.rowLimit !== null) {
-      values.push(this.rowLimit);
+    const limit = this.singleRow && this.rowLimit !== 0 ? 1 : this.rowLimit;
+    if (!wantsHeadCount && limit !== null) {
+      values.push(limit);
       sql += ` LIMIT $${values.length}`;
     }
 
@@ -308,8 +313,8 @@ class PgQueryBuilder {
     const values: unknown[] = [];
     let sql = `DELETE FROM ${quoteIdentifier(this.table)}`;
     sql += buildWhere(this.filters, values);
-    await pool.query(sql, values);
-    return { data: null, error: null };
+    const result = await pool.query(sql, values);
+    return { data: null, error: null, count: result.rowCount };
   }
 }
 

@@ -11,26 +11,31 @@ import styles from "./english-six.module.css";
 
 type Rating = "mastered" | "retry";
 type Progress = { index: number; drafts: Record<string, string>; results: Record<string, SixFeedback>; ratings?: Record<string, Rating> };
-export default function EnglishSixPractice({ subjectId, unit }: { subjectId: string; unit: number }) {
+type PracticeProps = { subjectId: string; unit: number };
+
+export default function EnglishSixPractice({ subjectId, unit }: PracticeProps) {
   const locked = useEnglishLocked("six", subjectId);
+  const mistakes = useSearchParams().get("mode") === "mistakes";
+  return <PracticeSession key={`${subjectId}:${unit}:${mistakes}`}
+    subjectId={subjectId} unit={unit} mistakes={mistakes} locked={locked} />;
+}
+
+function PracticeSession({ subjectId, unit, mistakes, locked }: PracticeProps & {
+  mistakes: boolean; locked: ReturnType<typeof useEnglishLocked>;
+}) {
   const [paper, setPaper] = useState<SixPaper>();
   const [progress, setProgress] = useState<Progress>({ index: 0, drafts: {}, results: {} });
-  const [ready, setReady] = useState(false);
-  const [loadedMode, setLoadedMode] = useState<boolean | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [finished, setFinished] = useState(false);
   const [reviewIndex, setReviewIndex] = useState(0);
-  const params = useSearchParams();
-  const mistakes = params.get("mode") === "mistakes";
   const storage = `english-six:${subjectId}:unit${unit}:v1`;
   useEffect(() => {
     const controller = new AbortController();
-    setReady(false); setFinished(false); setError("");
-    setReviewIndex(0);
     fetch(`/api/english/six/practice/${unit}`, { signal: controller.signal }).then(async r => {
       if (!r.ok) throw new Error("此单元练习暂时不可用");
       const data = await r.json() as SixPaper;
+      if (controller.signal.aborted) return;
       setPaper(data);
       try {
         const saved = JSON.parse(localStorage.getItem(storage) ?? "null") as Progress | null;
@@ -38,18 +43,16 @@ export default function EnglishSixPractice({ subjectId, unit }: { subjectId: str
           setProgress({ ...saved, index: Math.max(0, Math.min(data.questions.length - 1, saved.index)) });
         } else setProgress({ index: 0, drafts: {}, results: {} });
       } catch { setProgress({ index: 0, drafts: {}, results: {} }); }
-      setReady(true);
-      setLoadedMode(mistakes);
-    }).catch(e => { if (e.name !== "AbortError") setError(e.message); });
+    }).catch(e => { if (!controller.signal.aborted) setError(e.message); });
     return () => controller.abort();
-  }, [unit, storage, mistakes]);
+  }, [unit, storage]);
   useEffect(() => {
-    if (!ready || paper?.unit !== unit || loadedMode !== mistakes) return;
+    if (paper?.unit !== unit) return;
     try { localStorage.setItem(storage, JSON.stringify(progress)); } catch { /* Continue in memory. */ }
-  }, [progress, ready, storage, paper?.unit, unit, loadedMode, mistakes]);
+  }, [progress, storage, paper?.unit, unit]);
   const serverResults = useMemo(() => Object.fromEntries(Object.entries(locked.records).filter(([id]) => id.startsWith(`u${unit}-`)).map(([id, record]) => [id, { id, response: typeof record.response === "string" ? record.response : "", ...record.feedback } satisfies SixFeedback])), [locked.records, unit]);
   const questions = useMemo(() => paper?.questions.filter(q => !mistakes || serverResults[q.id]?.correct === false) ?? [], [paper, mistakes, serverResults]);
-  const loaded = ready && locked.ready && loadedMode === mistakes && paper?.unit === unit;
+  const loaded = locked.ready && paper?.unit === unit;
   const position = Math.min(mistakes ? reviewIndex : progress.index, Math.max(0, questions.length - 1));
   const question = questions[position];
   const results = serverResults;

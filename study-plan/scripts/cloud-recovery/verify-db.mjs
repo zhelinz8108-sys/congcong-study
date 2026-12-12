@@ -5,7 +5,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
-import { need, readRegular, noLinks, parseArgs, safeFailure } from './security.mjs';
+import { need, noLinks, parseArgs, safeFailure } from './security.mjs';
 async function docker(args, { inputPath, input } = {}) {
     const child = spawn('docker', args, {
         stdio: ['pipe', 'pipe', 'pipe'], env: {

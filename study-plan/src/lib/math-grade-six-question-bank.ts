@@ -736,7 +736,6 @@ function binaryQuestion(difficulty: GradeSixDifficulty, index: number) {
         return choiceQuestion(unitKey, difficulty, index, `二进制数 10₂ 的右边添 ${variant + 1} 个 0，十进制值变为原来的多少倍？`, `${2 ** (variant + 1)}倍`, [`${variant + 1}倍`, `${10 ** (variant + 1)}倍`, `${2 ** variant}倍`], `二进制每向左移动一位，数值乘 2；添 ${variant + 1} 个 0 就乘 ${2 ** (variant + 1)}，新值为 ${value}。`, ["二进制", "位值变化"]);
       }
       case 6: {
-        const fiveBase = 20 + index;
         return numberQuestion(unitKey, difficulty, index, `五进制数 10₅ 等于十进制多少？（扩展 ${variant + 1}）`, 5, "任何进制的“10”都等于该进制的基数，10₅ = 5。", ["进制", "拓展"]);
       }
       case 7: {
@@ -1441,7 +1440,6 @@ function sportsMathQuestion(difficulty: GradeSixDifficulty, index: number) {
         return numberQuestion(unitKey, difficulty, index, `投篮 ${totalShots} 次命中 ${hits} 次，命中率是多少？`, rate, `命中率 = ${hits} ÷ ${totalShots} × 100% = ${formatNumber(rate)}%。`, ["体育数学", "命中率"], formatWithUnit("%"));
       }
       case 4: {
-        const laps = 10 + variant * 5;
         const fast = 72 + variant * 3;
         const slow = 80 + variant * 4;
         const average = (fast + slow) / 2;
@@ -1583,7 +1581,6 @@ function scalingQuestion(difficulty: GradeSixDifficulty, index: number) {
         return choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 以原点为中心按 ${factor}:1 放大，坐标变为？`, `(${x * factor}, ${y * factor})`, [`(${x + factor}, ${y + factor})`, `(${x * factor}, ${y})`, `(${x}, ${y * factor})`], "以原点为中心放大，横、纵坐标都乘同一倍数。", ["放大", "坐标"]);
       }
       case 8: {
-        const perimeter = length * 4;
         return numberQuestion(unitKey, difficulty, index, `正方形按 ${factor}:1 放大，周长变为原来的多少倍？`, factor, `所有边长都乘 ${factor}，周长也乘 ${factor}。`, ["放大", "周长"], (v) => `${v}倍`);
       }
       default:
@@ -1617,8 +1614,6 @@ function scalingQuestion(difficulty: GradeSixDifficulty, index: number) {
         return choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 以 (1,1) 为中心放大 ${factor} 倍，新坐标是？`, `(${newX}, ${newY})`, [`(${x * factor}, ${y * factor})`, `(${x + factor}, ${y + factor})`, `(${newX}, ${y * factor})`], "先求点到中心的横纵位移，分别乘放大倍数，再加回中心坐标。", ["放大", "中心"]);
       }
       case 4: {
-        const scale = 1 / factor;
-        const volumeFactor = scale ** 3;
         return choiceQuestion(unitKey, difficulty, index, `一个正方体模型按 1:${factor} 缩小，体积变为原来的多少？`, formatFraction(1, factor ** 3), [formatFraction(1, factor), formatFraction(1, factor ** 2), String(factor ** 3)], `三条棱都缩小到 1/${factor}，体积缩为 (1/${factor})³ = ${formatFraction(1, factor ** 3)}。`, ["缩小", "体积比"]);
       }
       case 5: {

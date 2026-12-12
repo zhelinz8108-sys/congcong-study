@@ -32,6 +32,7 @@ if [[ ${1:-} == --worker ]]; then
       build_check english-vocab-rounds node scripts/test-english-vocab-sessions.mjs
       build_check english-vocab-feedback node scripts/test-interactive-vocab-feedback.mjs
       build_check version npm run test:version
+      build_check architecture npm run test:architecture
       build_check final-exam-grading node scripts/test-math-final-grading.mjs
       build_check mathematics npm run test:grade6-bank
       build_check final-results node scripts/test-grade6-bank-result-release.mjs
@@ -86,33 +87,8 @@ assert.ok(secret && (process.env.FAMILY_ACCESS_PASSWORD || '').trim(), 'Family a
 const payload = `v1.${Date.now() + 30 * 60 * 1000}`;
 const token = `${payload}.${createHmac('sha256', secret).update(payload).digest('base64url')}`;
 const headers = {Cookie: `congcong_family_access=${token}`};
-for (const [subject, id, visible, removed] of [
-  ['English', '8bd6f79b-99f5-4e68-a961-872d60d260b1',
-    ['/english/six', '/english/atlas', '/english/six-grammar', '/english/extension-practice', '/vocab', '/english/grammar', '/english/six-knowledge'],
-    ['/reading', '/listening/2026-11-09', '/phrases', '/grammar', '/sentences', '/sentence-structure', '/grammar-guide']],
-  ['Math', '4ea6b4fe-bfd3-440f-b780-6d71c2011609',
-    ['/math/atlas', '/math/problem-bank', '/math/extension-bank', '/math/final-exams'], ['/national-day-math', '/national-day-math-practice']],
-]) {
-  const page = await fetch(base + '/subjects/' + id, {headers, signal: AbortSignal.timeout(10000)});
-  assert.equal(page.status, 200);
-  const scripts = [...(await page.text()).matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)];
-  const homeChunk = scripts.map(match => decodeURIComponent(match[1].split('?')[0]))
-    .find(src => /^\/_next\/static\/chunks\/app\/subjects\/\[id\]\/page-[\w-]+\.js$/.test(src));
-  assert.ok(homeChunk, 'The subject homepage must serve its compiled navigation.');
-  const asset = await fetch(base + homeChunk, {headers, signal: AbortSignal.timeout(10000)});
-  assert.equal(asset.status, 200);
-  const navigation = await asset.text();
-  if (subject === 'English') {
-    assert.ok(navigation.includes('/english-knowledge/cover.webp'), 'Missing illustrated English guide');
-    assert.ok(!navigation.includes('/english/annual-knowledge'), 'Duplicate English knowledge entry');
-    assert.doesNotMatch(navigation, /desc:"(?:Reading|Listening|Speaking|Writing)"/, 'Retired English skill shortcut');
-  }
-  assert.ok(navigation === await readFile('.next' + homeChunk.slice('/_next'.length), 'utf8'),
-    'The homepage must load this release’s navigation.');
-  for (const suffix of visible) assert.ok(navigation.includes(suffix), `Missing ${subject} home link: ${suffix}`);
-  for (const suffix of removed) assert.ok(!navigation.includes('}' + suffix + '`'), `Unexpected ${subject} home link: ${suffix}`);
-  console.log(`${subject} homepage navigation verified.`);
-}
+const { checkSubjectNavigation } = await import("./scripts/check-subject-navigation.mjs");
+await checkSubjectNavigation(base, headers);
 const catalogueResponse = await fetch(base + '/api/subjects', {headers, signal: AbortSignal.timeout(20000)});
 assert.equal(catalogueResponse.status, 200);
 const catalogue = await catalogueResponse.json();
@@ -360,7 +336,14 @@ const audio = await fetch(`${base}/api/english/toefl/media/clip-01`, {
   method: 'HEAD', headers, signal: AbortSignal.timeout(10000)
 });
 assert.equal(audio.status, 200, 'Existing TOEFL audio must remain available.');
-assert.ok(Number(audio.headers.get('content-length')) > 0);
+const audioBytes = Number(audio.headers.get('content-length') ?? audio.headers.get('x-content-length'));
+assert.ok(audioBytes > 0);
+const sample = await fetch(`${base}/api/english/toefl/media/clip-01`, {
+  headers: {...headers, Range: 'bytes=0-0'}, signal: AbortSignal.timeout(10000)
+});
+assert.equal(sample.status, 206);
+assert.equal(sample.headers.get('content-range'), `bytes 0-0/${audioBytes}`);
+assert.equal((await sample.arrayBuffer()).byteLength, 1);
 process.argv = [process.execPath, path.resolve('scripts/check-english-layout-release.mjs'), port];
 await import(pathToFileURL(process.argv[1]));
 process.argv = [process.execPath, path.resolve('scripts/check-english-six-knowledge-release.mjs'), port];

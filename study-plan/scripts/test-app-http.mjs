@@ -1,0 +1,142 @@
+// Run against the local production build. PostgreSQL is replaced before Next boots,
+// the worker is disabled, and all upload paths belong to a fresh temporary directory.
+import assert from "node:assert/strict";
+import { execFile, spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { once } from "node:events";
+import { promisify } from "node:util";
+import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { request as httpRequest } from "node:http";
+import path from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { checkSubjectNavigation } from "./check-subject-navigation.mjs";
+
+const root = await mkdtemp(path.join(tmpdir(), "study-http-"));
+const limit = 11 * 1024 * 1024;
+const storage = path.join(root, "storage");
+const password = randomUUID();
+const secret = randomUUID();
+const stub = path.join(root, "fixture.cjs");
+const id = randomUUID();
+await writeFile(stub, `
+globalThis.studyPlanPgPool = {
+  async query(sql) {
+    if (sql.includes("FROM study_subjects s")) {
+      return { rows: [{id: "${id}", name: "测试科目", unit_count: 13, material_count: 17}] };
+    }
+    throw new Error("Unexpected database query in HTTP test");
+  }
+};
+`);
+const server = spawn(process.execPath, ["--require", stub, "node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", "0"], {
+  stdio: ["ignore", "pipe", "pipe"],
+  env: {
+    PATH: process.env.PATH, NODE_ENV: "production", NEXT_TELEMETRY_DISABLED: "1",
+    FAMILY_ACCESS_PASSWORD: password, FAMILY_ACCESS_SECRET: secret, ALLOW_LOCAL_DATA_FALLBACK: "false",
+    MAX_UPLOAD_BYTES: String(limit), STORAGE_ROOT: storage, STORAGE_PUBLIC_BASE_URL: "",
+    DATABASE_URL: "postgresql://127.0.0.1:1/fixture", PGOPTIONS: "-c default_transaction_read_only=on",
+  },
+});
+const exit = once(server, "close");
+let output = "";
+server.stdout.on("data", chunk => { output += chunk; });
+server.stderr.on("data", chunk => { output += chunk; });
+try {
+  for (let attempt = 0; attempt < 200 && !output.includes("Ready") && server.exitCode === null; attempt++) await delay(100);
+  const base = output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
+  assert.ok(base && output.includes("Ready"), "Local server failed to start");
+  async function check(route, status, options = {}) {
+    const response = await fetch(base + route, { signal: AbortSignal.timeout(15000), ...options });
+    assert.equal(response.status, status, route + " returned " + response.status);
+    return response;
+  }
+
+  assert.doesNotMatch(await (await check("/", 200)).text(), new RegExp(id));
+  await check("/api/subjects", 401);
+  await check("/api/upload", 401, { method: "POST" });
+  for (const [body, status] of [["null", 400], ["[]", 400], ["{}", 401], ["测".repeat(6000), 413]]) {
+    await check("/api/access/login", status, { method: "POST", body });
+  }
+  const login = await check("/api/access/login", 200, { method: "POST", body: JSON.stringify({ password }) });
+  const headers = { cookie: login.headers.getSetCookie().map(v => v.split(";")[0]).join("; ") };
+  const home = await (await check("/", 200, { headers })).text();
+  assert.ok(home.includes('href="/subjects/' + id + '"') && home.includes("测试科目"));
+  assert.doesNotMatch(await (await check("/", 200)).text(), new RegExp(id));
+  await check("/api/access/profile", 200, { headers });
+  await check("/api/access/logout", 403, { method: "POST", headers: { ...headers, "sec-fetch-site": "cross-site" } });
+  await check("/api/progress/bookmarks", 400, { method: "PUT", headers, body: "[]" });
+  await check("/api/progress/bookmarks", 413, { method: "PUT", headers, body: "测".repeat(710000) });
+  await checkSubjectNavigation(base, headers);
+  console.log("Verified private server rendering, session separation, navigation and JSON limits.");
+
+  const vocabulary = new FormData();
+  vocabulary.set("mode", "preview");
+  vocabulary.set("file", new Blob(['word,meaning\n"apple","苹果"\nI,我\n']), "单词.csv");
+  const preview = await check("/api/words/import", 200, { method: "POST", headers, body: vocabulary });
+  assert.deepEqual((await preview.json()).preview.map(row => row.word), ["apple", "I"]);
+  vocabulary.set("file", new Blob([Buffer.alloc(9 * 1024 * 1024 + 1)]), "oversize.txt");
+  await check("/api/words/import", 413, { method: "POST", headers, body: vocabulary });
+  vocabulary.delete("file");
+  vocabulary.set("mode", "import");
+  vocabulary.set("subject_id", id);
+  vocabulary.set("words", JSON.stringify(Array(10001).fill({ word: "I", meaning: "我" })));
+  await check("/api/words/import", 413, { method: "POST", headers, body: vocabulary });
+  console.log("Verified vocabulary preview, byte limit and row limit.");
+
+  function form(...sizes) {
+    const body = new FormData();
+    for (const size of sizes) body.append("file", new Blob([Buffer.alloc(size, 97)], { type: "application/pdf" }), "六上语法.pdf");
+    return body;
+  }
+  const upload = (body, status, extra = {}) => check("/api/upload", status, { method: "POST", headers: { ...headers, ...extra }, body });
+  await upload(form(5), 403, { origin: "https://example.invalid" });
+  await upload(new FormData(), 400);
+  await upload(form(0), 413);
+  await upload(form(10, 10), 400);
+  await upload(form(limit + 1), 413);
+  await upload('--x\r\nContent-Disposition: form-data; name="file"; filename="truncated.txt"\r\n\r\nmissing-boundary', 400,
+    { "content-type": "multipart/form-data; boundary=x" });
+  const dir = path.join(storage, "study-uploads");
+  assert.deepEqual(await readdir(dir), []);
+  // Cut the connection while a file is on disk, before sending the closing boundary.
+  const interrupted = httpRequest(base + "/api/upload", {
+    method: "POST", headers: { ...headers, "content-type": "multipart/form-data; boundary=x" },
+  });
+  interrupted.on("error", () => {});
+  interrupted.write('--x\r\nContent-Disposition: form-data; name="file"; filename="partial.txt"\r\n\r\n');
+  interrupted.write(Buffer.alloc(128 * 1024));
+  const pending = async () => (await readdir(dir)).some(name => name.endsWith(".part"));
+  try {
+    for (let i = 0; i < 100 && !(await pending()); i++) await delay(30);
+    assert.ok(await pending(), "The server should stream the file before the request ends");
+  } finally {
+    interrupted.destroy();
+  }
+  for (let i = 0; i < 100 && await pending(); i++) await delay(30);
+  assert.deepEqual(await readdir(dir), []);
+  const result = await (await upload(form(limit), 200)).json();
+  assert.equal(result.original_name, "六上语法.pdf");
+  assert.equal(result.file_type, "pdf");
+  assert.match(result.file_path, /^\/api\/files\/study-uploads\/[0-9a-f-]+\.pdf$/);
+  assert.deepEqual(await readdir(dir), [path.basename(result.file_path)]);
+  for (const route of [result.file_path, result.file_path.replace("/api/files/", "/uploads/")]) {
+    await check(route, 401);
+    const head = await check(route, 200, { method: "HEAD", headers });
+    assert.equal(Number(head.headers.get("content-length") ?? head.headers.get("x-content-length")), limit);
+    const part = await check(route, 206, { headers: { ...headers, range: "bytes=-4" } });
+    assert.equal(part.headers.get("content-range"), `bytes ${limit - 4}-${limit - 1}/${limit}`);
+    assert.equal(await part.text(), "aaaa");
+    await check(route, 416, { headers: { ...headers, range: "bytes=" + limit + "-" } });
+  }
+  console.log("Verified streaming multipart, file limits, cleanup, legacy paths and private byte ranges.");
+  const audio = await promisify(execFile)(process.execPath,
+    ["scripts/check-toefl-temp-release.mjs", new URL(base).port],
+    { env: { PATH: process.env.PATH, FAMILY_ACCESS_PASSWORD: password, FAMILY_ACCESS_SECRET: secret } },
+  );
+  console.log(audio.stdout.trim());
+} finally {
+  server.kill("SIGTERM");
+  await exit;
+  await rm(root, { recursive: true, force: true });
+}

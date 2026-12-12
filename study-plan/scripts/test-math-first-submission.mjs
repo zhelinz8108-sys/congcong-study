@@ -59,7 +59,7 @@ const response = { json: (value, init = {}) => ({ status: init.status ?? 200, va
 function load(relative) {
   const file = path.resolve(root, relative); if (cache.has(file)) return cache.get(file);
   if (file.endsWith(".json")) return JSON.parse(fs.readFileSync(file, "utf8"));
-  const module = { exports: {} }; cache.set(file, module.exports);
+  const loaded = { exports: {} }; cache.set(file, loaded.exports);
   const require = spec => {
     if (spec === "server-only") return {};
     if (spec.startsWith("node:")) return nativeRequire(spec);
@@ -72,8 +72,8 @@ function load(relative) {
     return load(path.relative(root, p));
   };
   vm.runInNewContext(ts.transpileModule(fs.readFileSync(file, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText,
-    { module, exports: module.exports, require, process: { env: { NODE_ENV: "production", HOLIDAY_MATH_700_KEY: process.env.HOLIDAY_MATH_700_KEY } }, globalThis: {}, Date, Buffer, console }, { filename: file });
-  cache.set(file, module.exports); return module.exports;
+    { module: loaded, exports: loaded.exports, require, process: { env: { NODE_ENV: "production", HOLIDAY_MATH_700_KEY: process.env.HOLIDAY_MATH_700_KEY } }, globalThis: {}, Date, Buffer, console }, { filename: file });
+  cache.set(file, loaded.exports); return loaded.exports;
 }
 const progress = load("server/grade6-bank/progress.ts");
 const wrong = { questionId: "q1", outcome: "incorrect", score: 0, maxScore: 1, message: "wrong", answerText: "private", answerImages: [], fields: [] };

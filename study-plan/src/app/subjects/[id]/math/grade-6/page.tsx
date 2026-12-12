@@ -133,6 +133,11 @@ export default function MathGradeSixPage() {
     }).catch(error => { if (active) setNotice(error instanceof Error ? error.message : "学习记录暂不可用"); });
     return () => { active = false; };
   }, [id]);
+  const activeUnit = MATH_GRADE_SIX_UNITS.find((unit) => unit.key === activeUnitKey) ?? MATH_GRADE_SIX_UNITS[0];
+  const questions = useMemo(() => {
+    const rows = bank[activeUnit.key] ?? [];
+    return difficulty === "all" ? rows : rows.filter(question => question.difficulty === difficulty);
+  }, [bank, activeUnit.key, difficulty]);
   const selectAnswer = async (question: PublicQuestion, index: number) => {
     if (pending || answers[question.id]) return;
     setPending(true); setNotice("");
@@ -145,8 +150,6 @@ export default function MathGradeSixPage() {
   };
   const MATH_GRADE_SIX_ALL_QUESTIONS = Object.values(bank).flat();
   const MATH_GRADE_SIX_TOTAL_QUESTIONS = MATH_GRADE_SIX_ALL_QUESTIONS.length;
-  const activeUnit = MATH_GRADE_SIX_UNITS.find((unit) => unit.key === activeUnitKey) ?? MATH_GRADE_SIX_UNITS[0];
-  const activeUnitQuestions = useMemo(() => bank[activeUnit.key] ?? [], [bank, activeUnit.key]);
   const getGradeSixUnitQuestionCounts = (unit: string) => { const rows = bank[unit] ?? []; return { total: rows.length, medium: rows.filter(q => q.difficulty === "medium").length, hard: rows.filter(q => q.difficulty === "hard").length, super: rows.filter(q => q.difficulty === "super").length }; };
   const counts = getGradeSixUnitQuestionCounts(activeUnit.key);
   const answeredCount = MATH_GRADE_SIX_ALL_QUESTIONS.filter(
@@ -156,13 +159,6 @@ export default function MathGradeSixPage() {
     (question) => answers[question.id]?.feedback.isCorrect
   ).length;
 
-  const questions = useMemo(
-    () =>
-      difficulty === "all"
-        ? activeUnitQuestions
-        : activeUnitQuestions.filter((question) => question.difficulty === difficulty),
-    [activeUnitQuestions, difficulty]
-  );
   const currentQuestionIndex = Math.min(currentIndex, Math.max(questions.length - 1, 0));
   const currentQuestion = questions[currentQuestionIndex];
   const answeredQuestions = questions.filter((question) => answers[question.id] !== undefined);

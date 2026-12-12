@@ -42,26 +42,27 @@ const QuestionCard = memo(function QuestionCard({ question, index, saved, onReco
   locked: ReturnType<typeof useEnglishLocked>;
 }) {
   const fieldCount = question.mode === "auto" ? question.accepted.length : 1;
-  const [values, setValues] = useState<string[]>(saved?.values.length === fieldCount ? saved.values : Array.from({ length: fieldCount }, () => ""));
-  const [revealed, setRevealed] = useState(saved?.checked ?? false);
+  const [draft, setDraft] = useState<string[]>(() =>
+    saved?.values.length === fieldCount ? saved.values : Array.from({ length: fieldCount }, () => "")
+  );
   const [empty, setEmpty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const record = locked.records[question.id];
   const isLocked = !!record;
-  useEffect(() => { if (record && Array.isArray(record.response)) { setValues(record.response); setRevealed(true); } }, [record]);
+  const values = Array.isArray(record?.response) ? record.response : draft;
   const isSentence = /改|连词|翻译|写一句|用.*表达|连接|Where|When|Why|What|How|Name/.test(question.prompt) || question.accepted.some((parts) => parts.some((part) => part.split(" ").length > 4));
   const submit = async (answers = values) => {
     if (isLocked || busy || !locked.ready) return;
     if (answers.some((value) => !value.trim())) { setEmpty(true); return; }
     setEmpty(false);
     setBusy(true); setError("");
-    try { await locked.submit(question.id, answers); setRevealed(true); }
+    try { await locked.submit(question.id, answers); }
     catch (cause) { setError(cause instanceof Error ? cause.message : "提交失败，请重试"); }
     finally { setBusy(false); }
   };
   const saveUnchecked = () => {
-    if (!isLocked && !revealed && (saved || values.some((value) => value.trim()))) onRecord(question.id, { values, checked: false, correct: null });
+    if (!isLocked && (saved || values.some((value) => value.trim()))) onRecord(question.id, { values, checked: false, correct: null });
   };
 
   return (
@@ -70,7 +71,7 @@ const QuestionCard = memo(function QuestionCard({ question, index, saved, onReco
       <h4 className="mt-3 break-words text-lg font-semibold leading-8 text-stone-800">{question.prompt}</h4>
       {question.options ? (
         <div className="mt-5 space-y-3">{question.options.map((option) => (
-          <button key={option} type="button" disabled={isLocked || busy || !locked.ready} aria-pressed={values[0] === option} onClick={() => { if (!isLocked) setValues([option]); }} className={`block w-full rounded-2xl border px-4 py-3 text-left text-base font-semibold transition ${values[0] === option ? "border-orange-300 bg-orange-50 text-orange-900" : "border-stone-200 bg-white text-stone-700 hover:bg-orange-50"}`}>{option === "/" ? "不填冠词" : option}</button>
+          <button key={option} type="button" disabled={isLocked || busy || !locked.ready} aria-pressed={values[0] === option} onClick={() => { if (!isLocked) setDraft([option]); }} className={`block w-full rounded-2xl border px-4 py-3 text-left text-base font-semibold transition ${values[0] === option ? "border-orange-300 bg-orange-50 text-orange-900" : "border-stone-200 bg-white text-stone-700 hover:bg-orange-50"}`}>{option === "/" ? "不填冠词" : option}</button>
         ))}</div>
       ) : (
         <form onSubmit={(event) => { event.preventDefault(); submit(); }} className="mt-5 space-y-3">
@@ -85,8 +86,7 @@ const QuestionCard = memo(function QuestionCard({ question, index, saved, onReco
               disabled: isLocked || busy || !locked.ready,
               onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
                 const nextValues = values.map((item, position) => position === fieldIndex ? event.target.value : item);
-                setValues(nextValues);
-                setRevealed(false);
+                setDraft(nextValues);
                 setEmpty(false);
                 if (saved?.checked || (saved && nextValues.every((item) => !item.trim()))) {
                   onRecord(question.id, { values: nextValues, checked: false, correct: null });
@@ -103,7 +103,7 @@ const QuestionCard = memo(function QuestionCard({ question, index, saved, onReco
       )}
       {question.options && <button type="button" disabled={isLocked || busy || !locked.ready || values.some(value => !value.trim())} onClick={() => void submit()} className={`${ACTION} mt-4`}>{isLocked ? "已提交 · 已锁定" : busy ? "提交中…" : "提交答案"}</button>}
       {error && <p className="mt-3 text-sm text-rose-700" role="alert">{error}</p>}
-      {revealed && (
+      {isLocked && (
         <div aria-live="polite" className={`mt-5 rounded-2xl border p-4 ${saved?.checked && saved.correct === true ? "border-emerald-200 bg-emerald-50" : saved?.checked && saved.correct === false ? "border-rose-200 bg-rose-50/60" : "border-sky-200 bg-sky-50/60"}`}>
           <p className="text-sm font-bold text-stone-800">{saved?.checked ? saved.correct ? saved.selfRated ? "已按参考答案自评为掌握 ✓" : "答对了 ✓" : "再检查一下" : "参考答案与解析"}</p>
           <p className="mt-3 break-words text-sm leading-7 text-stone-700">{record?.feedback.answer}</p>

@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { need, sha, nofollow, noLinks, privateParent, parseArgs, validRun, safeFailure } from './security.mjs';
+import { need, nofollow, noLinks, privateParent, parseArgs, validRun, safeFailure } from './security.mjs';
 const scrypt = promisify(crypto.scrypt), MAGIC = Buffer.from('CCRECOV1'), MAX = 1024 * 1024 * 1024;
 const KDF = {
     N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024

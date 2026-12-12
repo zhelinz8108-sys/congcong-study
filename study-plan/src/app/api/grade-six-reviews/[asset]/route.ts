@@ -1,10 +1,9 @@
 import path from "node:path";
 import type { NextRequest } from "next/server";
-import assets from "@/data/grade-six-reviews.json";
 import { FAMILY_ACCESS_COOKIE, STUDENT_PROFILE_COOKIE, parseStudentProfileCookie, verifyFamilyAccessToken } from "@/lib/family-access";
-import { readFinalExamPdf, readReviewFile } from "@/server/grade-six-reviews";
+import { openReviewDownload } from "@/server/grade-six-reviews";
 import { examSummary, mayDownloadExam } from "@/server/math-final-exams";
-import { toeflRange } from "@/server/toefl-listening";
+import { byteResponse } from "@/server/byte-response";
 
 export const runtime = "nodejs";
 
@@ -21,26 +20,13 @@ async function serve(request: NextRequest, context: Context) {
     const student = parseStudentProfileCookie(request.cookies.get(STUDENT_PROFILE_COOKIE)?.value).id;
     if (!mayDownloadExam(id, await examSummary(student))) return new Response(null, { status: 403, headers });
   }
-  const book = assets.find((entry) => entry.id === id);
-  const asset = book ? { ...book, bytes: await readReviewFile(book) } : await readFinalExamPdf(id);
+  const asset = await openReviewDownload(id);
   if (!asset) return new Response(null, { status: 404, headers });
 
-  const { bytes } = asset;
-  const range = toeflRange(request.headers.get("range"), bytes.length);
-  headers.set("Accept-Ranges", "bytes");
-  if (!range) {
-    headers.set("Content-Range", `bytes */${bytes.length}`);
-    return new Response(null, { status: 416, headers });
-  }
-  const { start, end, status } = range;
-  if (status === 206) headers.set("Content-Range", `bytes ${start}-${end}/${bytes.length}`);
   const disposition = request.nextUrl.searchParams.get("download") === "1" ? "attachment" : "inline";
   headers.set("Content-Disposition", `${disposition}; filename="grade-six-${id}${path.extname(asset.filename)}"; filename*=UTF-8''${encodeURIComponent(asset.filename)}`);
   headers.set("Content-Type", asset.type);
-  headers.set("X-Content-Type-Options", "nosniff");
-  headers.set("Content-Length", String(end - start + 1));
-  const body = request.method === "HEAD" ? null : new Uint8Array(bytes.subarray(start, end + 1));
-  return new Response(body, { status, headers });
+  return byteResponse(request, asset.length, headers, asset.stream);
 }
 
 export { serve as GET, serve as HEAD };

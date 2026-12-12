@@ -38,6 +38,8 @@ export function FamilyAccessGate({
       }
 
       window.location.reload();
+    } catch {
+      setError("暂时无法连接，请检查网络后重试");
     } finally {
       setSubmitting(false);
     }

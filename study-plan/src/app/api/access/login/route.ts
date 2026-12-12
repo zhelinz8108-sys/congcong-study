@@ -1,3 +1,5 @@
+import { RequestTooLarge } from "@/server/bounded-body";
+import { readJsonObject } from "@/server/read-json-object";
 import { NextRequest, NextResponse } from "next/server";
 import {
   FAMILY_ACCESS_COOKIE,
@@ -23,8 +25,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "访问密码还没有配置" }, { status: 503 });
   }
 
-  const body = await request.json().catch(() => ({}));
-  const password = String(body.password ?? "");
+  let body;
+  try {
+    body = await readJsonObject(request);
+  } catch (error) {
+    return NextResponse.json({ error: "登录信息格式错误" }, { status: error instanceof RequestTooLarge ? 413 : 400 });
+  }
+  const password = typeof body.password === "string" ? body.password : "";
 
   if (!verifyFamilyPassword(password)) {
     return NextResponse.json({ error: "访问密码不正确" }, { status: 401 });

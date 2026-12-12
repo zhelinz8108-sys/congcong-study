@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Material } from "@/lib/types";
 
 const extensionTypes: Record<string, string> = {
@@ -37,6 +37,10 @@ function DocumentCard({ material }: { material: Material }) {
 }
 
 export default function DatedListening({ subjectId }: { subjectId: string }) {
+  return <ListeningMaterials key={subjectId} subjectId={subjectId} />;
+}
+
+function ListeningMaterials({ subjectId }: { subjectId: string }) {
   const api = `/api/subjects/${subjectId}/listening/2026-11-09`;
   const fileInput = useRef<HTMLInputElement>(null);
   const [materials, setMaterials] = useState<Material[]>([]);
@@ -47,28 +51,34 @@ export default function DatedListening({ subjectId }: { subjectId: string }) {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
-  const load = useCallback(async (signal?: AbortSignal) => {
+  const [attempt, setAttempt] = useState(0);
+
+  function retry() {
     setLoading(true);
     setError("");
-    try {
-      const data = await readResponse(await fetch(api, { cache: "no-store", signal }));
-      if (!Array.isArray(data?.materials)) throw new Error("听力资料加载失败，请重试。");
-      if (!signal?.aborted) {
-        setMaterials(data.materials);
-        setReady(true);
-      }
-    } catch (cause) {
-      if (!signal?.aborted) setError(cause instanceof Error ? cause.message : "听力资料加载失败。");
-    } finally {
-      if (!signal?.aborted) setLoading(false);
-    }
-  }, [api]);
+    setAttempt(previous => previous + 1);
+  }
 
   useEffect(() => {
     const controller = new AbortController();
-    void load(controller.signal);
+    const { signal } = controller;
+    async function load() {
+      try {
+        const data = await readResponse(await fetch(api, { cache: "no-store", signal }));
+        if (!Array.isArray(data?.materials)) throw new Error("听力资料加载失败，请重试。");
+        if (!signal.aborted) {
+          setMaterials(data.materials);
+          setReady(true);
+        }
+      } catch (cause) {
+        if (!signal.aborted) setError(cause instanceof Error ? cause.message : "听力资料加载失败。");
+      } finally {
+        if (!signal.aborted) setLoading(false);
+      }
+    }
+    void load();
     return () => controller.abort();
-  }, [load]);
+  }, [api, attempt]);
 
   async function upload(files: File[]) {
     if (!files.length || uploading) return;
@@ -134,13 +144,13 @@ export default function DatedListening({ subjectId }: { subjectId: string }) {
         <h2 className="text-lg font-bold">添加听力资料</h2>
         <p className="mt-2 text-sm leading-6 text-stone-500">支持音频、题目图片和PDF，可一次选择多个文件。</p>
         <input ref={fileInput} type="file" multiple accept="audio/*,image/*,.pdf,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac"
-          className="hidden" aria-label="选择听力音频或题目文件" disabled={uploading || !ready}
+          className="hidden" aria-label="选择听力音频或题目文件" disabled={uploading || loading || !ready}
           onChange={event => {
             const files = Array.from(event.target.files ?? []);
             event.target.value = "";
             void upload(files);
           }} />
-        <button type="button" onClick={() => fileInput.current?.click()} disabled={uploading || !ready}
+        <button type="button" onClick={() => fileInput.current?.click()} disabled={uploading || loading || !ready}
           className="mt-4 rounded-xl bg-amber-700 px-5 py-3 font-semibold text-white hover:bg-amber-800 disabled:cursor-not-allowed disabled:opacity-50">
           {uploading ? "正在添加…" : "添加音频 / 题目"}
         </button>
@@ -149,7 +159,7 @@ export default function DatedListening({ subjectId }: { subjectId: string }) {
 
       {error && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
         <p className="break-words">{error}</p>
-        {!uploading && <button type="button" onClick={() => void load()} className="mt-3 font-semibold underline">重新加载资料</button>}
+        {!uploading && <button type="button" onClick={retry} className="mt-3 font-semibold underline">重新加载资料</button>}
       </div>}
       {loading && <p role="status" className="py-6 text-center text-stone-500">正在加载听力资料…</p>}
       {!loading && ready && <>

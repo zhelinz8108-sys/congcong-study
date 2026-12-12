@@ -1,15 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
+import { getFamilySession } from "@/server/family-session";
 import { FamilyAccessGate } from "@/components/family-access-gate";
 import { FamilyProfileBar } from "@/components/family-profile-bar";
 import { ScrollToTopButton } from "@/components/scroll-to-top-button";
-import {
-  DEFAULT_STUDENT_PROFILE,
-  FAMILY_ACCESS_COOKIE,
-  STUDENT_PROFILE_COOKIE,
-  parseStudentProfileCookie,
-  verifyFamilyAccessToken,
-} from "@/lib/family-access";
+import { DEFAULT_STUDENT_PROFILE } from "@/lib/family-access";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -26,7 +20,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
   themeColor: "#f5f5f4",
 };
 
@@ -35,9 +28,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const cookieStore = await cookies();
-  const access = verifyFamilyAccessToken(cookieStore.get(FAMILY_ACCESS_COOKIE)?.value);
-  const profile = parseStudentProfileCookie(cookieStore.get(STUDENT_PROFILE_COOKIE)?.value);
+  const { access, profile } = await getFamilySession();
 
   return (
     <html lang="zh" className="h-full antialiased">

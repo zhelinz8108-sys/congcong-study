@@ -405,20 +405,20 @@ export function InteractiveMemorizeMode({
     () => current ? buildOptions(current, activeEntries, mode) : [],
     [activeEntries, current, mode]
   );
+  const savedResponse = typeof currentRecord?.response === "string" ? currentRecord.response : "";
   const currentOptions = useMemo(
     () => {
       if (!current) return [];
       const options = [...questionOptions];
       // Restore the originally selected distractor as well as the immutable response.
-      const saved = typeof currentRecord?.response === "string" ? currentRecord.response : "";
-      const selected = activeEntries.find(entry => answerText(entry, mode) === saved);
-      if (selected && !options.some(entry => answerText(entry, mode) === saved)) {
+      const selected = activeEntries.find(entry => answerText(entry, mode) === savedResponse);
+      if (selected && !options.some(entry => answerText(entry, mode) === savedResponse)) {
         const replace = options.findIndex(entry => entry.word.id !== current.word.id);
         if (replace >= 0) options[replace] = selected;
       }
       return options;
     },
-    [activeEntries, current, mode, questionOptions, currentRecord?.response]
+    [activeEntries, current, mode, questionOptions, savedResponse]
   );
   const selectedId = currentRecord
     ? currentOptions.find(entry => answerText(entry, mode) === currentRecord.response)?.word.id ?? null

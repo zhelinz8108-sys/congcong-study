@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { toeflClipAsset, toeflClipAtTime, toeflClock, toeflMediaUrl,
   type ToeflListeningSet, type ToeflPlayMode, type ToeflQuestion } from '@/lib/toefl-listening';
@@ -11,37 +11,44 @@ const modes: { id: ToeflPlayMode; label: string }[] = [
   { id: 'single', label: '单段' }, { id: 'sequence', label: '连播' }, { id: 'repeat', label: '循环' },
 ];
 
+// The server and the first client render must agree. Read this tab's saved
+// preferences only after hydration, before writing anything to local storage.
+const subscribe = () => () => {};
+function readPreferences(key: string, questions: ToeflQuestion[]) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+    return {
+      selected: questions.find(q => q.id === saved?.selected)?.id,
+      rate: rates.find(rate => rate === saved?.rate),
+    };
+  } catch {
+    return {};
+  }
+}
+
 export default function ToeflListeningPlayer({ subjectId, set, initialQuestion }: {
   subjectId: string; set: ToeflListeningSet; initialQuestion?: string;
 }) {
-  const [selected, setSelected] = useState(initialQuestion ?? set.questions[0].id);
+  const storageKey = `toefl-listening:6.6:${subjectId}:v1`;
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
+  const saved = useMemo(() => ready ? readPreferences(storageKey, set.questions) : {},
+    [ready, storageKey, set.questions]);
+  const [chosen, setSelected] = useState<string>();
+  const [speed, setRate] = useState<number>();
+  const selected = chosen ?? initialQuestion ?? saved.selected ?? set.questions[0].id;
+  const rate = speed ?? saved.rate ?? 1;
   const [mode, setMode] = useState<ToeflPlayMode>('single');
-  const [rate, setRate] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState('');
   const [complete, setComplete] = useState(false);
   const [position, setPosition] = useState(0);
-  const [ready, setReady] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
   const pending = useRef<{ position: number; play: boolean } | null>(null);
-  const hydrated = useRef(false);
   const question = set.questions.find(q => q.id === selected) ?? set.questions[0];
   const clip = set.clips.find(c => c.id === question.clip)!;
   const source = toeflMediaUrl(mode === 'sequence' ? 'continuous' : toeflClipAsset(clip.id));
-  const storageKey = `toefl-listening:6.6:${subjectId}:v1`;
   const moduleQuestions = set.questions.filter(q => q.module === question.module);
   const clipIndex = set.clips.findIndex(c => c.id === clip.id);
-
-  useEffect(() => {
-    if (hydrated.current) return;
-    hydrated.current = true;
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) ?? '{}');
-      if (!initialQuestion && set.questions.some(q => q.id === saved.selected)) setSelected(saved.selected);
-      if (rates.includes(saved.rate)) setRate(saved.rate);
-    } catch { /* Preferences are optional; playback never depends on storage. */ }
-    setReady(true);
-  }, [initialQuestion, set.questions, storageKey]);
 
   useEffect(() => {
     if (!ready) return;
@@ -62,10 +69,13 @@ export default function ToeflListeningPlayer({ subjectId, set, initialQuestion }
   useEffect(() => {
     const player = audio.current;
     if (!player) return;
-    setError('');
-    setComplete(false);
     const wanted = pending.current;
-    if (wanted?.play) void player.play().catch(() => setError('请点击播放继续。'));
+    if (!wanted?.play) return;
+    let cancelled = false;
+    void player.play().catch(() => {
+      if (!cancelled) setError('请点击播放继续。');
+    });
+    return () => { cancelled = true; };
   }, [source]);
 
   function play() {
@@ -96,7 +106,7 @@ export default function ToeflListeningPlayer({ subjectId, set, initialQuestion }
     if ((mode === 'sequence') !== (next === 'sequence')) {
       pending.current = { position: nextPosition, play: !!player && !player.paused };
     }
-    setComplete(false); setMode(next);
+    setComplete(false); setError(''); setMode(next);
   }
   function loaded() {
     const player = audio.current;

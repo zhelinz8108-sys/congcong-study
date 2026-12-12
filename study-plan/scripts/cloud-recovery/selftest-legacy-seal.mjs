@@ -47,13 +47,13 @@ async function test(name, fn) {
     }
 }
 async function sealInChild(f) {
-    const module = await fs.readFile(path.join(here, 'legacy-seal.mjs'), 'utf8');
+    const source = await fs.readFile(path.join(here, 'legacy-seal.mjs'), 'utf8');
     const publicOptions = {
         ...f.options
     };
     delete publicOptions.request;
     const append = `\nconst parts=[];for await(const b of process.stdin)parts.push(b);const req=JSON.parse(Buffer.concat(parts));try{console.log(JSON.stringify(await sealWithDerivedRequest({...${JSON.stringify(publicOptions)},request:req})));}catch{console.error('synthetic-child-failed');process.exitCode=1;}`;
-    const args = ['--input-type=module', '-e', module + append];
+    const args = ['--input-type=module', '-e', source + append];
     assert.equal(JSON.stringify(args).includes(password), false);
     assert.equal(JSON.stringify(args).includes(f.request.keyBase64), false);
     const child = spawn(process.execPath, args, {

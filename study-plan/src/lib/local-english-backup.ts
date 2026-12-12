@@ -72,9 +72,8 @@ function isDue(word: Word, now = Date.now()) {
   return Number.isNaN(time) || time <= now;
 }
 
-function publicSubject(subject: BackupSubject): Subject {
-  const { units: _units, ...rest } = subject;
-  return rest;
+function publicSubject({ id, name, icon, color, sort_order, created_at }: Subject): Subject {
+  return { id, name, icon, color, sort_order, created_at };
 }
 
 function staticSubjectById(id: string) {
@@ -85,17 +84,7 @@ function staticSubjectResponse(
   subject: (typeof STATIC_SUBJECTS)[number],
   options: { metaOnly?: boolean; summaryOnly?: boolean; includeUnits?: boolean; listeningSource?: boolean } = {}
 ) {
-  if (options.metaOnly) {
-    const {
-      unit_count: _unitCount,
-      material_count: _materialCount,
-      totalWords: _totalWords,
-      dueCount: _dueCount,
-      masteredCount: _masteredCount,
-      ...meta
-    } = subject;
-    return meta;
-  }
+  if (options.metaOnly) return publicSubject(subject);
 
   return {
     ...subject,

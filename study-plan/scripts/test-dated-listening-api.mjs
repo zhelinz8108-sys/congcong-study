@@ -15,14 +15,14 @@ const json=(data,{status=200,headers={}}={})=>({status,data,headers});
 async function moduleFrom(file,deps) {
   const source=await readFile(file,'utf8');
   const output=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
-  const module={exports:{}};
-  vm.runInNewContext(output,{module,exports:module.exports,process,Buffer,URL,require:name=>{
+  const loaded={exports:{}};
+  vm.runInNewContext(output,{module:loaded,exports:loaded.exports,process,Buffer,URL,require:name=>{
     if(name==='server-only')return {};
     if(name==='next/server')return {NextResponse:{json}};
     if(Object.hasOwn(deps,name))return deps[name];
     throw new Error('Unexpected dependency '+name);
   }},{filename:file});
-  return module.exports;
+  return loaded.exports;
 }
 
 try {

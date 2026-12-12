@@ -1,39 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 聪聪学习计划
 
-## Getting Started
+应用使用 Next.js App Router、React 和 PostgreSQL。学习资料、家庭访问密钥、学生记录和用户上传文件与代码分开管理。发布和回滚流程见 [CLOUD_DEPLOYMENT.md](./CLOUD_DEPLOYMENT.md)。
 
-First, run the development server:
+## 开发与验证
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+在此目录使用 Node.js 22 LTS 或 24 LTS 和 npm。通过 `npm ci` 安装锁定版本。运行开发服务前，参照 [.env.example](./.env.example) 在 `.env.local` 配置本地家庭密码 `FAMILY_ACCESS_PASSWORD`、独立测试数据库和上传目录。使用 `npm run dev` 启动。真实教材解密和正式发布检查需要服务器保管的独立资料及密钥。
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| 命令 | 用途 |
+| --- | --- |
+| `npm run verify` | 依次检查代码、离线回归、版本接口、Webpack 生产构建、隔离 HTTP 测试和入口脚本体积 |
+| `npm run typecheck` | 生成 Next 路由类型并检查整个 TypeScript 项目 |
+| `npm run lint:code` | 检查应用、工具和配置，警告也视为失败 |
+| `npm run test:architecture` | 离线检查科目导航、数据库契约、词汇、首答、同步、数学题、教材和媒体 |
+| `npm run test:app:http` | 在已有生产构建上临时启动本机服务，用模拟数据库及临时目录检查会话、上传、导航和分段下载 |
+| `npm run measure:client` | 汇总 Webpack 页面入口及其依赖，排除全局运行时和后续按需加载的脚本 |
 
-## Family Access
+默认回归测试不需要生产数据库。SQL 集成测试还可通过 `node scripts/test-study-catalogue.mjs --pglite=/绝对路径/pglite/dist/index.js` 指向独立安装的 PGlite，在内存中验证真实 SQL、排序、复习日期、失败回滚及跨科目校验。
 
-Set a family access password before opening the site:
+## 代码分工
 
-```bash
-FAMILY_ACCESS_PASSWORD=your-password
-```
+| 区域 | 主要职责 |
+| --- | --- |
+| `src/app/page.tsx`、`src/server/family-session.ts` | 布局和首页在同一次服务端渲染中共享会话。首页先校验访问权限，再调用科目查询 |
+| `src/app/subjects/[id]/_home` | 课程导航和自定义资料管理。语文、数学和英语首页只获取科目元数据 |
+| `src/app/subjects/[id]/vocab` | 词书目录、句子、音频、表单、复习与背词。无单元的历史词只有在界面中才归到“自定义单词” |
+| `src/app/api`、`src/server/study-*.ts` | 接口负责请求与响应，服务端模块负责统计、查询和事务。新增同一父项下的记录时先锁定父项再分配顺序 |
+| `src/server/word-*.ts`、`src/server/parse-word-list.ts` | 文件解析、去重、批量写入与 SM-2 复习。归档词和保留词指向同一条复习记录 |
+| `src/lib/cloud-progress.ts`、`src/server/first-submission.ts` | 同一页面内按进度类型排队保存草稿。正式成绩由服务端判题和首次提交记录决定 |
+| `src/server/receive-upload.ts`、`media-response.ts`、`byte-response.ts` | 文件流式写入、完成后发布，统一处理读取权限、HEAD、Range 和取消下载 |
+| `src/server/review-file-cache.ts` | 合并同时读取同一教材的请求。缓存已校验的字节，每个缓存实例最多保留 24 MiB，闲置两分钟后释放 |
 
-The local file is `study-plan/.env.local`. On the production server, keep the same variable in the server environment or `/www/study-plan/.env.local`.
+## 维护约定
 
-## Cloud deployment
-
-The production application uses PostgreSQL for shared learning data and a persistent upload
-directory outside the release tree. GitHub Actions deploys `main`, runs database migrations,
-builds the Next.js application, restarts the service, and checks `/api/health`.
-
-See [CLOUD_DEPLOYMENT.md](./CLOUD_DEPLOYMENT.md) for the server environment, GitHub Secrets,
-HTTPS, backup, restore, and verification checklist.
+- 学生会话和进度按请求隔离。私有资源在读取之前校验权限，文件后缀不决定是否公开。通用草稿同步不会覆盖首次作答成绩。多设备同时编辑同一草稿时，以服务端接受的写入顺序为准。
+- 普通资料上传独立校验会话及来源，避开 Next Proxy 的请求体缓冲。默认单文件上限 250 MiB，可通过 `MAX_UPLOAD_BYTES` 调整。线上还受反向代理限制。词表文件与导入数据单独限制为 9 MiB、10,000 个词，超限会提示拆分。
+- 添加新课程时保持单栏学习内容，导航放在内容上方。背单词工作区在桌面保留右侧 340px 设置栏。页面需要新增入口时同步更新导航回归和发布检查。
+- 正式发布使用独立构建目录，`STUDY_PLAN_LOW_MEMORY_BUILD=1` 时关闭本次发布无法复用的 Webpack 持久缓存。保留已有发布前检查、备份、版本校验和回滚流程。
 
 ## National Day mathematics knowledge (117 examples and 89 quizzes)
 
@@ -93,22 +95,3 @@ The browser regression script uses a separate headless Chrome context at
 requests, blocks external browser traffic, and must not run against production
 student records. After a production build, run
 `node scripts/test-holiday-math-700-privacy.mjs` to check client bundles for private material.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

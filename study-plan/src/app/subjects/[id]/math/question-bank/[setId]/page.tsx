@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MathText } from "@/components/math-text";
 import { formatMathAnswer } from "@/lib/math-explanation-display";
 
@@ -13,6 +13,10 @@ type Question = {
 };
 export default function MathPracticePage() {
   const { id, setId } = useParams<{ id: string; setId: string }>();
+  return <QuestionSetSession key={setId} id={id} setId={setId} />;
+}
+
+function QuestionSetSession({ id, setId }: { id: string; setId: string }) {
   const [title, setTitle] = useState("");
   const [questions, setQuestions] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);
@@ -22,18 +26,23 @@ export default function MathPracticePage() {
   const [error, setError] = useState("");
   const attempt = useRef<string | null>(null);
   const inflight = useRef(false);
-  const load = useCallback(async () => {
-    const response = await fetch(`/api/math/question-sets/${encodeURIComponent(setId)}`, { cache: "no-store" });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "题库无法读取");
-    setTitle(data.set.title);
-    setQuestions(data.questions);
-    setReady(true);
-  }, [setId]);
   useEffect(() => {
-    setReady(false); attempt.current = null;
-    void load().catch(err => setError(err instanceof Error ? err.message : "加载失败"));
-  }, [load]);
+    const controller = new AbortController();
+    const { signal } = controller;
+    void fetch(`/api/math/question-sets/${encodeURIComponent(setId)}`, { cache: "no-store", signal })
+      .then(async response => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "题库无法读取");
+        if (signal.aborted) return;
+        setTitle(data.set.title);
+        setQuestions(data.questions);
+        setReady(true);
+      })
+      .catch(err => {
+        if (!signal.aborted) setError(err instanceof Error ? err.message : "加载失败");
+      });
+    return () => controller.abort();
+  }, [setId]);
   const question = questions[index];
   const value = question?.locked ? question.response_text ?? "" : drafts[question?.id] ?? "";
   const submit = async () => {

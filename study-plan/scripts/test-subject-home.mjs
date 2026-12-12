@@ -1,0 +1,163 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { test } from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ts from "typescript";
+
+const fromProject = createRequire(import.meta.url);
+
+// Exercise the actual page modules without a Next server or database.
+function load(name, dependencies = {}, fetch) {
+  const path = new URL("../src/app/subjects/[id]/_home/" + name, import.meta.url);
+  const { outputText } = ts.transpileModule(readFileSync(path, "utf8"), {
+    fileName: name,
+    compilerOptions: {
+      target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS,
+      jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true,
+    },
+  });
+  const exports = {};
+  const resolve = key => dependencies[key] ?? fromProject(key);
+  new Function("exports", "require", "fetch", outputText)(exports, resolve, fetch);
+  return exports;
+}
+
+function fixtures(...responses) {
+  const calls = [];
+  const api = load("subject-data.ts", {}, async (url, init) => {
+    calls.push({ url, ...init });
+    const next = responses.shift();
+    assert.ok(next, "unexpected request to " + url);
+    return next instanceof Response ? next : Response.json(next);
+  });
+  const library = load("library-data.ts", { "./subject-data": api });
+  return { ...api, ...library, calls };
+}
+
+test("curriculum subjects only load metadata", async () => {
+  for (const [name, kind] of [["数学", "math"], ["语文", "chinese"], ["英语", "english"]]) {
+    const { loadSubjectHome, calls } = fixtures({ name });
+    const { signal } = new AbortController();
+    assert.equal((await loadSubjectHome("subject", signal)).kind, kind);
+    assert.deepEqual(calls, [{ url: "/api/subjects/subject?meta=1", signal }]);
+  }
+});
+
+test("only custom subjects fetch full details and forward cancellation", async () => {
+  const units = [{ id: "a" }];
+  const subject = { name: "自然" };
+  const { loadSubjectHome, calls } = fixtures(subject, { units });
+  const { signal } = new AbortController();
+  assert.deepEqual(await loadSubjectHome("x/y", signal), { kind: "library", subject, units });
+  assert.deepEqual(calls, [
+    { url: "/api/subjects/x%2Fy?meta=1", signal },
+    { url: "/api/subjects/x%2Fy", signal },
+  ]);
+
+  const cancelled = fixtures(subject);
+  const controller = new AbortController();
+  const pending = cancelled.loadSubjectHome("x", controller.signal);
+  controller.abort();
+  await assert.rejects(pending, { name: "AbortError" });
+  assert.equal(cancelled.calls.length, 1);
+
+  const broken = fixtures(subject, { error: "missing" });
+  await assert.rejects(broken.loadSubjectHome("x", signal), /单元列表/);
+});
+
+test("grouping preserves mixed sections, ungrouped units and order", () => {
+  const { groupUnits } = fixtures();
+  const a = { id: "1", group_name: "六上｜第一单元" };
+  const b = { id: "2", group_name: "" };
+  const c = { id: "3", group_name: "精选" };
+  const d = { ...a, id: "4" };
+  assert.deepEqual(groupUnits([a, b, c, d]), [
+    { title: "六上", groups: [{ name: a.group_name, label: "第一单元", items: [a, d] }] },
+    { title: "", groups: [
+      { name: "未分组", label: "", items: [b] },
+      { name: "精选", label: "精选", items: [c] },
+    ] },
+  ]);
+});
+
+test("persist only confirmed uploads and never infer successful deletion", async () => {
+  const file = new File(["abc"], "词组.mp3");
+  const meta = { file_path: "/abc.mp3", file_type: "audio" };
+  const { calls, uploadMaterial } = fixtures(meta, { id: "m" });
+  assert.deepEqual(await uploadMaterial("u", file), { id: "m" });
+  assert.equal(calls[0].url, "/api/upload");
+  assert.equal(calls[0].body.get("file").name, file.name);
+  assert.equal(calls[1].url, "/api/materials");
+  assert.deepEqual(JSON.parse(calls[1].body), { ...meta, unit_id: "u", name: "词组", file_size: 3 });
+  for (const response of [{}, new Response(null, { status: 413 })]) {
+    const failed = fixtures(response);
+    await assert.rejects(failed.uploadMaterial("u", file));
+    assert.equal(failed.calls.length, 1);
+  }
+  const deletion = fixtures({ deleted: false }, new Response(null, { status: 500 }), { deleted: true });
+  await assert.rejects(deletion.removeItem("materials", "m"));
+  await assert.rejects(deletion.removeItem("units", "u"));
+  await deletion.removeItem("units", "u");
+});
+
+test("subject links retain their order, merged English knowledge and its cover", () => {
+  const link = ({ href, children }) => createElement("a", { href }, children);
+  const dependencies = {
+    "next/link": link,
+    "next/image": ({ src, alt }) => createElement("img", { src, alt }),
+    "@/components/grade-six-review": { GradeSixReview: link },
+    "@/components/annual-knowledge-link": {
+      AnnualKnowledgeLink: ({ subjectId, subject }) => link({ href: `/subjects/${subjectId}/${subject}/annual-knowledge` }),
+    },
+    "@/lib/chinese-curriculum": { countChineseTopics: () => 1 },
+  };
+  const { EnglishLinks, MathLinks } = load("study-links.tsx", dependencies);
+  const { default: ChineseLinks } = load("chinese-links.tsx", dependencies);
+  function links(Component, expected) {
+    const html = renderToStaticMarkup(createElement(Component, { id: "x", subject: { color: "red" } }));
+    const paths = [...html.matchAll(/<a href="\/subjects\/x\/([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(paths, expected);
+    return html;
+  }
+  const english = links(EnglishLinks, [
+    "english/atlas", "english/six", "english/six-grammar", "english/extension-practice",
+    "vocab", "english/grammar", "english/six-knowledge",
+  ]);
+  assert.match(english, /六上知识点/);
+  assert.match(english, /english-knowledge\/cover.webp/);
+  links(MathLinks, ["math/atlas", "math/problem-bank", "math/extension-bank", "math/final-exams"]);
+  links(ChineseLinks, ["chinese", "chinese/annual-knowledge", "chinese/six"]);
+});
+
+test("mixed library renders ungrouped items alongside collapsed sections", () => {
+  const { groupUnits } = fixtures();
+  const { useWordPlayback } = load("use-word-playback.ts");
+  const { UnitWords } = load("unit-words.tsx");
+  const api = load("subject-data.ts");
+  const { AddUnit } = load("add-unit.tsx", { "./subject-data": api });
+  const { UnitCard } = load("unit-card.tsx", {
+    "./subject-data": api, "./library-data": {}, "./unit-words": { UnitWords },
+  });
+  const { default: UnitLibrary } = load("unit-library.tsx", {
+    "./library-data": { groupUnits }, "./use-word-playback": { useWordPlayback },
+    "./unit-card": { UnitCard }, "./add-unit": { AddUnit },
+  });
+  const html = renderToStaticMarkup(createElement(UnitLibrary, {
+    subjectId: "s", color: "purple",
+    initialUnits: [
+      { id: "book", name: "隐藏的单元", group_name: "六上｜第二单元" },
+      {
+        id: "visible", name: "自由学习",
+        materials: [{ id: "m", name: "原声", file_type: "audio", file_path: "/abc.mp3" }],
+        words: [{ id: "w", word: "cat", meaning: "猫", audio_start: 0 }],
+      },
+    ],
+  }));
+  assert.doesNotMatch(html, /隐藏的单元/);
+  assert.match(html, /自由学习/);
+  assert.match(html, /猫/);
+  assert.match(html, /播放单词录音/);
+  assert.match(html, /preload="none"/);
+});

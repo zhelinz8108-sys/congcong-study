@@ -93,14 +93,12 @@ function QuestionSession({ question, collection, position, count, progress, go, 
   // A late read-only GET can introduce legacy fields after this session mounts.
   // Display them immediately and retain them if an explicit new edit drops the
   // unknown payload keys; capturing history must never create a learner write.
-  useEffect(() => {
-    if (!currentHistoric.length) return;
-    setRetainedHistoric((previous) => {
-      const merged = [...new Map([...previous, ...currentHistoric])];
-      return merged.length === previous.length && merged.every(([id, value], index) => previous[index]?.[0] === id && previous[index]?.[1] === value) ? previous : merged;
-    });
-  }, [currentHistoric]);
-  const historicAnswers = [...new Map([...retainedHistoric, ...currentHistoric, ...Object.entries(existing?.previousSubmission?.answers ?? {})])];
+  const merged = [...new Map([...retainedHistoric, ...currentHistoric])];
+  if (merged.length !== retainedHistoric.length ||
+      merged.some(([id, value], index) => retainedHistoric[index]?.[0] !== id || retainedHistoric[index]?.[1] !== value)) {
+    setRetainedHistoric(merged);
+  }
+  const historicAnswers = [...new Map([...merged, ...Object.entries(existing?.previousSubmission?.answers ?? {})])];
   const [feedbackState, setFeedback] = useState<{ revision: number; value: BankFeedback } | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState("");
   const feedback = locked && existing?.revision === feedbackState?.revision ? feedbackState.value : null;
   const readFeedback = progress.feedback;

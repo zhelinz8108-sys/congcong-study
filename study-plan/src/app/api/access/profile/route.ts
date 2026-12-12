@@ -1,23 +1,13 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import {
-  FAMILY_ACCESS_COOKIE,
-  STUDENT_PROFILE_COOKIE,
-  parseStudentProfileCookie,
-  verifyFamilyAccessToken,
-} from "@/lib/family-access";
+import { getFamilySession } from "@/server/family-session";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const cookieStore = await cookies();
-  const access = verifyFamilyAccessToken(cookieStore.get(FAMILY_ACCESS_COOKIE)?.value);
-
+  const { access, profile } = await getFamilySession();
+  const headers = { "Cache-Control": "private, no-store", Vary: "Cookie" };
   if (!access.allowed) {
-    return NextResponse.json({ error: "请先输入访问密码" }, { status: 401 });
+    return NextResponse.json({ error: "请先输入访问密码" }, { status: 401, headers });
   }
-
-  return NextResponse.json({
-    profile: parseStudentProfileCookie(cookieStore.get(STUDENT_PROFILE_COOKIE)?.value),
-  });
+  return NextResponse.json({ profile }, { headers });
 }

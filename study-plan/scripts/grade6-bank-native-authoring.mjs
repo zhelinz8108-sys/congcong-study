@@ -18,9 +18,9 @@ export async function authoringRows() {
   const rows = [];
   for (const name of names) {
     const full = path.join(folder, name), source = await fs.readFile(full);
-    const module = await import(pathToFileURL(full).href + "?hash=" + sha(source));
-    if (!Array.isArray(module.default)) throw new Error("Invalid native authoring batch");
-    for (const row of module.default) rows.push({ row, file: name, authorDigest: sha(source) });
+    const batch = await import(pathToFileURL(full).href + "?hash=" + sha(source));
+    if (!Array.isArray(batch.default)) throw new Error("Invalid native authoring batch");
+    for (const row of batch.default) rows.push({ row, file: name, authorDigest: sha(source) });
   }
   return rows;
 }

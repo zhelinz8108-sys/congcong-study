@@ -11,7 +11,7 @@ type FamilyProfileBarProps = {
 
 export function FamilyProfileBar({ initialProfile }: FamilyProfileBarProps) {
   const pathname = usePathname();
-  const [profile] = useState(initialProfile);
+  const [logoutFailed, setLogoutFailed] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => { visitPracticePath(pathname); }, [pathname]);
@@ -25,14 +25,21 @@ export function FamilyProfileBar({ initialProfile }: FamilyProfileBarProps) {
 
   async function logout() {
     setLoggingOut(true);
-    await fetch("/api/access/logout", { method: "POST" }).catch(() => null);
-    window.location.href = "/";
+    setLogoutFailed(false);
+    const response = await fetch("/api/access/logout", { method: "POST" }).catch(() => null);
+    if (response?.ok) {
+      window.location.replace("/");
+      return;
+    }
+    setLogoutFailed(true);
+    setLoggingOut(false);
   }
 
   return (
     <div className="family-profile-bar fixed right-4 top-4 z-50 flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-2 text-xs font-bold text-slate-700 shadow-lg shadow-slate-900/5 backdrop-blur">
-      <span className="rounded-full bg-blue-600 px-2 py-1 text-white">{profile.name}</span>
+      <span className="rounded-full bg-blue-600 px-2 py-1 text-white">{initialProfile.name}</span>
       <span className="hidden text-slate-400 sm:inline">小朋友档案</span>
+      {logoutFailed && <span role="alert" className="text-red-700">退出失败，请重试</span>}
       <button
         type="button"
         onClick={logout}

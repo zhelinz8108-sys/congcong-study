@@ -11,5 +11,5 @@ export default async function ToeflListeningPage({ params, searchParams }: {
   const { id } = await params;
   const query = await searchParams;
   const initial = data.questions.find(q => q.module === Number(query.module) && q.number === Number(query.question));
-  return <ToeflListeningPlayer subjectId={id} set={data as ToeflListeningSet} initialQuestion={initial?.id} />;
+  return <ToeflListeningPlayer key={id} subjectId={id} set={data as ToeflListeningSet} initialQuestion={initial?.id} />;
 }

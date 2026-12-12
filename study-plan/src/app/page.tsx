@@ -1,33 +1,11 @@
-"use client";
-
-import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import type { Subject } from "@/lib/types";
+import { getFamilySession } from "@/server/family-session";
+import { listSubjects } from "@/server/study-catalogue";
 
-export default function Home() {
-  const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await fetch("/api/subjects");
-      if (!res.ok) throw new Error(`加载失败 (${res.status})`);
-      const data = await res.json();
-      if (!Array.isArray(data)) throw new Error("数据格式错误");
-      setSubjects(data);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "加载失败");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
+export default async function Home() {
+  const { access } = await getFamilySession();
+  if (!access.allowed) return null;
+  const subjects = await listSubjects();
 
   const icons: Record<string, string> = {
     语文: "📖",
@@ -41,20 +19,6 @@ export default function Home() {
         <h1 className="mb-2 text-3xl font-bold">聪聪学习计划</h1>
         <p className="text-sm text-stone-400">选择科目，进入对应学习内容</p>
       </div>
-
-      {loading && <div className="py-10 text-center text-stone-400">加载中...</div>}
-
-      {error && (
-        <div className="py-10 text-center">
-          <p className="mb-3 text-red-500">{error}</p>
-          <button
-            onClick={load}
-            className="rounded-lg border border-stone-300 px-4 py-2 text-sm hover:bg-stone-100"
-          >
-            重试
-          </button>
-        </div>
-      )}
 
       <div className="space-y-4">
         {subjects.map((subject) => (

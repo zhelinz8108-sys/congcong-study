@@ -8,9 +8,13 @@ import styles from "./chinese-six.module.css";
 
 type Results = { records: Record<string, ReadingSubmission>; replayed?: boolean; error?: string };
 
-export default function ChineseReadingWorkspace({ subjectId, passage, topic }: {
-  subjectId: string; passage: ReadingPublicPassage; topic: ReadingPublicTopic;
-}) {
+type WorkspaceProps = { subjectId: string; passage: ReadingPublicPassage; topic: ReadingPublicTopic };
+
+export default function ChineseReadingWorkspace(props: WorkspaceProps) {
+  return <PassageWorkspace key={`${props.subjectId}:${props.passage.id}`} {...props} />;
+}
+
+function PassageWorkspace({ subjectId, passage, topic }: WorkspaceProps) {
   const [current, setCurrent] = useState(0);
   const [records, setRecords] = useState<Results["records"]>({});
   const [drafts, setDrafts] = useState<Record<string, string>>({});
@@ -27,10 +31,10 @@ export default function ChineseReadingWorkspace({ subjectId, passage, topic }: {
 
   useEffect(() => {
     const controller = new AbortController();
-    setReady(false); setRecords({});
     fetch(`/api/chinese/reading/progress?passage=${encodeURIComponent(passage.id)}`, { cache: "no-store", signal: controller.signal })
       .then(async res => { const data = await res.json() as Results; if (!res.ok) throw new Error(data.error || "读取失败。"); return data; })
       .then(data => {
+        if (controller.signal.aborted) return;
         setRecords(data.records); setReady(true);
         const next = passage.questions.findIndex(q => !data.records[q.id]); setCurrent(next < 0 ? 0 : next);
       }).catch(e => { if (!controller.signal.aborted) setError(e instanceof Error ? e.message : "读取失败。"); });

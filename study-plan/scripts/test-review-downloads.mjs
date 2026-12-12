@@ -1,0 +1,163 @@
+// Isolated route checks: synthetic encrypted files, no learner data, disk writes or network.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import AdmZip from "adm-zip";
+import ts from "typescript";
+
+const secret = "ab".repeat(32);
+function load(file, dependencies = {}) {
+  const source = readFileSync("src/" + file + ".ts", "utf8");
+  const { outputText } = ts.transpileModule(source, { compilerOptions: {
+    target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true,
+  } });
+  const exports = {};
+  const local = name => {
+    if (name === "server-only") return {};
+    if (Object.hasOwn(dependencies, name)) return dependencies[name];
+    throw new Error("Unexpected dependency: " + name);
+  };
+  new Function("exports", "require", "process", outputText)(exports, local,
+    { env: { HOLIDAY_MATH_700_KEY: secret }, cwd: () => "/synthetic" });
+  return exports;
+}
+
+const cacheModule = load("server/review-file-cache");
+const cache = new cacheModule.ReviewFileCache(6, 60_000);
+let calls = 0;
+const item = async () => {
+  calls++;
+  return { length: 3, parts: [Buffer.from("abc")] };
+};
+const concurrent = await Promise.all(Array.from({ length: 20 }, () => cache.read("a", item)));
+assert.ok(concurrent.every(value => value === concurrent[0]));
+assert.equal(calls, 1);
+await cache.read("b", item);
+await cache.read("a", item);
+await cache.read("c", item);
+assert.equal(await cache.read("a", item), concurrent[0]);
+await cache.read("b", item);
+assert.equal(calls, 4, "least recently used bytes are evicted");
+const tiny = new cacheModule.ReviewFileCache(2, 60_000);
+assert.notEqual(await tiny.read("a", item), await tiny.read("a", item));
+const expiring = new cacheModule.ReviewFileCache(6, 5);
+const snapshot = await expiring.read("a", item);
+await delay(30);
+assert.notEqual(await expiring.read("a", item), snapshot);
+
+const crypto = await import("node:crypto");
+const envelope = load("server/english-six-knowledge-envelope", { "node:crypto": crypto });
+const key = envelope.englishSixKnowledgePublicKey(secret);
+const assets = [];
+const packages = new Map();
+const digest = bytes => createHash("sha256").update(bytes).digest("hex");
+function add(id, parts) {
+  const asset = { id, filename: "测试.pdf", type: "application/pdf", parts: parts.length,
+    sha256: digest(Buffer.concat(parts)) };
+  assets.push(asset);
+  parts.forEach((part, index) => {
+    const name = id + (index ? "-" + (index + 1) : "") + ".encrypted.json";
+    packages.set(name, JSON.stringify(envelope.encryptEnglishSixKnowledge(part.toString("base64"), key)));
+  });
+  return asset;
+}
+const chunks = [Buffer.alloc(150_000, "a"), Buffer.from("XYZ"), Buffer.alloc(20, "z")];
+const file = add("guide", chunks);
+const zip = new AdmZip();
+zip.addFile("学生卷/第01卷-学生卷.pdf", Buffer.from("%PDF-student"));
+zip.addFile("答案解析/第01卷-答案解析.pdf", Buffer.from("%PDF-answer"));
+add("math-final-pack", [zip.toBuffer()]);
+let reads = 0, extracts = 0, parses = 0;
+function Archive(bytes) {
+  parses++;
+  const archive = new AdmZip(bytes);
+  this.getEntry = name => {
+    const entry = archive.getEntry(name);
+    return { header: entry.header, getData() { extracts++; return entry.getData(); } };
+  };
+}
+const reviews = load("server/grade-six-reviews", {
+  "node:crypto": crypto, "node:path": path, "node:zlib": await import("node:zlib"),
+  "node:fs/promises": { readFile: async file => { reads++; return packages.get(path.basename(file)); } },
+  "adm-zip": Archive, "./english-six-knowledge-envelope": envelope, "./review-file-cache": cacheModule,
+  "@/lib/math-final-exams": load("lib/math-final-exams"), "@/data/math-atlas-index.json": [],
+  "@/data/grade-six-reviews.json": assets,
+});
+const handler = load("app/api/grade-six-reviews/[asset]/route", {
+  "node:path": path,
+  "@/lib/family-access": {
+    FAMILY_ACCESS_COOKIE: "access", STUDENT_PROFILE_COOKIE: "profile",
+    verifyFamilyAccessToken: value => ({ allowed: value === "valid" }),
+    parseStudentProfileCookie: id => ({ id }),
+  },
+  "@/server/math-final-exams": {
+    examSummary: async student => student, mayDownloadExam: (_, student) => student === "complete",
+  },
+  "@/server/grade-six-reviews": reviews,
+  "@/server/byte-response": load("server/byte-response"),
+});
+
+function serve(asset, { method = "GET", range, profile = "draft", access = "valid", download = false } = {}) {
+  return handler[method]({
+    method, cookies: { get: name => ({ value: name === "access" ? access : profile }) },
+    headers: new Headers(range ? { range } : {}),
+    nextUrl: new URL("https://example.invalid/" + (download ? "?download=1" : "")),
+  }, { params: Promise.resolve({ asset }) });
+}
+assert.equal((await serve("guide", { access: "" })).status, 401);
+assert.equal((await serve("math-final-answers-1", { method: "HEAD" })).status, 403);
+assert.equal((await serve("missing")).status, 404);
+assert.equal(reads, 0);
+
+const [head, ranged, full] = await Promise.all([
+  serve("guide", { method: "HEAD" }),
+  serve("guide", { range: "bytes=149999-150003", download: true }),
+  serve("guide"),
+]);
+assert.equal(reads, 3, "three requests share one decryption of three parts");
+assert.equal(head.body, null);
+assert.equal(head.headers.get("content-length"), "150023");
+assert.equal(ranged.status, 206);
+assert.equal(ranged.headers.get("content-length"), "5");
+assert.equal(ranged.headers.get("content-range"), "bytes 149999-150003/150023");
+assert.match(ranged.headers.get("content-disposition"), /^attachment;.*%E6%B5%8B/);
+assert.equal(await ranged.text(), "aXYZz");
+assert.equal(full.status, 200);
+assert.match(full.headers.get("content-disposition"), /^inline;/);
+const received = [];
+for await (const chunk of full.body) {
+  assert.ok(chunk.length <= 65536);
+  received.push(chunk);
+}
+assert.equal(digest(Buffer.concat(received)), file.sha256);
+received[0][0] = 0;
+assert.equal(await (await serve("guide", { range: "bytes=0-0" })).text(), "a");
+assert.equal(await (await serve("guide", { range: "bytes=-4" })).text(), "zzzz");
+await assert.rejects(reviews.readReviewFile({ ...file, sha256: "0".repeat(64) }), /published edition/);
+await assert.rejects(reviews.readReviewFile({ ...file, parts: 1 }), /published edition/);
+assert.equal(digest(await reviews.readReviewFile(file)), file.sha256);
+
+add("recover", [Buffer.from("first"), Buffer.from("tail")]);
+const last = packages.get("recover-2.encrypted.json");
+packages.set("recover-2.encrypted.json", packages.get("guide-2.encrypted.json"));
+await assert.rejects(serve("recover", { range: "bytes=0-0" }), /published edition/);
+packages.set("recover-2.encrypted.json", last);
+assert.equal(await (await serve("recover")).text(), "firsttail");
+
+const exam = "math-final-student-1";
+const meta = await serve(exam, { method: "HEAD" });
+assert.equal(meta.headers.get("content-length"), "12");
+const bad = await serve(exam, { range: "bytes=12-" });
+assert.equal(bad.status, 416);
+assert.equal(bad.headers.get("content-range"), "bytes */12");
+assert.equal(extracts, 0);
+assert.equal(await (await serve(exam, { range: "bytes=0-4" })).text(), "%PDF-");
+const answer = await serve("math-final-answers-1", { profile: "complete" });
+assert.equal(answer.headers.get("cache-control"), "private, no-store");
+assert.equal(await answer.text(), "%PDF-answer");
+assert.equal((await serve("math-final-answers-1")).status, 403);
+assert.equal(extracts, 2);
+assert.equal(parses, 1);
+console.log("Review downloads passed: bounded cache, 20 concurrent reads, verified multipart ranges, ZIP metadata, per-request access.");

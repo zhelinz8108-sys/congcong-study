@@ -1,3 +1,5 @@
+import { RequestTooLarge } from "@/server/bounded-body";
+import { readJsonObject } from "@/server/read-json-object";
 import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import { ensureCloudProgressSchema } from "@/lib/cloud-progress-schema";
@@ -54,18 +56,16 @@ export async function PUT(
     return NextResponse.json({ error: "无效的进度类型" }, { status: 400 });
   }
 
-  const raw = await request.text();
-  if (Buffer.byteLength(raw, "utf8") > MAX_PAYLOAD_BYTES) {
-    return NextResponse.json({ error: "进度数据过大" }, { status: 413 });
-  }
-
-  let body: { payload?: unknown };
+  let body;
   try {
-    body = JSON.parse(raw) as { payload?: unknown };
-  } catch {
+    body = await readJsonObject(request, MAX_PAYLOAD_BYTES);
+  } catch (error) {
+    if (error instanceof RequestTooLarge) {
+      return NextResponse.json({ error: "进度数据过大" }, { status: 413 });
+    }
     return NextResponse.json({ error: "请求格式错误" }, { status: 400 });
   }
-  if (!body || typeof body !== "object" || Array.isArray(body) || !("payload" in body)) {
+  if (!("payload" in body)) {
     return NextResponse.json({ error: "缺少进度数据" }, { status: 400 });
   }
 

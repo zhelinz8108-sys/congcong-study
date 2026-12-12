@@ -115,10 +115,10 @@ test("proxy exposes exactly the version path while student APIs remain protected
   const { NextRequest } = require("next/server");
   assert.equal(loaded.exports.proxy(new NextRequest("http://localhost/api/version")).headers.get("x-middleware-next"), "1");
   assert.equal(authCalls, 0);
-  for (const pathname of ["/api/version/private", "/api/health/private", "/api/progress"]) {
+  for (const pathname of ["/api/version/private", "/api/health/private", "/api/progress", "/api/files/study-uploads/private.pdf", "/uploads/study-uploads/voice.mp3"]) {
     assert.equal(loaded.exports.proxy(new NextRequest(`http://localhost${pathname}`)).status, 401);
   }
-  assert.equal(authCalls, 3);
+  assert.equal(authCalls, 5);
 });
 
 test("release verifier rejects stale identity, extra fields, caching and failed HTTP", async () => {

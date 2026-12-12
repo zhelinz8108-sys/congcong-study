@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
       { source: source + "/:slug", destination: destination + "/topics/:slug", permanent: true },
     ];
   },
+  // Isolated production builds never reuse the previous release's webpack cache.
+  ...(process.env.STUDY_PLAN_LOW_MEMORY_BUILD === "1" && {
+    webpack(config, { dev }) {
+      if (!dev) config.cache = false;
+      return config;
+    },
+  }),
   experimental: process.env.STUDY_PLAN_LOW_MEMORY_BUILD === "1" ? {
     cpus: 1,
     webpackBuildWorker: true,

@@ -38,10 +38,21 @@ export async function firstSubmission<A = unknown, F = unknown>(studentId: strin
   const result = await pool.query("SELECT answer, feedback, submitted_at FROM student_first_submissions WHERE student_id=$1 AND scope=$2 AND question_id=$3", [studentId, scope, id]);
   return result.rows[0] ? record<A, F>(result.rows[0]) : null;
 }
-export async function firstSubmissions<A = unknown, F = unknown>(studentId: string, scope: string, client?: PoolClient): Promise<Record<string, FirstSubmission<A, F>>> {
+/** Omit questionIds for a whole scope. An empty selection must never read the scope. */
+export async function firstSubmissions<A = unknown, F = unknown>(
+  studentId: string,
+  scope: string,
+  client?: PoolClient,
+  questionIds?: readonly string[],
+): Promise<Record<string, FirstSubmission<A, F>>> {
   validateIdentity(studentId, scope);
+  if (questionIds?.length === 0) return {};
   await ensureFirstSubmissionSchema();
-  const result = await (client ?? pool).query("SELECT question_id, answer, feedback, submitted_at FROM student_first_submissions WHERE student_id=$1 AND scope=$2 ORDER BY submitted_at, question_id", [studentId, scope]);
+  const filter = questionIds ? " AND question_id = ANY($3::text[])" : "";
+  const result = await (client ?? pool).query(
+    `SELECT question_id, answer, feedback, submitted_at FROM student_first_submissions WHERE student_id=$1 AND scope=$2${filter} ORDER BY submitted_at, question_id`,
+    questionIds ? [studentId, scope, questionIds] : [studentId, scope],
+  );
   return Object.fromEntries(result.rows.map(row => [row.question_id, record<A, F>(row)]));
 }
 

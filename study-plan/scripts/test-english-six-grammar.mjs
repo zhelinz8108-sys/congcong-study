@@ -26,6 +26,7 @@ function loadServer(name, dependencies) {
 
 const reviews = loadServer("grade-six-reviews", {
   "./english-six-knowledge-envelope": envelope,
+  "./review-file-cache": loadServer("review-file-cache", {}),
   "@/lib/math-final-exams": {},
   "@/data/math-atlas-index.json": [],
 });

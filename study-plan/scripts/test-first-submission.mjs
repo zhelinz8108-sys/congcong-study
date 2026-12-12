@@ -53,7 +53,7 @@ async function query(raw, args = [], client) {
 const pool = { query, connect: async () => { const client = { query: (sql, args) => query(sql, args, client), release: () => client.releaseLock?.() }; return client; } };
 function load(relative) {
   const file = path.resolve(root, relative); if (cache.has(file)) return cache.get(file);
-  const module = { exports: {} }; cache.set(file, module.exports);
+  const loaded = { exports: {} }; cache.set(file, loaded.exports);
   const code = ts.transpileModule(fs.readFileSync(file, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText;
   const dependency = spec => {
     if (spec === "server-only") return {};
@@ -62,7 +62,7 @@ function load(relative) {
     if (spec.startsWith("@/")) return load(`${spec.slice(2)}.ts`);
     return require(spec);
   };
-  new Function("require", "module", "exports", code)(dependency, module, module.exports); return module.exports;
+  new Function("require", "module", "exports", code)(dependency, loaded, loaded.exports); return loaded.exports;
 }
 const store = load("server/first-submission.ts");
 let grades = 0;

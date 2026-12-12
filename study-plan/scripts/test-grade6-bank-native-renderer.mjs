@@ -206,6 +206,8 @@ const sessionSource = await fs.readFile(new URL("../src/components/grade6-bank.t
 const sessionCode = ts.transpileModule(`${sessionSource}\nexport { QuestionSession as TestQuestionSession };`, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText;
 const sessionContext = { module: { exports: {} }, exports: {}, require(name) {
   if (name === "next/link") return () => null;
+  if (name === "@/lib/practice-round") return { finishPracticeRound: () => {} };
+  if (name === "./math-text") return { MathText: ({ text }) => text };
   if (name.endsWith("grade6-bank-progress")) return { useGrade6BankProgress: () => null };
   if (name.endsWith("grade6-bank-types")) return { BANK_DIFFICULTIES: [{ value: 1, label: "基础起步" }] };
   if (name === "./grade6-bank-native") return context.module.exports;

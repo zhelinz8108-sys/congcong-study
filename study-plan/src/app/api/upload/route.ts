@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { storage } from "@/lib/storage";
-import { v4 as uuid } from "uuid";
+import { familyAccessDenied } from "@/server/media-response";
+import { unsafeSubmissionOrigin } from "@/server/submission-request";
+import { receiveUpload, UploadError } from "@/server/receive-upload";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-const maxUploadBytes = Number(process.env.MAX_UPLOAD_BYTES ?? 250 * 1024 * 1024);
 
 function getFileType(mime: string): string {
   if (mime.startsWith("image/")) return "image";
@@ -15,42 +14,19 @@ function getFileType(mime: string): string {
   return "other";
 }
 
-export async function POST(req: NextRequest) {
-  const formData = await req.formData();
-  const file = formData.get("file") as File | null;
-  if (!file) {
-    return NextResponse.json({ error: "没有上传文件" }, { status: 400 });
+export async function POST(request: NextRequest) {
+  const denied = familyAccessDenied(request);
+  if (denied) return denied;
+  if (unsafeSubmissionOrigin(request)) {
+    return NextResponse.json({ error: "请求来源不正确" }, { status: 403 });
   }
-  if (file.size <= 0 || file.size > maxUploadBytes) {
-    return NextResponse.json(
-      { error: `文件大小必须在 1 字节到 ${Math.floor(maxUploadBytes / 1024 / 1024)}MB 之间` },
-      { status: 413 },
-    );
+  try {
+    const { url, mime, name } = await receiveUpload(request);
+    return NextResponse.json({ file_path: url, file_type: getFileType(mime), original_name: name });
+  } catch (error) {
+    if (error instanceof UploadError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
+    return NextResponse.json({ error: "文件保存失败，请稍后再试" }, { status: 500 });
   }
-
-  const rawExt = file.name.includes(".") ? file.name.split(".").pop() ?? "" : "";
-  const ext = rawExt.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12);
-  const filename = ext ? `${uuid()}.${ext}` : uuid();
-  const buffer = Buffer.from(await file.arrayBuffer());
-
-  const { error } = await storage
-    .from("study-uploads")
-    .upload(filename, buffer, {
-      contentType: file.type,
-      upsert: false,
-    });
-
-  if (error) {
-    return NextResponse.json({ error: `上传失败: ${error.message}` }, { status: 500 });
-  }
-
-  const { data: urlData } = storage
-    .from("study-uploads")
-    .getPublicUrl(filename);
-
-  return NextResponse.json({
-    file_path: urlData.publicUrl,
-    file_type: getFileType(file.type),
-    original_name: file.name,
-  });
 }

@@ -35,7 +35,7 @@ for (const clip of data.clips) {
   assert.ok(expected.length > 1000 && clip.duration > 0, clip.id);
   const head = await request(mediaPath(clip), { method: "HEAD", headers });
   assert.equal(head.status, 200, clip.id);
-  assert.equal(Number(head.headers.get("content-length")), expected.length, clip.id);
+  assert.equal(Number(head.headers.get("content-length") ?? head.headers.get("x-content-length")), expected.length, clip.id);
   assert.equal(head.headers.get("content-type"), "audio/mpeg", clip.id);
   assert.equal(head.headers.get("accept-ranges"), "bytes", clip.id);
   assert.ok(head.headers.get("cache-control")?.startsWith("private"), clip.id);
@@ -56,7 +56,8 @@ for (const [range, start, end] of [["bytes=0-1023", 0, 1023], ["bytes=-128", byt
 }
 const partialHead = await request(mediaPath(first), { method: "HEAD", headers: { ...headers, Range: "bytes=0-63" } });
 assert.equal(partialHead.status, 206);
-assert.equal(partialHead.headers.get("content-length"), "64");
+assert.equal(partialHead.headers.get("content-length") ?? partialHead.headers.get("x-content-length"), "64");
+assert.equal(partialHead.headers.get("content-range"), `bytes 0-63/${bytes.length}`);
 assert.equal((await partialHead.arrayBuffer()).byteLength, 0);
 for (const range of [`bytes=${bytes.length}-`, "bytes=bad", "bytes=0-1,3-4"]) {
   const response = await request(mediaPath(first), { headers: { ...headers, Range: range } });

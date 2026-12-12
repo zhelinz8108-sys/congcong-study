@@ -7,37 +7,41 @@ import AdmZip from "adm-zip";
 import assets from "@/data/grade-six-reviews.json";
 import index from "@/data/math-atlas-index.json";
 import { finalExamNumber } from "@/lib/math-final-exams";
+import { ReviewFileCache, reviewStream } from "./review-file-cache";
 import { decryptEnglishSixKnowledge } from "./english-six-knowledge-envelope";
 
 const root = path.join(process.cwd(), "content/grade-six-reviews");
-const files = new Map<string, Promise<Buffer>>();
-
+// Fits the largest current workbook (18 MiB) with room for the listening track.
+// Completed files are evicted by byte weight and expire after two idle minutes.
+const files = new ReviewFileCache(24 * 1024 * 1024, 120_000);
 type ReviewFile = { id: string; sha256: string; parts?: number };
 
-export function readReviewFile(asset: ReviewFile): Promise<Buffer> {
-  const cached = files.get(asset.id);
-  if (cached) return cached;
-
-  const pending = (async () => {
+function openReviewFile({ id, sha256, parts = 1 }: ReviewFile) {
+  return files.read(JSON.stringify([id, sha256, parts]), async () => {
     const chunks: Buffer[] = [];
-    for (let part = 1; part <= (asset.parts ?? 1); part++) {
-      const id = part === 1 ? asset.id : asset.id + "-" + part;
-      const envelope = JSON.parse(await readFile(path.join(root, id + ".encrypted.json"), "utf8"));
+    const hash = createHash("sha256");
+    let length = 0;
+    for (let part = 1; part <= parts; part++) {
+      const filename = (part === 1 ? id : id + "-" + part) + ".encrypted.json";
+      const envelope = JSON.parse(await readFile(path.join(root, filename), "utf8"));
       const encoded = decryptEnglishSixKnowledge(envelope, process.env.HOLIDAY_MATH_700_KEY?.trim() ?? "");
       if (typeof encoded !== "string") throw new Error("Invalid grade-six review package");
-      chunks.push(Buffer.from(encoded, "base64"));
+      const chunk = Buffer.from(encoded, "base64");
+      hash.update(chunk);
+      length += chunk.length;
+      chunks.push(chunk);
     }
-    const bytes = chunks.length === 1 ? chunks[0] : Buffer.concat(chunks);
-    if (createHash("sha256").update(bytes).digest("hex") !== asset.sha256) {
-      throw new Error("Grade-six review does not match its published edition");
-    }
-    return bytes;
-  })().catch(error => {
-    files.delete(asset.id);
-    throw error;
+    // Verify the complete edition before exposing even the first requested byte.
+    if (hash.digest("hex") !== sha256) throw new Error("Grade-six review does not match its published edition");
+    return { parts: chunks, length };
   });
-  files.set(asset.id, pending);
-  return pending;
+}
+
+/** Contiguous bytes are needed only by ZIP and compressed lesson readers. */
+export async function readReviewFile(asset: ReviewFile): Promise<Buffer> {
+  const file = await openReviewFile(asset);
+  if (file.parts.length !== 1) file.parts = [Buffer.concat(file.parts, file.length)];
+  return file.parts[0];
 }
 
 export const atlasPageCount = index.reduce((count, group) => count + group.titles.length, 0);
@@ -79,7 +83,18 @@ export function getSchoolGrammarPages() {
   return readAtlasPages("school-grammar");
 }
 
-export async function readFinalExamPdf(id: string) {
+// Reuse the ZIP index only while its verified bytes are reachable.
+const archives = new WeakMap<Buffer, AdmZip>();
+
+export async function openReviewDownload(id: string) {
+  const asset = assets.find(entry => entry.id === id);
+  if (asset) {
+    const file = await openReviewFile(asset);
+    return {
+      filename: asset.filename, type: asset.type, length: file.length,
+      stream: (start: number, end: number) => reviewStream(file.parts, start, end),
+    };
+  }
   const match = /^math-final-(student|answers)-(\d+)$/.exec(id);
   const number = match && finalExamNumber(match[2]);
   if (!match || !number) return null;
@@ -89,7 +104,18 @@ export async function readFinalExamPdf(id: string) {
   if (!bundle) throw new Error("Missing final exam print bundle");
   const label = match[1] === "student" ? "学生卷" : "答案解析";
   const filename = `第${String(number).padStart(2, "0")}卷-${label}.pdf`;
-  const entry = new AdmZip(await readReviewFile(bundle)).getEntry(`${label}/${filename}`);
+  const source = await readReviewFile(bundle);
+  let archive = archives.get(source);
+  if (!archive) {
+    archive = new AdmZip(source);
+    archives.set(source, archive);
+  }
+  const entry = archive.getEntry(`${label}/${filename}`);
   if (!entry || entry.isDirectory) throw new Error("Missing PDF in final exam print bundle");
-  return { filename, type: "application/pdf", bytes: entry.getData() };
+  // The verified ZIP directory contains the uncompressed size. HEAD and
+  // unsatisfiable ranges do not need to inflate the PDF.
+  return {
+    filename, type: "application/pdf", length: entry.header.size,
+    stream: (start: number, end: number) => reviewStream([entry.getData()], start, end),
+  };
 }

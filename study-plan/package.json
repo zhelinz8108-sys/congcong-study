@@ -6,6 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:architecture": "node scripts/test-architecture.mjs",
+    "test:app:http": "node scripts/test-app-http.mjs",
+    "measure:client": "node scripts/measure-client.mjs",
+    "lint:code": "eslint src scripts next.config.ts eslint.config.mjs --max-warnings=0",
+    "verify": "npm run lint:code && npm run test:architecture && npm run test:version && npm run build -- --webpack && npm run test:app:http && npm run measure:client",
     "test:version": "node scripts/test-version.mjs",
     "test:version:http": "node scripts/test-version-http.mjs",
     "db:seed": "node scripts/seed-postgres.mjs",
@@ -35,17 +41,18 @@
     "test:holiday-english:browser": "node scripts/test-national-day-english-practice-browser.mjs"
   },
   "dependencies": {
-    "@next/env": "16.2.1",
-    "adm-zip": "^0.5.17",
+    "@fastify/busboy": "3.2.7",
+    "@next/env": "16.5.1",
+    "adm-zip": "0.6.1",
     "ipaddr.js": "^2.5.0",
     "katex": "^0.19.0",
     "mammoth": "^1.12.0",
-    "next": "16.2.1",
+    "next": "16.5.1",
     "pg": "^8.20.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "unpdf": "^1.4.0",
-    "uuid": "^13.0.0"
+    "uuid": "13.0.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -57,7 +64,7 @@
     "@types/react-dom": "^19",
     "@types/uuid": "^10.0.0",
     "eslint": "^9",
-    "eslint-config-next": "16.2.1",
+    "eslint-config-next": "16.5.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

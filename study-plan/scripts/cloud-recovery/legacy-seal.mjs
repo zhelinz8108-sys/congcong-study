@@ -23,7 +23,6 @@ const need = (ok, code) => {
         throw new Error(code);
 };
 const exactKeys = (value, keys) => value && typeof value === 'object' && !Array.isArray(value) && JSON.stringify(Object.keys(value).sort()) === JSON.stringify([...keys].sort());
-const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 function canonicalBase64(value, bytes) {
     need(typeof value === 'string', 'INVALID_BASE64');
     const raw = Buffer.from(value, 'base64');

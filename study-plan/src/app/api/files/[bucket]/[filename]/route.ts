@@ -1,4 +1,5 @@
-import { readFile, stat } from "node:fs/promises";
+import type { NextRequest } from "next/server";
+import { familyAccessDenied, fileResponse } from "@/server/media-response";
 import path from "node:path";
 import { getStorageFilePath } from "@/lib/storage";
 
@@ -24,30 +25,26 @@ const contentTypes: Record<string, string> = {
   ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 };
 
-export async function GET(
-  _request: Request,
-  context: RouteContext<"/api/files/[bucket]/[filename]">,
+async function serve(
+  request: NextRequest,
+  context: { params: Promise<{ bucket: string; filename: string }> },
 ) {
+  const denied = familyAccessDenied(request);
+  if (denied) return denied;
   const { bucket, filename } = await context.params;
-
+  const headers = new Headers({ "Cache-Control": "private, no-store", Vary: "Cookie" });
   try {
-    const filePath = getStorageFilePath(bucket, filename);
-    const [content, details] = await Promise.all([
-      readFile(/*turbopackIgnore: true*/ filePath),
-      stat(/*turbopackIgnore: true*/ filePath),
-    ]);
-    const contentType = contentTypes[path.extname(filename).toLowerCase()] ?? "application/octet-stream";
-
-    return new Response(new Uint8Array(content), {
-      headers: {
-        "Cache-Control": "public, max-age=31536000, immutable",
-        "Content-Length": String(details.size),
-        "Content-Type": contentType,
-        "Last-Modified": details.mtime.toUTCString(),
-        "X-Content-Type-Options": "nosniff",
-      },
-    });
+    const file = getStorageFilePath(bucket, filename);
+    const extension = path.extname(file).toLowerCase();
+    headers.set("Content-Type", contentTypes[extension] ?? "application/octet-stream");
+    if (extension === ".svg") {
+      headers.set("Content-Security-Policy", "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:");
+    }
+    return await fileResponse(request, file, headers, true);
   } catch {
-    return Response.json({ error: "文件不存在" }, { status: 404 });
+    const init = { status: 404, headers: { "Cache-Control": "private, no-store", Vary: "Cookie" } };
+    return request.method === "HEAD" ? new Response(null, init) : Response.json({ error: "文件不存在" }, init);
   }
 }
+
+export { serve as GET, serve as HEAD };

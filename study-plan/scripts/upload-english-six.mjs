@@ -63,7 +63,11 @@ if (command === "upload") {
       transfer.stderr.on("data", buffer => { stderrTail = (stderrTail + buffer.toString()).slice(-8000); });
       const timer = setInterval(() => console.log(JSON.stringify({ phase: "upload", filesStarted: started, filesTotal: remaining.length })), 60000);
       transfer.on("error", error => { clearInterval(timer); reject(error); });
-      transfer.on("exit", code => { clearInterval(timer); code === 0 ? resolve() : reject(new Error(`SFTP exited ${code}: ${stderrTail}`)); });
+      transfer.on("exit", code => {
+    clearInterval(timer);
+    if (code === 0) resolve();
+    else reject(new Error(`SFTP exited ${code}: ${stderrTail}`));
+  });
     });
   }
   console.log("UPLOAD_COMPLETE; run verify before publishing");

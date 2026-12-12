@@ -2617,17 +2617,25 @@ const SUPER_UNIT_MAKERS: Record<string, (index: number) => MathGeneratedQuestion
   "unit-8": makeUnit8SuperQuestion,
 };
 
+function makeQuestion(unitId: string, difficulty: MathGeneratedDifficulty, index: number) {
+  if (difficulty === "super") return (SUPER_UNIT_MAKERS[unitId] ?? makeUnit1SuperQuestion)(index);
+  return (UNIT_MAKERS[unitId] ?? makeUnit1Question)(index, difficulty);
+}
+
 export function generateMathQuestions(
   unitId: string,
   difficulty: MathGeneratedDifficulty,
   count = 100
 ) {
-  if (difficulty === "super") {
-    const superMaker = SUPER_UNIT_MAKERS[unitId] ?? makeUnit1SuperQuestion;
-    return Array.from({ length: count }, (_, index) => superMaker(index));
-  }
-  const maker = UNIT_MAKERS[unitId] ?? makeUnit1Question;
-  return Array.from({ length: count }, (_, index) => maker(index, difficulty));
+  return Array.from({ length: count }, (_, index) => makeQuestion(unitId, difficulty, index));
+}
+
+/** Submission IDs are one-based. Never use the generator's fallback for an unknown unit. */
+export function generatedMathQuestionById(id: unknown) {
+  if (typeof id !== "string") return;
+  const match = /^(unit-[1-8])-(medium|hard|super)-(100|[1-9]\d?)$/.exec(id);
+  if (!match) return;
+  return makeQuestion(match[1], match[2] as MathGeneratedDifficulty, Number(match[3]) - 1);
 }
 
 export function getGeneratedUnitTotal() {
