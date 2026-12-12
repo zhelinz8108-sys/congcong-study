@@ -1,9 +1,9 @@
 "use client";
 
-import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, memo, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import type { AnnualSectionSummary } from "@/lib/annual-knowledge";
-import { PicturePrompt, PictureWords } from "./english-knowledge-picture";
+import { PictureWords } from "./english-knowledge-picture";
 import type {
   EnglishSixKnowledgeBlock,
   EnglishSixKnowledgeInline,
@@ -11,7 +11,7 @@ import type {
   EnglishSixKnowledgeUnitSummary,
 } from "@/lib/english-six-knowledge";
 import styles from "./english-six-knowledge.module.css";
-import { KnowledgeAudioProvider, KnowledgeAudioControls, KnowledgeAudioButton, KnowledgeAudioPlaylistButton, knowledgeSpeechBlockId, useKnowledgeAudioActiveItem } from "./english-six-knowledge-audio";
+import { KnowledgeAudioControls, KnowledgeAudioButton, KnowledgeAudioPlaylistButton, knowledgeSpeechBlockId, useKnowledgeAudioActiveItem } from "./english-six-knowledge-audio";
 import { layoutKnowledgePhonetics, phoneticOnlyRuns, type KnowledgePhoneticRun } from "@/lib/english-six-knowledge-phonetics";
 
 export function ReadingFrame({ children, subjectId, readerUnit }: { children: ReactNode; subjectId: string; readerUnit?: number }) {
@@ -48,7 +48,7 @@ function TextRuns({ runs }: { runs: KnowledgePhoneticRun[] }) {
   });
 }
 
-function InlineText({ runs }: { runs: EnglishSixKnowledgeInline[] }) {
+export function InlineText({ runs }: { runs: EnglishSixKnowledgeInline[] }) {
   const parts = layoutKnowledgePhonetics(runs);
   const content: ReactNode[] = [];
   for (let index = 0; index < parts.length; index++) {
@@ -135,20 +135,12 @@ function KnowledgeContent({ blocks, sectionTitle, sectionId }: { blocks: English
   });
 }
 
-export function EnglishSixKnowledgeReader({ subjectId, unit, units, related }: { subjectId: string; unit: EnglishSixKnowledgeUnit; units: EnglishSixKnowledgeUnitSummary[]; related: AnnualSectionSummary[] }) {
+export const KnowledgeReference = memo(function KnowledgeReference({ subjectId, unit, units, related, returnToCards }: { subjectId: string; unit: EnglishSixKnowledgeUnit; units: EnglishSixKnowledgeUnitSummary[]; related: AnnualSectionSummary[]; returnToCards: () => void }) {
   const base = `/subjects/${subjectId}/english/six-knowledge`;
   const currentIndex = units.findIndex(item => item.number === unit.number);
   const previous = currentIndex > 0 ? units[currentIndex - 1] : undefined;
   const next = currentIndex >= 0 ? units[currentIndex + 1] : undefined;
-  return <ReadingFrame subjectId={subjectId} readerUnit={unit.number}>
-    <KnowledgeAudioProvider unit={unit}>
-    <Link href={base} className={styles.directoryBack}>← 六上知识点目录</Link>
-    <header className={styles.readerHeader}>
-      <p className={styles.readerEyebrow}>六上英语 · 2026 新版</p>
-      <span className={styles.readerUnit}>Unit {unit.number}</span>
-      <h1>{unit.title}</h1>
-    </header>
-    <PicturePrompt scene={unit.number} />
+  return <>
     <nav className={styles.unitSwitch} aria-label="选择单元">{units.map(item => <Link
       key={item.number}
       href={`${base}/${item.number}`}
@@ -172,6 +164,7 @@ export function EnglishSixKnowledgeReader({ subjectId, unit, units, related }: {
       {unit.sections.map((section, index) => <Fragment key={section.id}>
       <section className={styles.section} id={section.id} data-knowledge-section data-knowledge-tone={knowledgeTone(section.title)}>
         <header className={styles.sectionHeading}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h2>{section.title}</h2><KnowledgeAudioPlaylistButton sectionId={section.id} label="整节播放" /></header>
+        <a href={`#${section.id}`} className={styles.returnToCards} onClick={returnToCards}>← 回到本节学习卡</a>
         <div className={styles.sectionContent}><KnowledgeContent blocks={section.blocks} sectionTitle={section.title} sectionId={section.id} /></div>
         <a href="#" className={styles.backToDirectory}>返回页首 ↑</a>
       </section>
@@ -183,6 +176,5 @@ export function EnglishSixKnowledgeReader({ subjectId, unit, units, related }: {
       <Link href={base} className={styles.allUnits}>全部单元</Link>
       {next && <Link href={`${base}/${next.number}`} prefetch={false} rel="next" className={styles.neighbor}><span>下一单元 →</span><strong>Unit {next.number} · {next.title}</strong></Link>}
     </nav>
-    </KnowledgeAudioProvider>
-  </ReadingFrame>;
-}
+  </>;
+});

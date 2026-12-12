@@ -217,7 +217,7 @@ page.on("pageerror", error => errors.push(error.message));
 try {
   await authChecks();
   await page.goto(home);
-  const entry = page.getByRole("link", { name: /^六上知识点/ });
+  const entry = page.getByRole("link", { name: /^查知识点/ });
   await entry.waitFor();
   assert.equal(await entry.getAttribute("href"), `/subjects/${subject}/english/six-knowledge`);
   const consolidated = await page.evaluate(({ knowledge, vocab, six }) => {
@@ -248,6 +248,33 @@ try {
     for (const unit of book.units) {
       await page.goto(`${base}/${unit.number}`);
       await page.locator(`[data-knowledge-reader][data-unit="${unit.number}"]`).waitFor();
+      const challenge = page.locator("[data-picture-prompt]");
+      await challenge.waitFor();
+      assert.equal(await page.getByRole("article", { name: /知识点正文/ }).count(), 0);
+      const options = challenge.getByRole("group", { name: "选词补全句子" }).getByRole("button");
+      assert.equal(await options.count(), 3);
+      for (let i = 0; i < 3; i++) {
+        await options.nth(i).click();
+        if (await options.first().isDisabled()) break;
+        assert.match(await challenge.getByRole("status").textContent(), /再试试/);
+      }
+      assert.match(await challenge.getByRole("status").textContent(), /选对了/);
+      await challenge.locator("summary").click();
+      assert.match(await challenge.locator("details").innerText(), /[\u3400-\u9fff]{4,}/);
+      await page.getByRole("link", { name: /开始学第 1 节/ }).click();
+      await page.locator(`[data-study-section="${unit.sections[0].id}"]`).waitFor();
+      assert.equal(await page.locator("[data-study-section]").count(), 1);
+      await page.getByRole("button", { name: "遮住自测" }).click();
+      await page.getByRole("button", { name: "显示内容" }).click();
+      await page.getByRole("combobox", { name: "选择本单元章节" }).selectOption(unit.sections.at(-1).id);
+      await page.locator(`[data-study-section="${unit.sections.at(-1).id}"]`).waitFor();
+      assert.equal(await page.getByRole("link", { name: /练一练本单元/ }).getAttribute("href"),
+        `/subjects/${subject}/english/extension-practice/unit-${unit.number}`);
+      await noOverflow(page, `${width}px Unit ${unit.number} cards`);
+      await page.getByRole("button", { name: "查看原文" }).click();
+      await page.getByRole("link", { name: "← 回到本节学习卡" }).first().click();
+      await page.locator(`[data-study-section="${unit.sections[0].id}"]`).waitFor();
+      await page.getByRole("button", { name: "查看原文" }).click();
       const selection = page.getByRole("navigation", { name: "选择单元", exact: true });
       assert.equal(await selection.getByRole("link").count(), 8);
       assert.equal(await selection.locator('[aria-current="page"]').getAttribute("href"), `/subjects/${subject}/english/six-knowledge/${unit.number}`);
@@ -295,8 +322,10 @@ try {
   }
   checks.push("All original blocks/cells remain unchanged and marked/inferred IPA are covered across every selected viewport at 150%");
   await page.goto(`${base}/1`);
+  await page.getByRole("button", { name: "查看原文" }).click();
   const next = page.getByRole("navigation", { name: "前后单元", exact: true }).locator('a[rel="next"]');
   await next.click(); await page.locator('[data-knowledge-reader][data-unit="2"]').waitFor();
+  await page.getByRole("button", { name: "查看原文" }).click();
   await page.getByRole("navigation", { name: "前后单元", exact: true }).locator('a[rel="prev"]').click();
   await page.locator('[data-knowledge-reader][data-unit="1"]').waitFor();
   checks.push("Previous/next links navigate to the correct unit");

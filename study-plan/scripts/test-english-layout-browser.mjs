@@ -49,14 +49,19 @@ try {
     await page.goto(home);
     await page.getByRole("heading", { name: "英语", exact: true }).waitFor();
     if (!baseline) {
-      await page.getByRole("heading", { name: "六上", exact: true }).waitFor();
-      for (const name of ["课本同步", "听说读写", "词汇与表达", "语法学习", "专题复习"])
-        assert.equal(await page.getByRole("heading", { name, exact: true }).count(), 0, "No redesign outside Six");
-      for (const route of ["english/six", "vocab", "phrases", "sentences", "sentence-structure", "grammar", "grammar-guide", "final-review", "national-day-english", "national-day-english-practice", "reading"])
-        assert.equal(await page.locator(`a[href="/subjects/${subjectId}/${route}"]`).count(), 1, `Retain ${route}`);
-      const reading = await page.locator(`a[href="/subjects/${subjectId}/reading"]`).boundingBox();
-      const listening = await page.getByRole("button", { name: /听力.*Listening/ }).boundingBox();
-      assert.ok(Math.abs(reading.y - listening.y) < 1 && listening.x > reading.x, "Original skill-card arrangement restored");
+      const picker = page.getByRole("group", { name: "选择单元" });
+      await picker.waitFor();
+      for (const route of ["english/six", "vocab", "english/six-grammar", "english/six-knowledge"])
+        assert.equal(await page.locator(`a[href="/subjects/${subjectId}/${route}"]`).count(), 1, `Keep one link to ${route}`);
+      for (let unit = 1; unit <= 8; unit++) {
+        await picker.getByRole("button", { name: new RegExp("^Unit " + unit + " ") }).click();
+        const subject = "/subjects/" + subjectId;
+        assert.equal(await page.getByRole("link", { name: "看图学英语" }).getAttribute("href"), `${subject}/english/six-knowledge/${unit}`);
+        assert.equal(await page.getByRole("link", { name: "练 5 题" }).getAttribute("href"), `${subject}/english/extension-practice/unit-${unit}`);
+        assert.equal(await page.locator(`img[src="/english-knowledge/${unit}.webp"]`).count(), 1);
+      }
+      await page.reload();
+      await picker.getByRole("button", { pressed: true, name: /^Unit 8 / }).waitFor();
     }
     await screenshot(`home-${width}.png`);
     await page.goto(`${base}?unit=3&stage=all`);
@@ -99,9 +104,9 @@ try {
   if (!baseline) {
     checks.push(...await checkEnglishSixOrganization(page, base, output));
     await page.goto(home);
-    await page.getByRole("button", { name: /听力.*Listening/ }).click();
-    await page.getByRole("heading", { name: "听力", exact: true }).waitFor();
-    checks.push("Original homepage layout/destinations restored; listening action works; only Six retains optimized grouping and one-column study layout; hidden pre-submit feedback");
+    await page.getByRole("link", { name: "听力与试卷" }).click();
+    await page.getByRole("heading", { name: "听力与试卷", exact: true }).waitFor();
+    checks.push("Eight illustrated units with matching lessons and practice, vocabulary retained, listening directory reachable, pre-submit feedback hidden");
   }
   assert.equal(errors.length, 0, errors.join("\n"));
   writeFileSync(path.join(output, "report.json"), JSON.stringify({ online, baseline, checks, errors, realStudentWrites: false }, null, 2));

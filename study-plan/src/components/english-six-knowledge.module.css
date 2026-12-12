@@ -8,18 +8,13 @@
 .page [data-knowledge-tone=indigo] { --tone-accent:#4f46e5; --tone-ink:#3730a3; --tone-soft:#e0e7ff; --tone-wash:#eef2ff; --tone-line:#c7d2fe; }
 .page [data-knowledge-tone=sky] { --tone-accent:#0369a1; --tone-ink:#075985; --tone-soft:#e0f2fe; --tone-wash:#f0f9ff; --tone-line:#bae6fd; }
 .topBar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; padding-top:2rem; margin-bottom:1.75rem; }
-.back,.directoryBack { display:inline-flex; align-items:center; min-height:2.75rem; color:#537367; font-size:.875em; font-weight:600; line-height:1.6; }
+.back { display:inline-flex; align-items:center; min-height:2.75rem; color:#537367; font-size:.875em; font-weight:600; line-height:1.6; }
 .fontControls { display:flex; align-items:center; gap:.25rem; margin-left:auto; font-size:.875rem; color:#607269; }
 .fontControls button { width:2.75rem; min-height:2.75rem; border:1px solid #d8e1dc; border-radius:.75rem; background:#fff; color:#526b5e; font-size:1em; }
 .fontControls button:disabled { opacity:.4; cursor:default; }
 .fontControls output { min-width:3.25rem; text-align:center; font-variant-numeric:tabular-nums; }
 .extension { margin-top:.5rem; border-radius:.5rem; background:#f0f7ed; color:#25513c; padding:.7rem; display:block; line-height:1.65; }
 .extension span { display:inline-block; margin-right:.5rem; font-size:.8em; font-weight:750; color:var(--accent); }
-.directoryBack { margin-bottom:1rem; }
-.readerHeader { margin-bottom:1.5rem; }
-.readerEyebrow { color:var(--muted); font-size:.8125em; font-weight:600; margin-bottom:1em; line-height:1.8; }
-.readerUnit { display:block; margin-bottom:.5em; color:var(--accent); font-size:.875em; font-weight:750; }
-.readerHeader h1 { color:var(--ink); font-size:2em; font-weight:800; line-height:1.4; letter-spacing:-.025em; overflow-wrap:anywhere; }
 .unitSwitch { display:flex; flex-wrap:wrap; gap:.5rem; padding:1rem 0 1.5rem; border-top:1px solid var(--line); }
 .unitTab { display:inline-flex; justify-content:center; align-items:center; padding:.5rem .8rem; min-height:2.75rem; border:1px solid var(--line); border-radius:.65rem; background:#fff; color:#5a7263; font-size:.8125em; font-weight:600; }
 .unitTab[aria-current=page] { background:var(--accent); color:#fff; border-color:var(--accent); }
@@ -111,7 +106,6 @@
 @media(max-width:640px) {
   .page { padding:1rem .75rem 2.5rem; }
   .topBar { padding-top:3rem; margin-bottom:1rem; }
-  .readerHeader h1 { font-size:1.65em; }
   .unitSwitch { gap:.4rem; }
   .unitTab { padding:.45rem .65rem; }
   .chapterNavigation { padding:.75rem 1rem; margin-bottom:1.5rem; }
@@ -149,11 +143,84 @@
 }
 @media print {
   .page { padding:0; background:#fff; }
-  .topBar,.directoryBack,.unitSwitch,.chapterNavigation,.previousNext,.backToDirectory,.audioPanel,.speakButton,.playlistButton,.tableAudio { display:none; }
+  .topBar,.mode,.guided,.unitSwitch,.chapterNavigation,.previousNext,.backToDirectory,.audioPanel,.speakButton,.playlistButton,.tableAudio { display:none; }
+  .reference[hidden] { display:block !important; }
   .article { border:0; padding:0; box-shadow:none; }
   .section { break-before:auto; box-shadow:none; }
   .sectionHeading,.topicHeading,.topicDivider,.topicGroup { background:#fff; }
   .sectionHeading,.subheading { break-after:avoid-page; }
   .table thead { display:table-header-group; }
   .table tr { break-inside:avoid; }
+}
+
+/* Illustrated lessons share the same reader, source and speech controls. */
+.page[data-knowledge-reader] .wrap { max-width:43rem; }
+.page[data-knowledge-reader]:has(.reference:not([hidden])) .wrap { max-width:56rem; }
+.page[data-knowledge-reader] .topBar { margin-bottom:.65rem; }
+.readerHeader,.mode,.studyTools,.cardNav,.stepNav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+.readerHeader { margin-bottom:.75rem; }
+.readerHeader h1 { flex:1 1 12rem; min-width:0; color:var(--ink); font-size:1.5em; line-height:1.3; font-weight:800; overflow-wrap:anywhere; scroll-margin-top:6rem; }
+.readerHeader h1:focus { outline:0; }
+@media print { .returnToCards,.readerHeader a { display:none; } }
+.readerHeader h1 span { display:inline-block; margin-right:.75rem; color:#115e59; font-size:.72em; vertical-align:middle; }
+.readerHeader a { display:inline-flex; align-items:center; min-height:2.75rem; font-size:.86em; color:#115e59; font-weight:650; }
+.mode { margin-bottom:.85rem; }
+.mode select,.mode button,.guided button,.stepNav a {
+  min-height:2.75rem;
+  padding:.5rem .85rem;
+  border:1px solid var(--line);
+  border-radius:.8rem;
+  background:#fff;
+  color:#115e59;
+  font-size:.92em;
+  font-weight:650;
+  cursor:pointer;
+  overflow-wrap:anywhere;
+}
+.mode select { flex:1; min-width:0; font-size:max(.92em,1rem); text-overflow:ellipsis; }
+.mode select:focus-visible { outline:3px solid #4a9975; outline-offset:3px; }
+.mode button:hover,.guided button:enabled:hover,.stepNav a:hover { border-color:#539283; background:#e3f6ef; }
+.studyCard { overflow:hidden; border:1px solid #d8e6df; border-radius:1.3rem; background:white; box-shadow:0 .4rem 1.2rem #16413709; overflow-wrap:anywhere; }
+figure.studyCard { padding:.8rem; background:#fffdf7; border-color:#ebe1cb; }
+.studyCard img { margin-inline:auto; width:min(100%,clamp(18rem,51vh,28.5rem)); height:auto; border-radius:.8rem; }
+.studyCard figcaption { padding:.65rem clamp(.15rem,2vw,.75rem) .4rem; }
+.studyTools strong { color:#98541d; font-size:.88em; }
+.guided .listen { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; border:none; background:#def5eb; color:#115e59; }
+.studyCard .question,.studyCard .sentence { margin:.35em 0; font-size:1.17em; line-height:1.55; text-wrap:pretty; }
+.studyCard .question { color:var(--ink); font-weight:750; }
+.studyCard mark { padding:0 .22em; background:#ffedb4; color:#79461e; border-radius:.24em; font-weight:700; }
+.choices { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.85rem; }
+.choices button { flex:1 1 auto; font-size:1.05em; border-color:#c3dacf; box-shadow:0 .16rem 0 #e5ede7; }
+.choices button[aria-pressed=true],.choices button[aria-pressed=true]:hover { background:#fff1da; color:#844512; border-color:#deab6a; }
+.choices button:disabled { cursor:default; box-shadow:none; }
+.choices button:disabled[aria-pressed=true],.choices button:disabled[aria-pressed=true]:hover { background:#115e59; color:white; border-color:#115e59; }
+.feedback p { margin:.95rem 0 .5rem; color:#874816; line-height:1.7; }
+.feedback[data-success=true] p { color:#115e59; }
+.studyTools details { color:#425b50; line-height:1.65; }
+.studyTools summary { min-height:2.75rem; cursor:pointer; padding:.6rem 0; color:#115e59; font-weight:650; }
+.studyCard h2 { font-weight:750; padding:1rem 1.25rem; color:#115e59; background:#e1f5eb; font-size:1.12em; }
+.face { padding:clamp(.9rem,3vw,1.4rem); }
+.returnToCards { display:inline-flex; align-items:center; min-height:2.75rem; padding:0 1rem; font-size:.9em; font-weight:650; color:#115e59; }
+.face .studyTools { justify-content:center; }
+.face button[aria-pressed=true] { color:#fff; background:#115e59; }
+.recall { display:flex; flex-direction:column; justify-content:center; min-height:10rem; padding:1.15rem 0; line-height:1.8; font-size:1.1em; white-space:pre-wrap; }
+.recall>span { text-align:center; color:var(--muted); }
+.recall div+div { border-top:1px dashed var(--line); padding-top:.7rem; margin-top:.7rem; }
+.recall small { display:block; color:var(--muted); font-size:.82em; font-weight:550; }
+.cue[data-folded=true] { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+.cue { font-size:1.24em; font-weight:700; text-align:center; line-height:1.6; color:var(--ink); }
+.cardNav { padding:.75rem .8rem; border-top:1px solid var(--line); font-size:.94em; }
+.cardNav span { color:#4c6559; font-variant-numeric:tabular-nums; }
+.cardNav button:disabled { color:#72877c; border-color:transparent; cursor:default; }
+.stepNav { margin-top:1rem; }
+.stepNav a { display:inline-flex; align-items:center; }
+.stepNav a:last-child { margin-left:auto; background:#115e59; color:white; border-color:#115e59; }
+.stepNav a:only-child { flex:1; justify-content:center; }
+.stepNav a:last-child:hover { background:#0f766e; }
+@media(max-width:30rem) {
+  .readerHeader h1 { flex-basis:10rem; font-size:1.25em; }
+  .mode select,.mode button,.guided button,.stepNav a { padding-inline:.6rem; }
+  .cardNav { padding:.5rem; gap:.25rem; }
+  .studyCard h2 { padding:.8rem .9rem; }
+  .cue { font-size:1.12em; }
 }

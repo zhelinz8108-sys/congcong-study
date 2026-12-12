@@ -4,8 +4,8 @@ import { readFile } from "node:fs/promises";
 export async function checkSubjectNavigation(base, headers) {
   for (const [subject, id, visible, removed] of [
     ['English', '8bd6f79b-99f5-4e68-a961-872d60d260b1',
-      ['/english/six', '/english/atlas', '/english/six-grammar', '/english/extension-practice', '/vocab', '/english/grammar', '/english/six-knowledge'],
-      ['/reading', '/listening/2026-11-09', '/phrases', '/grammar', '/sentences', '/sentence-structure', '/grammar-guide']],
+      ['/english/six', '/english/six-grammar', '/english/extension-practice/unit-', '/vocab', '/english/six-knowledge/'],
+      ['/english/atlas', '/english/grammar', '/reading', '/listening/2026-11-09', '/phrases', '/grammar', '/sentences', '/sentence-structure', '/grammar-guide']],
     ['Math', '4ea6b4fe-bfd3-440f-b780-6d71c2011609',
       ['/math/atlas', '/math/problem-bank', '/math/extension-bank', '/math/final-exams'], ['/national-day-math', '/national-day-math-practice']],
   ]) {
@@ -19,7 +19,7 @@ export async function checkSubjectNavigation(base, headers) {
     assert.equal(asset.status, 200);
     const navigation = await asset.text();
     if (subject === 'English') {
-      assert.ok(navigation.includes('/english-knowledge/cover.webp'), 'Missing illustrated English guide');
+      assert.ok(navigation.includes('/english-knowledge/') && navigation.includes('选择单元'), 'Missing illustrated unit picker');
       assert.ok(!navigation.includes('/english/annual-knowledge'), 'Duplicate English knowledge entry');
       assert.doesNotMatch(navigation, /desc:"(?:Reading|Listening|Speaking|Writing)"/, 'Retired English skill shortcut');
     }

@@ -2,9 +2,9 @@ import { useState } from "react";
 import type { Unit } from "@/lib/types";
 import { post, SubjectRequestError } from "./subject-data";
 
-type Props = { subjectId: string; onAdded?: (unit: Unit) => void; empty?: boolean };
+type Props = { subjectId: string; onAdded?: (unit: Unit) => void; empty?: boolean; inline?: boolean };
 
-export function AddUnit({ subjectId, onAdded, empty }: Props) {
+export function AddUnit({ subjectId, onAdded, empty, inline }: Props) {
   const [name, setName] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -28,12 +28,12 @@ export function AddUnit({ subjectId, onAdded, empty }: Props) {
 
   if (name === null) return <>
     {empty && <p className="text-stone-400 text-center py-16">点右下角 + 添加第一个单元</p>}
-    <div className="fixed bottom-24 right-8 z-50 flex flex-col gap-3">
+    <div className={inline ? "mt-3 text-center" : "fixed bottom-24 right-8 z-50 flex flex-col gap-3"}>
       <button
         aria-label="添加单元"
         onClick={() => { setError(""); setName(""); }}
-        className="w-14 h-14 bg-stone-800 text-white rounded-full text-2xl shadow-lg flex items-center justify-center cursor-pointer active:scale-95"
-      >+</button>
+        className={inline ? "min-h-11 cursor-pointer text-sm text-stone-500 hover:text-stone-800" : "w-14 h-14 bg-stone-800 text-white rounded-full text-2xl shadow-lg flex items-center justify-center cursor-pointer active:scale-95"}
+      >{inline ? "+ 添加单元" : "+"}</button>
     </div>
   </>;
 

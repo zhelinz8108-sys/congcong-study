@@ -27,10 +27,10 @@ async function shot(name) { await page.screenshot({ path: path.join(output, name
 async function noOverflow() { assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "horizontal overflow"); }
 try {
   await page.goto(`${origin}/subjects/qa-english`);
-  await page.getByRole("link", { name: /^六上/ }).waitFor();
+  await page.getByRole("link", { name: "听力与试卷", exact: true }).waitFor();
   await shot("subject-desktop.png");
-  await page.getByRole("link", { name: /^六上/ }).click();
-  await page.getByRole("heading", { name: "六上", exact: true }).waitFor();
+  await page.getByRole("link", { name: "听力与试卷", exact: true }).click();
+  await page.getByRole("heading", { name: "听力与试卷", exact: true }).waitFor();
   await page.getByRole("button", { name: "Unit 8 Then and now", exact: true }).waitFor();
   await noOverflow(); await shot("hub-desktop.png");
   checks.push(...await checkEnglishSixOrganization(page, base, output));

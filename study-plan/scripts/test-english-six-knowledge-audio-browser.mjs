@@ -78,7 +78,9 @@ const snapshot = page => page.evaluate(() => window.__knowledgeAudioQA.snapshot(
 const finish = (page, index) => page.evaluate(index => window.__knowledgeAudioQA.end(index), index);
 const stateText = page => panel(page).getByRole("status");
 async function open(page, unit = 1) {
-  await page.goto(`${base}/${unit}`); await panel(page).waitFor();
+  await page.goto(`${base}/${unit}`);
+  await page.getByRole("button", { name: "查看原文" }).click();
+  await panel(page).waitFor();
   if (await page.getByRole("combobox", { name: "英语发音", exact: true }).isEnabled()) {
     await page.waitForFunction(() => document.querySelector('select[aria-label="英语发音"]')?.options.length >= 1);
   }
@@ -116,6 +118,25 @@ function assertEnglish(record) {
 }
 const primary = await newContext(), page = primary.page;
 try {
+  await page.goto(base + "/1");
+  await page.getByRole("button", { name: "听问题" }).click();
+  await expectRecordCount(page, 1);
+  assertEnglish((await snapshot(page)).records[0]);
+  await page.getByRole("button", { name: "cheering", exact: true }).click();
+  await page.getByRole("button", { name: "听完整句" }).click();
+  await expectRecordCount(page, 2);
+  const model = (await snapshot(page)).records[1];
+  assertEnglish(model);
+  assert.match(model.text, /are cheering/);
+  await page.getByRole("link", { name: /开始学第 1 节/ }).click();
+  await page.locator("[data-study-section]").waitFor();
+  await page.waitForFunction(() => !window.__knowledgeAudioQA.snapshot().active);
+  await page.getByRole("button", { name: "听一听", exact: true }).click();
+  await expectRecordCount(page, 3);
+  assertEnglish((await snapshot(page)).records[2]);
+  await page.getByRole("button", { name: /下一张/ }).click();
+  await page.waitForFunction(() => !window.__knowledgeAudioQA.snapshot().active);
+  checks.push("Guided picture, model and study card share one English queue that stops when changing steps");
   await open(page);
   await page.waitForFunction(() => document.querySelector('select[aria-label="英语发音"]')?.options.length === 3);
   assert.equal((await snapshot(page)).records.length, 0, "No autoplay after mounting or loading voices");

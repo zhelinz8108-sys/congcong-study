@@ -79,10 +79,10 @@ try {
   checks.push("server-side grading; empty submission rejected; authenticated audio 206/416; anonymous 401");
 
   await page.goto(`${origin}/subjects/${subject}`);
-  await page.getByRole("link", { name: /^六上/ }).waitFor();
+  await page.getByRole("link", { name: "听力与试卷", exact: true }).waitFor();
   await screenshot("subject-desktop");
-  await page.getByRole("link", { name: /^六上/ }).click();
-  await page.getByRole("heading", { name: "六上", exact: true }).waitFor();
+  await page.getByRole("link", { name: "听力与试卷", exact: true }).click();
+  await page.getByRole("heading", { name: "听力与试卷", exact: true }).waitFor();
   await page.getByRole("button", { name: "Unit 8 Then and now", exact: true }).waitFor();
   await noOverflow(); await screenshot("hub-desktop");
   checks.push(...await checkEnglishSixOrganization(page, base, output));

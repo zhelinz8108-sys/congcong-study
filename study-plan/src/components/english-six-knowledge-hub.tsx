@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { AnnualSectionSummary } from "@/lib/annual-knowledge";
 import { linkedUnit, matchesGuide, sceneForTopic, scenes, type GuideUnit } from "@/lib/english-knowledge-guide";
 import { ReadingFrame } from "./english-six-knowledge";
@@ -24,11 +24,23 @@ function ChapterLinks({ chapters, base, unit }: { chapters: AnnualSectionSummary
   </ul>;
 }
 
+function watchHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
 export default function EnglishSixKnowledgeHub({ subjectId, units, chapters }: {
   subjectId: string; units: GuideUnit[]; chapters: AnnualSectionSummary[];
 }) {
   const base = `/subjects/${subjectId}/english/six-knowledge`;
-  const [query, setQuery] = useState("");
+  const hash = useSyncExternalStore(watchHash, () => location.hash.slice(1), () => "");
+  const [filter, setFilter] = useState({ hash, value: "" });
+  const query = filter.hash === hash ? filter.value : "";
+  const byTopic = hash === "topics" || hash.startsWith("group-");
+  useEffect(() => {
+    // Old bookmarks point to group headings that now live under the topic tab.
+    if (hash.startsWith("group-")) document.getElementById(hash)?.scrollIntoView();
+  }, [hash]);
   const search = query.trim();
   const indexed = chapters.map(chapter => ({ ...chapter, unit: linkedUnit(chapter, units) }));
   const matches = indexed.filter(chapter => matchesGuide(search, chapter.group, chapter.title, chapter.subtitle, chapter.terms));
@@ -48,60 +60,58 @@ export default function EnglishSixKnowledgeHub({ subjectId, units, chapters }: {
       <Image src="/english-knowledge/cover.webp" alt="" width={1540} height={593} unoptimized loading="eager" />
       <div>
         <p>英语 · 六年级上册</p>
-        <h1>六上知识点</h1>
-        <span>看图说英语，听读学用法</span>
+        <h1>查知识点</h1>
       </div>
     </header>
     <div className={s.search}>
       <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5" />
       </svg>
-      <input type="search" value={query} aria-label="查找知识点" onChange={event => setQuery(event.target.value)}
+      <input type="search" value={query} aria-label="查找知识点" onChange={event => setFilter({ hash, value: event.target.value })}
         placeholder="搜单元、知识点或英文单词" />
-      {query && <button type="button" onClick={() => setQuery("")}>清空</button>}
+      {query && <button type="button" onClick={() => setFilter({ hash, value: "" })}>清空</button>}
     </div>
     {visible.length + groups.length ? <>
-      <nav className={s.jumps} aria-label="知识点分类">
-        {visible.length > 0 && <a href="#units">单元学习</a>}
-        {groups.map(group => <a key={group} href={"#" + groupId(group)}>{label(group)}</a>)}
-      </nav>
-      {visible.length > 0 && <nav aria-label="六上知识点单元目录" className={s.units} id="units">
-        <header><h2>单元学习</h2>
-          <Link href={`/subjects/${subjectId}/english/atlas`}>知识点图解 ↗</Link>
-        </header>
+      {search ? <p role="status" className={s.result}>找到 {visible.length} 个单元、{topics.length} 篇专题</p> :
+        <div className={s.switcher} role="group" aria-label="查找方式">
+          <button type="button" aria-pressed={!byTopic} onClick={() => { location.hash = "by-unit"; }}>按单元</button>
+          <button type="button" aria-pressed={byTopic} onClick={() => { location.hash = "topics"; }}>按专题</button>
+        </div>}
+      {visible.length > 0 && <nav aria-label="六上知识点单元目录" className={s.units} id="units" hidden={!search && byTopic}>
         <ol>
-          {visible.map(({ number, title, sectionCount, sections, related }) => <li key={number} id={"unit-" + number}>
+          {visible.map(({ number, title, sections, related }) => <li key={number} id={"unit-" + number}>
             <Link className={s.unit} href={base + "/" + number} prefetch={false} data-unit={number}>
               <KnowledgePicture scene={number} eager={number === 1} />
               <div>
-                <span className={s.unitLabel}>Unit {number}</span>
-                <h3 lang="en">{title}</h3>
-                <p>{scenes[number].name}</p>
-                <small>{sectionCount} 节讲解 · 可跟读</small>
+                <span className={s.unitLabel}>Unit {number} · {scenes[number].name}</span>
+                <h2 lang="en">{title}</h2>
               </div>
               <span className={s.go} aria-hidden="true">→</span>
             </Link>
-            {!!sections.length && <details className={s.outline} open={!!search}>
-              <summary>本单元知识点 <span>{sections.length} 节</span></summary>
-              <ul>{sections.map(item => <li key={item.id}>
+            <details className={s.outline} key={search} open={!!search && (visible.length === 1 || sections.length <= 2)}>
+              <summary>{search ? "相关内容" : "查看章节"}</summary>
+              {!!sections.length && <ul>{sections.map(item => <li key={item.id}>
                 <Link prefetch={false} href={base + "/" + number + "#" + item.id}>{item.title}<span aria-hidden="true">→</span></Link>
-              </li>)}</ul>
-            </details>}
-            <ChapterLinks chapters={related} base={base} unit={title} />
+              </li>)}</ul>}
+              <ChapterLinks chapters={related} base={base} unit={title} />
+            </details>
           </li>)}
         </ol>
       </nav>}
-      {groups.map(group => {
-        const entries = topics.filter(topic => topic.group === group);
-        return <section key={group} id={groupId(group)} className={s.group}>
-          <header>
-            <KnowledgePicture scene={sceneForTopic(group + " " + entries[0].title)} />
-            <div><h2>{label(group)}</h2><p>{entries.length} 节</p></div>
-          </header>
-          <ChapterLinks chapters={entries} base={base} />
-        </section>;
-      })}
-    </> : <p className={s.empty} role="status">没有找到匹配的内容，试试单元名或更短的关键词。</p>}
-    <footer className={s.note}>上册按 2026 年秋公开教材整理。下册内容供拓展阅读，请以学校实发课本为准。</footer>
+      <div hidden={!search && !byTopic}>
+        {groups.map(group => {
+          const entries = topics.filter(topic => topic.group === group);
+          return <details key={group + search} id={groupId(group)} className={s.group}
+            open={search ? groups.length === 1 || topics.length <= 8 : groupId(group) === hash}>
+            <summary>
+              <KnowledgePicture scene={sceneForTopic(group + " " + entries[0].title)} />
+              <strong>{label(group)}</strong><span>{entries.length} 篇</span>
+            </summary>
+            <ChapterLinks chapters={entries} base={base} />
+          </details>;
+        })}
+        {groups.length > 0 && <p className={s.note}>下册内容供拓展阅读，请以学校实发课本为准。</p>}
+      </div>
+    </> : <p className={s.empty} role="status">没找到，试试单元名或更短的词。</p>}
   </ReadingFrame>;
 }

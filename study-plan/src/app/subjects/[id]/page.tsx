@@ -56,9 +56,14 @@ function SubjectHome({ id }: { id: string }) {
   if (!home) return <Loading />;
 
   const { kind, subject } = home;
+  const scale = fontSize / 100;
   return (
-    <div className={`${kind === "english" ? "max-w-5xl" : "max-w-lg"} ${kind === "math" ? "w-full" : ""} mx-auto px-5 py-8`} style={{ zoom: fontSize / 100 }}>
-      <div className="flex flex-wrap items-center gap-3 mb-6 max-lg:pt-10">
+    <div className={`${kind === "english" ? "w-full max-w-3xl" : "max-w-lg"} ${kind === "math" ? "w-full" : ""} mx-auto px-5 py-8`} style={{
+      zoom: scale,
+      // The fixed profile bar outside this container does not scale with the lesson.
+      paddingTop: kind === "english" ? 68 / scale : undefined,
+    }}>
+      <div className={`flex flex-wrap items-center gap-3 mb-6 ${kind === "english" ? "" : "max-lg:pt-10"}`}>
         <Link href="/" aria-label="返回首页" className="text-stone-400 hover:text-stone-600 text-xl">←</Link>
         <div className="w-3 h-3 rounded-full" style={{ background: subject.color }} />
         <h1 className="text-2xl font-bold">{subject.name}</h1>
@@ -68,7 +73,7 @@ function SubjectHome({ id }: { id: string }) {
           <button aria-label="增大字号" onClick={() => setFontSize(s => Math.min(150, s + 10))} className="w-7 h-7 rounded-lg border border-stone-200 text-stone-500 hover:bg-stone-100 flex items-center justify-center text-sm">A+</button>
         </div>
       </div>
-      {kind === "english" && <><EnglishLinks id={id} /><AddUnit subjectId={id} /></>}
+      {kind === "english" && <><EnglishLinks id={id} /><AddUnit subjectId={id} inline /></>}
       {kind === "math" && <MathLinks id={id} subject={subject} />}
       {kind === "chinese" && <ChineseLinks id={id} subject={subject} />}
       {kind === "library" && <UnitLibrary subjectId={id} color={subject.color} initialUnits={home.units} />}

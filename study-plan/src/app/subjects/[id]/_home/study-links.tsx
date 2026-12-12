@@ -1,73 +1,115 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { GradeSixReview } from "@/components/grade-six-review";
+import { scenes } from "@/lib/english-knowledge-guide";
+import { rememberEnglishUnit, selectedEnglishUnit } from "@/lib/english-unit-selection";
 import type { Subject } from "@/lib/types";
+import s from "./english-home.module.css";
+
+const prompts = [
+  "跑道旁的同学在做什么？",
+  "男孩捡到钱包后做了什么？",
+  "科学家在教女孩做什么？",
+  "团圆饭桌上有什么好吃的？",
+  "怎么让河边更干净？",
+  "骑车出门有什么好处？",
+  "旧罐子能变成什么？",
+  "和老照片比，哪里变了？",
+];
+
+function UnitPicker({ id }: { id: string }) {
+  const [unit, setUnit] = useState(() => selectedEnglishUnit(id));
+  const scene = scenes[unit];
+  return <section className={s.lesson} aria-label="六上单元学习">
+    <div className={s.story}>
+      <Image key={unit} src={`/english-knowledge/${unit}.webp`} alt={scene.alt}
+        width={762} height={506} unoptimized loading="eager" className={s.picture} />
+      <div className={s.copy} aria-live="polite" aria-atomic="true">
+        <p className={s.edition}>六年级上册 <span lang="en">Unit {unit}</span></p>
+        <h2>{scene.name}</h2>
+        <p className={s.prompt}>{prompts[unit - 1]}</p>
+      </div>
+      <div className={s.actions}>
+        <Link href={`/subjects/${id}/english/six-knowledge/${unit}`} prefetch={false}>
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
+            <path d="M4 4.1c0-1.5 1.6-2.4 2.9-1.6l9.4 5.9c1.2.7 1.2 2.5 0 3.2l-9.4 5.9C5.6 18.3 4 17.4 4 15.9Z" />
+          </svg>
+          看图学英语
+        </Link>
+        <Link href={`/subjects/${id}/english/extension-practice/unit-${unit}`} prefetch={false}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" strokeWidth="2" strokeLinejoin="round">
+            <path d="M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5M4 15l5 5" />
+          </svg>
+          练 5 题
+        </Link>
+      </div>
+    </div>
+    <div role="group" aria-label="选择单元" className={s.selector}>
+      <span>选单元</span>
+      <div className={s.numbers}>
+        {prompts.map((_, index) => {
+          const number = index + 1;
+          return <button key={number} type="button" aria-label={`Unit ${number} ${scenes[number].name}`}
+            aria-pressed={unit === number} onClick={() => {
+              setUnit(number);
+              rememberEnglishUnit(id, number);
+            }}>{number}</button>;
+        })}
+      </div>
+    </div>
+  </section>;
+}
+
+function StudyTools({ id }: { id: string }) {
+  return <nav className={s.tools} aria-label="英语学习工具">
+    <Link href={`/subjects/${id}/english/six-knowledge`} prefetch={false}>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M7 8h19a3 3 0 0 1 3 3v22H10a5 5 0 0 1-5-5V10a2 2 0 0 1 2-2Z" fill="#92ddc3" />
+        <path d="M29 27H10a3 3 0 0 0 0 6h19Z" fill="#fffef5" />
+        <path d="M12 8v8l3-2 3 2V8" fill="#ffcb66" />
+        <path d="m30 22 6 7" strokeWidth="4" />
+        <circle cx="26" cy="17" r="7" fill="#f6fff9" />
+        <path d="M23 16q.5-2 3-2" />
+      </svg>
+      <span>查知识点</span>
+    </Link>
+    <Link href={`/subjects/${id}/english/six-grammar`} prefetch={false}>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M7 6h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H18l-7 6v-6H9a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5Z" fill="#ffcf72" />
+        <path d="m11 23 4-11h1l4 11m-7-4h5m10 4v-7m0 4a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z" strokeWidth="2.2" />
+        <path d="M33 2v8m-4-4h8" />
+      </svg>
+      <span>语法专项</span><small>人教 PEP</small>
+    </Link>
+    <Link href={`/subjects/${id}/english/six`} prefetch={false}>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M5 24v-5a15 15 0 1 1 30 0v5h-4v-5a11 11 0 0 0-22 0v5Z" fill="#98cfed" />
+        <rect x="3" y="19" width="10" height="14" rx="4" fill="#98cfed" />
+        <rect x="27" y="19" width="10" height="14" rx="4" fill="#98cfed" />
+        <path d="M17 23v4m3-8v12m3-8v4" />
+      </svg>
+      <span>听力与试卷</span>
+    </Link>
+  </nav>;
+}
 
 export function EnglishLinks({ id }: { id: string }) {
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <GradeSixReview subject="english" href={`/subjects/${id}/english/atlas`} />
+    <div className={s.home}>
+      <UnitPicker id={id} />
+      <div className="bg-white rounded-2xl border border-emerald-200 overflow-hidden">
         <Link
-          href={`/subjects/${id}/english/six`}
-          className="mt-5 flex items-center justify-between gap-3 rounded-lg border-2 border-emerald-200 bg-white px-5 py-5 text-emerald-900 transition-colors hover:bg-emerald-50"
+          href={`/subjects/${id}/vocab`}
+          className="px-4 py-3 bg-emerald-50 flex items-center justify-between cursor-pointer hover:bg-emerald-100 transition-colors block"
         >
-          <div>
-            <h2 className="text-2xl font-bold">六上</h2>
-            <p className="mt-1 text-sm text-emerald-700">六年级上册 · Unit 1–8</p>
+          <div className="flex items-center gap-2">
+            <span className="text-lg font-semibold text-emerald-800 whitespace-nowrap">📝 单词学习</span>
           </div>
-          <span aria-hidden="true">→</span>
-        </Link>
-        <Link
-          href={`/subjects/${id}/english/six-grammar`}
-          className="mt-4 flex items-center justify-between gap-3 rounded-lg border-2 border-cyan-200 bg-cyan-50 px-5 py-5 text-cyan-950 transition-colors hover:bg-cyan-100"
-        >
-          <div>
-            <h2 className="text-2xl font-bold">六年级语法</h2>
-            <p className="mt-1 text-sm text-cyan-800">人教 PEP 六上 · Unit 1–6 · 12 个语法点与专项练习</p>
-          </div>
-          <span aria-hidden="true">→</span>
-        </Link>
-        <Link href={`/subjects/${id}/english/extension-practice`} className="mt-4 flex items-center justify-between gap-3 rounded-lg border-2 border-teal-200 bg-teal-50 px-5 py-5 text-teal-900 transition-colors hover:bg-teal-100">
-          <div><h2 className="text-2xl font-bold">拓展练习</h2><p className="mt-1 text-sm">六上 Unit 1–8 · 每单元 150 题 · 选择与填空 · 提交后看解析</p></div><span aria-hidden="true">→</span>
+          <span className="text-stone-400 text-sm">→</span>
         </Link>
       </div>
-
-      <div className="flex-1 space-y-4">
-        <div className="bg-white rounded-2xl border border-emerald-200 overflow-hidden">
-          <Link
-            href={`/subjects/${id}/vocab`}
-            className="px-4 py-3 bg-emerald-50 flex items-center justify-between cursor-pointer hover:bg-emerald-100 transition-colors block"
-          >
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-semibold text-emerald-800 whitespace-nowrap">📝 单词学习</span>
-            </div>
-            <span className="text-stone-400 text-sm">→</span>
-          </Link>
-        </div>
-
-        <Link
-          href={`/subjects/${id}/english/grammar`}
-          className="flex items-center justify-between rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-lg font-semibold text-amber-900 transition-colors hover:bg-amber-100 focus-visible:outline-2"
-        >
-          <span className="flex items-center gap-2"><span aria-hidden="true">📖</span>语法</span>
-          <span aria-hidden="true" className="text-sm font-normal text-stone-400">→</span>
-        </Link>
-
-        <Link
-          href={`/subjects/${id}/english/six-knowledge`}
-          prefetch={false}
-          className="flex items-center gap-3 overflow-hidden rounded-2xl border border-teal-200 bg-white text-teal-900 transition-colors hover:bg-teal-50"
-        >
-          <Image unoptimized src="/english-knowledge/cover.webp" alt="" width={1540} height={593} loading="eager"
-            className="h-24 w-[30%] shrink-0 object-cover object-[73%_center]" />
-          <div className="flex-1 py-3">
-            <h2 className="text-xl font-bold">六上知识点</h2>
-            <p className="mt-1 text-sm text-teal-800">单元图解 · 语音语法 · 课标词表</p>
-          </div>
-          <span className="pr-4" aria-hidden="true">→</span>
-        </Link>
-      </div>
+      <StudyTools id={id} />
     </div>
   );
 }

@@ -59,6 +59,12 @@ function toggleQueue(speech: EnglishKnowledgeSpeechApi, items: EnglishKnowledgeS
   else speech.play(items, { groupId });
 }
 
+export function useKnowledgeSpeech() {
+  const context = useContext(AudioContext);
+  if (!context) throw new Error("Missing KnowledgeAudioProvider");
+  return context.speech;
+}
+
 export function useKnowledgeAudioActiveItem() {
   return useContext(AudioContext)?.speech.activeItemId ?? null;
 }

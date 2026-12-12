@@ -38,6 +38,25 @@ function ChapterBlock({ block, illustrations }: { block: AnnualBlock; illustrati
   }
 }
 
+// In the English reference book, headings start short, independently readable topics.
+// Word lists keep their original table and self-test controls.
+function EnglishTopics({ blocks, illustrations }: { blocks: AnnualBlock[]; illustrations: Record<string, AnnualIllustration> }) {
+  const parts: { title: string; rows: AnnualBlock[] }[] = [{ title: "", rows: [] }];
+  for (const block of blocks) {
+    if (block.kind === "heading") parts.push({ title: block.text, rows: [] });
+    else parts[parts.length - 1].rows.push(block);
+  }
+  return parts.map(({ title, rows }, i) => {
+    const content = rows.map((block, j) => <ChapterBlock key={j} block={block} illustrations={illustrations} />);
+    if (!title) return content;
+    if (!rows.length || parts.length <= 2) return <section key={i}><h2>{title}</h2>{content}</section>;
+    return <details className={styles.topic} key={i} open={i === 1}>
+      <summary>{title}</summary>
+      {content}
+    </details>;
+  });
+}
+
 export async function annualMetadata({ params }: AnnualPageProps, subject: AnnualSubject) {
   const title = subject === "english" ? "六上知识点 · 英语" : "六年级语文全年知识点";
   const { section } = await params;
@@ -84,7 +103,9 @@ export async function AnnualKnowledgeReader({ params, subject }: AnnualPageProps
           <PicturePrompt scene={unit ?? sceneForTopic(section.title + " " + section.group + " " + section.slug)} />)}
         {unit && <nav className={styles.related}><Link href={directory + "/" + unit}>查看 Unit {unit} 的讲解与跟读 →</Link></nav>}
         <article key={section.slug} className={styles.article} data-annual-section={section.slug}>
-          {section.blocks.map((block, i) => <ChapterBlock key={i} block={block} illustrations={book.illustrations} />)}
+          {english && !section.blocks.some(block => block.kind === "table" && block.practice === "words")
+            ? <EnglishTopics blocks={section.blocks} illustrations={book.illustrations} />
+            : section.blocks.map((block, i) => <ChapterBlock key={i} block={block} illustrations={book.illustrations} />)}
         </article>
         {section.related && <nav className={styles.related} aria-label="配套练习与答案">
           {section.related.map(slug => <Link key={slug} href={`${base}/${slug}`}>{book.sections.find(item => item.slug === slug)?.title} →</Link>)}

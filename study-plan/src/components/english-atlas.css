@@ -177,3 +177,17 @@
   .english-atlas #contents .ea-directory a { padding: .8em 0; }
   .english-atlas .ea-print-folio { display:inline; font-size:.88em; color:var(--muted); }
 }
+
+@media screen {
+  .english-atlas { padding-top: 3.6rem; }
+  .english-atlas .ea-nav label { color: var(--clay); cursor: pointer; }
+  .english-atlas .ea-continuous { accent-color: var(--clay); }
+  .english-atlas .ea-turn { justify-content: center; }
+  .english-atlas .ea-turn a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .english-atlas .ea-turn span { color: var(--muted); font-size: .9rem; }
+  .english-atlas .ea-page { scroll-margin-top: 4rem; }
+  /* Keep all pages available for the original links, print and continuous view. */
+  .english-atlas:has(.ea-continuous:checked) .ea-turn { display: none; }
+  .english-atlas:has(.ea-continuous:not(:checked)) .ea-article:has(> #contents):not(:has(:target)) > section:not(#contents),
+  .english-atlas:has(.ea-continuous:not(:checked)) .ea-article:has(> section:target) > section:not(:target) { display: none; }
+}

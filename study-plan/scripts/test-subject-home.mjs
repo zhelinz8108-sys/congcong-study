@@ -102,10 +102,13 @@ test("persist only confirmed uploads and never infer successful deletion", async
   await deletion.removeItem("units", "u");
 });
 
-test("subject links retain their order, merged English knowledge and its cover", () => {
+test("English opens one illustrated unit and keeps vocabulary and the three tools in reach", () => {
   const link = ({ href, children }) => createElement("a", { href }, children);
   const dependencies = {
     "next/link": link,
+    "./english-home.module.css": {},
+    "@/lib/english-knowledge-guide": load("../../../../lib/english-knowledge-guide.ts"),
+    "@/lib/english-unit-selection": load("../../../../lib/english-unit-selection.ts"),
     "next/image": ({ src, alt }) => createElement("img", { src, alt }),
     "@/components/grade-six-review": { GradeSixReview: link },
     "@/components/annual-knowledge-link": {
@@ -122,13 +125,41 @@ test("subject links retain their order, merged English knowledge and its cover",
     return html;
   }
   const english = links(EnglishLinks, [
-    "english/atlas", "english/six", "english/six-grammar", "english/extension-practice",
-    "vocab", "english/grammar", "english/six-knowledge",
+    "english/six-knowledge/1", "english/extension-practice/unit-1",
+    "vocab", "english/six-knowledge", "english/six-grammar", "english/six",
   ]);
-  assert.match(english, /六上知识点/);
-  assert.match(english, /english-knowledge\/cover.webp/);
+  assert.match(english, /📝 单词学习/);
+  assert.match(english, /english-knowledge\/1\.webp/);
+  assert.equal((english.match(/aria-pressed=/g) ?? []).length, 8);
+  assert.equal((english.match(/aria-pressed="true"/g) ?? []).length, 1);
+  assert.doesNotMatch(english, /150 题|知识点图解|语法大全/);
   links(MathLinks, ["math/atlas", "math/problem-bank", "math/extension-bank", "math/final-exams"]);
   links(ChineseLinks, ["chinese", "chinese/annual-knowledge", "chinese/six"]);
+});
+
+test("English unit choice is scoped to the subject and robust to blocked session storage", () => {
+  const entries = new Map();
+  const sessionStorage = {
+    setItem: (key, value) => entries.set(key, value), getItem: key => entries.get(key),
+  };
+  const { selectedEnglishUnit, rememberEnglishUnit } = load("../../../../lib/english-unit-selection.ts");
+  globalThis.window = { sessionStorage };
+  try {
+    for (let n = 1; n <= 8; n++) {
+      rememberEnglishUnit("x", n);
+      assert.equal(selectedEnglishUnit("x"), n);
+      assert.equal(selectedEnglishUnit("other"), 1);
+    }
+    for (const n of [0, 1.5, 9, NaN]) rememberEnglishUnit("x", n);
+    assert.equal(selectedEnglishUnit("x"), 8);
+    entries.set([...entries.keys()][0], "07");
+    assert.equal(selectedEnglishUnit("x"), 1);
+    globalThis.window = { get sessionStorage() { throw new Error("blocked"); } };
+    rememberEnglishUnit("x", 7);
+    assert.equal(selectedEnglishUnit("x"), 1);
+  } finally {
+    delete globalThis.window;
+  }
 });
 
 test("mixed library renders ungrouped items alongside collapsed sections", () => {

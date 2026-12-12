@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import type { GrammarExercise, GrammarTopic, GrammarTopicRef } from "@/lib/english-six-grammar";
 import type { EnglishLockedRecord } from "@/lib/english-locked-types";
 import { useEnglishLocked } from "@/lib/use-english-locked";
+import { useEnglishKnowledgeSpeech } from "./use-english-knowledge-speech";
 import s from "./english-six-grammar.module.css";
 
 type Progress = ReturnType<typeof useEnglishLocked>;
@@ -61,11 +62,12 @@ function Download() {
   </a>;
 }
 
-export function GrammarDirectory({ subjectId, topics }: { subjectId: string; topics: GrammarTopicRef[] }) {
-  const progress = useEnglishLocked("six-grammar", subjectId);
-  const { records, ready } = progress;
-  const subject = `/subjects/${subjectId}`;
-  const base = subject + "/english/six-grammar/";
+function watchUnit(change: () => void) {
+  window.addEventListener("hashchange", change);
+  return () => window.removeEventListener("hashchange", change);
+}
+
+function studyPlan(topics: GrammarTopicRef[], records: Progress["records"]) {
   const ids = topics.flatMap(topic => topic.questionIds);
   const submitted = ids.filter(id => records[id]);
   const mistakes = submitted.filter(id => !records[id].feedback.correct);
@@ -75,8 +77,23 @@ export function GrammarDirectory({ subjectId, topics }: { subjectId: string; top
   const resume = topics.find(topic => recent && topic.questionIds.includes(recent) && incomplete(topic))
     ?? topics.find(incomplete) ?? topics.find(topic => topic.questionIds.some(id => mistakes.includes(id))) ?? topics[0];
   const complete = submitted.length === ids.length;
-  const action = !submitted.length ? "开始学习" : !complete ? "继续学习" : mistakes.length ? "回看错题" : "复习讲解";
+  const inProgress = !complete && resume.questionIds.some(id => records[id]);
+  const review = complete && mistakes.length > 0;
+  const action = review ? "回看错题" : complete ? "复习讲解" : inProgress ? "继续练习" : "开始学习";
+  const path = resume.id + (review ? "?view=review" : inProgress ? "?view=practice" : "");
+  return { resume, action, path, answered: submitted.length, total: ids.length, correct: submitted.length - mistakes.length };
+}
+
+export function GrammarDirectory({ subjectId, topics }: { subjectId: string; topics: GrammarTopicRef[] }) {
+  const progress = useEnglishLocked("six-grammar", subjectId);
+  const { records, ready } = progress;
+  const subject = `/subjects/${subjectId}`;
+  const base = subject + "/english/six-grammar/";
   const units = [...new Set(topics.map(topic => topic.unit))];
+  const hash = useSyncExternalStore(watchUnit, () => location.hash, () => "");
+  const book = studyPlan(topics, records);
+  const selected = units.find(unit => hash === `#unit-${unit}`) ?? book.resume.unit;
+  const plan = studyPlan(topics.filter(topic => topic.unit === selected), records);
 
   return <main className={s.page}>
     <nav className={s.nav}><Link href={subject}><Arrow back />英语首页</Link></nav>
@@ -84,54 +101,86 @@ export function GrammarDirectory({ subjectId, topics }: { subjectId: string; top
       <Notebook />
       <p className={s.eyebrow}>人教 PEP　/　六年级上册</p>
       <h1>六年级语法</h1>
-      <p className={s.intro}>{units.length} 个单元　·　{topics.length} 个语法点　·　{ids.length} 道练习</p>
+      <p className={s.intro} lang="en">Unit {selected} · {plan.resume.name}</p>
       <div className={s.coverStats}>
-        <progress aria-label="全册答题进度" max={ids.length} value={submitted.length} />
-        <span>{ready ? `已答 ${submitted.length} / ${ids.length} 题　答对 ${submitted.length - mistakes.length} 题` :
-          progress.error ? "进度暂不可用" : "正在读取学习进度…"}</span>
+        {!ready ? <span>{progress.error ? "进度暂不可用" : "正在读取学习进度…"}</span>
+          : book.answered ? <>
+            <progress aria-label="全册答题进度" max={book.total} value={book.answered} />
+            <span>全册已答 {book.answered} / {book.total} 题　答对 {book.correct} 题</span>
+          </> : <span>试着遮住彩色部分再说一遍。</span>}
       </div>
-      <div className={s.actions}>
-        <Link className={s.primary} href={base + resume.id + (complete && mistakes.length ? "?view=review" : submitted.length && !complete ? "?view=practice" : "")}>
-          {action}<Arrow />
-        </Link>
-        <Download />
-      </div>
+      <Link className={s.primary} href={base + plan.path}>
+        {plan.action}<Arrow />
+      </Link>
     </header>
     <ProgressError progress={progress} />
-    <nav aria-label="跳到单元" className={s.jumps}>
-      {units.map(unit => <a key={unit} href={`#unit-${unit}`}>Unit {unit}</a>)}
+    <nav aria-label="选择语法单元" className={s.jumps}>
+      {units.map(unit => <a key={unit} id={`unit-${unit}`} href={`#unit-${unit}`}
+        aria-current={unit === selected ? "true" : undefined} aria-controls={`topics-${unit}`}>Unit {unit}</a>)}
     </nav>
     {units.map(unit => {
       const lessons = topics.filter(topic => topic.unit === unit);
-      const unitIds = lessons.flatMap(topic => topic.questionIds);
-      const answered = unitIds.filter(id => records[id]).length;
-      return <section className={s.unit} id={`unit-${unit}`} key={unit}>
-        <header>
-          <h2><span>Unit {unit}</span>{lessons[0].name}</h2>
-          {ready && <small>{answered === unitIds.length ? "已完成" : `${answered} / ${unitIds.length} 题`}</small>}
-        </header>
+      return <section className={s.unit} id={`topics-${unit}`} key={unit} hidden={selected !== unit}>
+        <h2>
+          选一课
+          {ready && unit === selected && !!plan.answered && <small>已答 {plan.answered} / {plan.total} 题</small>}
+        </h2>
         {lessons.map((topic, i) => {
           const done = topic.questionIds.filter(id => records[id]);
           const wrong = done.filter(id => !records[id].feedback.correct).length;
           return <Link href={base + topic.id} prefetch={false} key={topic.id}>
             <span className={s.index}>{twoDigits(i + 1)}</span>
             <div><h3>{topic.title}</h3>
-              <p>原册第 {topic.pages} 页　·　{done.length ? `已答 ${done.length} / ` : ""}{topic.questionIds.length} 题
+              {!!done.length && <p>{done.length === topic.questionIds.length ? "已完成" : `已答 ${done.length} / ${topic.questionIds.length} 题`}
                 {!!wrong && <span className={s.wrong}>　{wrong} 道错题</span>}
                 {done.length === topic.questionIds.length && !wrong && <span className={s.correct}>　全部答对</span>}
-              </p>
+              </p>}
             </div>
             <Arrow />
           </Link>;
         })}
       </section>;
     })}
-    <p className={s.footnote}>根据人教 PEP 六年级上册英语《全册 1–6 单元核心语法专项训练》整理。页码按原册正文标注，短文与对话按整题计。</p>
+    <footer className={s.footer}>
+      <Link href={subject + "/english/grammar"}>小学·初中语法速查<Arrow /></Link>
+      <Download />
+    </footer>
   </main>;
 }
 
-function example(text: string) {
-  return text.split("*").map((part, i) => i % 2 ? <mark key={i}>{part}</mark> : part);
+function Example({ note }: { note: GrammarTopic["notes"][number] }) {
+  const [translated, setTranslated] = useState(false);
+  const [masked, setMasked] = useState(false);
+  const speech = useEnglishKnowledgeSpeech(note.example);
+  const playing = speech.status === "playing" || speech.status === "loading";
+  const parts = note.example.split("*");
+  const speak = () => speech.play([{ id: "example", text: parts.join("").replace(/^[AB][:：]\s*/gm, "") }]);
+  return <>
+    <div className={s.example}>
+      <p lang="en">{parts.map((part, i) => i % 2 ?
+        <mark key={i}>{masked ? "____" : part}</mark> : part)}</p>
+      {translated && <p>{note.zh}</p>}
+      <div className={s.tools}>
+        {speech.supported && <button type="button" aria-pressed={playing} onClick={playing ? speech.stop : speak}>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d={playing ? "M3 3h10v10H3z" : "M3 2v12l11-6z"} />
+          </svg>
+          {playing ? "停止" : "听例句"}
+        </button>}
+        {parts.length > 1 && <button type="button" aria-pressed={masked} onClick={() => setMasked(!masked)}>
+          {masked ? "看答案" : "遮住重点"}
+        </button>}
+        <button type="button" aria-expanded={translated} onClick={() => setTranslated(!translated)}>
+          {translated ? "收起中文" : "看中文"}
+        </button>
+      </div>
+      {speech.error && <p role="status">{speech.error}</p>}
+    </div>
+    <details className={s.reason}>
+      <summary>为什么这样说？</summary>
+      <p>{note.detail}</p>
+    </details>
+  </>;
 }
 
 type View = "notes" | "practice" | "review";
@@ -143,6 +192,9 @@ export function GrammarLesson({ subjectId, lesson, next, initialView }: {
   const { records, ready, busy } = progress;
   const [view, setView] = useState<View>(initialView === "practice" || initialView === "review" ? initialView : "notes");
   const [activeId, setActiveId] = useState("");
+  const [step, setStep] = useState(0);
+  const last = step === lesson.notes.length - 1;
+  const note = lesson.notes[step];
   const [drafts, setDrafts] = useState<Record<string, string[]>>({});
   const top = useRef<HTMLElement>(null);
   const base = `/subjects/${subjectId}/english/six-grammar`;
@@ -158,19 +210,22 @@ export function GrammarLesson({ subjectId, lesson, next, initialView }: {
     setActiveId(question?.id ?? "");
     top.current?.scrollIntoView({ block: "start" });
   };
+  const turn = (index: number) => {
+    setStep(index);
+    top.current?.scrollIntoView({ block: "nearest" });
+  };
   const nextLink = <Link className={s.secondary} href={next ? base + "/" + next.id : base}>
     {next ? "下一课" : "返回目录"}<Arrow />
   </Link>;
   return <main className={s.page}>
-    <nav className={s.nav}><Link href={base}><Arrow back />语法目录</Link></nav>
+    <nav className={s.nav}><Link href={base + "#unit-" + lesson.unit}><Arrow back />语法目录</Link></nav>
     <header className={s.heading}>
       <p className={s.eyebrow}>Unit {lesson.unit}　/　{lesson.name}</p>
       <h1>{lesson.title}</h1>
-      <p>{lesson.goal}</p>
-      <div className={s.lessonStats}>
+      {view === "notes" ? <p>{lesson.goal}</p> : <div className={s.lessonStats}>
         <progress max={all.length} value={submitted.length} aria-label="本课答题进度" />
         <span>{ready ? `已答 ${submitted.length} / ${all.length} 题 · 答对 ${submitted.length - mistakes.length} 题` : `共 ${all.length} 题`}</span>
-      </div>
+      </div>}
     </header>
     <nav className={s.tabs} ref={top} aria-label="学习方式">
       <button aria-pressed={view === "notes"} disabled={busy} onClick={() => move("notes")}>知识讲解</button>
@@ -179,18 +234,15 @@ export function GrammarLesson({ subjectId, lesson, next, initialView }: {
     </nav>
     <ProgressError progress={progress} />
     {view === "notes" ? <article className={s.notes}>
-      {lesson.notes.map((note, index) => <section key={note.heading}>
-        <h2><span>{twoDigits(index + 1)}</span>{note.heading}</h2>
-        <p>{note.detail}</p>
-        <div className={s.example}>
-          <p lang="en">{example(note.example)}</p><p>{note.zh}</p>
-        </div>
-      </section>)}
-      <aside><strong>易错提醒</strong>{lesson.tip}</aside>
+      <h2 aria-live="polite" aria-atomic="true"><span>{step + 1} / {lesson.notes.length}</span>{note.heading}</h2>
+      <Example key={step} note={note} />
+      {last && <aside><strong>易错提醒</strong>{lesson.tip}</aside>}
       <div className={s.actions}>
-        <button className={s.primary} onClick={() => move("practice", ready ? pending : undefined)}>
-          {ready && !pending ? "回看练习" : submitted.length ? "继续练习" : "开始练习"}<Arrow />
-        </button>{nextLink}
+        <button className={s.secondary} disabled={!step} onClick={() => turn(step - 1)}><Arrow back />上一张</button>
+        {!last ? <button className={s.primary} onClick={() => turn(step + 1)}>下一张<Arrow /></button>
+          : <button className={s.primary} onClick={() => move("practice", ready ? pending : undefined)}>
+            {ready && !pending ? "回看练习" : submitted.length ? "继续练习" : "开始练习"}<Arrow />
+          </button>}
       </div>
     </article> : !ready ? (!progress.error && <p role="status">正在读取答题记录…</p>) :
       !current ? <p>本课还没有错题。</p> : <>
@@ -209,8 +261,8 @@ export function GrammarLesson({ subjectId, lesson, next, initialView }: {
             pending ? <button className={s.primary} disabled={busy || current === pending}
               onClick={() => move("practice", pending)}>继续未答题<Arrow /></button> : nextLink}
         </div>
-        <section className={s.palette}>
-          <h2>{view === "review" ? "本课错题" : "答题卡"}</h2>
+        <details className={s.palette}>
+          <summary>{view === "review" ? `本课错题 · 第 ${ordinal + 1} / ${list.length} 题` : "答题卡"}</summary>
           <nav aria-label="选择题号">
             {list.map(q => {
               const saved = records[q.id];
@@ -221,12 +273,11 @@ export function GrammarLesson({ subjectId, lesson, next, initialView }: {
                 onClick={() => move(view, q)}>{number}</button>;
             })}
           </nav>
-          <p>已答 {submitted.length} / {all.length} 题　<span className={s.correct}>答对 {submitted.length - mistakes.length}</span>　<span className={s.wrong}>答错 {mistakes.length}</span></p>
-        </section>
+        </details>
       </>}
     <footer className={s.footer}>
-      <Link href={base}><Arrow back />语法目录</Link>
       <span>原册第 {lesson.pages} 页</span>
+      {view === "notes" && last && nextLink}
     </footer>
   </main>;
 }
@@ -283,7 +334,7 @@ function Exercise({ question, record, position, total, progress, draft, update, 
         <ol>{feedback.fields.map((field, i) => !field.correct &&
           <li key={i}>第 {i + 1} 空应填 <b>{field.answer}</b></li>)}</ol> :
         <p>参考答案　<b>{feedback.answer}</b></p>}
-      <p>{feedback.explanation}</p>
+      <details><summary>看解析</summary><p>{feedback.explanation}</p></details>
     </div> : <div className={s.submit}>
       <button className={s.primary} disabled={!complete || progress.busy}>{progress.busy ? "保存中…" : "提交答案"}</button>
       <p>首次提交后锁定答案，可随时回看解析。</p>

@@ -78,3 +78,11 @@
   .table[data-stacked] td + td { border-top:1px solid #e9edea; }
   .mobileLabel { display:block; font-size:.86em; font-weight:650; color:var(--tone); }
 }
+
+.topic { border-bottom: 1px solid var(--line); }
+.topic:last-child { border-bottom: 0; }
+.topic > summary { color: var(--tone); cursor: pointer; font-weight: 700; padding: .8rem 0; }
+.topic[open] > summary { border-bottom: 1px dashed var(--line); }
+@media print {
+  .topic::details-content { display: block; content-visibility: visible; }
+}
