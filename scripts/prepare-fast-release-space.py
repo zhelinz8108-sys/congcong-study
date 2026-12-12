@@ -20,11 +20,12 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = 'bedf9ccae91490bdd1cbc917af82225ec778eeeb'
-PROTECTED = 'previous-' + COMMIT + '-46858495741-2'
-OLDER = 'previous-d349180828f6028a502acf6f54b3a4074fcf378c-46177230389-1'
+COMMIT = 'ceb6d63fe5c556274feabb4b0bc7d8bdd24f6bba'
+PROTECTED = 'previous-' + COMMIT + '-48806987962-1'
+OLDER = 'previous-bedf9ccae91490bdd1cbc917af82225ec778eeeb-46858495741-2'
 EARLIER_DUPLICATES = 'previous-0add12fc94fdb6c2e0337dfd3b5eaadd4fe51a6d-44058067878-1'
 DUPLICATE_RELEASES = (
+    'previous-d349180828f6028a502acf6f54b3a4074fcf378c-46177230389-1',
     'previous-2d4dc67166b89eb195f176488c0e4f8503dfda7b-46164858288-1',
     'previous-e9ef3ce337fc3a65f74c76de6dda5b2c49e7e51a-46153821781-1',
     'previous-e7f71e063540fc878a5f8c1c92532b231a53d2c1-46018048805-1',

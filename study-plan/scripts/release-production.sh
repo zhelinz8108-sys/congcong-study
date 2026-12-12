@@ -39,6 +39,7 @@ if [[ ${1:-} == --worker ]]; then
       build_check chinese npm run test:chinese-six
       build_check grammar-reader node scripts/test-english-six-reader-practice.mjs --source
       build_check english-knowledge node scripts/test-english-six-knowledge-release.mjs
+      build_check english-knowledge node scripts/test-english-six-grammar.mjs
       build_check english-knowledge node scripts/test-english-six-knowledge-speech.mjs
       build_check english-knowledge node scripts/test-english-knowledge-speech.mjs
       build_check english-six-new-only node scripts/test-english-six-new-only.mjs
@@ -86,8 +87,8 @@ const token = `${payload}.${createHmac('sha256', secret).update(payload).digest(
 const headers = {Cookie: `congcong_family_access=${token}`};
 for (const [subject, id, visible, removed] of [
   ['English', '8bd6f79b-99f5-4e68-a961-872d60d260b1',
-    ['/english/six', '/english/atlas', '/english/extension-practice', '/vocab', '/english/grammar', '/english/six-knowledge'],
-    ['/listening/2026-11-09', '/phrases', '/grammar', '/sentences', '/sentence-structure', '/grammar-guide']],
+    ['/english/six', '/english/atlas', '/english/six-grammar', '/english/extension-practice', '/vocab', '/english/grammar', '/english/six-knowledge'],
+    ['/reading', '/listening/2026-11-09', '/phrases', '/grammar', '/sentences', '/sentence-structure', '/grammar-guide']],
   ['Math', '4ea6b4fe-bfd3-440f-b780-6d71c2011609',
     ['/math/atlas', '/math/problem-bank', '/math/extension-bank', '/math/final-exams'], ['/national-day-math', '/national-day-math-practice']],
 ]) {
@@ -100,6 +101,9 @@ for (const [subject, id, visible, removed] of [
   const asset = await fetch(base + homeChunk, {headers, signal: AbortSignal.timeout(10000)});
   assert.equal(asset.status, 200);
   const navigation = await asset.text();
+  if (subject === 'English') {
+    assert.doesNotMatch(navigation, /desc:"(?:Reading|Listening|Speaking|Writing)"/, 'Retired English skill shortcut');
+  }
   assert.ok(navigation === await readFile('.next' + homeChunk.slice('/_next'.length), 'utf8'),
     'The homepage must load this release’s navigation.');
   for (const suffix of visible) assert.ok(navigation.includes(suffix), `Missing ${subject} home link: ${suffix}`);
@@ -280,6 +284,25 @@ for (const [slug, expectedContent] of [['01','class="sg-diagram"'], ['24','class
   assert.ok(rendered.includes(expectedContent) && rendered.includes('href="/api/grade-six-reviews/school-grammar?download=1"'), slug);
 }
 console.log('School grammar directory, lessons and supplementary examples verified.');
+const pepPath = grammarPath.replace(/\/grammar$/, '/six-grammar');
+const pepHome = await fetch(base + pepPath, {headers, signal: AbortSignal.timeout(15000)});
+assert.equal(pepHome.status, 200);
+const pepIndex = await pepHome.text();
+assert.ok(pepIndex.includes('href="/api/grade-six-reviews/pep-six-grammar?download=1"'));
+for (let unit = 1; unit <= 6; unit++) {
+  for (const part of [1, 2]) {
+    const url = pepPath + '/' + unit + '-' + part;
+    assert.ok(pepIndex.includes('href="' + url + '"'), url);
+    const lesson = await fetch(base + url, {headers, signal: AbortSignal.timeout(15000)});
+    assert.equal(lesson.status, 200, url);
+    const html = await lesson.text();
+    assert.ok(html.includes('知识讲解') && html.includes('专项练习'), url);
+    assert.ok(!html.includes('"accepted"') && !html.includes('\\"accepted\\"'), url);
+  }
+}
+const pepAnonymous = await fetch(base + pepPath + '/1-1', {signal: AbortSignal.timeout(10000)});
+assert.doesNotMatch(await pepAnonymous.text(), /知识讲解|专项练习/);
+console.log('PEP grade six grammar directory and 12 protected lessons verified.');
 console.log('Complete HTML math atlas verified: 229 teaching diagrams and 2 illustrated scenes, 36 value tables, 74 editable bars, 1403 selectable labels, 58 sections and zero embedded images.');
 console.log(`Grade-six review links and original PDF/MP3 hashes verified on port ${port}.`);
 const { verifyMathFinalExams } = await import(pathToFileURL(path.resolve('scripts/check-math-final-exams.mjs')));

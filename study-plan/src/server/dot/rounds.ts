@@ -11,7 +11,7 @@ const activityNames: Record<string, string> = {
   "chinese:reading:attempts:v1": "语文阅读",
 };
 const englishNames: Record<string, string> = {
-  six: "六上英语", vocab: "英语单词", holiday2400: "英语假期练习", "national-day": "英语国庆练习",
+  six: "六上英语", "six-grammar": "六年级语法", vocab: "英语单词", holiday2400: "英语假期练习", "national-day": "英语国庆练习",
   listening: "英语听力", "listening-panel": "英语听力", "final-review": "英语期末复习",
   "grammar-original": "英语语法原题", "grammar-tense": "英语时态", "grammar-course": "英语语法课程",
   "grammar-stage": "英语语法测试", "grammar-guide": "英语语法", "sentence-structure": "英语句子结构",

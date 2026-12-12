@@ -53,5 +53,14 @@
     "sha256": "047040ea416ddfea309d1f187a56c2e5a66131df0b0153b03a4a725795421f89",
     "readerSha256": "e66289a19337146aaf1c0eaca967ace97f09432fcd77c7709dd516b731b434b9",
     "pageCount": 42
+  },
+  {
+    "id": "pep-six-grammar",
+    "filename": "人教PEP六年级上册英语语法专项训练.pdf",
+    "type": "application/pdf",
+    "sha256": "34223712be84e7573ce582f0ef35887941852dcb624964d5c9b31a8f3f37a804",
+    "parts": 4,
+    "readerSha256": "e638dfad7fbdea911090c1a9b794eb3b2be7ee772e873a67af707782d2f13935",
+    "pageCount": 46
   }
 ]

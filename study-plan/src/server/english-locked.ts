@@ -4,6 +4,7 @@ import type { PoolClient } from "pg";
 import { pool } from "@/lib/db";
 import { ensureCloudProgressSchema } from "@/lib/cloud-progress-schema";
 import { ensureFirstSubmissionSchema, firstSubmissions, saveFirstSubmission } from "@/server/first-submission";
+import { gradeSixGrammar } from "@/server/english-six-grammar";
 import { englishSixGrade } from "@/server/english-six";
 import { englishSixBankGrade } from "@/server/english-six-bank";
 import { englishSixReaderGrade } from "@/server/english-six-reader-practice";
@@ -24,7 +25,7 @@ import listeningData from "@/data/listening/yiben-grade-6.json";
 import type { ListeningBook } from "@/lib/listening-yiben-types";
 import type { EnglishLockedAnswer, EnglishLockedFeedback, EnglishLockedModule, EnglishLockedRecord } from "@/lib/english-locked-types";
 
-const modules = new Set<EnglishLockedModule>(["six", "holiday2400", "national-day", "grammar-original", "grammar-tense", "grammar-course", "grammar-stage", "listening", "grammar-guide", "sentence-structure", "final-review", "vocab", "listening-panel"]);
+const modules = new Set<EnglishLockedModule>(["six", "six-grammar", "holiday2400", "national-day", "grammar-original", "grammar-tense", "grammar-course", "grammar-stage", "listening", "grammar-guide", "sentence-structure", "final-review", "vocab", "listening-panel"]);
 const listening = listeningData as ListeningBook;
 type Legacy = { answer: EnglishLockedAnswer; feedback: EnglishLockedFeedback; submittedAt?: string };
 
@@ -137,6 +138,7 @@ export function gradeEnglishLocked(module: EnglishLockedModule, id: string, resp
 }
 
 export async function gradeEnglishLockedAsync(module: EnglishLockedModule, id: string, response: EnglishLockedAnswer, client?: Pick<PoolClient, "query">): Promise<EnglishLockedFeedback> {
+  if (module === "six-grammar") return gradeSixGrammar(id, response);
   if (module === "final-review") return gradeFinalReviewLocked(id, response);
   if (module === "vocab") return gradeVocabLocked(id, response, client);
   if (module === "listening-panel") return gradeListeningPanelLocked(id, response, client);

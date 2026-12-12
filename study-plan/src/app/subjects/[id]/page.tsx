@@ -6,7 +6,6 @@ import { GradeSixReview } from "@/components/grade-six-review";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import EnglishListeningPanel from "@/components/english-listening-panel";
 import { countChineseTopics } from "@/lib/chinese-curriculum";
 import type { Subject, Unit, Material, Word } from "@/lib/types";
 
@@ -651,8 +650,6 @@ export default function SubjectPage() {
     load();
   };
 
-  // English skill sections state
-  const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const [vocabExpanded, setVocabExpanded] = useState(false);
 
   if (loading) {
@@ -687,13 +684,6 @@ export default function SubjectPage() {
   const isMath = subject.name === "数学";
   const isChinese = subject.name === "语文";
   const totalMaterials = units.reduce((sum, u) => sum + (u.materials?.length ?? 0), 0);
-
-  const ENGLISH_SKILLS = [
-    { key: "reading", name: "阅读", icon: "📖", color: "#ef4444", bgColor: "bg-red-50", borderColor: "border-red-200", textColor: "text-red-800", desc: "Reading" },
-    { key: "listening", name: "听力", icon: "👂", color: "#f59e0b", bgColor: "bg-amber-50", borderColor: "border-amber-200", textColor: "text-amber-800", desc: "Listening" },
-    { key: "speaking", name: "口语", icon: "🗣️", color: "#3b82f6", bgColor: "bg-blue-50", borderColor: "border-blue-200", textColor: "text-blue-800", desc: "Speaking" },
-    { key: "writing", name: "写作", icon: "✍️", color: "#22c55e", bgColor: "bg-emerald-50", borderColor: "border-emerald-200", textColor: "text-emerald-800", desc: "Writing" },
-  ];
 
   // Review mode UI
   if (reviewing && reviewQueue.length > 0) {
@@ -738,7 +728,7 @@ export default function SubjectPage() {
   }
 
   return (
-    <div className={`${isEnglish && (!activeSkill || activeSkill === "listening") ? 'max-w-5xl' : 'max-w-lg'} ${isMath ? 'w-full' : ''} mx-auto px-5 py-8`} style={{ zoom: fontSize / 100 }}>
+    <div className={`${isEnglish ? 'max-w-5xl' : 'max-w-lg'} ${isMath ? 'w-full' : ''} mx-auto px-5 py-8`} style={{ zoom: fontSize / 100 }}>
       {/* Header */}
       <div className="flex items-center gap-3 mb-6">
         <Link href="/" className="text-stone-400 hover:text-stone-600 text-xl">←</Link>
@@ -751,56 +741,33 @@ export default function SubjectPage() {
         </div>
       </div>
 
-      {/* English: 4 skill sections */}
-      {isEnglish && !activeSkill && (
+      {isEnglish && (
         <div className="flex flex-col gap-6">
-          {/* 左侧：四大技能 */}
-          <div className="flex-1">
-          {/* 4 skill cards */}
-          <div className="grid grid-cols-2 gap-4 mb-4">
-            {ENGLISH_SKILLS.map((skill) => {
-              const cardClass = `${skill.bgColor} ${skill.borderColor} border-2 rounded-2xl p-6 text-center transition-all active:scale-95 hover:shadow-md`;
-              const content = (
-                <>
-                  <span className="text-4xl block mb-3">{skill.icon}</span>
-                  <span className={`text-xl font-bold block ${skill.textColor}`}>{skill.name}</span>
-                  <span className="text-xs text-stone-400 block mt-1">{skill.desc}</span>
-                </>
-              );
-
-              if (skill.key === "reading") {
-                return (
-                  <Link key={skill.key} href={`/subjects/${id}/reading`} className={cardClass}>
-                    {content}
-                  </Link>
-                );
-              }
-
-              return (
-                <button
-                  key={skill.key}
-                  onClick={() => setActiveSkill(skill.key)}
-                  className={cardClass}
-                >
-                  {content}
-                </button>
-              );
-            })}
-          </div>
-          <GradeSixReview subject="english" href={`/subjects/${id}/english/atlas`} />
-          <Link
-            href={`/subjects/${id}/english/six`}
-            className="mt-5 flex items-center justify-between gap-3 rounded-lg border-2 border-emerald-200 bg-white px-5 py-5 text-emerald-900 transition-colors hover:bg-emerald-50"
-          >
-            <div>
-              <h2 className="text-2xl font-bold">六上</h2>
-              <p className="mt-1 text-sm text-emerald-700">六年级上册 · Unit 1–8</p>
-            </div>
-            <span aria-hidden="true">→</span>
-          </Link>
-          <Link href={`/subjects/${id}/english/extension-practice`} className="mt-4 flex items-center justify-between gap-3 rounded-lg border-2 border-teal-200 bg-teal-50 px-5 py-5 text-teal-900 transition-colors hover:bg-teal-100">
-            <div><h2 className="text-2xl font-bold">拓展练习</h2><p className="mt-1 text-sm">六上 Unit 1–8 · 每单元 150 题 · 选择与填空 · 提交后看解析</p></div><span aria-hidden="true">→</span>
-          </Link>
+          <div>
+            <GradeSixReview subject="english" href={`/subjects/${id}/english/atlas`} />
+            <Link
+              href={`/subjects/${id}/english/six`}
+              className="mt-5 flex items-center justify-between gap-3 rounded-lg border-2 border-emerald-200 bg-white px-5 py-5 text-emerald-900 transition-colors hover:bg-emerald-50"
+            >
+              <div>
+                <h2 className="text-2xl font-bold">六上</h2>
+                <p className="mt-1 text-sm text-emerald-700">六年级上册 · Unit 1–8</p>
+              </div>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href={`/subjects/${id}/english/six-grammar`}
+              className="mt-4 flex items-center justify-between gap-3 rounded-lg border-2 border-cyan-200 bg-cyan-50 px-5 py-5 text-cyan-950 transition-colors hover:bg-cyan-100"
+            >
+              <div>
+                <h2 className="text-2xl font-bold">六年级语法</h2>
+                <p className="mt-1 text-sm text-cyan-800">人教 PEP 六上 · Unit 1–6 · 12 个语法点与专项练习</p>
+              </div>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link href={`/subjects/${id}/english/extension-practice`} className="mt-4 flex items-center justify-between gap-3 rounded-lg border-2 border-teal-200 bg-teal-50 px-5 py-5 text-teal-900 transition-colors hover:bg-teal-100">
+              <div><h2 className="text-2xl font-bold">拓展练习</h2><p className="mt-1 text-sm">六上 Unit 1–8 · 每单元 150 题 · 选择与填空 · 提交后看解析</p></div><span aria-hidden="true">→</span>
+            </Link>
           </div>
 
           <div className="flex-1 space-y-4">
@@ -987,35 +954,6 @@ export default function SubjectPage() {
 
           </div>
         </div>
-      )}
-
-      {/* English: active skill detail view */}
-      {isEnglish && activeSkill && (
-        <>
-          <button
-            onClick={() => setActiveSkill(null)}
-            className="mb-4 text-sm text-stone-400 hover:text-stone-600 flex items-center gap-1"
-          >
-            ← 返回四大板块
-          </button>
-          <div className={`mb-6 rounded-2xl border-2 p-4 ${ENGLISH_SKILLS.find(s => s.key === activeSkill)?.bgColor} ${ENGLISH_SKILLS.find(s => s.key === activeSkill)?.borderColor}`}>
-            <div className="flex items-center gap-3">
-              <span className="text-3xl">{ENGLISH_SKILLS.find(s => s.key === activeSkill)?.icon}</span>
-              <div>
-                <h2 className={`text-xl font-bold ${ENGLISH_SKILLS.find(s => s.key === activeSkill)?.textColor}`}>
-                  {ENGLISH_SKILLS.find(s => s.key === activeSkill)?.name}
-                </h2>
-                <p className="text-xs text-stone-400">{ENGLISH_SKILLS.find(s => s.key === activeSkill)?.desc}</p>
-              </div>
-            </div>
-          </div>
-          {activeSkill === "listening" && (
-            <EnglishListeningPanel subjectId={id} playWordAudio={playWordAudio} />
-          )}
-          {activeSkill !== "listening" && (
-          <p className="text-stone-400 text-center py-8">点右下角 + 添加学习内容</p>
-          )}
-        </>
       )}
 
       {isMath && (
@@ -1400,7 +1338,7 @@ export default function SubjectPage() {
         </div>
       )}
 
-      {units.length === 0 && !addingUnit && !isEnglish && !isMath && !isChinese && !activeSkill && (
+      {units.length === 0 && !addingUnit && !isEnglish && !isMath && !isChinese && (
         <p className="text-stone-400 text-center py-16">点右下角 + 添加第一个单元</p>
       )}
 
