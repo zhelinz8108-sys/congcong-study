@@ -12,58 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  preflight-location:
-    if: github.event_name == 'push' && github.event.head_commit.message == 'Locate the failed read-only verification for 5e2cad2'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    env:
-      SERVER_HOST: ${{ secrets.SERVER_HOST }}
-      SERVER_USER: ${{ secrets.SERVER_USER }}
-      SERVER_PORT: ${{ secrets.SERVER_PORT || '22' }}
-      SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
-      RELEASE_NAME: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-      REMOTE_RELEASE_DIR: /www/study-plan-releases/${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Check deployment secrets
-        shell: bash
-        run: |
-          for name in SERVER_HOST SERVER_USER SERVER_SSH_KEY; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Required secret $name is not configured."
-              exit 1
-            fi
-          done
-
-      - name: Ensure rsync is available
-        shell: bash
-        run: |
-          if ! command -v rsync >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y rsync
-          fi
-
-      - name: Configure SSH
-        shell: bash
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' 'Host *' '  ServerAliveInterval 15' '  ServerAliveCountMax 6' '  ConnectTimeout 30' '  BatchMode yes' > ~/.ssh/config
-          chmod 600 ~/.ssh/config
-          ssh-keyscan -p "$SERVER_PORT" "$SERVER_HOST" >> ~/.ssh/known_hosts
-
-      - name: Read only allowlisted verification locations and size counters
-        shell: bash
-        run: |
-          set -euo pipefail
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" "sudo -n python3 -" < scripts/release-check-location.py
-
   deploy:
-    if: github.event_name != 'push' || github.event.head_commit.message != 'Locate the failed read-only verification for 5e2cad2'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -168,11 +117,9 @@ jobs:
           # Only if measured capacity still falls short, losslessly compact one
           # previously reviewed gzip at a time. Stop as soon as preflight passes.
           for archive in \
-            060b04a07bc3c1e9ef4dd2d51665d4b9623b039c \
-            583e90daf9220c1f7b2859ccd3cec808659cb240 \
-            668e048befdfe29b9b7fd2d89cdb43f4145bfd3a \
-            d8e3459dcb31ce3fcdd56a7e934831d7d982fb20 \
-            ebcd96e84e7cbd2fe1f5722b30b4ba398e21ce38; do
+            ebcd96e84e7cbd2fe1f5722b30b4ba398e21ce38 \
+            4965b74cab6699ed5cd84a9f1d22c7636a35ddb4 \
+            7540ccd7cee2d07796cce61318e79d1d1be9e923; do
             [[ $status == 75 ]] || break
             ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
               "sudo -n python3 -u -c 'import sys; _SOURCE=sys.stdin.read(); exec(compile(_SOURCE,\"<verified-archive>\",\"exec\"))' --recompress-release-archive $archive" < scripts/compact-extension-rollback.py

@@ -15,7 +15,15 @@ const headers = { Cookie: `congcong_family_access=${token}` };
 const subject = "8bd6f79b-99f5-4e68-a961-872d60d260b1";
 const hub = `/subjects/${subject}/english/six-knowledge`;
 const get = async (route, authenticated = true, rsc = false) => {
-  const response = await fetch(base + route, { headers: { ...(authenticated ? headers : {}), ...(rsc ? { RSC: "1" } : {}) }, signal: AbortSignal.timeout(30000), redirect: "manual" });
+  const url = new URL(route, base);
+  // Next 16.5 expects an empty cache key for a navigation with no router state.
+  // Keep redirects manual so we verify the actual private page or flight response.
+  if (rsc) url.searchParams.set("_rsc", "");
+  const response = await fetch(url, {
+    headers: { ...(authenticated ? headers : {}), ...(rsc ? { RSC: "1" } : {}) },
+    signal: AbortSignal.timeout(30000), redirect: "manual",
+  });
+  if (rsc) assert.match(response.headers.get("content-type") ?? "", /^text\/x-component/);
   return { response, text: await response.text() };
 };
 const { getEnglishSixKnowledgeBook } = await loadHolidayTestModule("src/server/english-six-knowledge.ts");

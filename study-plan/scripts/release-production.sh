@@ -533,10 +533,25 @@ run_worker() {
     # logs remain private because they may contain production configuration.
     python3 - "$backup/$mode.log" "$mode" <<'PY'
 import json, re, sys
-stages = {'dependencies', 'version', 'mathematics', 'final-results', 'chinese-seal', 'chinese', 'grammar-reader', 'english-knowledge', 'english-six-new-only', 'next-build'}
+stages = {'dependencies', 'version', 'architecture', 'final-exam-grading', 'english-vocab-rounds', 'english-vocab-feedback',
+          'extension-content', 'english-short-choices', 'dated-listening', 'mathematics', 'final-results', 'chinese-seal', 'chinese', 'grammar-reader', 'english-knowledge', 'english-six-new-only', 'next-build'}
+# Do not forward error messages or payloads. Only known script names and line numbers.
+CHECKS = (
+    'check-release-version.mjs', 'check-extension-practice-content.mjs',
+    'check-subject-navigation.mjs', 'check-math-final-exams.mjs',
+    'check-english-layout-release.mjs', 'check-english-six-knowledge-release.mjs',
+    'check-toefl-temp-release.mjs', 'check-graded-wordbooks.mjs',
+)
+locations = set()
 prefix = '::error title=Grammar lecture verification::'
 for line in open(sys.argv[1], encoding='utf-8', errors='replace'):
     line = line.strip()
+    if sys.argv[2] == 'verify' and line.startswith(('at ', 'file:')) and len(locations) < 6:
+        for name in (*CHECKS, '[eval1]', '[eval]'):
+            match = re.search(r'/' + re.escape(name) + r':([1-9][0-9]{0,3})\b', line[:1024])
+            if match and (name, match[1]) not in locations:
+                locations.add((name, match[1]))
+                print('::notice title=Verification location::' + name + ' line ' + match[1])
     if line.startswith('::error title=Release validation stage::') and line.rsplit('::', 1)[-1] in stages:
         print(line)
     if not line.startswith(prefix) or len(line) > 16000:

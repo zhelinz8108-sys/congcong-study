@@ -68,6 +68,19 @@ try {
   await check("/api/progress/bookmarks", 400, { method: "PUT", headers, body: "[]" });
   await check("/api/progress/bookmarks", 413, { method: "PUT", headers, body: "测".repeat(710000) });
   await checkSubjectNavigation(base, headers);
+  const hub = "/subjects/" + id + "/english/six-knowledge";
+  for (let unit = 1; unit <= 8; unit++) {
+    for (const rsc of [false, true]) {
+      const response = await check(hub + "/" + unit + (rsc ? "?_rsc=" : ""), 200, {
+        redirect: "manual", headers: rsc ? { RSC: "1" } : {},
+      });
+      assert.match(response.headers.get("content-type"), rsc ? /^text\/x-component/ : /^text\/html/);
+      assert.doesNotMatch(await response.text(), /data-knowledge-reader|data-speech-item=|"blocks":/);
+    }
+  }
+  for (const bad of ["0", "9", "01", "1.0"]) {
+    await check(hub + "/" + bad, 404, { headers, redirect: "manual" });
+  }
   console.log("Verified private server rendering, session separation, navigation and JSON limits.");
 
   const vocabulary = new FormData();

@@ -23,6 +23,10 @@ LOCK = Path('/run/study-plan-release/lock')
 COMMIT = '82e5397eaa810e7f0801959b63620a01f1613b9d'
 PROTECTED = 'previous-' + COMMIT + '-48925277652-1'
 OLDER = 'previous-4c15b82a011a42a7e90eaa76a341f791cec80b69-48919568791-3'
+# This preflight failed before activation. Do not carry this exception over
+# when a later release becomes the protected production baseline.
+FAILED_STAGE = '5e2cad2db88f85c6c387ae4c2133b8236cbaf481-48934109502-1'
+FAILED_BASELINE = 'previous-82e5397eaa810e7f0801959b63620a01f1613b9d-48925277652-1'
 # The PEP upload lost its connection after seeding but before build or activation.
 INTERRUPTED_SEED = '13673194050036093ecc68b578223a553ddc097e-48915898908-1'
 SEED_PACKAGE_SHA256 = '79299b9d0f500bae4c11da6c38e252038aa29486fa710f1ad14e62f16645a4b7'
@@ -173,7 +177,32 @@ def scan_generated(path, device):
     return result
 
 
-def deletion_plan(live, releases, device):
+def failed_stage_present(releases):
+    return PROTECTED == FAILED_BASELINE and os.path.lexists(releases / FAILED_STAGE)
+
+
+def verify_failed_stage(live, releases, backups, device):
+    stage = releases / FAILED_STAGE
+    previous = releases / ('previous-' + FAILED_STAGE)
+    no_links(stage)
+    require(failed_stage_present(releases) and stage.is_dir() and stage.stat().st_dev == device and
+            not os.path.lexists(previous), 'Unexpected failed release layout')
+    roots = (stage, live, releases / PROTECTED, releases / OLDER)
+    require(len({identity(root.stat())[:2] for root in roots}) == len(roots), 'Failed stage aliases a retained release')
+    receipt = json.loads(read_regular(backups / ('before-main-' + FAILED_STAGE) / 'receipt.json', private=True))
+    metadata = json.loads(read_regular(stage / 'release-metadata.json'))
+    commit = FAILED_STAGE.split('-')[0]
+    old, new = build_id(live), build_id(stage)
+    require(isinstance(receipt, dict) and receipt.get('status') == 'preparation-failed' and
+            receipt.get('release') == FAILED_STAGE and receipt.get('commit') == commit and
+            receipt.get('previousDirectory') == str(previous) and old != new and
+            receipt.get('oldBuildId') == old and receipt.get('newBuildId') == new and
+            isinstance(metadata, dict) and metadata.get('commit') == commit and metadata.get('buildId') == new,
+            'Failed preflight receipt or build identity differs')
+    assert_inactive(stage)
+
+
+def deletion_plan(live, releases, device, include_failed=False):
     older = releases / OLDER
     candidates = []
     # Only the diagnosed older rollback's named Next output namespaces. An
@@ -195,15 +224,19 @@ def deletion_plan(live, releases, device):
                 evidence = True
         if evidence:
             candidates.append(('older-extra-next-generated', generated))
-    modules = older / 'node_modules'
-    if os.path.lexists(modules):
-        require(modules.is_dir() and not modules.is_symlink(), 'Obsolete dependencies must be a real directory')
-        candidates.append(('older-node-modules', modules))
-    generated = older / '.next'
-    no_links(generated)
-    for child in sorted(generated.iterdir()):
-        if child.name != 'BUILD_ID':
-            candidates.append(('older-next-generated', child))
+    versions = [('older', older)]
+    if include_failed:
+        versions.append(('failed-stage', releases / FAILED_STAGE))
+    for label, version in versions:
+        modules = version / 'node_modules'
+        if os.path.lexists(modules):
+            require(modules.is_dir() and not modules.is_symlink(), 'Obsolete dependencies must be a real directory')
+            candidates.append((label + '-node-modules', modules))
+        generated = version / '.next'
+        no_links(generated)
+        for child in sorted(generated.iterdir()):
+            if child.name != 'BUILD_ID':
+                candidates.append((label + '-next-generated', child))
     webpack = live / '.next/cache/webpack'
     if os.path.lexists(webpack):
         require(webpack.is_dir() and not webpack.is_symlink(), 'Live webpack cache must be a real directory')
@@ -378,6 +411,14 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         capacity += sum(row['allocated'] for row in extra)
         skipped += extra_skipped
         roots.append(stage)
+    failed = releases / FAILED_STAGE
+    if capacity < target - available() and failed_stage_present(releases):
+        verify_failed_stage(live, releases, backups, device)
+        extra, extra_skipped = duplicate_plan(live, releases, device, FAILED_STAGE)
+        plans.extend(extra)
+        capacity += sum(row['allocated'] for row in extra)
+        skipped += extra_skipped
+        roots.append(failed)
     for release in DUPLICATE_RELEASES:
         if capacity >= target - available():
             break
@@ -395,7 +436,7 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
     directories = []
     if capacity < target - available():
         for older in roots:
-            if older.parent == releases and older.name not in (PROTECTED, INTERRUPTED_SEED):
+            if older.parent == releases and older.name not in (PROTECTED, INTERRUPTED_SEED, FAILED_STAGE):
                 directories.extend(empty_source_directories(older, device))
     directory_bytes = sum(allocated for _, _, allocated in directories)
     metrics = {'duplicateCandidates': len(plans), 'duplicateCandidateMiB': capacity // 1024**2,
@@ -407,6 +448,8 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         raise InsufficientCapacity('Verified duplicate capacity is insufficient; no duplicate files were removed', **metrics)
     if stage in roots:
         verify_interrupted_seed(releases, backups, device)
+    if failed in roots:
+        verify_failed_stage(live, releases, backups, device)
     removed = 0
     for plan in plans:
         if available() >= target:
@@ -451,7 +494,10 @@ def recover_space(live, releases, backups, available, apply=False, target=TARGET
         return {'changed': False, 'rootFreeMiB': initial // 1024**2, 'spacePreparationNeeded': False}
     require(getattr(shutil.rmtree, 'avoids_symlink_attacks', False), 'A descriptor-safe rmtree implementation is required')
     device = validate_layout(live, releases, backups)
-    plan = deletion_plan(live, releases, device)
+    include_failed = failed_stage_present(releases)
+    if include_failed:
+        verify_failed_stage(live, releases, backups, device)
+    plan = deletion_plan(live, releases, device, include_failed)
     metrics = {'rootFreeMiB': initial // 1024**2, 'requiredRootMiB': (target + 1024**2 - 1) // 1024**2,
                'generatedCandidates': summary(plan)}
     if not apply:
@@ -462,6 +508,8 @@ def recover_space(live, releases, backups, available, apply=False, target=TARGET
     # Validate every target again before the first deletion. Failure leaves all
     # generated trees, current app and latest rollback untouched.
     validate_layout(live, releases, backups)
+    if include_failed:
+        verify_failed_stage(live, releases, backups, device)
     require(all(scan_generated(path, device) == rows for _label, path, rows in plan),
             'Generated content changed during preflight; nothing was removed')
     removed = 0
@@ -469,6 +517,8 @@ def recover_space(live, releases, backups, available, apply=False, target=TARGET
         if available() >= target:
             break
         validate_layout(live, releases, backups)
+        if (releases / FAILED_STAGE) in path.parents:
+            verify_failed_stage(live, releases, backups, device)
         require(scan_generated(path, device) == rows, 'Generated content changed; remaining targets retained')
         if stat.S_ISDIR(path.lstat().st_mode):
             shutil.rmtree(path)

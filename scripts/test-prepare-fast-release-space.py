@@ -408,4 +408,95 @@ with tempfile.TemporaryDirectory() as directory:
             assert retained == (snapshot(live), snapshot(protected))
             checks.append('interrupted-seed-only-inactive-unbuilt-checkout-and-triple-verified-copies')
 
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory); live, releases, backups, protected, older, _ = fixture(root)
+    stage = releases / helper.FAILED_STAGE
+    previous = releases / ('previous-' + stage.name)
+    receipt = backups / ('before-main-' + stage.name) / 'receipt.json'
+    metadata = stage / 'release-metadata.json'
+    commit = stage.name.split('-')[0]
+    write(receipt, json.dumps({'release': stage.name, 'commit': commit, 'status': 'preparation-failed',
+                               'oldBuildId': 'live-build', 'newBuildId': 'failed-build',
+                               'previousDirectory': str(previous)}))
+    receipt.chmod(0o600)
+    write(metadata, json.dumps({'commit': commit, 'buildId': 'failed-build'}))
+    write(stage / '.next/BUILD_ID', 'failed-build')
+    write(stage / '.next/server/generated.js', 'compiled')
+    write(stage / 'node_modules/pkg/index.js', 'installed dependency')
+    write(stage / '.next-before-unreviewed/BUILD_ID', 'not in scope')
+    write(releases / (stage.name + '-unreviewed') / 'node_modules/keep', 'different stage')
+    for relative in ('.env.fixture', '.data/records', 'public/uploads/user.pdf', 'public/listening/sound.mp3'):
+        write(stage / relative, (live / relative).read_text())
+    write(stage / 'src/source.ts', 'retain this failed revision')
+    write(stage / 'public/listening/unique.mp3', 'only copy')
+    (stage / 'src/empty').mkdir()
+    write(stage / 'content/material.txt', (live / 'content/material.txt').read_text())
+    (stage / 'src/link').symlink_to(root / 'outside/learning.txt')
+    (stage / 'node_modules/pkg/link').symlink_to(root / 'outside', target_is_directory=True)
+    run = lambda: helper.recover_space(live, releases, backups, lambda: 0, apply=True)
+    with patch.object(helper, 'assert_inactive'):
+        for path, key, wrong in ((receipt, 'status', 'deployed'), (receipt, 'release', 'other'),
+                                 (receipt, 'commit', helper.COMMIT), (receipt, 'previousDirectory', str(stage)),
+                                 (receipt, 'oldBuildId', 'wrong'), (receipt, 'newBuildId', 'wrong'),
+                                 (metadata, 'commit', helper.COMMIT), (metadata, 'buildId', 'wrong')):
+            original = path.read_bytes()
+            write(path, json.dumps({**json.loads(original), key: wrong}))
+            expect_rejected(run, root)
+            path.write_bytes(original)
+        receipt.chmod(0o644)
+        expect_rejected(run, root)
+        receipt.chmod(0o600)
+        previous.mkdir()
+        expect_rejected(run, root)
+        previous.rmdir()
+        write(stage / '.next/BUILD_ID', 'changed')
+        expect_rejected(run, root)
+        write(stage / '.next/BUILD_ID', 'failed-build')
+        for relative in ('release-metadata.json', 'node_modules', '.next', '.next/BUILD_ID'):
+            path = stage / relative; saved = stage / 'saved'
+            path.rename(saved); path.symlink_to(saved)
+            expect_rejected(run, root)
+            path.unlink(); saved.rename(path)
+        with patch.object(helper, 'assert_inactive', side_effect=lambda path:
+                          helper.require(path != stage, 'Active preflight worker')):
+            expect_rejected(run, root)
+        checks.append('failed-preflight-requires-private-receipt-metadata-both-builds-no-activation-no-links-and-idle-stage')
+        before = snapshot(root)
+        plan = helper.recover_space(live, releases, backups, lambda: 0)
+        assert snapshot(root) == before and plan['dryRun']
+        assert {'failed-stage-node-modules', 'failed-stage-next-generated'} <= plan['generatedCandidates'].keys()
+        with patch.object(helper, 'FAILED_BASELINE', 'different-production-baseline'):
+            assert not helper.failed_stage_present(releases)
+            assert not any(key.startswith('failed-stage') for key in
+                           helper.recover_space(live, releases, backups, lambda: 0)['generatedCandidates'])
+        retained = snapshot(protected), snapshot(backups), snapshot(root / 'outside')
+        try:
+            run()
+        except helper.InsufficientCapacity as error:
+            assert error.metrics['removedTargets'] > 0
+        else:
+            raise AssertionError('Capacity was insufficient for the duplicate plan')
+        assert helper.build_id(stage) == 'failed-build' and not (stage / 'node_modules').exists()
+        assert not (stage / '.next/server').exists()
+        assert (stage / 'src/empty').is_dir() and (stage / 'content/material.txt').exists()
+        expect_rejected(run, root)
+        checks.append('failed-stage-only-fixed-generated-output-removed-and-capacity-retry-remains-idempotent')
+        device = live.stat().st_dev
+        failed_plans, _ = helper.duplicate_plan(live, releases, device, helper.FAILED_STAGE)
+        eligible = {stage / 'public/listening/sound.mp3', stage / 'content/material.txt'}
+        assert {row['paths'][0] for row in failed_plans} == eligible
+        old_plans, _ = helper.duplicate_plan(live, releases, device)
+        sizes = {row['paths'][0]: row['allocated'] for row in old_plans + failed_plans}
+        free = lambda: sum(size for path, size in sizes.items() if not path.exists())
+        retry = lambda: helper.recover_space(live, releases, backups, free, apply=True, target=sum(sizes.values()))
+        current = snapshot(live)
+        assert retry()['duplicateFilesRemoved'] == len(sizes)
+        assert not retry()['changed']
+        assert snapshot(live) == current and retained == (snapshot(protected), snapshot(backups), snapshot(root / 'outside'))
+        for name in ('.env.fixture', '.data/records', 'public/uploads/user.pdf', 'public/listening/unique.mp3',
+                     'release-metadata.json', '.next/BUILD_ID', '.next-before-unreviewed/BUILD_ID', 'src/source.ts', 'src/link'):
+            assert snapshot(root)[str((stage / name).relative_to(root))] == before[str((stage / name).relative_to(root))]
+        assert (releases / (stage.name + '-unreviewed') / 'node_modules/keep').is_file()
+        checks.append('failed-stage-retry-uses-only-triple-verified-copies-retains-private-and-independent-data')
+
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))
