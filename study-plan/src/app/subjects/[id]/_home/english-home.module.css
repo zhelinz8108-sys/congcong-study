@@ -243,3 +243,47 @@
   .vocabulary img { width: 3.3rem; }
   .vocabulary strong { font-size: 1rem; }
 }
+
+.termReview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  min-height: clamp(7.25rem, 22cqi, 10rem);
+  padding: .85rem 0 .85rem 4.5%;
+  border: 1px solid #eec8a5;
+  border-radius: 1.2rem;
+  color: var(--foreground);
+  background: #fff0d7;
+}
+.termReview img {
+  position: absolute;
+  z-index: -2;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: right 51%;
+}
+.termReview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #fff1db 12%, #fff1dbee 36%, transparent 60%);
+}
+.termReview strong { font-size: clamp(1rem, 4.85cqi, 1.45rem); font-weight: 850; }
+.termReview small { margin-top: .2rem; color: #794122; font-size: clamp(.75rem, 3.35cqi, .94rem); }
+.termReview > span { margin-top: .58rem; color: #973514; font-size: .88rem; font-weight: 750; }
+.termReview:hover { border-color: #c46d34; }
+.termReview:hover > span { text-decoration: underline; }
+@container (max-width: 30rem) {
+  .termReview img { width: 88%; right: -6%; }
+  .termReview::before { background: linear-gradient(90deg, #fff1db 30%, #fff1dbed 51%, transparent 75%); }
+}
+@container (max-width: 18rem) {
+  .termReview img { right: -14%; }
+  .termReview strong { max-width: 6em; }
+  .termReview small { display: none; }
+}

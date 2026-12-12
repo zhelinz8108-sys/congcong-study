@@ -125,7 +125,7 @@ test("English shows vocabulary first, followed by the illustrated unit and three
     return html;
   }
   const english = links(EnglishLinks, [
-    "vocab", "english/six-knowledge/1", "english/extension-practice/unit-1",
+    "vocab", "english/term-review", "english/six-knowledge/1", "english/extension-practice/unit-1",
     "english/six-knowledge", "english/six-grammar", "english/six",
   ]);
   assert.match(english, /<a href="\/subjects\/x\/vocab">[^]*?reading-bird\.svg[^]*?<strong>单词学习<\/strong>/);

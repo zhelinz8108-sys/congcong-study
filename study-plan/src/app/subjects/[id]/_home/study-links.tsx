@@ -107,6 +107,12 @@ export function EnglishLinks({ id }: { id: string }) {
             strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </Link>
+      <Link href={`/subjects/${id}/english/term-review`} className={s.termReview} aria-label="六上英语期末总复习" prefetch={false}>
+        <Image src="/english-term/cover.webp" width={2021} height={778} alt="" unoptimized />
+        <strong>六上英语期末总复习</strong>
+        <small>8 个单元 · 图解考点 · 期末自测</small>
+        <span>打开图册 <span aria-hidden="true">→</span></span>
+      </Link>
       <UnitPicker id={id} />
       <StudyTools id={id} />
     </div>

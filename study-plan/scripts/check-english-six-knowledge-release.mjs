@@ -29,6 +29,25 @@ const get = async (route, authenticated = true, rsc = false) => {
 const { getEnglishSixKnowledgeBook } = await loadHolidayTestModule("src/server/english-six-knowledge.ts");
 const { speechForRuns } = await loadHolidayTestModule("src/lib/english-six-knowledge-speech.ts");
 const book = await getEnglishSixKnowledgeBook();
+const reviewPath = `/subjects/${subject}/english/term-review`;
+const review = await get(reviewPath);
+assert.equal(review.response.status, 200);
+assert.ok(review.text.includes("data-term-review"));
+assert.equal((review.text.match(/data-reference="/g) ?? []).length, 64);
+for (const unit of book.units) for (const section of unit.sections) {
+  assert.ok(review.text.includes(`href="${hub}/${unit.number}#${section.id}"`), section.id);
+}
+for (const rsc of [false, true]) {
+  const anon = await get(reviewPath, false, rsc);
+  assert.equal(anon.response.status, 200);
+  assert.ok(!anon.text.includes("data-term-review") && !anon.text.includes(book.units[0].sections[0].id));
+}
+for (const name of ["cover", "autumn", "winter", "tense"]) {
+  const asset = await fetch(base + "/english-term/" + name + ".webp", { signal: AbortSignal.timeout(10000) });
+  assert.equal(asset.status, 200);
+  assert.equal(Buffer.from(await asset.arrayBuffer()).toString("ascii", 8, 12), "WEBP");
+}
+console.log("English term review verified: 64 lesson links, 4 illustration assets and private access.");
 const home = await get(hub);
 assert.equal(home.response.status, 200);
 assert.ok(home.text.includes("data-knowledge-hub"));
