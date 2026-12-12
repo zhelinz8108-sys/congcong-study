@@ -81,7 +81,9 @@ async function singleColumn(locator, label) {
 async function assertNativeContent(page, unit) {
   const article = page.getByRole("article", { name: `Unit ${unit.number} 知识点正文`, exact: true });
   await article.waitFor();
-  assert.equal(await article.locator("iframe,embed,object,canvas,img").count(), 0, "Knowledge must use native text and tables");
+  assert.equal(await article.locator("iframe,embed,object,canvas,[data-knowledge-section] img").count(), 0, "Knowledge must use native text and tables");
+  assert.equal(await article.locator(`figure[data-picture-words="${unit.number}"] img`).count(), 1);
+  assert.equal(await page.locator(`figure[data-picture-prompt="${unit.number}"] img`).count(), 1);
   const actual = await article.locator("[data-knowledge-section]").evaluateAll(sections => {
     const styled = element => {
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), result = [];
@@ -218,19 +220,21 @@ try {
   const entry = page.getByRole("link", { name: /^六上知识点/ });
   await entry.waitFor();
   assert.equal(await entry.getAttribute("href"), `/subjects/${subject}/english/six-knowledge`);
-  const order = await page.evaluate(({ knowledge, vocab, six }) => {
+  const consolidated = await page.evaluate(({ knowledge, vocab, six }) => {
     const fresh = document.querySelector(`a[href="${knowledge}"]`), previous = document.querySelector(`a[href="${vocab}"]`), old = document.querySelector(`a[href="${six}"]`);
-    return !!fresh && !!previous && !!old && !!previous.parentElement?.nextElementSibling?.contains(fresh);
+    return !!fresh && !!previous && !!old && document.querySelectorAll(`a[href="${knowledge}"]`).length === 1 &&
+      !document.querySelector('a[href$="/english/annual-knowledge"]');
   }, { knowledge: `/subjects/${subject}/english/six-knowledge`, vocab: `/subjects/${subject}/vocab`, six: `/subjects/${subject}/english/six` });
-  assert.ok(order, "Knowledge entry must follow vocabulary immediately, retaining the existing Six entry");
+  assert.ok(consolidated, "Exactly one combined knowledge link, with vocabulary and Six retained");
   await entry.click();
   await page.locator("[data-knowledge-hub]").waitFor();
-  checks.push("English homepage knowledge entry immediately follows vocabulary; existing Six retained");
+  checks.push("English homepage shows one illustrated knowledge guide; existing Six and vocabulary retained");
   for (const width of widths) {
     await page.setViewportSize({ width, height: width > 700 ? 1000 : 844 });
     await page.goto(base);
     const directory = page.getByRole("navigation", { name: "六上知识点单元目录", exact: true });
     await directory.waitFor();
+    assert.equal(await page.locator("a[data-annual-chapter]").count(), 55);
     const cards = directory.locator("a[data-unit]");
     assert.equal(await cards.count(), 8);
     for (const [index, unit] of book.units.entries()) {
@@ -258,7 +262,7 @@ try {
       const chapters = page.getByRole("navigation", { name: "本单元章节", exact: true });
       const navigationBox = await chapters.boundingBox(), articleBox = await page.getByRole("article", { name: `Unit ${unit.number} 知识点正文`, exact: true }).boundingBox();
       assert.ok(navigationBox && articleBox && articleBox.y >= navigationBox.y + navigationBox.height - 1, "Chapter navigation must be above the native content");
-      assert.equal(await chapters.getByRole("link").count(), unit.sections.length);
+      assert.equal(await chapters.locator('a[href^="#"]').count(), unit.sections.length);
       for (const section of [unit.sections[0], unit.sections.at(-1)]) {
         await chapters.locator(`a[href="#${section.id}"]`).click();
         await page.waitForFunction(id => {

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { annualKnowledgePath, annualSubjects, type AnnualSubject } from "@/lib/annual-knowledge";
+import { annualKnowledgePath, annualSubjects } from "@/lib/annual-knowledge";
 import styles from "./annual-knowledge.module.css";
 
-export function AnnualKnowledgeLink({ subjectId, subject }: { subjectId: string; subject: AnnualSubject }) {
+export function AnnualKnowledgeLink({ subjectId, subject }: { subjectId: string; subject: "chinese" }) {
   const { name, summary } = annualSubjects[subject];
   return <Link href={annualKnowledgePath(subjectId, subject)} prefetch={false} data-subject={subject} className={styles.entry}>
     <span><strong>六年级{name}全年知识点</strong><small>{summary}</small></span>

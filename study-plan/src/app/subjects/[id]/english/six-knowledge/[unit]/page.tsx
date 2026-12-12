@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getEnglishChapters } from "@/server/annual-knowledge";
+import { linkedUnit } from "@/lib/english-knowledge-guide";
 import EnglishSixKnowledgeReader from "@/components/english-six-knowledge-reader";
 import { canReadEnglishSixKnowledge } from "@/server/english-six-knowledge-access";
 import { getEnglishSixKnowledgeSummary, getEnglishSixKnowledgeUnit } from "@/server/english-six-knowledge";
@@ -14,5 +16,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; u
   if (!/^[1-8]$/.test(rawUnit)) notFound();
   const unit = await getEnglishSixKnowledgeUnit(Number(rawUnit));
   if (!unit) notFound();
-  return <EnglishSixKnowledgeReader subjectId={id} unit={unit} units={(await getEnglishSixKnowledgeSummary()).units} />;
+  const [{ units }, chapters] = await Promise.all([getEnglishSixKnowledgeSummary(), getEnglishChapters()]);
+  const related = chapters.filter(chapter => linkedUnit(chapter, units) === unit.number);
+  return <EnglishSixKnowledgeReader subjectId={id} unit={unit} units={units} related={related} />;
 }

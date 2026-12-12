@@ -6,6 +6,7 @@ import { GradeSixReview } from "@/components/grade-six-review";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { countChineseTopics } from "@/lib/chinese-curriculum";
 import type { Subject, Unit, Material, Word } from "@/lib/types";
 
@@ -938,19 +939,19 @@ export default function SubjectPage() {
             <span aria-hidden="true" className="text-sm font-normal text-stone-400">→</span>
           </Link>
 
-          <AnnualKnowledgeLink subjectId={id} subject="english" />
-          <div className="bg-white rounded-2xl border border-teal-200 overflow-hidden">
-            <Link
-              href={`/subjects/${id}/english/six-knowledge`}
-              className="px-4 py-3 bg-teal-50 flex items-center justify-between cursor-pointer hover:bg-teal-100 transition-colors block"
-            >
-              <div className="flex items-center gap-2">
-                <span aria-hidden="true">📘</span>
-                <span className="text-lg font-semibold text-teal-800 whitespace-nowrap">六上知识点</span>
-              </div>
-              <span className="text-stone-400 text-sm" aria-hidden="true">→</span>
-            </Link>
-          </div>
+          <Link
+            href={`/subjects/${id}/english/six-knowledge`}
+            prefetch={false}
+            className="flex items-center gap-3 overflow-hidden rounded-2xl border border-teal-200 bg-white text-teal-900 transition-colors hover:bg-teal-50"
+          >
+            <Image unoptimized src="/english-knowledge/cover.webp" alt="" width={1540} height={593} loading="eager"
+              className="h-24 w-[30%] shrink-0 object-cover object-[73%_center]" />
+            <div className="flex-1 py-3">
+              <h2 className="text-xl font-bold">六上知识点</h2>
+              <p className="mt-1 text-sm text-teal-800">单元图解 · 语音语法 · 课标词表</p>
+            </div>
+            <span className="pr-4" aria-hidden="true">→</span>
+          </Link>
 
           </div>
         </div>

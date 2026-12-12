@@ -25,6 +25,15 @@ const home = await get(hub);
 assert.equal(home.response.status, 200);
 assert.ok(home.text.includes("data-knowledge-hub"));
 for (const unit of book.units) assert.ok(home.text.includes(`${hub}/${unit.number}`));
+assert.equal((home.text.match(/data-annual-chapter="/g) ?? []).length, 55);
+const pictures = ["cover", ...Array.from({ length: 12 }, (_, i) => i + 1), ...book.units.map(u => "word-" + u.number)];
+for (const name of pictures) {
+  const path = "/english-knowledge/" + name + ".webp";
+  const asset = await fetch(base + path, { signal: AbortSignal.timeout(10000) });
+  assert.equal(asset.status, 200, path);
+  assert.ok(asset.headers.get("content-type")?.includes("image/webp"));
+  assert.equal(Buffer.from(await asset.arrayBuffer()).toString("ascii", 8, 12), "WEBP", path);
+}
 let nativeTables = 0, englishPlayButtons = 0;
 for (const unit of book.units) {
   const { response, text } = await get(`${hub}/${unit.number}`);
@@ -32,6 +41,7 @@ for (const unit of book.units) {
   assert.match(response.headers.get("cache-control") ?? "", port === 3038 ? /private|no-store|no-cache/ : /private|no-store/);
   assert.ok(text.includes("data-knowledge-reader") && text.includes(`data-unit="${unit.number}"`));
   assert.ok(text.includes("data-knowledge-audio-controls"));
+  assert.ok(text.includes(`data-picture-prompt="${unit.number}"`) && text.includes(`data-picture-words="${unit.number}"`));
   const fields = block => block.kind === "paragraph" ? [block.runs] : block.kind === "callout" ? block.paragraphs : block.kind === "table" ? block.rows.flat() : [];
   const expectedAudio = unit.sections.flatMap(section => section.blocks.flatMap(fields)).filter(runs => speechForRuns(runs).length).length;
   assert.ok(expectedAudio > 0);

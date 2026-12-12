@@ -20,14 +20,15 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = 'ceb6d63fe5c556274feabb4b0bc7d8bdd24f6bba'
-PROTECTED = 'previous-' + COMMIT + '-48806987962-1'
-OLDER = 'previous-bedf9ccae91490bdd1cbc917af82225ec778eeeb-46858495741-2'
+COMMIT = '4c15b82a011a42a7e90eaa76a341f791cec80b69'
+PROTECTED = 'previous-' + COMMIT + '-48919568791-3'
+OLDER = 'previous-ceb6d63fe5c556274feabb4b0bc7d8bdd24f6bba-48806987962-1'
 # The PEP upload lost its connection after seeding but before build or activation.
 INTERRUPTED_SEED = '13673194050036093ecc68b578223a553ddc097e-48915898908-1'
 SEED_PACKAGE_SHA256 = '79299b9d0f500bae4c11da6c38e252038aa29486fa710f1ad14e62f16645a4b7'
 EARLIER_DUPLICATES = 'previous-0add12fc94fdb6c2e0337dfd3b5eaadd4fe51a6d-44058067878-1'
 DUPLICATE_RELEASES = (
+    'previous-bedf9ccae91490bdd1cbc917af82225ec778eeeb-46858495741-2',
     'previous-d349180828f6028a502acf6f54b3a4074fcf378c-46177230389-1',
     'previous-2d4dc67166b89eb195f176488c0e4f8503dfda7b-46164858288-1',
     'previous-e9ef3ce337fc3a65f74c76de6dda5b2c49e7e51a-46153821781-1',

@@ -33,5 +33,6 @@ export const annualSubjects = {
 } as const;
 
 export function annualKnowledgePath(subjectId: string, subject: AnnualSubject) {
-  return `/subjects/${encodeURIComponent(subjectId)}/${subject}/annual-knowledge`;
+  const path = subject === "english" ? "english/six-knowledge" : "chinese/annual-knowledge";
+  return `/subjects/${encodeURIComponent(subjectId)}/${path}`;
 }

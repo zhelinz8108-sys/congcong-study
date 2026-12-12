@@ -1,12 +1,11 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { AnnualKnowledgeLink } from "@/components/annual-knowledge-link";
-import { GradeSixReview } from "./grade-six-review";
+import type { AnnualSectionSummary } from "@/lib/annual-knowledge";
+import { PicturePrompt, PictureWords } from "./english-knowledge-picture";
 import type {
   EnglishSixKnowledgeBlock,
-  EnglishSixKnowledgeBookSummary,
   EnglishSixKnowledgeInline,
   EnglishSixKnowledgeUnit,
   EnglishSixKnowledgeUnitSummary,
@@ -15,7 +14,7 @@ import styles from "./english-six-knowledge.module.css";
 import { KnowledgeAudioProvider, KnowledgeAudioControls, KnowledgeAudioButton, KnowledgeAudioPlaylistButton, knowledgeSpeechBlockId, useKnowledgeAudioActiveItem } from "./english-six-knowledge-audio";
 import { layoutKnowledgePhonetics, phoneticOnlyRuns, type KnowledgePhoneticRun } from "@/lib/english-six-knowledge-phonetics";
 
-function ReadingFrame({ children, subjectId, readerUnit }: { children: ReactNode; subjectId: string; readerUnit?: number }) {
+export function ReadingFrame({ children, subjectId, readerUnit }: { children: ReactNode; subjectId: string; readerUnit?: number }) {
   const [fontScale, setFontScale] = useState(100);
   return <main
     className={styles.page}
@@ -136,32 +135,7 @@ function KnowledgeContent({ blocks, sectionTitle, sectionId }: { blocks: English
   });
 }
 
-export function EnglishSixKnowledgeHub({ subjectId, bookSummary }: { subjectId: string; bookSummary: EnglishSixKnowledgeBookSummary }) {
-  const base = `/subjects/${subjectId}/english/six-knowledge`;
-  return <ReadingFrame subjectId={subjectId}>
-    <header className={styles.hero}>
-      <div className={styles.eyebrow}><span>英语 · 六年级上册</span><span className={styles.edition}>{bookSummary.edition} 新版</span></div>
-      <h1>六上知识点</h1>
-      <p className={styles.description}>词汇与句型、语法与易错点、语音和写作，按单元一起学。</p>
-      <p className={styles.bookTitle}>{bookSummary.title}</p>
-    </header>
-    <AnnualKnowledgeLink subjectId={subjectId} subject="english" />
-    <GradeSixReview subject="english" href={`/subjects/${subjectId}/english/atlas`} />
-    <nav className={styles.unitDirectory} aria-label="六上知识点单元目录">
-      <div className={styles.directoryHeading}><h2>选择单元</h2><span>{bookSummary.units.length} 个单元</span></div>
-      <ol className={styles.unitList}>{bookSummary.units.map(unit => <li key={unit.number}>
-        <Link href={`${base}/${unit.number}`} prefetch={false} className={styles.unitCard} data-unit={unit.number}>
-          <span className={styles.unitNumber}>Unit {unit.number}</span>
-          <h3>{unit.title}</h3>
-          <div className={styles.cardBottom}><span>{unit.sectionCount} 节知识讲解</span><span className={styles.enter}>进入单元 <span aria-hidden="true">↗</span></span></div>
-        </Link>
-      </li>)}</ol>
-    </nav>
-    <p className={styles.directoryNote}>进入单元后，可以按章节查找，也可以从头向下阅读。</p>
-  </ReadingFrame>;
-}
-
-export function EnglishSixKnowledgeReader({ subjectId, unit, units }: { subjectId: string; unit: EnglishSixKnowledgeUnit; units: EnglishSixKnowledgeUnitSummary[] }) {
+export function EnglishSixKnowledgeReader({ subjectId, unit, units, related }: { subjectId: string; unit: EnglishSixKnowledgeUnit; units: EnglishSixKnowledgeUnitSummary[]; related: AnnualSectionSummary[] }) {
   const base = `/subjects/${subjectId}/english/six-knowledge`;
   const currentIndex = units.findIndex(item => item.number === unit.number);
   const previous = currentIndex > 0 ? units[currentIndex - 1] : undefined;
@@ -174,6 +148,7 @@ export function EnglishSixKnowledgeReader({ subjectId, unit, units }: { subjectI
       <span className={styles.readerUnit}>Unit {unit.number}</span>
       <h1>{unit.title}</h1>
     </header>
+    <PicturePrompt scene={unit.number} />
     <nav className={styles.unitSwitch} aria-label="选择单元">{units.map(item => <Link
       key={item.number}
       href={`${base}/${item.number}`}
@@ -187,15 +162,21 @@ export function EnglishSixKnowledgeReader({ subjectId, unit, units }: { subjectI
       <details open>
         <summary><span>本单元目录</span><span>{unit.sections.length} 节 <span aria-hidden="true">⌄</span></span></summary>
         <ol>{unit.sections.map((section, index) => <li key={section.id}><a href={`#${section.id}`} data-knowledge-tone={knowledgeTone(section.title)}><span className={styles.chapterNumber}>{String(index + 1).padStart(2, "0")}</span><span>{section.title}</span><span className={styles.anchorArrow} aria-hidden="true">↓</span></a></li>)}</ol>
+        {related.map(chapter => <Link key={chapter.slug} className={styles.extension} href={base + "/topics/" + chapter.slug}>
+          <span>同步拓展</span> {chapter.title} →
+        </Link>)}
       </details>
     </nav>
     <KnowledgeAudioControls />
     <article className={styles.article} aria-label={`Unit ${unit.number} 知识点正文`}>
-      {unit.sections.map((section, index) => <section className={styles.section} id={section.id} key={section.id} data-knowledge-section data-knowledge-tone={knowledgeTone(section.title)}>
+      {unit.sections.map((section, index) => <Fragment key={section.id}>
+      <section className={styles.section} id={section.id} data-knowledge-section data-knowledge-tone={knowledgeTone(section.title)}>
         <header className={styles.sectionHeading}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h2>{section.title}</h2><KnowledgeAudioPlaylistButton sectionId={section.id} label="整节播放" /></header>
         <div className={styles.sectionContent}><KnowledgeContent blocks={section.blocks} sectionTitle={section.title} sectionId={section.id} /></div>
         <a href="#" className={styles.backToDirectory}>返回页首 ↑</a>
-      </section>)}
+      </section>
+      {index === 0 && <PictureWords unit={unit.number} />}
+      </Fragment>)}
     </article>
     <nav className={styles.previousNext} aria-label="前后单元">
       {previous && <Link href={`${base}/${previous.number}`} prefetch={false} rel="prev" className={styles.neighbor}><span>← 上一单元</span><strong>Unit {previous.number} · {previous.title}</strong></Link>}

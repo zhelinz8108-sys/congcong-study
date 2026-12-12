@@ -25,3 +25,8 @@ export function readAnnualBook(subject: AnnualSubject): Promise<AnnualBook> {
   books.set(subject, pending);
   return pending;
 }
+
+export async function getEnglishChapters() {
+  const { sections } = await readAnnualBook("english");
+  return sections.map(({ slug, title, subtitle, group, terms }) => ({ slug, title, subtitle, group, terms }));
+}

@@ -38,6 +38,7 @@ if [[ ${1:-} == --worker ]]; then
       build_check chinese-seal npm run test:chinese-six:sealed
       build_check chinese npm run test:chinese-six
       build_check grammar-reader node scripts/test-english-six-reader-practice.mjs --source
+      build_check english-knowledge node scripts/test-english-six-knowledge-server.mjs
       build_check english-knowledge node scripts/test-english-six-knowledge-release.mjs
       build_check english-knowledge node scripts/test-english-six-grammar.mjs
       build_check english-knowledge node scripts/test-english-six-knowledge-speech.mjs
@@ -102,6 +103,8 @@ for (const [subject, id, visible, removed] of [
   assert.equal(asset.status, 200);
   const navigation = await asset.text();
   if (subject === 'English') {
+    assert.ok(navigation.includes('/english-knowledge/cover.webp'), 'Missing illustrated English guide');
+    assert.ok(!navigation.includes('/english/annual-knowledge'), 'Duplicate English knowledge entry');
     assert.doesNotMatch(navigation, /desc:"(?:Reading|Listening|Speaking|Writing)"/, 'Retired English skill shortcut');
   }
   assert.ok(navigation === await readFile('.next' + homeChunk.slice('/_next'.length), 'utf8'),
@@ -120,21 +123,31 @@ for (const [subject, name, existingHub, count, sample, expectedRows] of [
   const id = catalogue.find(entry => entry.name === name)?.id;
   assert.ok(id, 'Missing subject homepage: ' + name);
   const home = '/subjects/' + id + '/' + subject;
-  const directory = home + '/annual-knowledge';
+  const directory = home + (subject === 'english' ? '/six-knowledge' : '/annual-knowledge');
+  const topicPath = directory + (subject === 'english' ? '/topics/' : '/');
   const read = async (route, family = true) => {
     const response = await fetch(base + route, {headers: family ? headers : {}, signal: AbortSignal.timeout(20000)});
     assert.equal(response.status, 200, route);
     return response.text();
   };
-  assert.ok((await read(home + '/' + existingHub)).includes('href="' + directory + '"'), 'Missing annual knowledge entrance: ' + subject);
   const index = await read(directory);
+  if (subject === 'chinese') {
+    assert.ok((await read(home + '/' + existingHub)).includes('href="' + directory + '"'), 'Missing annual knowledge entrance: ' + subject);
+  } else {
+    assert.ok(index.includes('data-knowledge-hub') && index.includes('/english-knowledge/cover.webp'));
+    assert.ok(!index.includes('href="' + home + '/annual-knowledge'));
+    const previous = await fetch(base + home + '/annual-knowledge/' + sample, {headers, signal: AbortSignal.timeout(15000)});
+    assert.equal(new URL(previous.url).pathname, topicPath + sample);
+    await previous.arrayBuffer();
+  }
   assert.equal((index.match(/data-annual-chapter="/g) || []).length, count, directory);
-  const chapter = await read(directory + '/' + sample);
+  const chapter = await read(topicPath + sample);
+  if (subject === 'english') assert.match(chapter, /data-picture-(?:prompt|words)=/);
   const article = chapter.match(/<article [^>]*data-annual-section="[^"]+"[^>]*>([\s\S]*?)<\/article>/)?.[1];
   assert.ok(article, 'Missing native annual chapter: ' + subject);
   assert.equal((article.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1].match(/<tr>/g) || []).length, expectedRows, sample);
   assert.doesNotMatch(article, /<(iframe|embed|object)\b/i);
-  assert.doesNotMatch(await read(directory + '/' + sample, false), /data-annual-section|data-annual-chapter/);
+  assert.doesNotMatch(await read(topicPath + sample, false), /data-annual-section|data-annual-chapter|data-picture-prompt|data-picture-words/);
   console.log('Annual native knowledge verified on port ' + port + ': ' + directory + ' (' + count + ' chapters)');
 }
 assert.equal((await fetch(base + '/practice-reports/rounds', {signal: AbortSignal.timeout(10000)})).status, 401);

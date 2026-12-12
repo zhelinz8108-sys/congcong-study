@@ -6,6 +6,9 @@ import { AnnualKnowledgeTable } from "./annual-knowledge-table";
 import { annualKnowledgePath, annualSubjects, type AnnualBlock, type AnnualIllustration, type AnnualSubject } from "@/lib/annual-knowledge";
 import { canReadEnglishSixKnowledge as canReadFamilyKnowledge } from "@/server/english-six-knowledge-access";
 import { readAnnualBook } from "@/server/annual-knowledge";
+import { getEnglishSixKnowledgeSummary } from "@/server/english-six-knowledge";
+import { linkedUnit, sceneForTopic, vocabularyScene } from "@/lib/english-knowledge-guide";
+import { PicturePrompt, PictureWords } from "./english-knowledge-picture";
 import styles from "./annual-knowledge.module.css";
 
 export type AnnualPageProps = { params: Promise<{ id: string; section?: string[] }> };
@@ -36,7 +39,7 @@ function ChapterBlock({ block, illustrations }: { block: AnnualBlock; illustrati
 }
 
 export async function annualMetadata({ params }: AnnualPageProps, subject: AnnualSubject) {
-  const title = `六年级${annualSubjects[subject].name}全年知识点`;
+  const title = subject === "english" ? "六上知识点 · 英语" : "六年级语文全年知识点";
   const { section } = await params;
   if (section?.length === 1 && await canReadFamilyKnowledge()) {
     const chapter = (await readAnnualBook(subject)).sections.find(item => item.slug === section[0]);
@@ -50,19 +53,24 @@ export async function AnnualKnowledgeReader({ params, subject }: AnnualPageProps
   const { id, section: route } = await params;
   if (route && route.length !== 1) notFound();
   const book = await readAnnualBook(subject);
-  const base = annualKnowledgePath(id, subject);
+  const english = subject === "english";
+  const directory = annualKnowledgePath(id, subject);
+  const base = english ? directory + "/topics" : directory;
+  const back = english ? "六上知识点目录" : "全年目录";
   const { name, summary, hub } = annualSubjects[subject];
   const title = `六年级${name}全年知识点`;
   const current = route ? book.sections.findIndex(item => item.slug === route[0]) : -1;
   if (route && current < 0) notFound();
   const section = book.sections[current];
+  const unit = english && section ? linkedUnit(section, (await getEnglishSixKnowledgeSummary()).units) : undefined;
+  const wordScene = english && section ? vocabularyScene(section) : undefined;
   const prev = book.sections[current - 1];
   const next = book.sections[current + 1];
 
   return <main className={styles.page} data-subject={subject} data-annual-guide={subject}>
     <div className={styles.wrap}>
       <nav className={styles.top} aria-label="阅读导航">
-        <Link href={section ? base : `/subjects/${id}`}>← {section ? "全年目录" : name + "首页"}</Link>
+        <Link href={section ? directory : `/subjects/${id}`}>← {section ? back : name + "首页"}</Link>
         {section ? <span>第 {current + 1} / {book.sections.length} 节</span> :
           <Link href={`/subjects/${id}/${hub}`}>六上知识点</Link>}
       </nav>
@@ -72,6 +80,9 @@ export async function AnnualKnowledgeReader({ params, subject }: AnnualPageProps
         <p>{section?.subtitle ?? summary}</p>
       </header>
       {section ? <>
+        {english && (wordScene ? <PictureWords unit={wordScene} /> :
+          <PicturePrompt scene={unit ?? sceneForTopic(section.title + " " + section.group + " " + section.slug)} />)}
+        {unit && <nav className={styles.related}><Link href={directory + "/" + unit}>查看 Unit {unit} 的讲解与跟读 →</Link></nav>}
         <article key={section.slug} className={styles.article} data-annual-section={section.slug}>
           {section.blocks.map((block, i) => <ChapterBlock key={i} block={block} illustrations={book.illustrations} />)}
         </article>
@@ -81,7 +92,7 @@ export async function AnnualKnowledgeReader({ params, subject }: AnnualPageProps
         <nav className={styles.next} aria-label="章节切换">
           {prev && <Link href={`${base}/${prev.slug}`}><small>← 上一节</small><strong>{prev.title}</strong></Link>}
           {next && <Link href={`${base}/${next.slug}`}><small>下一节 →</small><strong>{next.title}</strong></Link>}
-          <Link href={base}>返回全年目录</Link>
+          <Link href={directory}>返回{back}</Link>
         </nav>
       </> : <>
         <p className={styles.edition}>上册按 2026 年秋公开教材整理。下册参照已公开版本，2027 年春请对照学校实发课本。</p>

@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   distDir: process.env.STUDY_PLAN_BUILD_DIR || ".next",
+  async redirects() {
+    const source = "/subjects/:id/english/annual-knowledge";
+    const destination = "/subjects/:id/english/six-knowledge";
+    return [
+      { source, destination, permanent: true },
+      { source: source + "/:slug", destination: destination + "/topics/:slug", permanent: true },
+    ];
+  },
   experimental: process.env.STUDY_PLAN_LOW_MEMORY_BUILD === "1" ? {
     cpus: 1,
     webpackBuildWorker: true,
@@ -11,7 +19,6 @@ const nextConfig: NextConfig = {
   } : undefined,
   outputFileTracingIncludes: {
     "/subjects/*/chinese/annual-knowledge/**": ["./content/grade-six-reviews/wuxi-annual-chinese.encrypted.json"],
-    "/subjects/*/english/annual-knowledge/**": ["./content/grade-six-reviews/wuxi-annual-english.encrypted.json"],
     "/api/grade-six-reviews/**": ["./content/grade-six-reviews/*.encrypted.json"],
     "/subjects/*/math/atlas": ["./content/grade-six-reviews/math-reader.encrypted.json"],
     "/subjects/*/math/final-exams": ["./content/grade-six-reviews/math-final-assessment.encrypted.json"],
@@ -27,8 +34,8 @@ const nextConfig: NextConfig = {
     "/subjects/*/math/extension-bank/**": ["./content/math-extension/questions.public.json"],
     "/subjects/*/english/extension-practice*": ["./content/english-extension/questions.public.json", "./content/english-extension/short-choices.public.json"],
     "/subjects/*/english/extension-practice/**": ["./content/english-extension/questions.public.json", "./content/english-extension/short-choices.public.json"],
-    "/subjects/*/english/six-knowledge*": ["./content/english-six-knowledge/manifest.public.json", "./content/english-six-knowledge/sealed/book.encrypted.json"],
-    "/subjects/*/english/six-knowledge/**": ["./content/english-six-knowledge/manifest.public.json", "./content/english-six-knowledge/sealed/book.encrypted.json"],
+    "/subjects/*/english/six-knowledge*": ["./content/english-six-knowledge/manifest.public.json", "./content/english-six-knowledge/sealed/book.encrypted.json", "./content/grade-six-reviews/wuxi-annual-english.encrypted.json"],
+    "/subjects/*/english/six-knowledge/**": ["./content/english-six-knowledge/manifest.public.json", "./content/english-six-knowledge/sealed/book.encrypted.json", "./content/grade-six-reviews/wuxi-annual-english.encrypted.json"],
     "/api/english/toefl-temp/**": ["./content/toefl-temp/audio/*.mp3"],
     "/api/chinese/six/**": ["./content/chinese-six/sealed/**/*"],
     "/subjects/*/chinese/six/**": ["./content/chinese-six/sealed/bank.encrypted.json"],

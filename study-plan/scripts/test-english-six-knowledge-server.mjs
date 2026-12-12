@@ -80,9 +80,22 @@ const invalidBook = structuredClone(book); invalidBook.units.pop();
 await assert.rejects(bankFixture({ value: envelope.encryptEnglishSixKnowledge(invalidBook, publicKey) }).module.getEnglishSixKnowledgeBook());
 
 let allowed = false, contentReads = 0;
+const guide = await loadHolidayTestModule("src/lib/english-knowledge-guide.ts");
+const chapters = [
+  { title: "Unit 3", group: "上册", slug: "upper-03", subtitle: "词汇", terms: "rain" },
+  { title: "Unit 3", group: "六下", slug: "lower-03", subtitle: "阅读", terms: "apple" },
+  { title: "Synthetic unit 2", group: "课文", slug: "story", subtitle: "课文", terms: "orange" },
+  { title: "词表", group: "二级词汇", slug: "level-two-01", subtitle: "单词", terms: "pear" },
+];
+assert.deepEqual(chapters.map(chapter => guide.linkedUnit(chapter, summary.units)), [3, undefined, 2, undefined]);
+assert.ok(guide.matchesGuide(" ＵＮＩＴ ３", chapters[0].title));
 const routeDependencies = {
+  "@/lib/english-six-knowledge": contract,
+  "@/lib/english-knowledge-guide": guide,
+  "@/server/annual-knowledge": { getEnglishChapters: async () => { contentReads++; return chapters; } },
   "@/server/english-six-knowledge-access": { canReadEnglishSixKnowledge: async () => allowed },
   "@/server/english-six-knowledge": {
+    getEnglishSixKnowledgeBook: async () => { contentReads++; return book; },
     getEnglishSixKnowledgeSummary: async () => { contentReads++; return contract.summarizeEnglishSixKnowledgeBook(book); },
     getEnglishSixKnowledgeUnit: async number => { contentReads++; return book.units.find(unit => unit.number === number); },
   },
@@ -105,7 +118,11 @@ assert.equal(page.props.subjectId, "synthetic");
 assert.equal(page.props.unit.number, 3); assert.equal(page.props.units.length, 8);
 assert.doesNotMatch(JSON.stringify(page.props), /SYNTHETIC_PRIVATE_LESSON_1_/);
 const home = await hub.default({ params: Promise.resolve({ id: "synthetic" }) });
-assert.equal(home.props.bookSummary.units.length, 8);
+assert.equal(home.props.units.length, 8);
+assert.equal(home.props.units.flatMap(unit => unit.sections).length, 64);
+assert.equal(home.props.chapters.length, 4);
+assert.equal(page.props.related.length, 1);
+assert.equal(page.props.related[0].slug, "upper-03");
 assert.doesNotMatch(JSON.stringify(home.props), /SYNTHETIC_PRIVATE_LESSON/);
 
 console.log(JSON.stringify({ passed: true, encryptedRecipientOnly: true, tamperRejected: true,
