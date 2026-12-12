@@ -5,8 +5,8 @@ import { groupWordBooks, practiceWords, type VocabularySummary } from "./vocabul
 type Mode = "review" | "memorize";
 type Session =
   | { status: "idle"; error?: string }
-  | { status: "loading"; mode: Mode }
-  | { status: "ready"; mode: Mode; words: Word[] };
+  | { status: "loading"; mode: Mode; bookName?: string }
+  | { status: "ready"; mode: Mode; words: Word[]; bookName?: string };
 
 export async function saveReview(wordId: string, quality: number) {
   const response = await fetch("/api/words/review", {
@@ -52,11 +52,11 @@ export function useVocabulary(id: string) {
 
   const wordBooks = useMemo(() => subject ? groupWordBooks(subject.units ?? [], subject) : [], [subject]);
 
-  async function start(mode: Mode) {
+  async function start(mode: Mode, bookName?: string) {
     if (pending.current) return;
     const request = new AbortController();
     pending.current = request;
-    setSession({ status: "loading", mode });
+    setSession({ status: "loading", mode, bookName });
     try {
       const endpoint = mode === "review" ? "words/review-queue" : "words";
       const res = await fetch(`/api/${endpoint}?subject_id=${encodeURIComponent(id)}`, { signal: request.signal });
@@ -64,7 +64,7 @@ export function useVocabulary(id: string) {
       const { words } = await res.json();
       if (!Array.isArray(words)) throw new Error();
       if (!request.signal.aborted) {
-        setSession({ status: "ready", mode, words: mode === "memorize" ? practiceWords(words, wordBooks) : words });
+        setSession({ status: "ready", mode, bookName, words: mode === "memorize" ? practiceWords(words, wordBooks) : words });
       }
     } catch {
       if (!request.signal.aborted) {

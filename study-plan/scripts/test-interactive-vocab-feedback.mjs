@@ -57,7 +57,7 @@ function record(id, response, correct = true) {
   };
 }
 
-async function mount({ initialRecords = {}, storage = new Map(), count = 4, holdReview = false } = {}) {
+async function mount({ initialRecords = {}, storage = new Map(), count = 4, holdReview = false, initialBookName } = {}) {
   const slots = [], timers = new Map(), posts = [], requests = [], reviews = [], completions = [];
   const historyRecords = structuredClone(initialRecords), sessions = new Map();
   let currentSession = null;
@@ -160,6 +160,8 @@ async function mount({ initialRecords = {}, storage = new Map(), count = 4, hold
     return react;
   });
   const component = load(componentCode, name => {
+    if (name === "./interactive-memorize-mode.module.css") return {};
+    if (name === "./vocabulary-cover") return { VocabularyCover: () => null };
     if (name === "react") return react;
     if (name === "react/jsx-runtime") return { jsx, jsxs: jsx, Fragment: "fragment" };
     if (name === "next/link") return { __esModule: true, default: "link" };
@@ -170,7 +172,7 @@ async function mount({ initialRecords = {}, storage = new Map(), count = 4, hold
     throw new Error(`Unexpected dependency ${name}`);
   }).InteractiveMemorizeMode;
   const props = {
-    subjectId: "qa-subject", subjectName: "QA English",
+    subjectId: "qa-subject", subjectName: "QA English", initialBookName,
     books: [{ groupName: "QA fixture book", units, totalWords: count }, { groupName: "QA second book", units, totalWords: count }],
     words: words.slice(0, count), onFinish: () => {},
     onReview: (id, quality) => {
@@ -277,7 +279,12 @@ async function mount({ initialRecords = {}, storage = new Map(), count = 4, hold
     slots.forEach(slot => slot.cleanup?.());
   }
   await settle();
-  await click(find("button", node => text(node).includes("QA fixture book")));
+  if (initialBookName === "QA second book") {
+    assert.equal(position(), 1);
+    assert.match(text(tree), /QA second book/);
+  } else {
+    await click(find("button", node => text(node).includes("QA fixture book")));
+  }
   checkbox("随机出题").props.onChange({ target: { checked: false } });
   await settle();
   assert.equal(position(), 1);
@@ -571,6 +578,17 @@ for (const [name, change] of resetActions) {
   h.unmount();
   assert.equal(h.timers.size, 0, "Unmount cancels the pending transition");
   checks.push("unmount clears transition timer");
+}
+
+{
+  const h = await mount({ initialBookName: "QA second book" });
+  h.assertFresh();
+  await h.click(h.button("词书选择"));
+  await h.click(h.find("button", node => text(node).includes("QA fixture book")));
+  h.assertFresh();
+  assert.doesNotMatch(text(h.tree), /QA second book/);
+  h.unmount();
+  checks.push("selected book starts directly and allows switching books afterward");
 }
 
 console.log(JSON.stringify({ passed: true, checks, studentWrites: 0, realNetworkRequests: 0 }, null, 2));

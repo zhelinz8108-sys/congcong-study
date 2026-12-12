@@ -1,15 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import s from "./word-forms.module.css";
 import type { Unit, Word } from "@/lib/types";
-import { parsePreview, type ImportWord } from "./vocabulary";
+import { groupWordBooks, parsePreview, type ImportWord } from "./vocabulary";
 
 type WordFields = Pick<Word, "word" | "phonetic" | "meaning" | "example">;
 
-export function AddWordForm({ subjectId, units, onAdded }: {
+export function AddWordForm({ subjectId, units, onAdded, onCancel }: {
   subjectId: string;
   units: Unit[];
   onAdded: () => void;
+  onCancel: () => void;
 }) {
-  return <WordForm subjectId={subjectId} units={units} onSave={onAdded} />;
+  return <WordForm subjectId={subjectId} units={units} onSave={onAdded} onCancel={onCancel} />;
 }
 
 export function EditWordForm({ initial, onSave, onCancel }: {
@@ -25,13 +27,17 @@ function WordForm({ subjectId, units, initial, onSave, onCancel }: {
   units: Unit[];
   initial?: Word;
   onSave: (fields: WordFields) => void;
-  onCancel?: () => void;
+  onCancel: () => void;
 }) {
+  const id = useId();
   const [word, setWord] = useState(initial?.word ?? "");
   const [phonetic, setPhonetic] = useState(initial?.phonetic ?? "");
   const [meaning, setMeaning] = useState(initial?.meaning ?? "");
   const [example, setExample] = useState(initial?.example ?? "");
-  const [unitId, setUnitId] = useState<string>("");
+  const books = useMemo(() => groupWordBooks(units), [units]);
+  const [bookName, setBookName] = useState("");
+  const selectedBook = books.find(book => book.groupName === bookName);
+  const [unitId, setUnitId] = useState("");
   const [saving, setSaving] = useState(false);
   const [fetchingPhonetic, setFetchingPhonetic] = useState(false);
 
@@ -68,7 +74,7 @@ function WordForm({ subjectId, units, initial, onSave, onCancel }: {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!word.trim() || !meaning.trim()) return;
+    if (saving || !word.trim() || !meaning.trim() || (bookName && !unitId)) return;
     cancelLookup();
     setError(false);
     setSaving(true);
@@ -93,99 +99,62 @@ function WordForm({ subjectId, units, initial, onSave, onCancel }: {
     }
   };
 
-  return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-4 rounded-[28px] border border-stone-200 bg-white p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)]"
-    >
-      <h3 className="font-bold text-gray-900 text-lg">{initial ? "编辑单词" : "添加单词"}</h3>
-      {error && <p role="alert" className="text-red-600">保存失败，请重试。</p>}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label className="block text-sm text-gray-600 mb-1">单词 *</label>
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={word}
-              onChange={(e) => { cancelLookup(); setWord(e.target.value); setPhonetic(""); }}
-              onBlur={fetchPhonetic}
-              placeholder="apple"
-              className="flex-1 px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-300 text-sm"
-              required
-            />
-          </div>
-        </div>
-        <div>
-          <label className="block text-sm text-gray-600 mb-1">
-            音标{" "}
-            {fetchingPhonetic && (
-              <span className="text-emerald-500 text-xs">获取中...</span>
-            )}
-          </label>
-          <input
-            type="text"
-            value={phonetic}
-            onChange={(e) => { cancelLookup(); setPhonetic(e.target.value); }}
-            placeholder="/ˈæp.əl/"
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-300 text-sm"
-          />
-        </div>
-        <div>
-          <label className="block text-sm text-gray-600 mb-1">中文释义 *</label>
-          <input
-            type="text"
-            value={meaning}
-            onChange={(e) => setMeaning(e.target.value)}
-            placeholder="苹果"
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-300 text-sm"
-            required
-          />
-        </div>
-        <div>
-          <label className="block text-sm text-gray-600 mb-1">例句</label>
-          <input
-            type="text"
-            value={example}
-            onChange={(e) => setExample(e.target.value)}
-            placeholder="I eat an apple."
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-300 text-sm"
-          />
-        </div>
-      </div>
-
-      {units.length > 0 && (
-        <div>
-          <label className="block text-sm text-gray-600 mb-1">所属句子 (可选)</label>
-          <select
-            value={unitId}
-            onChange={(e) => setUnitId(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-300 text-sm bg-white"
-          >
-            <option value="">自定义单词（不关联句子）</option>
-            {units.map((u) => (
-              <option key={u.id} value={u.id}>
-                {u.group_name ? `${u.group_name} - ` : ""}{u.name}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-
-      <button
-        type="submit"
-        disabled={saving || !word.trim() || !meaning.trim()}
-        className="px-5 py-2.5 bg-emerald-500 text-white rounded-xl font-medium hover:bg-emerald-600 transition disabled:opacity-50"
-      >
-        {saving ? "保存中..." : initial ? "保存修改" : "添加"}
+  return <form onSubmit={handleSubmit} className={s.panel} aria-labelledby={id}>
+    <div className={s.top}>
+      <h3 id={id}>{initial ? "编辑单词" : "添加单词"}</h3>
+      <button type="button" onClick={onCancel} disabled={saving} aria-label={initial ? "关闭编辑" : "关闭添加"}>
+        <CloseIcon />
       </button>
-      {onCancel && (
-        <button type="button" disabled={saving} onClick={onCancel} className="ml-3 text-stone-600">取消</button>
-      )}
-    </form>
-  );
+    </div>
+    {error && <p role="alert">保存失败，请重试。</p>}
+    <label>
+      单词 <span>*</span>
+      <input type="text" value={word} placeholder="apple" autoCapitalize="none" required
+        onChange={event => { cancelLookup(); setWord(event.target.value); setPhonetic(""); }}
+        onBlur={fetchPhonetic} />
+    </label>
+    <label>
+      中文释义 <span>*</span>
+      <input type="text" value={meaning} onChange={event => setMeaning(event.target.value)}
+        placeholder="苹果" required />
+    </label>
+    <label>
+      音标 {fetchingPhonetic && <small role="status">获取中…</small>}
+      <input type="text" value={phonetic} onChange={event => { cancelLookup(); setPhonetic(event.target.value); }}
+        placeholder="/ˈæp.əl/" />
+    </label>
+    <label>
+      例句
+      <input type="text" value={example} onChange={event => setExample(event.target.value)} placeholder="I eat an apple." />
+    </label>
+    {books.length > 0 && <label>
+      收进哪本词书
+      <select value={bookName} onChange={event => { setBookName(event.target.value); setUnitId(""); }}>
+        <option value="">自定义单词</option>
+        {books.map(book => <option key={book.groupName} value={book.groupName}>{book.groupName}</option>)}
+      </select>
+    </label>}
+    {selectedBook && <label>
+      所属句子 <span>*</span>
+      <select value={unitId} onChange={event => setUnitId(event.target.value)} required>
+        <option value="" disabled>请选择句子</option>
+        {selectedBook.units.map(unit => <option key={unit.id} value={unit.id}>{unit.name}</option>)}
+      </select>
+    </label>}
+    <div className={s.actions}>
+      <button type="submit" disabled={saving || !word.trim() || !meaning.trim() || (!!bookName && !unitId)}>
+        {saving ? "保存中…" : initial ? "保存修改" : "添加"}
+      </button>
+      <button type="button" disabled={saving} onClick={onCancel}>取消</button>
+    </div>
+  </form>;
 }
 
+function CloseIcon() {
+  return <svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20">
+    <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+  </svg>;
+}
 
 const PAGE_SIZE = 50;
 
@@ -254,92 +223,59 @@ export function ImportForm({
     }
   }
 
-  return (
-    <div className="space-y-4 rounded-[28px] border border-stone-200 bg-white p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)]">
-      <div className="flex items-center justify-between">
-        <h3 className="font-bold text-gray-900 text-lg">导入单词</h3>
-        <button
-          onClick={onCancel}
-          disabled={busy && !!preview}
-          aria-label="关闭导入"
-          className="text-gray-400 hover:text-gray-600"
-        >
-          ✕
-        </button>
-      </div>
-
-      <p className="text-sm text-gray-500">
-        支持 CSV、TXT、TSV 和 PDF。单词和释义用逗号或制表符分隔。单次最多 9 MB、10,000 个单词。导入后在“自定义单词”中查看。
-      </p>
-      {error && <p role="alert" className="text-red-600">{error}</p>}
-      {result && <p role="status" className="text-emerald-700">{result}</p>}
-      <input
-        aria-label="选择单词文件"
-        type="file"
-        accept=".csv,.txt,.tsv,.pdf"
-        disabled={busy}
-        onChange={(event) => {
+  return <div className={s.panel}>
+    <div className={s.top}>
+      <h3>导入单词</h3>
+      <button type="button" onClick={onCancel} disabled={busy && !!preview} aria-label="关闭导入">
+        <CloseIcon />
+      </button>
+    </div>
+    <p>选择词表，确认后加入“自定义单词”。</p>
+    <label className={s.file}>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 15V3m-5 5 5-5 5 5M4 14v4a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-4"
+          stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      {preview ? "重新选择文件" : "选择单词文件"}
+      <input aria-label="选择单词文件" type="file" accept=".csv,.txt,.tsv,.pdf" disabled={busy}
+        onChange={event => {
           const file = event.currentTarget.files?.[0];
           event.currentTarget.value = "";
           if (file) void submit(file);
-        }}
-        className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-medium hover:file:bg-emerald-100 file:cursor-pointer"
-      />
-
-      {busy && !preview && (
-        <p className="text-sm text-emerald-600">解析中...</p>
-      )}
-
-      {preview && (
-        <div>
-          <p className="text-sm text-gray-600 mb-2">
-            预览共 {preview.length} 个单词 ({filename})
-          </p>
-          <div key={offset} className="max-h-60 overflow-y-auto border border-gray-100 rounded-lg">
-            <table className="w-full text-sm">
-              <thead className="bg-gray-50 sticky top-0">
-                <tr>
-                  <th className="text-left px-3 py-2 text-gray-600">#</th>
-                  <th className="text-left px-3 py-2 text-gray-600">单词</th>
-                  <th className="text-left px-3 py-2 text-gray-600">释义</th>
-                </tr>
-              </thead>
-              <tbody>
-                {preview.slice(offset, offset + PAGE_SIZE).map((w, i) => (
-                  <tr key={i} className="border-t border-gray-50">
-                    <td className="px-3 py-1.5 text-gray-400">{i + offset + 1}</td>
-                    <td className="px-3 py-1.5 font-medium">{w.word} {w.phonetic}</td>
-                    <td className="px-3 py-1.5 text-gray-600">{w.meaning}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {preview.length > PAGE_SIZE && (
-            <div className="mt-2 flex justify-between text-sm text-emerald-700">
-              <button disabled={!offset} onClick={() => setOffset(offset - PAGE_SIZE)} className="disabled:opacity-40">上一页</button>
-              <span>{offset + 1} – {Math.min(offset + PAGE_SIZE, preview.length)}</span>
-              <button disabled={offset + PAGE_SIZE >= preview.length} onClick={() => setOffset(offset + PAGE_SIZE)} className="disabled:opacity-40">下一页</button>
-            </div>
-          )}
-          <div className="flex gap-2 mt-3">
-            <button
-              onClick={() => submit()}
-              disabled={busy}
-              className="px-5 py-2.5 bg-emerald-500 text-white rounded-xl font-medium hover:bg-emerald-600 transition disabled:opacity-50"
-            >
-              {busy ? "导入中..." : `确认导入 ${preview.length} 个单词`}
-            </button>
-            <button
-              disabled={busy}
-              onClick={() => { setPreview(null); setError(""); }}
-              className="px-4 py-2.5 bg-gray-100 text-gray-600 rounded-xl font-medium hover:bg-gray-200 transition"
-            >
-              取消
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+        }} />
+    </label>
+    <details>
+      <summary>支持的格式和示例</summary>
+      <p>可选 CSV、TXT、TSV 或 PDF，每次最多 9 MB、10,000 个单词。</p>
+      <p>每行一个单词，用逗号或制表符隔开单词和释义。</p>
+      <pre>apple,苹果{"\n"}book,书</pre>
+    </details>
+    {error && <p role="alert">{error}</p>}
+    {result && <p role="status">{result}</p>}
+    {busy && !preview && <p role="status">解析中…</p>}
+    {preview && <>
+      <h4>预览共 {preview.length} 个单词 <small>（{filename}）</small></h4>
+      <div key={offset} className={s.table}>
+        <table aria-label="待导入单词">
+          <thead><tr><th>#</th><th>单词</th><th>释义</th></tr></thead>
+          <tbody>
+            {preview.slice(offset, offset + PAGE_SIZE).map((w, i) => <tr key={i}>
+              <td>{i + offset + 1}</td><td>{w.word} {w.phonetic}</td><td>{w.meaning}</td>
+            </tr>)}
+          </tbody>
+        </table>
+      </div>
+      {preview.length > PAGE_SIZE && <div className={s.pages}>
+        <button type="button" disabled={!offset} onClick={() => setOffset(offset - PAGE_SIZE)}>上一页</button>
+        <span>{offset + 1} – {Math.min(offset + PAGE_SIZE, preview.length)}</span>
+        <button type="button" disabled={offset + PAGE_SIZE >= preview.length} onClick={() => setOffset(offset + PAGE_SIZE)}>下一页</button>
+      </div>}
+      <div className={s.actions}>
+        <button type="button" onClick={() => submit()} disabled={busy}>
+          {busy ? "导入中…" : `确认导入 ${preview.length} 个单词`}
+        </button>
+        <button type="button" disabled={busy} onClick={() => { setPreview(null); setError(""); }}>取消</button>
+      </div>
+    </>}
+  </div>;
 }

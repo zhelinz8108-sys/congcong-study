@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import type { Word, Material } from "@/lib/types";
 import type { VocabularyUnit } from "./vocabulary";
 import { cleanMeaning, getWordUsageExamples, type SentenceInfo } from "./word-usage";
 import { useSentenceAudio } from "./use-sentence-audio";
+import type { WordUsageExample } from "./examples";
+import s from "./sentence-content.module.css";
 
 const EditWordForm = dynamic(() => import("./word-forms").then(module => module.EditWordForm));
 const CUSTOM_PAGE_SIZE = 30;
@@ -41,57 +43,194 @@ export default function SentenceContent({ unit, onDeleteWord }: { unit: Vocabula
   }, [content, retry, endpoint, unit.custom]);
 
   return (
-    <div className="border-t border-stone-100 bg-stone-50/60 p-4 sm:p-5">
+    <div className={s.paper}>
       {content ? (
         <WordList content={content} unit={unit} onDeleteWord={onDeleteWord} />
       ) : error ? (
-        <p role="alert" className="text-center text-rose-600">
+        <p role="alert" className={s.error}>
           单词加载失败。<button onClick={() => { setError(false); setRetry(n => n + 1); }}>重试</button>
         </p>
-      ) : <p role="status" className="text-center text-stone-500">加载单词中...</p>}
+      ) : <p role="status" className={s.empty}>正在加载单词…</p>}
     </div>
   );
+}
+
+const paths = {
+  sound: "M3 9h4l5-4v14l-5-4H3z M16 8a6 6 0 0 1 0 8 M19 5a10 10 0 0 1 0 14",
+  stop: "M6 6h12v12H6z",
+  eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+  edit: "M4 16 16 4c2-2 6 2 4 4L8 20l-5 1z M14 6l4 4 M13 21h8",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",
+  down: "m6 9 6 6 6-6",
+  repeat: "M5 7h12l-3-3 M19 17H7l3 3 M17 7l-3 3 M7 17l3-3",
+  trash: "M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7",
+};
+
+function Icon({ name }: { name: keyof typeof paths }) {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"
+    fill={name === "stop" ? "currentColor" : "none"} stroke="currentColor"
+    strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>;
+}
+
+function useCover(language: string) {
+  const [active, setActive] = useState(false);
+  const [shown, setShown] = useState(new Set<string>());
+  function toggle() {
+    setActive(!active);
+    setShown(new Set());
+  }
+  function forItem(id: string) {
+    return {
+      active, language,
+      hidden: active && !shown.has(id),
+      flip() {
+        setShown(previous => {
+          const next = new Set(previous);
+          if (next.has(id)) next.delete(id);
+          else next.add(id);
+          return next;
+        });
+      },
+    };
+  }
+  return { language, active, toggle, forItem };
+}
+
+type Cover = { language: string; active: boolean; hidden: boolean; flip: () => void };
+type Audio = ReturnType<typeof useSentenceAudio>;
+
+function Reveal({ cover, children }: { cover: Cover; children: ReactNode }) {
+  if (!cover.active) return children;
+  return <button type="button" className={s.reveal} onClick={cover.flip} aria-expanded={!cover.hidden}
+    title={cover.hidden ? "点开" + cover.language : "再次遮住" + cover.language}>
+    {cover.hidden ? <><Icon name="eye" />点开{cover.language}</> : children}
+  </button>;
+}
+
+function Speak({ audio, id, text, label, rate }: {
+  audio: Audio; id: string; text: string; label: string; rate: number;
+}) {
+  const playing = audio.playing === id;
+  const action = playing ? "停止朗读" : label;
+  return <button className={s.speaker} type="button" onClick={() => audio.speak(text, id, rate)}
+    title={action} aria-label={action} aria-pressed={playing}>
+    <Icon name={playing ? "stop" : "sound"} />
+  </button>;
+}
+
+const normalize = (word: string) => word.trim().toLowerCase().replace(/’/g, "'");
+
+// A translation or saved meaning can contain the English answer too.
+function translationCover(text: string, en: Cover, zh: Cover) {
+  return en.hidden && /[a-z]/i.test(text) ? en : zh;
+}
+
+function Sentence({ info, audioSrc, audio: { audioRef, onPlay, speak, toggleSentence, playing: playingId }, words, en, zh }: {
+  info: SentenceInfo | null; audioSrc?: string | null; audio: Audio; words: Word[]; en: Cover; zh: Cover;
+}) {
+  const indexed = useMemo(() => new Map(words.map(word => [normalize(word.word), word])), [words]);
+  if (!info?.english && !audioSrc) return null;
+  const playing = playingId === "sentence";
+  return <section className={s.sentence} aria-label="整句跟读">
+    {info?.english && <p className={s.line}>
+      <Reveal cover={en}>
+        <span lang="en">{en.active ? info.english : info.english.split(/([a-z]+(?:['’-][a-z]+)*)/i).map((part, index) => {
+          const match = indexed.get(normalize(part));
+          if (!match || !part.trim()) return part;
+          return <button type="button" key={index} className={s.token} aria-pressed={playingId === match.id}
+            onClick={() => speak(match.word, match.id, 0.85)}>{part}</button>;
+        })}</span>
+      </Reveal>
+    </p>}
+    {info?.chinese && <p className={s.translation}>
+      <Reveal cover={translationCover(info.chinese, en, zh)}>{info.chinese}</Reveal>
+    </p>}
+    <div className={s.sentenceControls}>
+      <button type="button" className={s.play} aria-pressed={playing}
+        onClick={() => audioSrc ? toggleSentence() : info && speak(info.english, "sentence", .85)}>
+        <Icon name={playing ? "stop" : "sound"} />{playing ? "停止整句" : "播放整句"}
+      </button>
+      {audioSrc && <details className={s.player}>
+        <summary>播放进度<Icon name="down" /></summary>
+        <audio ref={audioRef} controls preload="metadata" src={audioSrc}
+          data-sentence-card-audio="true" onPlay={onPlay} />
+      </details>}
+    </div>
+  </section>;
+}
+
+function wordExamples(word: Word, group: string, sentence: SentenceInfo | null, meaning: string) {
+  const usages = getWordUsageExamples(word, group, sentence, meaning);
+  // The sentence already appears above the list. Put its context last.
+  const examples = usages.filter(item => item.label !== "原句应用");
+  examples.push(...usages.filter(item => item.label === "原句应用"));
+  const saved = word.example?.trim();
+  if (saved) {
+    const pair = /^([^\p{Script=Han}]+[.!?])\s*(\p{Script=Han}[\s\S]*)$/u.exec(saved);
+    const phrase = pair?.[1] ?? saved;
+    const chinese = pair?.[2] ?? "";
+    const repeated = usages.some(item =>
+      item.phrase === phrase && (!chinese || item.chinese.replace(/^原句：/, "") === chinese)
+    );
+    if (!repeated) examples.unshift({ phrase, chinese, label: "例句" });
+  }
+  return examples;
+}
+
+function Examples({ id, examples, en, zh, audio }: {
+  id: string; examples: WordUsageExample[]; en: Cover; zh: Cover; audio: Audio;
+}) {
+  const [index, setIndex] = useState(0);
+  const item = examples[index];
+  const key = id + "-usage-" + index;
+  // A saved example can contain both languages in a single unstructured field.
+  const mixed = /\p{Script=Han}/u.test(item.phrase);
+  const cover = mixed && zh.hidden ? zh : en;
+  return <div className={s.examples}>
+    <div className={s.exampleHead}>
+      <span>{zh.hidden ? "用法" : item.label || "常用搭配"}</span>
+      {examples.length > 1 && <button type="button" onClick={() => {
+        if (audio.playing === key) audio.speak(item.phrase, key, .82);
+        setIndex((index + 1) % examples.length);
+      }}>
+        {index + 1}/{examples.length} <Icon name="repeat" />换一个
+      </button>}
+    </div>
+    <div className={s.usage} aria-live="polite">
+      <Speak audio={audio} id={key} text={item.phrase} rate={.82}
+        label={cover.hidden ? "播放用法" : "播放短语 " + item.phrase} />
+      <div>
+        <p><Reveal cover={cover}><span lang={mixed ? undefined : "en"}>{item.phrase}</span></Reveal></p>
+        {item.chinese && <p className={s.translation}>
+          <Reveal cover={translationCover(item.chinese, en, zh)}>{item.chinese.replace(/^原句：/, "")}</Reveal>
+        </p>}
+        {item.note && !zh.hidden && !en.hidden && <p className={s.note}>{item.note}</p>}
+      </div>
+    </div>
+  </div>;
 }
 
 function WordList({ content, unit, onDeleteWord }: { content: UnitContent; unit: VocabularyUnit; onDeleteWord: () => void }) {
   const [words, setWords] = useState(content.words ?? []);
   const sentenceInfo = content.sentenceText;
   const audioSrc = content.materials?.find(material => material.file_type === "audio")?.file_path;
-  const { audioRef, playing, error, speak, toggleSentence, onPlay } = useSentenceAudio();
+  const audio = useSentenceAudio();
+  const [managing, setManaging] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
-  const [hideChinese, setHideChinese] = useState(false);
-  const [hideEnglish, setHideEnglish] = useState(false);
-  const [revealedChinese, setRevealedChinese] = useState<Set<string>>(new Set());
-  const [revealedEnglish, setRevealedEnglish] = useState<Set<string>>(new Set());
+  const [expanded, setExpanded] = useState<string | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
-
-  const toggleRevealChinese = (id: string) => {
-    setRevealedChinese((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
-
-  const toggleRevealEnglish = (id: string) => {
-    setRevealedEnglish((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
+  const chinese = useCover("中文");
+  const english = useCover("英文");
 
   const handleDelete = async (wordId: string) => {
     setDeleting(true);
     setDeleteError(false);
     try {
-      const res = await fetch(`/api/words/${wordId}`, { method: "DELETE" });
+      const res = await fetch(`/api/words/${encodeURIComponent(wordId)}`, { method: "DELETE" });
       if (!res.ok) throw new Error();
       setWords(prev => prev.filter(w => w.id !== wordId));
       onDeleteWord();
@@ -103,309 +242,109 @@ function WordList({ content, unit, onDeleteWord }: { content: UnitContent; unit:
     }
   };
 
-  // Reset reveals when toggling hide modes
-  const toggleHideChinese = () => {
-    setHideChinese((v) => !v);
-    setRevealedChinese(new Set());
-  };
-  const toggleHideEnglish = () => {
-    setHideEnglish((v) => !v);
-    setRevealedEnglish(new Set());
-  };
-
   const filtered = useMemo(() => {
     if (!unit.custom) return [...words].sort((a, b) => a.sort_order - b.sort_order);
     const query = search.trim().toLocaleLowerCase();
     return query ? words.filter(w => `${w.word} ${w.meaning}`.toLocaleLowerCase().includes(query)) : words;
   }, [words, search, unit.custom]);
-  const offset = unit.custom ? page * CUSTOM_PAGE_SIZE : 0;
+  const lastPage = Math.max(0, Math.ceil(filtered.length / CUSTOM_PAGE_SIZE) - 1);
+  const currentPage = Math.min(page, lastPage);
+  const offset = unit.custom ? currentPage * CUSTOM_PAGE_SIZE : 0;
   const rows = useMemo(() => {
     const visible = unit.custom ? filtered.slice(offset, offset + CUSTOM_PAGE_SIZE) : filtered;
     return visible.map(w => {
       const cleaned = cleanMeaning(w.meaning);
-      return {
-        w,
-        meaning: cleaned || w.meaning,
-        usageExamples: getWordUsageExamples(w, unit.group_name, sentenceInfo, cleaned),
-      };
+      const examples = wordExamples(w, unit.group_name, sentenceInfo, cleaned);
+      return { w, meaning: cleaned || w.meaning || "", examples };
     });
   }, [filtered, offset, unit.custom, unit.group_name, sentenceInfo]);
 
+  function changePage(value: number) {
+    setPage(value);
+    setDeleteConfirm(null);
+    setExpanded(null);
+  }
+
   return (
     <>
-      {error && <p role="alert" className="text-rose-600">{error}</p>}
-      {deleteError && <p role="alert" className="text-rose-600">删除失败，请重试。</p>}
-      <div className="rounded-[24px] border border-stone-200 bg-white p-4 sm:p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
-              {unit.custom ? "自定义单词" : "Sentence"}
-            </p>
-            {unit.custom ? (
-              <input
-                aria-label="搜索自定义单词"
-                placeholder="搜索单词或释义"
-                className="mt-2 w-full rounded-xl border border-stone-200 px-3 py-2"
-                value={search}
-                onChange={e => { setSearch(e.target.value); setPage(0); }}
-              />
-            ) : sentenceInfo ? (
-              <>
-                <p className="mt-3 text-lg font-semibold leading-8 text-slate-900">
-                  {sentenceInfo.english}
-                </p>
-                <p className="mt-2 text-sm leading-7 text-slate-600">
-                  {sentenceInfo.chinese}
-                </p>
-              </>
-            ) : (
-              <p className="mt-3 text-sm leading-7 text-stone-500">
-                这组内容暂未提供句子预览，下面仍可直接学习单词。
-              </p>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 lg:max-w-sm lg:justify-end">
-            <button
-              onClick={toggleHideChinese}
-              className={`rounded-full px-3.5 py-2 text-xs font-medium transition ${
-                hideChinese
-                  ? "bg-emerald-500 text-white shadow-sm shadow-emerald-200"
-                  : "bg-white text-stone-600 ring-1 ring-stone-200 hover:bg-stone-50"
-              }`}
-            >
-              遮住中文
-            </button>
-            <button
-              onClick={toggleHideEnglish}
-              className={`rounded-full px-3.5 py-2 text-xs font-medium transition ${
-                hideEnglish
-                  ? "bg-emerald-500 text-white shadow-sm shadow-emerald-200"
-                  : "bg-white text-stone-600 ring-1 ring-stone-200 hover:bg-stone-50"
-              }`}
-            >
-              遮住英文
-            </button>
-            {audioSrc && (
-              <button
-                onClick={toggleSentence}
-                className="rounded-full bg-emerald-600 px-4 py-2 text-xs font-medium text-white shadow-sm shadow-emerald-200 transition hover:bg-emerald-700"
-              >
-                {playing === "sentence" ? "停止整句" : "播放整句"}
-              </button>
-            )}
-          </div>
-        </div>
-
-        {audioSrc && (
-          <div className="mt-4 rounded-2xl border border-white/80 bg-white/85 p-3 shadow-sm">
-            <audio
-              ref={audioRef}
-              className="w-full accent-emerald-500"
-              controls
-              preload="metadata"
-              src={audioSrc}
-              data-sentence-card-audio="true"
-              onPlay={onPlay}
-            />
-          </div>
-        )}
-      </div>
-
-      {unit.custom && (offset > 0 || filtered.length > CUSTOM_PAGE_SIZE) && (
-        <div className="mt-3 flex justify-between text-sm text-emerald-700">
-          <button disabled={!offset} className="disabled:opacity-40" onClick={() => setPage(page - 1)}>上一页</button>
-          <span>第 {page + 1} 页，共 {filtered.length} 个词</span>
-          <button disabled={offset + CUSTOM_PAGE_SIZE >= filtered.length} className="disabled:opacity-40" onClick={() => setPage(page + 1)}>下一页</button>
+      {unit.custom ? <label className={s.search}>
+        <Icon name="search" />
+        <input type="search" aria-label="搜索自定义单词" placeholder="搜索单词或释义" value={search}
+          disabled={deleting || !!editing}
+          onChange={event => { setSearch(event.target.value); changePage(0); }} />
+      </label> :
+        <Sentence info={sentenceInfo} words={words} audio={audio} audioSrc={audioSrc}
+          en={english.forItem("@sentence")} zh={chinese.forItem("@sentence")} />}
+      {audio.error && <p role="alert" className={s.error}>{audio.error}</p>}
+      {deleteError && <p role="alert" className={s.error}>删除失败，请重试。</p>}
+      {!!words.length && <div className={s.toolbar} role="group" aria-label="单词工具">
+        {[chinese, english].map(cover => <button key={cover.language} type="button" onClick={cover.toggle}
+          className={s.hide} aria-pressed={cover.active} disabled={!!editing || deleting}>
+          <Icon name="eye" />遮住{cover.language}
+        </button>)}
+        <button type="button" className={s.manage} aria-pressed={managing} disabled={!!editing || deleting}
+          onClick={() => { setManaging(!managing); setDeleteConfirm(null); setExpanded(null); }}>
+          <Icon name="edit" />{managing ? "完成" : "管理"}
+        </button>
+      </div>}
+      {unit.custom && lastPage > 0 && (
+        <div className={s.pages}>
+          <button type="button" disabled={!offset || !!editing || deleting} onClick={() => changePage(currentPage - 1)}>上一页</button>
+          <span>{currentPage + 1} / {lastPage + 1} 页 · {filtered.length} 词</span>
+          <button type="button" disabled={currentPage === lastPage || !!editing || deleting} onClick={() => changePage(currentPage + 1)}>下一页</button>
         </div>
       )}
-      <div className="mt-4 space-y-3">
-        {rows.map(({ w, meaning, usageExamples }, idx) => {
-          const chineseHidden = hideChinese && !revealedChinese.has(w.id);
-          const englishHidden = hideEnglish && !revealedEnglish.has(w.id);
-
+      <ol className={s.list} start={offset + 1}>
+        {rows.map(({ w, meaning, examples }, idx) => {
+          const en = english.forItem(w.id);
+          const zh = chinese.forItem(w.id);
+          const index = offset + idx + 1;
+          const open = expanded === w.id;
           if (editing === w.id) {
-            return (
-              <EditWordForm
-                key={w.id}
-                initial={w}
-                onCancel={() => setEditing(null)}
-                onSave={fields => {
-                  setWords(list => list.map(item => item.id === w.id ? { ...item, ...fields } : item));
-                  setEditing(null);
-                  if (search) setPage(0);
-                }}
-              />
-            );
+            return <li key={w.id}><EditWordForm
+              initial={w} onCancel={() => setEditing(null)} onSave={fields => {
+                setWords(list => list.map(item => item.id === w.id ? { ...item, ...fields } : item));
+                setEditing(null);
+                if (search) setPage(0);
+              }}
+            /></li>;
           }
-
-          return (
-            <div
-              key={w.id}
-              className="group rounded-[24px] border border-stone-200 bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-[0_14px_34px_rgba(16,185,129,0.10)] sm:p-4"
-            >
-              <div className="flex items-start gap-3">
-                <button
-                  onClick={() => speak(w.word, w.id, 0.85)}
-                  className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs transition ${
-                    playing === w.id
-                      ? "bg-emerald-500 text-white shadow-sm shadow-emerald-200"
-                      : "bg-emerald-100 text-emerald-700 hover:bg-emerald-200"
-                  }`}
-                  title={`播放 ${w.word}`}
-                >
-                  {playing === w.id ? "■" : "▶"}
-                </button>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(260px,1.15fr)_auto] lg:items-start">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`cursor-pointer select-none text-lg font-semibold text-slate-900 ${
-                            englishHidden
-                              ? "rounded-md bg-slate-200 px-2 text-transparent"
-                              : ""
-                          }`}
-                          onClick={() => englishHidden && toggleRevealEnglish(w.id)}
-                        >
-                          {w.word}
-                        </span>
-                        {w.phonetic && (
-                          <span className="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-500">
-                            {w.phonetic}
-                          </span>
-                        )}
-                      </div>
-
-                      <p
-                        className={`mt-2 cursor-pointer select-none text-sm leading-7 text-stone-600 ${
-                          chineseHidden
-                            ? "inline-block rounded-md bg-slate-200 px-2 text-transparent"
-                            : ""
-                        }`}
-                        onClick={() => chineseHidden && toggleRevealChinese(w.id)}
-                      >
-                        {meaning}
-                      </p>
-
-                      {w.example && (
-                        <p className="mt-2 text-xs leading-6 text-stone-500">
-                          {w.example}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="min-w-0 rounded-2xl border border-emerald-100 bg-emerald-50/40 px-3 py-3">
-                      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-700">
-                        用法
-                      </p>
-                      <div className="space-y-2.5">
-                        {usageExamples.map((item, usageIdx) => {
-                          const phraseKey = `${w.id}-usage-${usageIdx}`;
-                          const isPlayingPhrase = playing === phraseKey;
-
-                          return (
-                            <div
-                              key={phraseKey}
-                              className="flex items-start gap-2 rounded-xl bg-white/80 p-2.5 text-sm leading-6 ring-1 ring-emerald-100/80"
-                            >
-                              <button
-                                onClick={() => speak(item.phrase, phraseKey, 0.82)}
-                                className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] transition ${
-                                  isPlayingPhrase
-                                    ? "bg-emerald-500 text-white shadow-sm shadow-emerald-200"
-                                    : "bg-white text-emerald-700 ring-1 ring-emerald-100 hover:bg-emerald-50"
-                                }`}
-                                title={`播放短语 ${item.phrase}`}
-                              >
-                                {isPlayingPhrase ? "■" : "▶"}
-                              </button>
-                              <div className="min-w-0">
-                                {item.label && (
-                                  <span className="mb-1 inline-flex rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
-                                    {item.label}
-                                  </span>
-                                )}
-                                <p
-                                  className={`select-none font-medium text-slate-900 ${
-                                    englishHidden
-                                      ? "inline-block rounded-md bg-slate-200 px-2 text-transparent"
-                                      : ""
-                                  }`}
-                                  onClick={() => englishHidden && toggleRevealEnglish(w.id)}
-                                >
-                                  {item.phrase}
-                                </p>
-                                <p
-                                  className={`mt-0.5 select-none text-xs text-stone-500 ${
-                                    chineseHidden
-                                      ? "inline-block rounded-md bg-slate-200 px-2 text-transparent"
-                                      : ""
-                                  }`}
-                                  onClick={() => chineseHidden && toggleRevealChinese(w.id)}
-                                >
-                                  {item.chinese}
-                                </p>
-                                {item.note && (
-                                  <p className="mt-1 text-[11px] leading-5 text-stone-400">
-                                    {item.note}
-                                  </p>
-                                )}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 self-start">
-                      <span className="rounded-full bg-stone-100 px-2.5 py-1 text-[11px] font-medium text-stone-500">
-                        #{offset + idx + 1}
-                      </span>
-                      {unit.custom && !deleteConfirm && (
-                        <button className="text-xs font-medium text-emerald-700" onClick={() => setEditing(w.id)}>编辑</button>
-                      )}
-                      {deleteConfirm === w.id ? (
-                        <div className="flex gap-1">
-                          <button
-                            disabled={deleting}
-                            onClick={() => handleDelete(w.id)}
-                            className="rounded-full bg-red-500 px-3 py-1 text-xs font-medium text-white"
-                          >
-                            确认
-                          </button>
-                          <button
-                            onClick={() => setDeleteConfirm(null)}
-                            className="rounded-full bg-stone-200 px-3 py-1 text-xs font-medium text-stone-600"
-                          >
-                            取消
-                          </button>
-                        </div>
-                      ) : (
-                        <button
-                          disabled={deleting}
-                          onClick={() => setDeleteConfirm(w.id)}
-                          className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-500 transition hover:bg-red-50 hover:text-red-500"
-                          title="删除单词"
-                        >
-                          删除
-                        </button>
-                      )}
-                    </div>
-                  </div>
+          return <li key={w.id} className={s.row} data-playing={audio.playing === w.id}>
+            <div className={s.wordLine}>
+              <span className={s.number} aria-hidden="true">{String(index).padStart(2, "0")}</span>
+              <Speak audio={audio} id={w.id} text={w.word} rate={.85}
+                label={en.hidden ? `播放第 ${index} 个单词` : "播放 " + w.word} />
+              <div className={s.definition}>
+                <div className={s.word}>
+                  <Reveal cover={en}>
+                    <span lang="en">{w.word}</span>
+                    {w.phonetic && <span lang="en-fonipa" className={s.ipa}>{w.phonetic}</span>}
+                  </Reveal>
                 </div>
+                <div className={s.meaning}><Reveal cover={translationCover(meaning, en, zh)}>{meaning}</Reveal></div>
               </div>
+              {!managing && examples.length > 0 && <button className={s.more} type="button" aria-expanded={open}
+                onClick={() => setExpanded(open ? null : w.id)}>
+                用法<Icon name="down" />
+              </button>}
             </div>
-          );
+            {open && examples.length > 0 && <Examples id={w.id} examples={examples} audio={audio} en={en} zh={zh} />}
+            {managing && <div className={s.actions}>
+              {deleteConfirm === w.id ? <>
+                <span>确定删除{en.hidden ? `第 ${index} 个词` : `「${w.word}」`}？</span>
+                <button type="button" disabled={deleting} className={s.danger} onClick={() => handleDelete(w.id)}>确认</button>
+                <button type="button" disabled={deleting} onClick={() => setDeleteConfirm(null)}>取消</button>
+              </> : <>
+                {unit.custom && <button type="button" disabled={!!editing || !!deleteConfirm || deleting}
+                  onClick={() => setEditing(w.id)}><Icon name="edit" />编辑</button>}
+                <button type="button" title="删除单词" disabled={!!editing || !!deleteConfirm || deleting}
+                  onClick={() => setDeleteConfirm(w.id)}><Icon name="trash" />删除</button>
+              </>}
+            </div>}
+          </li>;
         })}
-
-        {rows.length === 0 && (
-          <div className="rounded-[24px] border border-dashed border-stone-300 bg-white px-4 py-10 text-center text-sm text-stone-400">
-            {search ? "没有匹配的单词" : "暂无单词"}
-          </div>
-        )}
-      </div>
+      </ol>
+      {rows.length === 0 && <p className={s.empty}>{search ? "没有匹配的单词" : "暂无单词"}</p>}
     </>
   );
 }

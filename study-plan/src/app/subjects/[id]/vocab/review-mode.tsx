@@ -1,21 +1,55 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { formatInterval } from "@/lib/sm2";
 import type { Word } from "@/lib/types";
+import { useSentenceAudio } from "./use-sentence-audio";
+import s from "./review-mode.module.css";
 
-function fmtInterval(days: number): string {
-  if (days === 0) return "新词";
-  if (days === 1) return "1天后";
-  if (days < 7) return `${days}天后`;
-  if (days < 30) return `${Math.round(days / 7)}周后`;
-  if (days < 365) return `${Math.round(days / 30)}个月后`;
-  return `${Math.round(days / 365)}年后`;
+const ratings = [
+  { quality: 0, label: "没想起", mouth: "M11 23 Q16 18 21 23" },
+  { quality: 1, label: "有点难", mouth: "M11 22 L21 20" },
+  { quality: 2, label: "想起来了", mouth: "M11 20 Q16 25 21 20" },
+  { quality: 3, label: "很轻松", mouth: "M10 19 Q16 29 22 19 Z" },
+];
+
+function Listen({ word }: { word: Word }) {
+  const { playing, error, speak } = useSentenceAudio();
+  return <>
+    <div className={s.sound}>
+      {word.phonetic && <span lang="en">{word.phonetic}</span>}
+      <button type="button" aria-pressed={!!playing} onClick={() => speak(word.word, word.id, 0.9)}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" fill="none">
+          {playing ? <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" /> :
+            <path d="M3 9h4l5-4v14l-5-4H3z M16 9a4 4 0 0 1 0 6 M19 5a9 9 0 0 1 0 14" />}
+        </svg>
+        {playing ? "停止" : "听发音"}
+      </button>
+    </div>
+    {error && <p className={s.error} role="status">{error}</p>}
+  </>;
 }
 
-const RATING_BUTTONS = [
-  { quality: 0, label: "不会", sub: "1天", color: "bg-red-500 hover:bg-red-600" },
-  { quality: 1, label: "困难", sub: "1天", color: "bg-orange-500 hover:bg-orange-600" },
-  { quality: 2, label: "一般", sub: "", color: "bg-blue-500 hover:bg-blue-600" },
-  { quality: 3, label: "简单", sub: "", color: "bg-emerald-500 hover:bg-emerald-600" },
-];
+function Finished({ count, onFinish }: { count: number; onFinish: () => void }) {
+  return <section className={`${s.paper} ${s.done}`}>
+    <svg width="170" height="128" viewBox="0 0 170 128" aria-hidden="true" fill="none" stroke="#16574f" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx="86" cy="112" rx="66" ry="8" fill="#deeee6" stroke="none" />
+      <g transform="rotate(-12 75 65)">
+        <rect x="35" y="24" width="88" height="78" rx="9" fill="#8ed4bf" />
+        <rect x="42" y="17" width="88" height="78" rx="9" fill="#fffef6" />
+        <path d="M55 34h26m-26 12h56M55 58h56" stroke="#89b2ab" />
+      </g>
+      <path d="M28 64q-1-6 5-6h35l8 8h64q5 0 4 6l-6 32q-1 6-8 6H43q-7 0-8-7z" fill="#ffcf69"/>
+      <path d="M38 70l5 27" stroke="#fff2c2" strokeWidth="4"/>
+      <circle cx="88" cy="87" r="16" fill="#fffef6"/>
+      {count ? <path d="M81 87l5 5 10-11" strokeWidth="3"/> :
+        <path d="M82 85v1m12-1v1m-10 5q4 4 8 0" />}
+      <path d="m142 19 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM19 34l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffcf69" stroke="#d38b26" strokeWidth="1.5"/>
+      <path d="m22 18 5 5M148 50h7" stroke="#78b9a2" strokeWidth="4"/>
+    </svg>
+    <h1>{count ? "复习完成！" : "暂时没有待复习的单词"}</h1>
+    <p>{count ? <>这次复习了 <strong>{count}</strong> 个单词。</> : "可以回词书挑几个新词学一学。"}</p>
+    <button type="button" className={s.primary} onClick={onFinish}>返回单词学习</button>
+  </section>;
+}
 
 export default function ReviewMode({
   words: queue,
@@ -29,54 +63,16 @@ export default function ReviewMode({
   const [currentIdx, setCurrentIdx] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
   const [rating, setRating] = useState(false);
+  const [error, setError] = useState(false);
+  const page = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    page.current?.scrollIntoView({ block: "start" });
+    page.current?.focus({ preventScroll: true });
+  }, [currentIdx]);
 
   // The server already applies its clock and sorts the due queue.
-  const [error, setError] = useState(false);
-
-  if (queue.length === 0) {
-    return (
-      <div className="fixed inset-0 bg-white z-50 flex items-center justify-center">
-        <div className="text-center p-8">
-          <div className="text-6xl mb-4">🎉</div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            没有需要复习的单词
-          </h2>
-          <p className="text-gray-500 mb-6">所有单词都已复习完毕!</p>
-          <button
-            onClick={onFinish}
-            className="px-6 py-3 bg-emerald-500 text-white rounded-xl font-medium hover:bg-emerald-600 transition"
-          >
-            返回
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (currentIdx >= queue.length) {
-    return (
-      <div className="fixed inset-0 bg-white z-50 flex items-center justify-center">
-        <div className="text-center p-8">
-          <div className="text-6xl mb-4">✅</div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            复习完成!
-          </h2>
-          <p className="text-gray-500 mb-6">
-            本次复习了 {currentIdx} 个单词
-          </p>
-          <button
-            onClick={onFinish}
-            className="px-6 py-3 bg-emerald-500 text-white rounded-xl font-medium hover:bg-emerald-600 transition"
-          >
-            返回
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   const currentWord = queue[currentIdx];
-
   const handleRate = async (quality: number) => {
     if (rating) return;
     setRating(true);
@@ -92,89 +88,66 @@ export default function ReviewMode({
     }
   };
 
-  return (
-    <div className="fixed inset-0 bg-white z-50 flex flex-col">
-      {/* Top bar */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-100">
-        <button
-          onClick={onFinish}
-          disabled={rating}
-          className="text-gray-500 hover:text-gray-700 font-medium"
-        >
-          ✕ 退出
-        </button>
-        <span className="text-sm text-gray-500">
-          {currentIdx + 1} / {queue.length}
-        </span>
-        <span className="text-sm text-emerald-600 font-medium">
-          已完成 {currentIdx}
-        </span>
-      </div>
-
-      {/* Progress bar */}
-      <div className="h-1 bg-gray-100">
-        <div
-          className="h-full bg-emerald-500 transition-all duration-300"
-          style={{ width: `${((currentIdx + 1) / queue.length) * 100}%` }}
-        />
-      </div>
-
-      {/* Card */}
-      <div className="flex-1 flex items-center justify-center p-6">
-        <div className="w-full max-w-md text-center">
-          {/* Word */}
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">
-            {currentWord.word}
-          </h1>
-          <p className="text-lg text-gray-400 mb-8">{currentWord.phonetic}</p>
-
-          {!showAnswer ? (
-            <button
-              onClick={() => setShowAnswer(true)}
-              className="w-full py-4 bg-gray-100 text-gray-600 rounded-2xl text-lg font-medium hover:bg-gray-200 transition"
-            >
-              点击查看答案
-            </button>
-          ) : (
-            <div className="space-y-6">
-              {/* Meaning */}
-              <div className="bg-gray-50 rounded-2xl p-6">
-                <p className="text-2xl font-semibold text-gray-800">
-                  {currentWord.meaning}
-                </p>
-                {currentWord.example && (
-                  <p className="text-gray-500 mt-3 text-sm">
-                    {currentWord.example}
-                  </p>
-                )}
-              </div>
-
-              {/* Interval info */}
-              <p className="text-xs text-gray-400">
-                当前间隔: {fmtInterval(currentWord.interval)} | 重复次数:{" "}
-                {currentWord.repetitions}
-              </p>
-
-              {error && <p role="alert" className="text-red-600">复习记录未保存，请重试。</p>}
-              <div className="grid grid-cols-4 gap-2">
-                {RATING_BUTTONS.map((btn) => (
-                  <button
-                    key={btn.quality}
-                    onClick={() => handleRate(btn.quality)}
-                    disabled={rating}
-                    className={`${btn.color} text-white rounded-xl py-3 font-medium transition disabled:opacity-50`}
-                  >
-                    <div className="text-sm">{btn.label}</div>
-                    {btn.sub && (
-                      <div className="text-xs opacity-75">{btn.sub}</div>
-                    )}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+  return <main ref={page} className={s.review} tabIndex={-1}
+    aria-label={currentWord ? `单词复习，第 ${currentIdx + 1} 张，${currentWord.word}` : "复习结果"}>
+    {!currentWord ? <Finished count={currentIdx} onFinish={onFinish} /> :
+      <div className={s.deck}>
+        <div className={s.bar}>
+          <button type="button" onClick={onFinish} disabled={rating}>
+            <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M17 10H3m6-6-6 6 6 6"/>
+            </svg>
+            退出复习
+          </button>
+          <span>已完成 <b>{currentIdx}</b> / {queue.length}</span>
         </div>
-      </div>
-    </div>
-  );
+        <progress aria-label="已复习单词" value={currentIdx} max={queue.length} />
+        <article key={currentWord.id} className={s.paper}>
+          <div className={s.front}>
+            <span className={s.number}>第 {currentIdx + 1} 张</span>
+            <h1 lang="en" className={currentWord.word.length > 12 ? s.long : undefined}>{currentWord.word}</h1>
+            <Listen word={currentWord} />
+          </div>
+          <div className={s.back}>
+            {showAnswer ?
+              <div className={s.answer} role="status">
+                <p>{currentWord.meaning || "暂缺释义"}</p>
+                {currentWord.example && <p>{currentWord.example}</p>}
+              </div> :
+              <p>还记得它的意思吗？</p>}
+            <button type="button" className={showAnswer ? s.hide : s.primary}
+              aria-expanded={showAnswer} disabled={rating} onClick={() => setShowAnswer(!showAnswer)}>
+              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" fill="none">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+                {showAnswer && <path d="M3 3l18 18"/>}
+              </svg>
+              {showAnswer ? "再遮住" : "翻开看词义"}
+            </button>
+          </div>
+        </article>
+        {showAnswer && <>
+          <fieldset className={s.rating} disabled={rating}>
+            <legend>{rating ? "正在保存…" : error ?
+              <span role="alert" className={s.error}>复习记录未保存，请再选一次。</span> : "刚才想起来了吗？"}</legend>
+            <div>
+              {ratings.map(({ quality, label, mouth }) =>
+                <button type="button" key={quality} data-quality={quality} onClick={() => handleRate(quality)}>
+                  <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <circle cx="16" cy="16" r="14" fill="white" />
+                    {quality === 3 ? <path d="M8 14q2-5 5 0m6 0q2-5 5 0"/> : <path d="M11 13v2m10-2v2"/>}
+                    <path d={mouth} fill={quality === 3 ? "currentColor" : "none"}/>
+                  </svg>
+                  {label}
+                </button>)}
+            </div>
+          </fieldset>
+          <details className={s.record}>
+            <summary>复习记录</summary>
+            <p>当前间隔 {formatInterval(currentWord.interval)} · 连续记住 {currentWord.repetitions} 次</p>
+            <p>选“没想起”或“有点难”，明天会再复习。</p>
+          </details>
+        </>}
+      </div>}
+  </main>;
 }

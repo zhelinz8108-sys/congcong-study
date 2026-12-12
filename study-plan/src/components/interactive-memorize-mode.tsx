@@ -7,6 +7,8 @@ import { loadCloudState } from "@/lib/cloud-progress";
 import { useEnglishLocked } from "@/lib/use-english-locked";
 import { getSentenceText } from "@/lib/sentences";
 import type { Unit, Word } from "@/lib/types";
+import { VocabularyCover } from "./vocabulary-cover";
+import styles from "./interactive-memorize-mode.module.css";
 
 type PracticeMode = "en-zh" | "zh-en";
 type PracticeScope = "all" | "due" | "mistakes";
@@ -21,6 +23,7 @@ type UnitWithSummary = Unit & {
   word_count?: number;
   sentenceText?: SentenceInfo | null;
   sentence_text?: string | null;
+  custom?: boolean;
 };
 
 export type InteractiveWordBook = {
@@ -236,6 +239,11 @@ function buildOptions(current: PracticeEntry, entries: PracticeEntry[], mode: Pr
   return shuffleList(options);
 }
 
+function selectEntries(entries: PracticeEntry[], shuffle: boolean, size: SessionSize) {
+  const limit = size === "all" ? entries.length : size;
+  return shuffle ? shuffleList(entries).slice(0, limit) : entries.slice(0, limit).sort(sortEntries);
+}
+
 function accuracy(answers: AnswerRecord[]) {
   if (!answers.length) return 0;
   return Math.round((answers.filter((answer) => answer.correct).length / answers.length) * 100);
@@ -260,9 +268,57 @@ function selectedSentenceLabel(selectedUnitIds: Set<string>, activeBook: Interac
   return `已选 ${selectedUnitIds.size} 句`;
 }
 
+const iconPaths = {
+  back: "M20 12H4m7-7-7 7 7 7",
+  next: "M4 12h16m-7-7 7 7-7 7",
+  switch: "M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4",
+  check: "m5 12 4.5 4.5L19 7",
+  cross: "m6 6 12 12M18 6 6 18",
+  down: "m6 9 6 6 6-6",
+  speaker: "M11 4 6 9H3v6h3l5 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14",
+  settings: "M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0ZM13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0Z",
+  search: "M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM15 15l6 6",
+  history: "M3 11a9 9 0 1 1 2 7M3 6v5h5m4-4v5l3 2",
+  retry: "M4 9a8.5 8.5 0 1 1 1 8M4 4v5h5",
+  book: "M12 6C9 4 5 4 2 5v13c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v13",
+};
+
+function Icon({ name, size = 18 }: { name: keyof typeof iconPaths; size?: number }) {
+  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d={iconPaths[name]} />
+  </svg>;
+}
+
+function PracticeHistory({ history, limit }: { history: SessionHistoryRecord[]; limit: number }) {
+  return <details className={styles.disclosure}>
+    <summary><Icon name="history" />历史练习汇总（旧记录）<Icon name="down" /></summary>
+    <p className={styles.hint}>{history.length ? "旧成绩单独保留，不计入本轮。" : "暂无历史成绩。"}</p>
+    {history.slice(0, limit).map(record => (
+      <div className={styles.historyRow} key={record.id}>
+        <strong>{record.accuracy}%</strong>
+        <span>{record.bookName}<small>{formatSessionDate(record.date)} · {record.filter}</small></span>
+        <span>{record.correct}/{record.asked}</span>
+      </div>
+    ))}
+  </details>;
+}
+
+function Medal() {
+  return <svg aria-hidden="true" width="100" height="88" viewBox="0 0 100 88" fill="none"
+    stroke="#19584d" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M31 50 22 78l13-4 8 10 9-31M69 50l9 28-13-4-8 10-9-31" fill="#7fd1b7" />
+    <circle cx="50" cy="34" r="29" fill="#ffda76" />
+    <circle cx="50" cy="34" r="23" fill="#fff4c3" stroke="#efb13e" />
+    <path d="m50 17 5.1 10.5 11.6 1.7-8.4 8.2 2 11.5L50 43.5l-10.3 5.4 2-11.5-8.4-8.2 11.6-1.7Z" fill="#ffce56" />
+    <path d="M6 29h8M13 12l5 6M85 42l7 3M90 10v12m-6-6h12M9 49v7m-4-3h8" stroke="#e8ac37" strokeWidth="3" />
+  </svg>;
+}
+
 export function InteractiveMemorizeMode({
   subjectId,
   subjectName,
+  initialBookName,
   books,
   words,
   onFinish,
@@ -270,6 +326,7 @@ export function InteractiveMemorizeMode({
 }: {
   subjectId: string;
   subjectName: string;
+  initialBookName?: string;
   books: InteractiveWordBook[];
   words: Word[];
   onFinish: () => void;
@@ -277,76 +334,6 @@ export function InteractiveMemorizeMode({
 }) {
   const mistakeKey = `study-plan-interactive-vocab-mistakes:${subjectName}`;
   const historyKey = `study-plan-interactive-vocab-history:${subjectName}`;
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const locked = useEnglishLocked("vocab", subjectId, sessionId);
-
-  const [activeBook, setActiveBook] = useState<InteractiveWordBook | null>(null);
-  const [mode, setMode] = useState<PracticeMode>("en-zh");
-  const [scope, setScope] = useState<PracticeScope>("all");
-  const [selectedUnitIds, setSelectedUnitIds] = useState<Set<string>>(new Set());
-  const [shuffle, setShuffle] = useState(true);
-  const [sessionSize, setSessionSize] = useState<SessionSize>(100);
-  const [sessionEntries, setSessionEntries] = useState<PracticeEntry[]>([]);
-  const [sessionStarted, setSessionStarted] = useState(false);
-  const [currentIdx, setCurrentIdx] = useState(0);
-  const [draftSelectedId, setSelectedId] = useState<string | null>(null);
-  const [streak, setStreak] = useState(0);
-  const [legacyMistakeIds, setMistakeIds] = useState<Set<string>>(() => readIdSet(mistakeKey));
-  const [history, setHistory] = useState<SessionHistoryRecord[]>(() => readHistory(historyKey));
-  const [search, setSearch] = useState("");
-  const [saveError, setSaveError] = useState("");
-  const [pendingSaves, setPendingSaves] = useState(0);
-  const [autoNext, setAutoNext] = useState(() => {
-    try {
-      return typeof window === "undefined" || window.localStorage.getItem(AUTO_NEXT_KEY) !== "0";
-    } catch {
-      return true;
-    }
-  });
-  const [advanceQuestionId, setAdvanceQuestionId] = useState<string | null>(null);
-  const questionVersion = useRef(0);
-  const submitting = useRef(false);
-
-  const resetQuestionState = useCallback(() => {
-    questionVersion.current += 1;
-    submitting.current = false;
-    setAdvanceQuestionId(null);
-    setSelectedId(null);
-    setSaveError("");
-    setPendingSaves(0);
-  }, []);
-
-  const goToNextQuestion = useCallback(() => {
-    resetQuestionState();
-    setCurrentIdx((index) => index + 1);
-  }, [resetQuestionState]);
-
-  useEffect(() => {
-    let active = true;
-    void Promise.all([
-      loadCloudState<string[]>("vocab:interactive:mistakes:v1", mistakeKey, []),
-      loadCloudState<SessionHistoryRecord[]>("vocab:interactive:history:v1", historyKey, []),
-    ]).then(([savedMistakes, savedHistory]) => {
-      if (!active) return;
-      setMistakeIds(new Set(savedMistakes));
-      setHistory(savedHistory.slice(0, 30));
-    });
-    return () => {
-      active = false;
-    };
-  }, [historyKey, mistakeKey]);
-
-  const mistakeIds = useMemo(() => {
-    const result = new Set([...legacyMistakeIds, ...locked.mistakeWordIds]);
-    for (const record of Object.values(locked.records)) {
-      if (record.feedback.correct === false) result.add(record.id.replace(/^(?:en-zh|zh-en):/, ""));
-    }
-    for (const word of words) {
-      if (word.previous_word_ids?.some(id => result.has(id))) result.add(word.id);
-    }
-    return result;
-  }, [legacyMistakeIds, locked.mistakeWordIds, locked.records, words]);
-
   const entriesByBook = useMemo(() => {
     const result = new Map<string, PracticeEntry[]>();
 
@@ -378,6 +365,84 @@ export function InteractiveMemorizeMode({
     return result;
   }, [books, words]);
 
+  const [activeBook, setActiveBook] = useState<InteractiveWordBook | null>(() => {
+    if (!initialBookName || (entriesByBook.get(initialBookName)?.length ?? 0) < 2) return null;
+    return books.find(book => book.groupName === initialBookName) ?? null;
+  });
+  const [sessionId, setSessionId] = useState<string | null>(() => activeBook ? crypto.randomUUID() : null);
+  const locked = useEnglishLocked("vocab", subjectId, sessionId);
+
+  const [mode, setMode] = useState<PracticeMode>("en-zh");
+  const [scope, setScope] = useState<PracticeScope>("all");
+  const [selectedUnitIds, setSelectedUnitIds] = useState<Set<string>>(new Set());
+  const [shuffle, setShuffle] = useState(true);
+  const [sessionSize, setSessionSize] = useState<SessionSize>(100);
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [draftSelectedId, setSelectedId] = useState<string | null>(null);
+  const [streak, setStreak] = useState(0);
+  const [legacyMistakeIds, setMistakeIds] = useState<Set<string>>(() => readIdSet(mistakeKey));
+  const [history, setHistory] = useState<SessionHistoryRecord[]>(() => readHistory(historyKey));
+  const [search, setSearch] = useState("");
+  const [saveError, setSaveError] = useState("");
+  const [pendingSaves, setPendingSaves] = useState(0);
+  const [autoNext, setAutoNext] = useState(() => {
+    try {
+      return typeof window === "undefined" || window.localStorage.getItem(AUTO_NEXT_KEY) !== "0";
+    } catch {
+      return true;
+    }
+  });
+  const [advanceQuestionId, setAdvanceQuestionId] = useState<string | null>(null);
+  const questionVersion = useRef(0);
+  const submitting = useRef(false);
+  const workspace = useRef<HTMLDivElement>(null);
+  const settings = useRef<HTMLElement>(null);
+
+  const showQuestion = useCallback(() => {
+    workspace.current?.scrollTo({ top: 0 });
+  }, []);
+
+  const resetQuestionState = useCallback(() => {
+    questionVersion.current += 1;
+    submitting.current = false;
+    setAdvanceQuestionId(null);
+    setSelectedId(null);
+    setSaveError("");
+    setPendingSaves(0);
+  }, []);
+
+  const goToNextQuestion = useCallback(() => {
+    resetQuestionState();
+    setCurrentIdx((index) => index + 1);
+    showQuestion();
+  }, [resetQuestionState, showQuestion]);
+
+  useEffect(() => {
+    let active = true;
+    void Promise.all([
+      loadCloudState<string[]>("vocab:interactive:mistakes:v1", mistakeKey, []),
+      loadCloudState<SessionHistoryRecord[]>("vocab:interactive:history:v1", historyKey, []),
+    ]).then(([savedMistakes, savedHistory]) => {
+      if (!active) return;
+      setMistakeIds(new Set(savedMistakes));
+      setHistory(savedHistory.slice(0, 30));
+    });
+    return () => {
+      active = false;
+    };
+  }, [historyKey, mistakeKey]);
+
+  const mistakeIds = useMemo(() => {
+    const result = new Set([...legacyMistakeIds, ...locked.mistakeWordIds]);
+    for (const record of Object.values(locked.records)) {
+      if (record.feedback.correct === false) result.add(record.id.replace(/^(?:en-zh|zh-en):/, ""));
+    }
+    for (const word of words) {
+      if (word.previous_word_ids?.some(id => result.has(id))) result.add(word.id);
+    }
+    return result;
+  }, [legacyMistakeIds, locked.mistakeWordIds, locked.records, words]);
+
   const activeEntries = useMemo(
     () => (activeBook ? entriesByBook.get(activeBook.groupName) ?? [] : []),
     [activeBook, entriesByBook]
@@ -392,6 +457,7 @@ export function InteractiveMemorizeMode({
     });
   }, [activeEntries, mistakeIds, scope, selectedUnitIds]);
 
+  const [sessionEntries, setSessionEntries] = useState(() => selectEntries(filteredActiveEntries, shuffle, sessionSize));
   const current = sessionEntries[currentIdx] ?? null;
   const currentRecord = current ? locked.records[`${mode}:${current.word.id}`] : undefined;
   const answered = !!currentRecord;
@@ -479,20 +545,10 @@ export function InteractiveMemorizeMode({
       if (nextSelectedUnitIds.size > 0 && !nextSelectedUnitIds.has(entry.unit.id)) return false;
       return true;
     });
-    const sessionLimit =
-      nextSessionSize === "all"
-        ? nextFilteredEntries.length
-        : Math.min(nextSessionSize, nextFilteredEntries.length);
-
-    const source = nextShuffle
-      ? shuffleList(nextFilteredEntries).slice(0, sessionLimit)
-      : nextFilteredEntries.slice(0, sessionLimit);
-
-    const nextEntries = nextShuffle ? source : [...source].sort(sortEntries);
+    const nextEntries = selectEntries(nextFilteredEntries, nextShuffle, nextSessionSize);
     if (sessionId) finishPracticeRound(sessionId);
     setSessionId(crypto.randomUUID());
     setSessionEntries(nextEntries);
-    setSessionStarted(true);
     setCurrentIdx(0);
     resetQuestionState();
     setStreak(0);
@@ -512,7 +568,6 @@ export function InteractiveMemorizeMode({
     const emptySelection = new Set<string>();
     setActiveBook(book);
     setSelectedUnitIds(emptySelection);
-    setSessionStarted(false);
     setSearch("");
     startSession({ book, selectedUnitIds: emptySelection });
   }
@@ -525,7 +580,6 @@ export function InteractiveMemorizeMode({
     setActiveBook(null);
     setSessionId(null);
     setSessionEntries([]);
-    setSessionStarted(false);
     setCurrentIdx(0);
     resetQuestionState();
   }
@@ -653,544 +707,278 @@ export function InteractiveMemorizeMode({
   }, []);
 
   if (!activeBook) {
-    return (
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f6f7f2] text-slate-900">
-        <div className="mx-auto min-h-screen w-full max-w-6xl px-4 py-6 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <button
-              onClick={exitPractice}
-              className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-600 transition hover:border-emerald-200 hover:text-emerald-800"
-            >
-              返回单词学习
-            </button>
-            <span className="rounded-lg border border-emerald-200 bg-white px-3 py-1 text-xs font-semibold text-emerald-800">
-              {subjectName} · 背单词
-            </span>
-          </div>
-
-          <section className="mt-6 rounded-lg border border-stone-200 bg-white p-6 shadow-[0_18px_42px_rgba(42,57,51,0.10)]">
-            <p className="text-sm font-semibold text-emerald-700">Interactive word practice</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-normal text-slate-950">
-              选择词书
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-stone-600">
-              进入后可以按句子筛选、切换英选中/中选英、复习错题并查看最近成绩。
-            </p>
-          </section>
-
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {bookStats.map(({ book, entries, due, mastered, mistakes }, index) => (
-              <button
-                key={book.groupName}
-                onClick={() => openBook(book)}
-                disabled={entries.length < 2}
-                className="group rounded-lg border border-stone-200 bg-white p-5 text-left shadow-[0_14px_38px_rgba(42,57,51,0.08)] transition hover:-translate-y-0.5 hover:border-emerald-300 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="grid h-11 w-11 place-items-center rounded-lg bg-slate-900 text-base font-bold text-white">
-                    {index + 1}
-                  </div>
-                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-                    {due} 待复习
-                  </span>
-                </div>
-                <h2 className="mt-5 break-words text-xl font-bold text-slate-950">
-                  {book.groupName}
-                </h2>
-                <p className="mt-2 text-sm leading-6 text-stone-600">
-                  {entries.length} 个可练单词，已掌握 {mastered} 个，错题 {mistakes} 个。
-                </p>
-                <div className="mt-5 flex items-center justify-between border-t border-stone-100 pt-4">
-                  <span className="text-sm font-bold text-emerald-800">开始练习</span>
-                  <span className="text-lg text-stone-300 transition group-hover:translate-x-1 group-hover:text-emerald-600">
-                    →
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
+    return <main className={styles.overlay}>
+      <div className={styles.narrow}>
+        <button className={styles.link} onClick={exitPractice}><Icon name="back" />返回单词学习</button>
+        <header className={styles.pickHeading}>
+          <h1>选择词书</h1>
+          <span>{subjectName} · 背单词</span>
+        </header>
+        <div className={styles.books}>
+          {bookStats.map(({ book, entries, due, mastered, mistakes }, index) => {
+            const custom = book.units.some(unit => unit.custom);
+            const enough = entries.length > 1;
+            return <button key={book.groupName} onClick={() => openBook(book)}
+              disabled={!enough} className={styles.book}>
+              <span className={styles.cover}><VocabularyCover index={index} custom={custom} /></span>
+              <span className={styles.bookInfo}>
+                <strong>{book.groupName}</strong>
+                <span className={styles.track}>
+                  <span style={{ width: `${entries.length ? mastered / entries.length * 100 : 0}%` }} />
+                </span>
+                <span className={styles.bookCounts}>
+                  <span>已掌握 {mastered} / {entries.length}</span>
+                  <span>待复习 {due}</span><span>错题 {mistakes}</span>
+                </span>
+              </span>
+              <span className={styles.start}>
+                {enough ? <><span>开始练习</span><Icon name="next" /></> : "至少需要两个单词"}
+              </span>
+            </button>;
+          })}
+          {!bookStats.length && <p className={styles.hint}>还没有词书，先去添加单词吧。</p>}
         </div>
       </div>
-    );
-  }
-
-  if (!sessionStarted) {
-    return (
-      <div className="fixed inset-0 z-50 grid place-items-center bg-[#f6f7f2] p-6">
-        <div className="rounded-lg border border-stone-200 bg-white px-6 py-5 text-sm font-semibold text-stone-600 shadow-lg">
-          准备词表...
-        </div>
-      </div>
-    );
+    </main>;
   }
 
   const selectedLabel = selectedSentenceLabel(selectedUnitIds, activeBook);
   const sortedUnits = [...activeBook.units].sort(sortUnits);
 
   if (sessionEntries.length === 0) {
-    return (
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f6f7f2] p-4">
-        <div className="mx-auto flex min-h-screen max-w-xl items-center justify-center">
-          <div className="w-full rounded-lg border border-stone-200 bg-white p-7 text-center shadow-[0_18px_42px_rgba(42,57,51,0.10)]">
-            <h2 className="text-2xl font-bold text-slate-950">当前范围没有可练单词</h2>
-            <p className="mt-3 text-sm leading-6 text-stone-600">
-              {scope === "mistakes" ? "错题已经清空，可以切换到全部词条。" : "换一个句子范围或词表类型后再开始。"}
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              <button
-                onClick={backToBooks}
-                className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-sm font-bold text-stone-700"
-              >
-                返回词书
-              </button>
-              <button
-                onClick={() => chooseScope("all")}
-                className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-bold text-white"
-              >
-                练全部词
-              </button>
-            </div>
-          </div>
+    return <main className={`${styles.overlay} ${styles.centered}`}>
+      <section className={styles.empty}>
+        <Icon name="book" size={42} />
+        <h1>当前范围没有可练单词</h1>
+        <p>{scope === "mistakes" ? "这个范围还没有错题。" : "试试这本书里的其他单词。"}</p>
+        <div className={styles.row}>
+          <button onClick={backToBooks} className={styles.secondary}>返回词书</button>
+          <button className={styles.primary} onClick={() => {
+            if (scope !== "all") chooseScope("all");
+            else clearUnits();
+          }}>练全部词</button>
         </div>
-      </div>
-    );
+      </section>
+    </main>;
   }
 
   if (isComplete) {
-    const wrongAnswers = answers.filter((answer) => !answer.correct);
-    return (
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f6f7f2] text-slate-900">
-        <div className="mx-auto min-h-screen w-full max-w-3xl px-4 py-6 sm:px-6">
-          <div className="flex items-center justify-between gap-3">
-            <button
-              onClick={backToBooks}
-              className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-600 transition hover:text-emerald-800"
-            >
-              返回词书
-            </button>
-            <button
-              onClick={() => startSession()}
-              className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-bold text-white transition hover:bg-slate-700"
-            >
-              再练一轮
-            </button>
+    const wrongAnswers = answers.filter(answer => !answer.correct);
+    return <main className={styles.overlay}>
+      <div className={styles.narrow}>
+        <button className={styles.link} onClick={backToBooks}><Icon name="back" />返回词书</button>
+        <section className={styles.results}>
+          <Medal />
+          <p>{activeBook.groupName}</p>
+          <h1>本场正确率 <strong>{currentAccuracy}%</strong></h1>
+          <p>答对 {correctCount} 题，答错 {wrongCount} 题。{answers.length < sessionEntries.length && `还有 ${sessionEntries.length - answers.length} 题未答。`}</p>
+          <div className={styles.row}>
+            <button className={styles.secondary} onClick={exitPractice}>返回单词学习</button>
+            <button className={styles.primary} onClick={() => startSession()}><Icon name="retry" />再练一轮</button>
           </div>
-
-          <section className="mt-6 rounded-lg border border-stone-200 bg-white p-6 shadow-[0_18px_42px_rgba(42,57,51,0.10)]">
-            <p className="text-sm font-semibold text-emerald-700">{activeBook.groupName}</p>
-            <h1 className="mt-2 text-3xl font-bold text-slate-950">
-              本场正确率 {currentAccuracy}%
-            </h1>
-            <p className="mt-2 text-sm text-stone-600">
-              答对 {correctCount} 题，答错 {wrongCount} 题。
-            </p>
-            <div className="mt-5 h-3 overflow-hidden rounded-full bg-stone-100">
-              <div className="h-full rounded-full bg-emerald-700" style={{ width: `${currentAccuracy}%` }} />
-            </div>
-
-            <div className="mt-6 rounded-lg border border-stone-200 bg-stone-50 p-4">
-              <h2 className="font-bold text-slate-900">最近成绩</h2>
-              <div className="mt-3 grid gap-2 text-sm text-stone-600">
-                {history.slice(0, 4).map((record) => (
-                  <div key={record.id} className="flex items-center justify-between gap-3 border-t border-stone-200 pt-2 first:border-t-0 first:pt-0">
-                    <span className="font-bold text-emerald-800">{record.accuracy}%</span>
-                    <span className="min-w-0 flex-1 truncate">
-                      {formatSessionDate(record.date)} · {record.bookName} · {record.filter}
-                    </span>
-                    <span>{record.correct}/{record.asked}</span>
-                  </div>
-                ))}
+        </section>
+        {wrongAnswers.length > 0 && <section className={styles.mistakes}>
+          <h2>错题回看 <small>{wrongAnswers.length}</small></h2>
+          {wrongAnswers.map(({ entry, selectedText, answerText }) => (
+            <article key={entry.word.id}>
+              <div className={styles.row}>
+                <strong lang="en">{entry.word.word}</strong>
+                {entry.word.phonetic && <span>{entry.word.phonetic}</span>}
+                <button className={styles.sound} title="播放发音" aria-label={`播放 ${entry.word.word} 发音`} onClick={() => speakWord(entry)}>
+                  <Icon name="speaker" />
+                </button>
               </div>
-            </div>
-
-            {wrongAnswers.length > 0 && (
-              <div className="mt-6">
-                <h2 className="font-bold text-slate-900">错题回看</h2>
-                <div className="mt-3 grid gap-3">
-                  {wrongAnswers.map((item) => (
-                    <div key={`${item.entry.word.id}-${item.entry.sentenceLabel}`} className="rounded-lg border border-stone-200 bg-white p-4">
-                      <div className="flex flex-wrap items-baseline gap-2">
-                        <span className="text-lg font-bold text-slate-950">{item.entry.word.word}</span>
-                        {item.entry.word.phonetic && (
-                          <span className="text-sm text-stone-500">{item.entry.word.phonetic}</span>
-                        )}
-                      </div>
-                      <p className="mt-2 text-sm text-stone-600">你选：{item.selectedText}</p>
-                      <p className="mt-1 text-sm font-bold text-emerald-800">正确：{item.answerText}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </section>
-        </div>
+              <p><Icon name="cross" /><span>你选了 {selectedText}</span></p>
+              <p><Icon name="check" /><span>正确答案是 {answerText}</span></p>
+            </article>
+          ))}
+        </section>}
+        <div className={styles.archive}><PracticeHistory history={history} limit={4} /></div>
       </div>
-    );
+    </main>;
   }
 
-  const feedbackText = currentRecord
-    ? `${currentRecord.feedback.correct ? "答对了" : "答错了"} · 你选：${String(currentRecord.response)} · 正确答案：${currentRecord.feedback.answer}（本轮答案已保存）`
-    : "";
-
+  const correct = currentRecord?.feedback.correct === true;
+  const last = currentIdx + 1 >= sessionEntries.length;
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f6f7f2] text-slate-900">
-      <div className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6">
-        <header className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-3">
-            <Link
-              href="/"
-              onClick={prepareForHome}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-stone-200 bg-white px-3 text-sm font-bold text-stone-600 shadow-sm transition hover:border-emerald-300 hover:text-emerald-800"
-              aria-label="返回主页"
-              title="返回主页"
-            >
-              <span aria-hidden="true">←</span>
-              <span>主页</span>
+    <div className={styles.overlay} ref={workspace}>
+      <div className={styles.workspace}>
+        <header className={styles.header}>
+          <div className={styles.bookNav}>
+            <Link className={styles.link} href="/" onClick={prepareForHome} aria-label="返回主页" title="返回主页">
+              <Icon name="back" /><span>主页</span>
             </Link>
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-slate-900 text-base font-black text-white">
-              Aa
-            </div>
-            <div className="min-w-0">
-              <h1 className="truncate text-xl font-bold text-slate-950">英语单词互动练习</h1>
-              <p className="mt-1 text-sm text-stone-600">
-                {activeBook.groupName} · {filteredActiveEntries.length} 个可练词
-              </p>
-            </div>
+            <h1><span className="sr-only">英语单词互动练习 · </span>{activeBook.groupName}</h1>
+            <button onClick={backToBooks} className={styles.secondary}><Icon name="switch" size={16} />词书选择</button>
           </div>
-
-          <div className="grid min-w-[260px] grid-cols-3 gap-2">
-            <div className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-center">
-              <span className="block text-lg font-black text-emerald-900">{answers.length}/{sessionEntries.length}</span>
-              <small className="text-stone-500">本场</small>
-            </div>
-            <div className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-center">
-              <span className="block text-lg font-black text-emerald-900">{currentAccuracy}%</span>
-              <small className="text-stone-500">正确率</small>
-            </div>
-            <div className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-center">
-              <span className="block text-lg font-black text-emerald-900">{streak}</span>
-              <small className="text-stone-500">连对</small>
-            </div>
+          <div className={styles.stats} aria-label="本轮成绩">
+            <div><span>{answers.length}/{sessionEntries.length}</span><small>本场</small></div>
+            <div><span>{currentAccuracy}%</span><small>正确率</small></div>
+            <div><span>{streak}</span><small>连对</small></div>
+            <button className={styles.quickSettings} aria-label="前往练习设置"
+              onClick={() => settings.current?.scrollIntoView({ block: "start" })}><Icon name="settings" size={20} /></button>
           </div>
         </header>
 
-        <main className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <section className="rounded-lg border border-stone-200 bg-white p-5 shadow-[0_18px_42px_rgba(42,57,51,0.10)]">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="text-sm font-bold text-blue-800">
-                  第 {currentIdx + 1}/{sessionEntries.length} 题 · {current?.sentenceLabel}
-                </p>
-                <h2 className="mt-1 text-xl font-bold text-slate-950">选择正确答案</h2>
+        <main className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <section className={styles.panel} aria-label="选择正确答案">
+            <div className={styles.questionBar}>
+              <p>第 {currentIdx + 1}/{sessionEntries.length} 题</p>
+              <div className={styles.mode} role="group" aria-label="练习方向">
+                {(["en-zh", "zh-en"] as const).map(value => (
+                  <button key={value} aria-pressed={mode === value} onClick={() => toggleMode(value)}>{modeLabel(value)}</button>
+                ))}
               </div>
-              <button
-                onClick={backToBooks}
-                className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm font-bold text-stone-600 transition hover:border-emerald-200 hover:text-emerald-800"
-              >
-                词书选择
-              </button>
             </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-2 rounded-lg border border-stone-200 bg-stone-50 p-1">
-              <button
-                onClick={() => toggleMode("en-zh")}
-                className={`min-h-10 rounded-md text-sm font-bold transition ${mode === "en-zh" ? "bg-white text-emerald-900 shadow-sm" : "text-stone-500"}`}
-              >
-                英文选中文
-              </button>
-              <button
-                onClick={() => toggleMode("zh-en")}
-                className={`min-h-10 rounded-md text-sm font-bold transition ${mode === "zh-en" ? "bg-white text-emerald-900 shadow-sm" : "text-stone-500"}`}
-              >
-                中文选英文
-              </button>
+            <div className={styles.track} role="progressbar" aria-label="本场已答题数"
+              aria-valuenow={answers.length} aria-valuemin={0} aria-valuemax={sessionEntries.length}>
+              <span style={{ width: `${progress}%` }} />
             </div>
-
-            <div className="mt-4 grid gap-3 rounded-lg border border-stone-200 bg-[#fbfcfa] p-3 sm:grid-cols-[1fr_minmax(160px,260px)_auto] sm:items-center">
-              <div className="min-w-0">
-                <strong className="block text-emerald-900">本场 {sessionEntries.length} 个词</strong>
-                <span className="text-sm font-semibold text-stone-500">
-                  {scopeLabel(scope)} · {selectedLabel} · {modeLabel(mode)}
-                </span>
-              </div>
-              <div className="h-2.5 overflow-hidden rounded-full bg-stone-200">
-                <div className="h-full rounded-full bg-emerald-700 transition-all" style={{ width: `${progress}%` }} />
-              </div>
-              <span className="text-sm font-bold text-stone-500">{answers.length}/{sessionEntries.length}</span>
-            </div>
-
-            <div className="mt-4 grid min-h-[180px] content-center rounded-lg border border-stone-200 bg-[#fbfcfa] p-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <div className={`break-words font-black leading-tight text-slate-950 ${mode === "zh-en" ? "text-2xl sm:text-3xl" : "text-4xl sm:text-5xl"}`}>
-                  {current ? questionText(current, mode) : ""}
-                </div>
-                {mode === "en-zh" && current && (
-                  <button
-                    onClick={() => speakWord(current)}
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-stone-200 bg-white text-emerald-800 shadow-sm transition hover:bg-emerald-50"
-                    title="播放发音"
-                  >
-                    ▶
+            <div className={styles.prompt} aria-live="polite" aria-atomic="true">
+              <div className={styles.row}>
+                <h2 lang={mode === "en-zh" ? "en" : "zh"}>{questionText(current, mode)}</h2>
+                {mode === "en-zh" && (
+                  <button className={styles.sound} onClick={() => speakWord(current)} title="播放发音" aria-label="播放发音">
+                    <Icon name="speaker" size={22} />
                   </button>
                 )}
               </div>
-              {mode === "en-zh" && current?.word.phonetic && (
-                <p className="mt-3 text-lg text-stone-500">{current.word.phonetic}</p>
-              )}
+              {mode === "en-zh" && current.word.phonetic && <p>{current.word.phonetic}</p>}
             </div>
-
-            <div className="mt-4 grid min-h-[250px] gap-3 sm:grid-cols-2">
+            <div className={styles.options} role="group" aria-label={mode === "en-zh" ? "选出中文意思" : "选出英文单词"}>
               {currentOptions.map((option, index) => {
-                const isCorrectOption = currentRecord?.feedback.answer === answerText(option, mode);
-                const isSelectedOption = option.word.id === selectedId;
-                const stateClass = !answered
-                  ? isSelectedOption ? "border-emerald-500 bg-emerald-50 text-emerald-900" : "border-stone-200 bg-white hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50"
-                  : isCorrectOption
-                    ? "border-emerald-600 bg-emerald-50 text-emerald-900"
-                    : isSelectedOption
-                      ? "border-rose-500 bg-rose-50 text-rose-800"
-                      : "border-stone-200 bg-stone-50 text-stone-400";
-
-                return (
-                  <button
-                    key={`${option.word.id}-${index}`}
-                    onClick={() => void submitAnswer(option.word.id)}
-                    disabled={answered || !locked.ready || locked.busy || pendingSaves > 0}
-                    className={`min-h-[104px] rounded-lg border px-4 py-3 text-left font-bold leading-6 transition ${stateClass}`}
-                  >
-                    <span className="mb-2 inline-grid h-7 w-7 place-items-center rounded-full bg-white text-xs font-black text-stone-500 ring-1 ring-stone-200">
-                      {String.fromCharCode(65 + index)}
-                    </span>
-                    {mode === "en-zh" ? (
-                      <span className="block break-words">{cleanMeaning(option.word.meaning)}</span>
-                    ) : (
-                      <span className="block">
-                        <span className="block break-words text-lg">{option.word.word}</span>
-                        {option.word.phonetic && (
-                          <span className="mt-1 block text-sm font-semibold text-stone-500">{option.word.phonetic}</span>
-                        )}
-                      </span>
-                    )}
-                  </button>
-                );
+                const isCorrect = currentRecord?.feedback.answer === answerText(option, mode);
+                const selected = option.word.id === selectedId;
+                const state = isCorrect ? "correct" : selected ? answered ? "wrong" : "pending" : undefined;
+                const border = state === "correct" ? "border-emerald-600" : state === "wrong" ? "border-rose-500" : "border-[#d6e5df]";
+                return <button
+                  key={`${option.word.id}-${index}`}
+                  onClick={() => void submitAnswer(option.word.id)}
+                  disabled={answered || !locked.ready || locked.busy || pendingSaves > 0}
+                  className={`min-h-[104px] border ${styles.option} ${border}`}
+                  aria-pressed={selected}
+                  data-result={state}
+                >
+                  <span className={styles.letter}>{String.fromCharCode(65 + index)}</span>
+                  {mode === "en-zh" ? (
+                    <span>{cleanMeaning(option.word.meaning)}</span>
+                  ) : (
+                    <span lang="en">{option.word.word}{option.word.phonetic && <small>{option.word.phonetic}</small>}</span>
+                  )}
+                  {state === "correct" && <Icon name="check" size={22} />}
+                  {state === "wrong" && <Icon name="cross" size={22} />}
+                </button>;
               })}
             </div>
-
-            <div role="status" aria-live="polite" className={`mt-4 min-h-[58px] rounded-lg border px-4 py-3 text-sm font-semibold leading-6 ${answered ? (currentRecord?.feedback.correct ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-rose-200 bg-rose-50 text-rose-800") : "border-transparent text-stone-500"}`}>
-              {answered ? feedbackText : pendingSaves > 0 ? "正在判题…" : "点击选项后立即判题"}
-              {autoNext && advanceQuestionId && currentRecord?.feedback.correct === true && <p className="mt-1 text-xs">即将自动进入{currentIdx + 1 >= sessionEntries.length ? "成绩页" : "下一题"}…</p>}
-              {saveError && <p className="mt-1 text-xs text-rose-700">{saveError}</p>}
-              {locked.error && <p className="mt-1 text-xs text-rose-700">{locked.error}</p>}
-              {!locked.ready && <p className="text-xs text-stone-500">正在准备本轮练习…</p>}
+            <div role="status" aria-live="polite" className={styles.feedback} data-result={answered ? correct ? "correct" : "wrong" : undefined}>
+              {answered ? <>
+                <strong><Icon name={correct ? "check" : "cross"} size={20} />{correct ? "答对了" : "答错了"}</strong>
+                <span className={selectedId ? "sr-only" : undefined}>你选了 {String(currentRecord.response)}</span>
+                {!correct && <span>正确答案：{currentRecord.feedback.answer}</span>}
+                {autoNext && advanceQuestionId && correct && <span>即将进入{last ? "成绩页" : "下一题"}…</span>}
+              </> : !locked.ready ? !locked.error && "正在准备本轮练习…" : pendingSaves > 0 ? "正在判题…" : !saveError && "点击选项即可提交"}
+              {saveError && <p>{saveError}</p>}
+              {locked.error && <p>{locked.error}</p>}
             </div>
-
-            <div className="mt-4 flex flex-wrap justify-end gap-2">
+            <div className={styles.actions}>
               <button type="button" disabled={!answers.length || locked.busy || pendingSaves > 0}
-                onClick={() => { resetQuestionState(); setCurrentIdx(sessionEntries.length); }}
-                className="mr-auto min-h-10 text-sm font-bold text-stone-600 disabled:opacity-50">结束本轮</button>
-              <button
-                onClick={goToNextQuestion}
-                disabled={locked.busy || pendingSaves > 0}
-                className="min-h-10 rounded-lg border border-stone-200 bg-white px-4 text-sm font-bold text-stone-700 transition hover:border-stone-300 disabled:opacity-50"
-              >
-                跳过
-              </button>
-              <button
-                onClick={handleNext}
-                disabled={!locked.ready || locked.busy || pendingSaves > 0 || (!answered && !!current && !draftSelectedId)}
-                className="min-h-10 rounded-lg bg-emerald-700 px-5 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:opacity-50"
-              >
-                {!current ? "回看练习" : pendingSaves > 0 ? "判题中…" : !answered ? draftSelectedId ? "重试提交" : "请选择答案" : currentIdx + 1 >= sessionEntries.length ? "查看成绩" : "下一题"}
+                onClick={() => { resetQuestionState(); setCurrentIdx(sessionEntries.length); }} className={styles.link}>结束本轮</button>
+              <button onClick={goToNextQuestion} disabled={locked.busy || pendingSaves > 0} className={styles.secondary}>跳过</button>
+              <button onClick={handleNext}
+                disabled={!locked.ready || locked.busy || pendingSaves > 0 || (!answered && !draftSelectedId)}
+                className={styles.primary}>
+                {pendingSaves > 0 ? "判题中…" : !answered && draftSelectedId ? "重试提交" : last ? "查看成绩" : "下一题"}
+                <Icon name="next" size={16} />
               </button>
             </div>
+            <details className={styles.disclosure}>
+              <summary><Icon name="book" />来源句子<small>{current.sentenceLabel}</small><Icon name="down" /></summary>
+              {answered && current.sentenceText ? (
+                <div className={styles.source}>
+                  <p lang="en">{current.sentenceText.english}</p>
+                  {current.sentenceText.chinese && <p>{current.sentenceText.chinese}</p>}
+                </div>
+              ) : <p className={styles.hint}>{current.sourceLabel}</p>}
+            </details>
           </section>
 
-          <aside className="rounded-lg border border-stone-200 bg-white p-4 shadow-[0_18px_42px_rgba(42,57,51,0.10)] lg:sticky lg:top-4">
-            <label className="grid gap-2 text-sm font-bold text-stone-600">
+          <aside className={styles.settings} aria-label="练习设置" ref={settings}>
+            <div className={styles.settingsHeader}>
+              <h2><Icon name="settings" size={21} />练习设置</h2>
+              <button className={styles.link} onClick={showQuestion}><Icon name="back" />返回题目</button>
+            </div>
+            <p className={styles.hint}>更改范围、方向或出题顺序会开启新一轮。</p>
+            <label className={styles.scope}>
               词表类型
-              <select
-                value={scope}
-                onChange={(event) => chooseScope(event.target.value as PracticeScope)}
-                className="min-h-10 rounded-lg border border-stone-200 bg-white px-3 text-sm text-slate-900"
-              >
-                <option value="all">全部词条</option>
-                <option value="due">今日待复习</option>
-                <option value="mistakes">错题复习</option>
+              <select value={scope} onChange={event => chooseScope(event.target.value as PracticeScope)}>
+                {(["all", "due", "mistakes"] as const).map(value => <option key={value} value={value}>{scopeLabel(value)}</option>)}
               </select>
             </label>
-
-            <div className="mt-4 grid gap-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-bold text-stone-600">选择句子</span>
-                <span className="text-xs font-bold text-emerald-800">{selectedLabel}</span>
+            <details className={styles.disclosure}>
+              <summary>选择句子<small>{selectedLabel}</small><Icon name="down" /></summary>
+              <div className={styles.row}>
+                <button onClick={setAllUnits} className={styles.link}>选中全部</button>
+                <button onClick={clearUnits} className={styles.link}>清空选择</button>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <button onClick={setAllUnits} className="min-h-9 rounded-lg border border-stone-200 bg-white text-sm font-bold text-stone-700">
-                  选中全部
-                </button>
-                <button onClick={clearUnits} className="min-h-9 rounded-lg border border-stone-200 bg-white text-sm font-bold text-stone-700">
-                  清空选择
-                </button>
-              </div>
-              <div className="grid max-h-44 grid-cols-5 gap-1.5 overflow-auto rounded-lg border border-stone-200 bg-[#fbfcfa] p-2">
-                {sortedUnits.map((unit, index) => {
-                  const selected = selectedUnitIds.has(unit.id);
-                  return (
-                    <button
-                      key={unit.id}
-                      onClick={() => toggleUnit(unit.id)}
-                      className={`min-h-8 rounded-md border text-xs font-black transition ${selected ? "border-emerald-600 bg-emerald-50 text-emerald-900" : "border-stone-200 bg-white text-stone-700 hover:border-emerald-200"}`}
-                      title={unit.name}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-4 grid gap-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-bold text-stone-600">测试数量</span>
-                <span className="text-xs font-bold text-emerald-800">{filteredActiveEntries.length} 个可测</span>
-              </div>
-              <div className="grid grid-cols-3 gap-1 rounded-lg border border-stone-200 bg-stone-50 p-1">
-                {SESSION_SIZE_OPTIONS.map((size) => (
-                  <button
-                    key={size}
-                    onClick={() => chooseSessionSize(size)}
-                    className={`min-h-9 rounded-md text-sm font-black transition ${
-                      sessionSize === size
-                        ? "bg-white text-emerald-900 shadow-sm"
-                        : "text-stone-500 hover:bg-white hover:text-stone-900"
-                    }`}
-                  >
-                    {size} 词
+              <div className={styles.units}>
+                {sortedUnits.map((unit, index) => (
+                  <button key={unit.id} onClick={() => toggleUnit(unit.id)} aria-pressed={selectedUnitIds.has(unit.id)} title={unit.name}>
+                    {String(index + 1).padStart(2, "0")}
                   </button>
                 ))}
-                <button
-                  onClick={() => chooseSessionSize("all")}
-                  className={`col-span-3 min-h-9 rounded-md text-sm font-black transition ${
-                    sessionSize === "all"
-                      ? "bg-white text-emerald-900 shadow-sm"
-                      : "text-stone-500 hover:bg-white hover:text-stone-900"
-                  }`}
-                >
-                  全部词
-                </button>
               </div>
-              <p className="text-xs leading-5 text-stone-500">
-                按当前词表与句子范围抽题；数量不足时使用全部可测词。调整范围后开始新一轮，本场从 0 计数。
-              </p>
-            </div>
-
-            <button
-              onClick={() => startSession()}
-              className="mt-4 min-h-10 w-full rounded-lg bg-emerald-700 px-4 text-sm font-bold text-white transition hover:bg-emerald-800"
-            >
-              调整练习范围
-            </button>
-
-            <div className="mt-4 grid gap-2 text-sm font-semibold text-stone-700">
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={shuffle}
-                  onChange={(event) => {
-                    finalizeSession();
-                    const nextShuffle = event.target.checked;
-                    setShuffle(nextShuffle);
-                    startSession({ shuffle: nextShuffle });
-                  }}
-                  className="h-4 w-4 accent-emerald-700"
-                />
-                随机出题
-              </label>
-              <label className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={autoNext}
-                  onChange={(event) => {
-                    const enabled = event.target.checked;
-                    setAutoNext(enabled);
-                    try { window.localStorage.setItem(AUTO_NEXT_KEY, enabled ? "1" : "0"); } catch { /* Keep the in-memory preference when storage is unavailable. */ }
-                  }}
-                  className="h-4 w-4 accent-emerald-700"
-                />
-                答对后自动下一题
-              </label>
-            </div>
-
-            <div className="mt-4 rounded-lg border border-stone-200 bg-[#fbfcfa] p-3">
-              <strong className="text-sm text-slate-900">历史练习汇总（旧记录）</strong>
-              <p className="mt-1 text-xs text-stone-500">旧汇总不作为首次提交成绩；当前正确率以云端锁定答案为准。</p>
-              <div className="mt-2 grid gap-2 text-xs text-stone-600">
-                {history.length === 0 ? (
-                  <span>还没有完成过训练。</span>
-                ) : (
-                  history.slice(0, 5).map((record) => (
-                    <div key={record.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-2 border-t border-stone-200 pt-2 first:border-t-0 first:pt-0">
-                      <span className="font-black text-emerald-800">{record.accuracy}%</span>
-                      <span className="min-w-0 truncate">
-                        {formatSessionDate(record.date)} · {record.bookName}
-                      </span>
-                      <span>{record.correct}/{record.asked}</span>
-                    </div>
-                  ))
-                )}
+            </details>
+            <div className={styles.count}>
+              <h3>测试数量 <small>{filteredActiveEntries.length} 个可练</small></h3>
+              <div className={styles.sizes}>
+                {[...SESSION_SIZE_OPTIONS, "all" as const].map(size => (
+                  <button key={size} onClick={() => chooseSessionSize(size)} aria-pressed={sessionSize === size}>
+                    {size === "all" ? "全部词" : `${size} 词`}
+                  </button>
+                ))}
               </div>
             </div>
-
-            <div className="mt-4 min-h-[112px] rounded-lg border border-stone-200 bg-[#fbfcfa] p-3">
-              <strong className="text-sm text-slate-900">来源句子</strong>
-              {current ? (
-                <div className="mt-2 text-sm leading-6 text-stone-600">
-                  {answered && current.sentenceText ? (
-                    <>
-                      <p className="font-bold text-slate-900">{current.sentenceText.english}</p>
-                      {current.sentenceText.chinese && <p>{current.sentenceText.chinese}</p>}
-                    </>
-                  ) : (
-                    <p>{current.sourceLabel}</p>
-                  )}
-                </div>
-              ) : (
-                <p className="mt-2 text-sm text-stone-600">答题后显示对应句子。</p>
-              )}
-            </div>
-
-            <label className="mt-4 grid gap-2 text-sm font-bold text-stone-600">
-              查词
-              <input
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                type="search"
-                placeholder="输入英文或中文"
-                className="min-h-10 rounded-lg border border-stone-200 bg-white px-3 text-sm text-slate-900"
-              />
+            <label className={styles.toggle}>
+              随机出题
+              <input type="checkbox" checked={shuffle} onChange={event => {
+                finalizeSession();
+                const nextShuffle = event.target.checked;
+                setShuffle(nextShuffle);
+                startSession({ shuffle: nextShuffle });
+              }} />
             </label>
-            <div className="mt-2 text-xs font-semibold text-stone-500">
-              {sessionEntries.length ? `本场 ${visibleWords.length} 个词` : `${visibleWords.length} 个词`}
-            </div>
-            <div className="mt-2 grid max-h-52 gap-1.5 overflow-auto">
-              {visibleWords.slice(0, 50).map((entry) => (
-                <button
-                  key={`${entry.word.id}-${entry.unit.id}`}
-                  onClick={() => {
-                    const index = sessionEntries.findIndex((item) => item.word.id === entry.word.id);
-                    if (index >= 0) {
-                      resetQuestionState();
-                      setCurrentIdx(index);
-                    }
-                  }}
-                  className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-left"
-                >
-                  <strong className="block break-words text-sm text-emerald-900">{entry.word.word}</strong>
-                  {locked.records[`${mode}:${entry.word.id}`] && <span className="mt-1 block break-words text-xs leading-5 text-stone-600">{cleanMeaning(entry.word.meaning)}</span>}
-                </button>
-              ))}
-            </div>
-
+            <label className={styles.toggle}>
+              答对后自动下一题
+              <input type="checkbox" checked={autoNext} onChange={event => {
+                const enabled = event.target.checked;
+                setAutoNext(enabled);
+                try { window.localStorage.setItem(AUTO_NEXT_KEY, enabled ? "1" : "0"); } catch { /* Keep the in-memory preference when storage is unavailable. */ }
+              }} />
+            </label>
+            <button onClick={() => { startSession(); showQuestion(); }} className={styles.secondary}><Icon name="retry" size={17} />调整练习范围</button>
+            <details className={styles.disclosure}>
+              <summary><Icon name="search" />查词<small>本场 {visibleWords.length} 个词</small><Icon name="down" /></summary>
+              <input type="search" aria-label="查词" value={search} onChange={event => setSearch(event.target.value)} placeholder="输入英文或中文" />
+              <div className={styles.lookup}>
+                {visibleWords.slice(0, 50).map(entry => (
+                  <button key={entry.word.id} aria-current={entry.word.id === current.word.id ? "true" : undefined}
+                    onClick={() => {
+                      const index = sessionEntries.findIndex(item => item.word.id === entry.word.id);
+                      if (index >= 0) {
+                        resetQuestionState();
+                        setCurrentIdx(index);
+                        showQuestion();
+                      }
+                    }}>
+                    <strong lang="en">{entry.word.word}</strong>
+                    {locked.records[`${mode}:${entry.word.id}`] && <span>{cleanMeaning(entry.word.meaning)}</span>}
+                  </button>
+                ))}
+                {visibleWords.length === 0 && <p className={styles.hint}>本轮没有找到这个词。</p>}
+                {visibleWords.length > 50 && <p className={styles.hint}>仅显示前 50 个词，可以输入关键词查找。</p>}
+              </div>
+            </details>
+            <PracticeHistory history={history} limit={5} />
           </aside>
         </main>
       </div>

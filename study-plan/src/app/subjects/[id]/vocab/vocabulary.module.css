@@ -1,0 +1,206 @@
+.workspace {
+  --ink: #153c38;
+  --teal: #10695e;
+  --edge: #d6e5df;
+  --quiet: #566f67;
+  color: var(--ink);
+  background: #f6f7f4;
+  min-height: 100dvh;
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.wrap {
+  width: min(100% - 2rem, 47.5rem);
+  margin-inline: auto;
+  padding: 1rem 0 4.5rem;
+  container-type: inline-size;
+}
+.workspace :where(button:not(:disabled), summary) { cursor: pointer; }
+.workspace :where(button:disabled) { opacity: .58; cursor: default; }
+.workspace :where(button, a, input, select, summary):focus-visible {
+  outline: 3px solid #287da6;
+  outline-offset: 2px;
+}
+.back, .actions button, .manage button {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+  min-height: 2.75rem;
+  font-size: .96rem;
+  color: var(--teal);
+  font-weight: 650;
+}
+.back { margin: 0 0 1.1rem; }
+.back svg, .actions svg, .manage svg {
+  fill: none;
+  width: 1.18rem;
+  height: 1.18rem;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(110deg, #f2faf0, #e2f5e9 65%, #d9f2e6);
+  border: 1px solid #c6e4d4;
+  border-radius: 1.6rem;
+  padding: 2rem 5%;
+  box-shadow: 0 .3rem 1.25rem #123e3610;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 30%;
+  background-image: radial-gradient(#77bd9e55 1px, transparent 1.2px);
+  background-size: 15px 15px;
+  mask-image: linear-gradient(90deg, transparent, #000 78%);
+}
+.bird {
+  position: absolute;
+  z-index: -1;
+  width: 47%;
+  top: 50%;
+  right: 1.5%;
+  transform: translateY(-50%);
+}
+.intro { width: 44%; }
+.intro h1 {
+  position: relative;
+  font-size: clamp(1.83rem, 5.3cqi, 2.55rem);
+  width: fit-content;
+  font-weight: 850;
+  line-height: 1.28;
+  letter-spacing: .04em;
+}
+.intro h1::after {
+  position: absolute;
+  content: "";
+  bottom: .05em;
+  inset-inline: -.04em .02em;
+  height: .27em;
+  z-index: -1;
+  border-radius: 72% 28% 60% 40%;
+  transform: rotate(-1.5deg);
+  background: #ffda81;
+}
+.intro p { color: var(--quiet); margin-top: 1.05rem; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.intro p span { white-space: nowrap; }
+.intro strong { font-size: 1.15em; font-weight: 800; color: var(--teal); }
+.progress {
+  display: block;
+  width: 100%;
+  height: .54rem;
+  margin-top: .46rem;
+  border: 0;
+  border-radius: 1em;
+  overflow: hidden;
+  appearance: none;
+  background: #cde6db;
+}
+.progress::-webkit-progress-bar { background: #cde6db; }
+.progress::-webkit-progress-value { background: #258e78; border-radius: 1em; }
+.progress::-moz-progress-bar { background: #258e78; border-radius: 1em; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin-top: 1.7rem;
+}
+.actions button {
+  justify-content: center;
+  padding: .72rem 1.05rem;
+  border-radius: .95rem;
+  border: 1px solid #a1c7b8;
+  font-size: 1.03rem;
+  font-weight: 750;
+  background: #fffefa;
+  box-shadow: 0 2px 0 #c7ded3;
+}
+.actions button:first-child {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+  box-shadow: 0 3px 0 #124f45;
+}
+.actions button:first-child svg { stroke: none; }
+.actions button:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.actions span {
+  padding: .13rem .42rem;
+  font-size: .85rem;
+  color: #764011;
+  background: #ffe3a2;
+  font-weight: 750;
+  border-radius: .6rem;
+}
+.done { font-size: .88rem; color: var(--quiet); margin-top: .9rem; }
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .7rem;
+  margin: 1.55rem .25rem .8rem;
+}
+.heading h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.heading small { font-size: .92rem; color: var(--quiet); margin-left: .3rem; font-weight: 500; letter-spacing: 0; }
+.manage { display: flex; gap: 1.15rem; }
+.manage button { gap: .28rem; font-size: .92rem; }
+.manage svg { width: 1.08rem; height: 1.08rem; }
+.shelf { display: flex; flex-direction: column; gap: .87rem; }
+.empty { padding: 2.6rem 1rem; text-align: center; border: 1px dashed #b3cec1; border-radius: 1.25rem; background: white; }
+.empty h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: .5rem; }
+.empty p { color: var(--quiet); line-height: 1.6; }
+.alert, .notice { border-radius: .8rem; padding: .75rem 1rem; margin-block: 1rem; }
+.alert { background: #fff0ea; color: #973f22; }
+.alert button { font-weight: 700; padding: .4rem; text-decoration: underline; }
+.notice { color: var(--teal); background: #e4f4ec; }
+.loading { padding: 5rem 1rem; font-size: 1rem; color: #10695e; text-align: center; }
+@media (hover: hover) {
+  .actions button:hover:not(:disabled) { background: #ecfff7; border-color: #7db6a2; }
+  .actions button:first-child:hover:not(:disabled) { background: #0c554c; }
+  .manage button:hover, .back:hover { color: #0b463f; text-decoration: underline; text-underline-offset: .25rem; }
+}
+@container (max-width: 41rem) {
+  .banner { padding: 1.6rem 4.5%; }
+  .actions { margin-top: 1.35rem; gap: .52rem; }
+  .actions button { padding-inline: .85rem; }
+  .bird { width: 43%; top: 39%; }
+}
+@container (max-width: 35rem) {
+  .bird { width: 46%; right: .5%; top: 4%; transform: none; }
+  .intro { width: 52%; min-height: 23cqi; display: flex; flex-direction: column; justify-content: center; }
+  .intro p { font-size: .91rem; margin-top: .7rem; }
+  .intro strong { font-size: 1.06em; }
+  .actions button { flex: 1 0 auto; font-size: 1rem; }
+  .heading { margin-inline: .15rem; margin-top: 1rem; margin-bottom: .5rem; }
+  .heading h2 { font-size: 1.18rem; }
+  .heading small { font-size: .82rem; margin: 0; }
+  .manage { gap: .8rem; }
+  .manage button { font-size: .86rem; gap: .18rem; }
+}
+@container (max-width: 23rem) {
+  .back { font-size: .9rem; }
+  .banner { border-radius: 1.2rem; padding: 1.3rem .92rem; }
+  .intro h1 { font-size: 1.65rem; }
+  .intro { width: 55%; }
+  .intro p { font-size: .81rem; }
+  .bird { width: 44%; top: .85rem; }
+  .actions { gap: .45rem; }
+  .actions button { gap: .25rem; font-size: .94rem; padding: .65rem .52rem; }
+  .actions span { font-size: .78rem; padding: .12rem .34rem; }
+  .manage { gap: .65rem; }
+  .manage svg { width: .95rem; height: .95rem; }
+}
+@container (max-width: 20.5rem) {
+  .heading small, .actions button:nth-child(2) svg { display: none; }
+  .intro p { font-size: .77rem; }
+  .manage button { font-size: .82rem; }
+}

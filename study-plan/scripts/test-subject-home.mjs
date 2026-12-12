@@ -128,7 +128,7 @@ test("English opens one illustrated unit and keeps vocabulary and the three tool
     "english/six-knowledge/1", "english/extension-practice/unit-1",
     "vocab", "english/six-knowledge", "english/six-grammar", "english/six",
   ]);
-  assert.match(english, /📝 单词学习/);
+  assert.match(english, /<a href="\/subjects\/x\/vocab">[^]*?reading-bird\.svg[^]*?<strong>单词学习<\/strong>/);
   assert.match(english, /english-knowledge\/1\.webp/);
   assert.equal((english.match(/aria-pressed=/g) ?? []).length, 8);
   assert.equal((english.match(/aria-pressed="true"/g) ?? []).length, 1);

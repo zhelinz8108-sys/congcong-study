@@ -207,3 +207,41 @@
   .edition { flex-wrap: wrap; }
   .tools a { padding-inline: .7rem; }
 }
+
+.vocabulary {
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, 3cqi, 1.4rem);
+  border: 1px solid #c8e5d8;
+  border-radius: 1.2rem;
+  padding: .38rem 4.5% .38rem 2.5%;
+  background: linear-gradient(105deg, #e1f6ea, #f0f9f0);
+  box-shadow: 0 .25rem .9rem #143e3706;
+}
+.vocabulary img { width: clamp(4.5rem, 24cqi, 7.25rem); flex: none; }
+.vocabulary strong { font-size: 1.25rem; letter-spacing: .02em; font-weight: 800; }
+.vocabulary small { display: block; margin-top: .1rem; font-size: .9rem; color: #486f62; }
+.vocabulary > svg {
+  flex: none;
+  margin-left: auto;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: .44rem;
+  background: #fff;
+  color: var(--teal);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #08443b10;
+}
+.vocabulary:hover { border-color: #7eba9d; }
+.vocabulary:hover > svg { background: var(--teal); color: white; }
+@container (max-width: 21rem) {
+  .vocabulary { padding-block: .75rem; }
+  .vocabulary small { font-size: .78rem; }
+  .vocabulary strong { font-size: 1.14rem; }
+  .vocabulary > svg { width: 2rem; height: 2rem; }
+}
+@container (max-width: 16rem) {
+  .vocabulary small { display: none; }
+  .vocabulary img { width: 3.3rem; }
+  .vocabulary strong { font-size: 1rem; }
+}

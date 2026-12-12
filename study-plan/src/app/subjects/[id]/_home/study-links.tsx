@@ -98,17 +98,17 @@ export function EnglishLinks({ id }: { id: string }) {
   return (
     <div className={s.home}>
       <UnitPicker id={id} />
-      <div className="bg-white rounded-2xl border border-emerald-200 overflow-hidden">
-        <Link
-          href={`/subjects/${id}/vocab`}
-          className="px-4 py-3 bg-emerald-50 flex items-center justify-between cursor-pointer hover:bg-emerald-100 transition-colors block"
-        >
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-semibold text-emerald-800 whitespace-nowrap">📝 单词学习</span>
-          </div>
-          <span className="text-stone-400 text-sm">→</span>
-        </Link>
-      </div>
+      <Link href={`/subjects/${id}/vocab`} className={s.vocabulary} aria-label="单词学习">
+        <Image src="/vocabulary/reading-bird.svg" width={116} height={73} unoptimized alt="" />
+        <span>
+          <strong>单词学习</strong>
+          <small>背单词 · 听例句 · 复习</small>
+        </span>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2"
+            strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </Link>
       <StudyTools id={id} />
     </div>
   );
