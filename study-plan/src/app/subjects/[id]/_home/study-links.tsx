@@ -96,7 +96,6 @@ function StudyTools({ id }: { id: string }) {
 export function EnglishLinks({ id }: { id: string }) {
   return (
     <div className={s.home}>
-      <UnitPicker id={id} />
       <Link href={`/subjects/${id}/vocab`} className={s.vocabulary} aria-label="单词学习">
         <Image src="/vocabulary/reading-bird.svg" width={116} height={73} unoptimized alt="" />
         <span>
@@ -108,6 +107,7 @@ export function EnglishLinks({ id }: { id: string }) {
             strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </Link>
+      <UnitPicker id={id} />
       <StudyTools id={id} />
     </div>
   );
