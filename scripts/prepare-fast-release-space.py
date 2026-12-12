@@ -20,9 +20,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '82e5397eaa810e7f0801959b63620a01f1613b9d'
-PROTECTED = 'previous-' + COMMIT + '-48925277652-1'
-OLDER = 'previous-4c15b82a011a42a7e90eaa76a341f791cec80b69-48919568791-3'
+COMMIT = '5610d0b78c2fb9c862d34dd1ebf4222119b22fdc'
+PROTECTED = 'previous-' + COMMIT + '-48937259144-1'
+OLDER = 'previous-82e5397eaa810e7f0801959b63620a01f1613b9d-48925277652-1'
 # This preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
 FAILED_STAGE = '5e2cad2db88f85c6c387ae4c2133b8236cbaf481-48934109502-1'
@@ -32,6 +32,7 @@ INTERRUPTED_SEED = '13673194050036093ecc68b578223a553ddc097e-48915898908-1'
 SEED_PACKAGE_SHA256 = '79299b9d0f500bae4c11da6c38e252038aa29486fa710f1ad14e62f16645a4b7'
 EARLIER_DUPLICATES = 'previous-0add12fc94fdb6c2e0337dfd3b5eaadd4fe51a6d-44058067878-1'
 DUPLICATE_RELEASES = (
+    'previous-4c15b82a011a42a7e90eaa76a341f791cec80b69-48919568791-3',
     'previous-ceb6d63fe5c556274feabb4b0bc7d8bdd24f6bba-48806987962-1',
     'previous-bedf9ccae91490bdd1cbc917af82225ec778eeeb-46858495741-2',
     'previous-d349180828f6028a502acf6f54b3a4074fcf378c-46177230389-1',
