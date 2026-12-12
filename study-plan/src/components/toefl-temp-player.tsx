@@ -37,7 +37,7 @@ export default function ToeflTempPlayer({ subjectId }: { subjectId: string }) {
       </Link>
 
       <header className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-6">
-        <h1 className="text-2xl font-bold text-blue-900">📘 托福临时</h1>
+        <h1 className="text-2xl font-bold text-blue-900">📙 托福临时</h1>
         <p className="mt-2 text-sm font-medium text-blue-700">
           {data.clips.length} 段音频 · {data.groups.length} 个部分 · 按题号排列
         </p>

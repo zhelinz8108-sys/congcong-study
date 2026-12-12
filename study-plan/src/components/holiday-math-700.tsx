@@ -27,13 +27,13 @@ import Rich from "./holiday-math-rich-text";
 import s from "./holiday-math-700.module.css";
 
 const palettes = [
-  ["#2563a6", "#eaf4ff", "#f7fbff", "#c9dff7"],
-  ["#976116", "#fff4d9", "#fffdf6", "#f0d7a2"],
-  ["#007e70", "#e3f7ef", "#f6fcf9", "#b4e2d4"],
-  ["#8153b6", "#f1eafb", "#fcf9ff", "#d8c5ee"],
-  ["#b54c58", "#ffe9ee", "#fff8fa", "#f3c5ce"],
-  ["#a45b27", "#fff0df", "#fffbf7", "#edd0b2"],
-  ["#267d93", "#e3f5fa", "#f6fcfe", "#b8e1eb"],
+  ["#b44719", "#fff0df", "#fff9f2", "#eed9c7"],
+  ["#855108", "#fff4d9", "#fffdf6", "#f0d7a2"],
+  ["#97384b", "#ffe8eb", "#fff7f7", "#edbfc4"],
+  ["#74432e", "#faebde", "#fffaf4", "#e6c6a9"],
+  ["#9c402f", "#ffe7dc", "#fff7f2", "#eebca7"],
+  ["#85501f", "#fff1cf", "#fffbf7", "#edd0b2"],
+  ["#843548", "#ffedef", "#fff9f8", "#efc9c5"],
 ];
 function chapterStyle(id: string) {
   const p = palettes[Number(id.slice(-2)) - 1] ?? palettes[0];

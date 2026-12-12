@@ -4,7 +4,6 @@ import { useState } from "react";
 import { GradeSixReview } from "@/components/grade-six-review";
 import { scenes } from "@/lib/english-knowledge-guide";
 import { rememberEnglishUnit, selectedEnglishUnit } from "@/lib/english-unit-selection";
-import type { Subject } from "@/lib/types";
 import s from "./english-home.module.css";
 
 const prompts = [
@@ -65,11 +64,11 @@ function StudyTools({ id }: { id: string }) {
   return <nav className={s.tools} aria-label="英语学习工具">
     <Link href={`/subjects/${id}/english/six-knowledge`} prefetch={false}>
       <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M7 8h19a3 3 0 0 1 3 3v22H10a5 5 0 0 1-5-5V10a2 2 0 0 1 2-2Z" fill="#92ddc3" />
+        <path d="M7 8h19a3 3 0 0 1 3 3v22H10a5 5 0 0 1-5-5V10a2 2 0 0 1 2-2Z" fill="#f8996c" />
         <path d="M29 27H10a3 3 0 0 0 0 6h19Z" fill="#fffef5" />
         <path d="M12 8v8l3-2 3 2V8" fill="#ffcb66" />
         <path d="m30 22 6 7" strokeWidth="4" />
-        <circle cx="26" cy="17" r="7" fill="#f6fff9" />
+        <circle cx="26" cy="17" r="7" fill="#fff7e9" />
         <path d="M23 16q.5-2 3-2" />
       </svg>
       <span>查知识点</span>
@@ -84,9 +83,9 @@ function StudyTools({ id }: { id: string }) {
     </Link>
     <Link href={`/subjects/${id}/english/six`} prefetch={false}>
       <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M5 24v-5a15 15 0 1 1 30 0v5h-4v-5a11 11 0 0 0-22 0v5Z" fill="#98cfed" />
-        <rect x="3" y="19" width="10" height="14" rx="4" fill="#98cfed" />
-        <rect x="27" y="19" width="10" height="14" rx="4" fill="#98cfed" />
+        <path d="M5 24v-5a15 15 0 1 1 30 0v5h-4v-5a11 11 0 0 0-22 0v5Z" fill="#ec9c91" />
+        <rect x="3" y="19" width="10" height="14" rx="4" fill="#ec9c91" />
+        <rect x="27" y="19" width="10" height="14" rx="4" fill="#ec9c91" />
         <path d="M17 23v4m3-8v12m3-8v4" />
       </svg>
       <span>听力与试卷</span>
@@ -114,14 +113,14 @@ export function EnglishLinks({ id }: { id: string }) {
   );
 }
 
-export function MathLinks({ id, subject }: { id: string; subject: Subject }) {
+export function MathLinks({ id }: { id: string }) {
   return (
     <div className="space-y-4">
       <GradeSixReview subject="math" href={`/subjects/${id}/math/atlas`} />
       <Link
         href={`/subjects/${id}/math/problem-bank`}
-        className="block rounded-2xl border border-blue-200 bg-white p-5 shadow-sm transition-colors hover:border-blue-300 hover:bg-blue-50"
-        style={{ borderLeftWidth: 4, borderLeftColor: subject.color }}
+        className="block rounded-2xl border border-caramel-200 bg-white p-5 shadow-sm transition-colors hover:border-caramel-300 hover:bg-caramel-50"
+        style={{ borderLeftWidth: 4, borderLeftColor: "var(--subject-accent)" }}
       >
         <div className="flex items-center justify-between gap-4">
           <div>

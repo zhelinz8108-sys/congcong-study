@@ -1628,7 +1628,7 @@ export default function FinalReviewViewer({
 
   return (
     <div className="grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
-      <aside className="overflow-hidden rounded-[32px] border border-white/80 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.08)] lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)]">
+      <aside className="overflow-hidden rounded-[32px] border border-white/80 bg-white shadow-[0_24px_70px_rgba(85,45,25,0.08)] lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)]">
         <div className="border-b border-stone-100 px-4 py-3">
           <p className="text-sm font-bold text-stone-900">复习资料</p>
           <p className="mt-1 text-xs text-stone-400">{documents.length} 份内容</p>
@@ -1745,7 +1745,7 @@ export default function FinalReviewViewer({
             return (
               <section
                 key={sectionKey}
-                className="overflow-hidden rounded-[28px] border border-stone-200 bg-white shadow-[0_18px_45px_rgba(15,23,42,0.06)]"
+                className="overflow-hidden rounded-[28px] border border-stone-200 bg-white shadow-[0_18px_45px_rgba(85,45,25,0.06)]"
               >
                 <button
                   type="button"
@@ -1801,7 +1801,7 @@ export default function FinalReviewViewer({
                           return (
                             <div
                               key={questionKey}
-                              className="overflow-hidden rounded-[26px] border border-emerald-200 bg-white shadow-[0_16px_34px_rgba(15,23,42,0.08)]"
+                              className="overflow-hidden rounded-[26px] border border-emerald-200 bg-white shadow-[0_16px_34px_rgba(85,45,25,0.08)]"
                             >
                               <div className="border-b border-emerald-100 bg-gradient-to-r from-emerald-50 via-white to-sky-50 px-4 py-4">
                                 <div className="flex items-start gap-3">
@@ -1972,7 +1972,7 @@ export default function FinalReviewViewer({
                         return (
                           <div
                             key={`${parsed.raw}-${blockIndex}`}
-                            className={`group flex flex-wrap items-center gap-3 rounded-2xl border px-3 py-2.5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-[0_10px_24px_rgba(16,185,129,0.10)] ${getEntryCardClassName(
+                            className={`group flex flex-wrap items-center gap-3 rounded-2xl border px-3 py-2.5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-[0_10px_24px_rgba(158,86,22,0.10)] ${getEntryCardClassName(
                               parsed.raw
                             )}`}
                           >

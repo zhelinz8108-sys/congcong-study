@@ -23,7 +23,7 @@ export default function MathGradeFivePage() {
   const totalExamples = totalPoints * 5;
 
   return (
-    <main className="min-h-screen bg-[#faf9f6] px-4 py-6 text-neutral-950 sm:px-6">
+    <main className="min-h-screen bg-[#fff9f2] px-4 py-6 text-neutral-950 sm:px-6">
       <div className="mx-auto max-w-5xl">
         <header className="mb-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -124,7 +124,7 @@ export default function MathGradeFivePage() {
                         return (
                           <article
                             key={pointKey}
-                            className="overflow-hidden rounded-xl border border-neutral-200 bg-[#fbfbfa]"
+                            className="overflow-hidden rounded-xl border border-neutral-200 bg-[#fffefd]"
                           >
                             <button
                               onClick={() => {

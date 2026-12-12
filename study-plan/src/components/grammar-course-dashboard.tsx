@@ -58,7 +58,7 @@ export default function GrammarCourseDashboard({
           </Link>
         </nav>
 
-        <section className="mt-7 overflow-hidden rounded-[34px] border border-cyan-100 bg-cyan-50/50 text-slate-900 shadow-[0_16px_48px_rgba(15,23,42,0.06)]">
+        <section className="mt-7 overflow-hidden rounded-[34px] border border-cyan-100 bg-cyan-50/50 text-slate-900 shadow-[0_16px_48px_rgba(73,43,32,0.06)]">
           <div className="p-6 sm:p-10">
             <div className="flex flex-wrap gap-2">
               <span className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-cyan-700 ring-1 ring-cyan-200">12 阶段</span>
@@ -116,7 +116,7 @@ export default function GrammarCourseDashboard({
               const stageLessonCount = stage.lessons.filter((lesson) => completedSet.has(lesson.n)).length;
               const stagePercent = Math.round((stageLessonCount / stage.lessons.length) * 100);
               return (
-                <article key={stage.number} className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_14px_40px_rgba(15,23,42,0.05)]">
+                <article key={stage.number} className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_14px_40px_rgba(73,43,32,0.05)]">
                   <div className="h-2 bg-cyan-500" />
                   <button type="button" onClick={() => setExpandedStage((value) => value === stage.number ? null : stage.number)} aria-expanded={expandedStage === stage.number} className="block w-full p-5 text-left sm:p-7">
                     <div>
@@ -180,7 +180,7 @@ export default function GrammarCourseDashboard({
           </div>
           <div className="mt-4 space-y-3">
             <Link href={`/subjects/${subjectId}/grammar-guide`} className="block rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-sm font-black text-slate-700 transition hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700"><span className="block">🧠 语法大全 · 可视化知识地图</span><span className="mt-2 block text-xs">进入 →</span></Link>
-            <Link href={`/subjects/${subjectId}/sentence-structure`} className="block rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-sm font-black text-slate-700 transition hover:border-cyan-200 hover:bg-cyan-50 hover:text-cyan-700"><span className="block">🧩 句子结构 · 先看懂句子骨架</span><span className="mt-2 block text-xs">进入 →</span></Link>
+            <Link href={`/subjects/${subjectId}/sentence-structure`} className="block rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-sm font-black text-slate-700 transition hover:border-cyan-200 hover:bg-cyan-50 hover:text-cyan-700"><span className="block">🧱 句子结构 · 先看懂句子骨架</span><span className="mt-2 block text-xs">进入 →</span></Link>
           </div>
         </section>
 

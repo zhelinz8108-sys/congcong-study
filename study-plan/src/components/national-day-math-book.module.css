@@ -1,10 +1,10 @@
 .hero {
-  border-color: #e4def1;
-  background: linear-gradient(125deg, #fff5eb 0%, #ffffff 46%, #f3f0ff 100%);
+  border-color: #eed9c7;
+  background: linear-gradient(125deg, #fff5eb 0%, #ffffff 46%, #ffe7df 100%);
 }
 
 .progressFill {
-  background: linear-gradient(90deg, #98c5e8, #b5acd9, #dfa8bb);
+  background: linear-gradient(90deg, #ffce69, #df8347, #b44719);
 }
 
 .section {
@@ -38,6 +38,24 @@
 .quiz {
   border-color: var(--math-practice-border);
   background: var(--math-practice-soft);
+}
+
+.quiz [data-correct="true"] {
+  color: #744407;
+  border-color: #e1b45c;
+}
+
+.quiz [data-correct="false"] {
+  color: #96253a;
+  border-color: #dfa2a5;
+}
+
+.quiz [data-math-feedback][data-correct="true"] {
+  background: #fff5d6;
+}
+
+.quiz [data-math-feedback][data-correct="false"] {
+  background: #fff0ed;
 }
 
 .accent {
@@ -86,18 +104,18 @@
 }
 
 .footer {
-  border-color: #f0d3de;
-  background: linear-gradient(120deg, #fff7ef, #fff5fa);
+  border-color: #efd4c6;
+  background: linear-gradient(120deg, #fff7ef, #fff0ed);
 }
 
 .directoryBack {
   display: inline-block;
   margin-top: 12px;
-  border: 1px solid #cfe2f5;
+  border: 1px solid #eed9c7;
   border-radius: 12px;
   padding: 10px 16px;
-  background: #f5f9ff;
-  color: #235a91;
+  background: #fff0df;
+  color: #a44119;
   font-size: 14px;
   font-weight: 700;
 }

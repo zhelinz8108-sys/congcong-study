@@ -130,7 +130,7 @@
 .english-atlas .ea-scene { margin: .8em 0; padding: .8em 1em; border: 1px solid #d9c4a4; background: #fbf2df; }
 .english-atlas .ea-scene figcaption { font-size: .9em; }
 .english-atlas .ea-stage { max-width: 18em; margin: .4em auto; text-align: center; }
-.english-atlas .ea-stage b { display: block; background: #b77552; border-radius: 0 0 45% 45%; padding: .18em; color: #fffaf1; }
+.english-atlas .ea-stage b { display: block; background: #9b5330; border-radius: 0 0 45% 45%; padding: .18em; color: #fffaf1; }
 .english-atlas .ea-seats { display: grid; grid-template-columns: repeat(6,1fr); width: 65%; gap: .16em .5em; margin: .45em auto; }
 .english-atlas .ea-seats i { height: .5em; background: #d8b787; border-bottom: 2px solid #967651; border-radius: 2px; }
 .english-atlas .ea-stage span { font-size: .87em; }

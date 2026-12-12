@@ -1,9 +1,26 @@
 @import "tailwindcss";
+@config "../../tailwind.config.mjs";
 
 :root {
-  --background: #f5f5f4;
-  --foreground: #1c1917;
+  --background: #fff9f2;
+  --foreground: #492b20;
+  --study-paper: #fffefd;
+  --study-accent: #b44719;
+  --study-accent-dark: #883617;
+  --study-accent-soft: #fff0df;
+  --study-line: #eed9c7;
+  --study-muted: #805f4d;
+  --study-gold: #ffce69;
+  --study-berry: #ac2c3c;
+  --subject-accent: #a96233;
+  color-scheme: light;
+  accent-color: var(--study-accent);
 }
+
+/* Stored subject colors can predate the site theme. Keep them out of the UI. */
+[data-school-subject="英语"] { --subject-accent: #d66127; }
+[data-school-subject="数学"] { --subject-accent: #bd731c; }
+[data-school-subject="语文"] { --subject-accent: #b64b52; }
 
 @theme inline {
   --color-background: var(--background);
@@ -14,22 +31,23 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, Helvetica, "Microsoft YaHei", "PingFang SC", sans-serif;
 }
-
-/* Custom scrollbar */
+::selection { color: #48200f; background: #ffdc9e; }
+:focus-visible { outline-color: #a74516; }
+::placeholder { color: #886857; }
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #c9a991; border-radius: 4px; }
+:where(html) { scrollbar-color: #c9a991 transparent; }
 
 /* File type badges */
-.badge-video { background: #7c3aed; }
-.badge-image { background: #ec4899; }
-.badge-pdf { background: #ef4444; }
-.badge-audio { background: #f59e0b; }
+.badge-video { background: #a34734; }
+.badge-image { background: #a43e52; }
+.badge-pdf { background: #b32b30; }
+.badge-audio { background: #955008; }
 
-/* Upload drop zone */
 .drop-active {
-  border-color: #6366f1 !important;
-  background: rgba(99, 102, 241, 0.08) !important;
+  border-color: var(--study-accent) !important;
+  background: var(--study-accent-soft) !important;
 }

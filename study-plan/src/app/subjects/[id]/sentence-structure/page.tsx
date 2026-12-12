@@ -139,8 +139,8 @@ export default function SentenceStructurePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f6fb] text-slate-900">
-      <header className="sticky top-0 z-40 border-b border-white/80 bg-[#f5f6fb]/90 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#fff9f2] text-slate-900">
+      <header className="sticky top-0 z-40 border-b border-white/80 bg-[#fff9f2]/90 backdrop-blur-xl">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Link
@@ -151,7 +151,7 @@ export default function SentenceStructurePage() {
               ←
             </Link>
             <div className="min-w-0">
-              <p className="truncate text-sm font-black text-slate-950">🧩 句子结构</p>
+              <p className="truncate text-sm font-black text-slate-950">🧱 句子结构</p>
               <p className="truncate text-xs text-slate-500">六年级至初中 · 从简单句到长难句</p>
             </div>
           </div>
@@ -162,7 +162,7 @@ export default function SentenceStructurePage() {
       </header>
 
       <main>
-        <section className="relative overflow-hidden border-b border-indigo-100 bg-gradient-to-br from-[#eef2ff] via-white to-[#ecfeff]">
+        <section className="relative overflow-hidden border-b border-indigo-100 bg-gradient-to-br from-[#fff0df] via-white to-[#fff5dc]">
           <div className="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-indigo-200/30 blur-3xl" />
           <div className="absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-cyan-200/40 blur-3xl" />
           <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
@@ -193,7 +193,7 @@ export default function SentenceStructurePage() {
               </div>
             </div>
 
-            <div className="rounded-[32px] border border-white bg-white/85 p-5 shadow-[0_24px_70px_rgba(79,70,229,0.14)] backdrop-blur sm:p-7">
+            <div className="rounded-[32px] border border-white bg-white/85 p-5 shadow-[0_24px_70px_rgba(180,71,25,0.14)] backdrop-blur sm:p-7">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.18em] text-indigo-500">Sentence X-ray</p>
@@ -330,7 +330,7 @@ export default function SentenceStructurePage() {
             </div>
           </section>
 
-          <section id="patterns" className="scroll-mt-32 rounded-[36px] bg-white p-5 shadow-[0_20px_70px_rgba(15,23,42,0.07)] ring-1 ring-slate-200 sm:p-8 lg:p-10">
+          <section id="patterns" className="scroll-mt-32 rounded-[36px] bg-white p-5 shadow-[0_20px_70px_rgba(73,43,32,0.07)] ring-1 ring-slate-200 sm:p-8 lg:p-10">
             <SectionHeading
               eyebrow="03 · Pattern Lab"
               title="六大核心句型实验室"
@@ -474,7 +474,7 @@ export default function SentenceStructurePage() {
                       <h3 className="mt-2 text-xl font-black text-slate-950">{tool.name}</h3>
                       <p className="mt-1 text-sm font-bold text-slate-500">{tool.headline}</p>
                     </div>
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-50 text-lg">{["🧱", "🔁", "📏", "📍"][index]}</span>
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-50 text-lg">{["🧱", "↻", "↔︎", "📍"][index]}</span>
                   </div>
                   <div className="mt-5 space-y-2">
                     {tool.ladder.map((line, lineIndex) => (

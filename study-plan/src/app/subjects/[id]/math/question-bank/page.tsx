@@ -94,7 +94,7 @@ export default function MathQuestionBankPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#faf9f6] px-4 py-6 text-neutral-950 sm:px-6">
+    <main className="min-h-screen bg-[#fff9f2] px-4 py-6 text-neutral-950 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>

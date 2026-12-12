@@ -4,8 +4,8 @@
   "description": "Study plan and review tracker.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fefce8",
-  "theme_color": "#fbbf24",
+  "background_color": "#fff9f2",
+  "theme_color": "#fff9f2",
   "icons": [
     {
       "src": "/icon-192.png",

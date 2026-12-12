@@ -46,15 +46,15 @@ export function FamilyAccessGate({
   }
 
   return (
-    <main className="min-h-screen bg-[#f6f7fb] px-5 py-10 text-slate-950">
+    <main className="min-h-screen bg-background px-5 py-10 text-parchment-950">
       <section className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-xl items-center">
-        <div className="w-full rounded-[28px] border border-slate-200 bg-white p-8 shadow-[0_24px_80px_rgba(15,23,42,0.08)]">
+        <div className="w-full rounded-[28px] border border-parchment-200 bg-white p-8 shadow-[0_24px_80px_rgba(107,52,21,0.08)]">
           <div className="mb-8">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-blue-600">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-clay-600">
               Family Access
             </p>
             <h1 className="text-3xl font-black tracking-tight">聪聪学习计划</h1>
-            <p className="mt-3 text-sm leading-7 text-slate-500">
+            <p className="mt-3 text-sm leading-7 text-parchment-500">
               输入家庭访问密码后进入学习网站；做题记录会保存到当前小朋友档案。
             </p>
           </div>
@@ -70,23 +70,23 @@ export function FamilyAccessGate({
           ) : (
             <form onSubmit={submit} className="space-y-5">
               <label className="block">
-                <span className="mb-2 block text-sm font-bold text-slate-700">访问密码</span>
+                <span className="mb-2 block text-sm font-bold text-parchment-700">访问密码</span>
                 <input
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   type="password"
                   autoFocus
                   autoComplete="current-password"
-                  className="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-lg font-bold outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  className="h-14 w-full rounded-2xl border border-parchment-200 bg-parchment-50 px-4 text-lg font-bold outline-none transition focus:border-clay-500 focus:bg-white focus:ring-4 focus:ring-clay-100"
                 />
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-bold text-slate-700">小朋友档案</span>
+                <span className="mb-2 block text-sm font-bold text-parchment-700">小朋友档案</span>
                 <input
                   value={studentName}
                   onChange={(event) => setStudentName(event.target.value)}
-                  className="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-lg font-bold outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  className="h-14 w-full rounded-2xl border border-parchment-200 bg-parchment-50 px-4 text-lg font-bold outline-none transition focus:border-clay-500 focus:bg-white focus:ring-4 focus:ring-clay-100"
                 />
               </label>
 
@@ -99,7 +99,7 @@ export function FamilyAccessGate({
               <button
                 type="submit"
                 disabled={submitting || !password.trim()}
-                className="h-14 w-full rounded-2xl bg-blue-600 text-base font-black text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
+                className="h-14 w-full rounded-2xl bg-clay-600 text-base font-black text-white shadow-lg shadow-clay-600/20 transition hover:bg-clay-700 disabled:cursor-not-allowed disabled:bg-parchment-300 disabled:shadow-none"
               >
                 {submitting ? "正在进入..." : "进入学习"}
               </button>

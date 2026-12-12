@@ -1,11 +1,11 @@
-// Stable chapter colors: all surfaces stay light; only readable ink is dark.
+// Chapter metadata uses the original theme IDs. Keep those IDs stable as the palette changes.
 export const NATIONAL_DAY_MATH_PALETTES = {
-  blue: { id: "blue", accent: "#235a91", soft: "#f5f9ff", tint: "#edf6ff", border: "#cfe2f5", marker: "#8fbbe9", practiceSoft: "#fff7ed", practiceAccent: "#92551d", practiceBorder: "#f0ddc6" },
-  violet: { id: "violet", accent: "#6e469a", soft: "#faf7ff", tint: "#f5efff", border: "#e1d3f1", marker: "#b6a0d4", practiceSoft: "#fff6ef", practiceAccent: "#92551d", practiceBorder: "#f0ddc6" },
-  apricot: { id: "apricot", accent: "#93581d", soft: "#fffbf4", tint: "#fff4e5", border: "#f0ddc1", marker: "#e5bb80", practiceSoft: "#eff8f2", practiceAccent: "#2b7155", practiceBorder: "#cfe7d6" },
-  mint: { id: "mint", accent: "#2b7155", soft: "#f6fbf7", tint: "#edf8f0", border: "#cfe7d6", marker: "#92c7a7", practiceSoft: "#fff7ed", practiceAccent: "#92551d", practiceBorder: "#f0ddc6" },
-  rose: { id: "rose", accent: "#a54465", soft: "#fff7fa", tint: "#fff0f5", border: "#f0d3de", marker: "#dfa0b7", practiceSoft: "#f7f2ff", practiceAccent: "#6e469a", practiceBorder: "#e1d3f1" },
-  indigo: { id: "indigo", accent: "#5057a0", soft: "#f8f8ff", tint: "#f0f2ff", border: "#d9dcf5", marker: "#a6acde", practiceSoft: "#fff5f0", practiceAccent: "#984b39", practiceBorder: "#efd8cf" },
+  blue: { id: "blue", accent: "#b44719", soft: "#fff9f2", tint: "#fff0df", border: "#eed9c7", marker: "#e98e55", practiceSoft: "#fff8e8", practiceAccent: "#855108", practiceBorder: "#efd9a2" },
+  violet: { id: "violet", accent: "#97384b", soft: "#fff7f7", tint: "#ffedef", border: "#efc9c5", marker: "#d8818d", practiceSoft: "#fff5e9", practiceAccent: "#924617", practiceBorder: "#f0dac6" },
+  apricot: { id: "apricot", accent: "#855108", soft: "#fffbf2", tint: "#fff4d9", border: "#efd9a2", marker: "#ecb450", practiceSoft: "#fff4ef", practiceAccent: "#983d2d", practiceBorder: "#efccbe" },
+  mint: { id: "mint", accent: "#74432e", soft: "#fffbf6", tint: "#faebde", border: "#e6c6a9", marker: "#d59869", practiceSoft: "#fff4f4", practiceAccent: "#97384b", practiceBorder: "#efc9c5" },
+  rose: { id: "rose", accent: "#9c402f", soft: "#fff7f2", tint: "#ffece3", border: "#efccbe", marker: "#e48b71", practiceSoft: "#fff8e8", practiceAccent: "#855108", practiceBorder: "#efd9a2" },
+  indigo: { id: "indigo", accent: "#804915", soft: "#fffbf7", tint: "#ffefd5", border: "#edd0b2", marker: "#e9ad76", practiceSoft: "#fff4f4", practiceAccent: "#97384b", practiceBorder: "#efc9c5" },
 } as const;
 
 export const NATIONAL_DAY_MATH_SECTION_COLORS = {

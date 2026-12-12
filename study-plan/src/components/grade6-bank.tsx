@@ -16,10 +16,10 @@ import { MathText } from "./math-text";
 /* eslint-disable @next/next/no-img-element */
 
 const palettes = [
-  ["#b66a32", "#fff3df", "#f1d9b5"], ["#b76142", "#fff0e8", "#f0d0bc"],
-  ["#a57628", "#fff6df", "#eedcab"], ["#a46953", "#fff0e9", "#e8cec0"],
-  ["#b96269", "#fff1ed", "#edcdd0"], ["#a6763e", "#fcf2e2", "#e8d5b6"],
-  ["#bc7651", "#fff1e1", "#eed4bc"], ["#af6834", "#fff5e9", "#efd6bd"],
+  ["#b44719", "#fff3df", "#f1d9b5"], ["#9a4029", "#fff0e8", "#f0d0bc"],
+  ["#855108", "#fff6df", "#eedcab"], ["#844938", "#fff0e9", "#e8cec0"],
+  ["#963948", "#fff1ed", "#edcdd0"], ["#804915", "#fcf2e2", "#e8d5b6"],
+  ["#934827", "#fff1e1", "#eed4bc"], ["#8f4616", "#fff5e9", "#efd6bd"],
 ];
 function palette(index: number): CSSProperties {
   const [accent, soft, line] = palettes[index % palettes.length];

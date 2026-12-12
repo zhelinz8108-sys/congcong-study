@@ -64,7 +64,7 @@ export default function MathAttemptResultPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#faf9f6] px-4 py-6 text-neutral-950 sm:px-6">
+      <main className="min-h-screen bg-[#fff9f2] px-4 py-6 text-neutral-950 sm:px-6">
         <div className="mx-auto max-w-5xl rounded-xl border border-neutral-200 bg-white p-8 text-center text-neutral-500">
           正在加载结果...
         </div>
@@ -74,7 +74,7 @@ export default function MathAttemptResultPage() {
 
   if (!attempt) {
     return (
-      <main className="min-h-screen bg-[#faf9f6] px-4 py-6 text-neutral-950 sm:px-6">
+      <main className="min-h-screen bg-[#fff9f2] px-4 py-6 text-neutral-950 sm:px-6">
         <div className="mx-auto max-w-5xl rounded-xl border border-neutral-200 bg-white p-8 text-center text-neutral-500">
           练习记录不存在。
         </div>
@@ -85,7 +85,7 @@ export default function MathAttemptResultPage() {
   const percent = attempt.max_score ? Math.round((attempt.total_score / attempt.max_score) * 100) : 0;
 
   return (
-    <main className="min-h-screen bg-[#faf9f6] px-4 py-6 text-neutral-950 sm:px-6">
+    <main className="min-h-screen bg-[#fff9f2] px-4 py-6 text-neutral-950 sm:px-6">
       <div className="mx-auto max-w-5xl">
         <header className="mb-5">
           <Link href={`/subjects/${id}/math/question-bank`} className="text-sm font-medium text-neutral-500 hover:text-neutral-950">

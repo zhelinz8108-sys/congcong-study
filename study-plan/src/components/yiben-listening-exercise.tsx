@@ -269,7 +269,7 @@ export default function YibenListeningExercise({ subjectId, exercise, exerciseCo
   }
 
   return (
-    <main className="min-h-screen bg-[#f6f8f7] px-3 py-5 text-neutral-950 sm:px-6 sm:py-8">
+    <main className="min-h-screen bg-[#fff9f2] px-3 py-5 text-neutral-950 sm:px-6 sm:py-8">
       <audio ref={audioRef} src={exercise.audioSrc} preload="metadata" />
       <div className="mx-auto max-w-7xl">
         {locked.error && <p role="alert" className="mb-4 rounded-xl bg-rose-50 p-4 text-rose-700">{locked.error}</p>}

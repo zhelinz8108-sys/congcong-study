@@ -21,7 +21,7 @@ export default async function EnglishReadingArticlePage({ params }: Params) {
   if (!article) notFound();
 
   return (
-    <main className="min-h-screen bg-[#f7f6f2] px-4 py-6 text-slate-950 sm:px-6">
+    <main className="min-h-screen bg-[#fff9f2] px-4 py-6 text-slate-950 sm:px-6">
       <article className="mx-auto max-w-4xl">
         <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <Link

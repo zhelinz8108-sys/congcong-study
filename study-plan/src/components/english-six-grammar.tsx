@@ -20,30 +20,30 @@ function Arrow({ back = false }: { back?: boolean }) {
 
 function Notebook() {
   return <svg className={s.art} aria-hidden="true" viewBox="0 0 272 206" fill="none">
-    <path d="M29 147Q3 121 29 103C50 91 63 119 37 122C8 126 2 60 81 60" stroke="#75a69a" strokeWidth="2" strokeDasharray="4 5"/>
-    <ellipse cx="145" cy="181" rx="89" ry="8" fill="#c1ddcf"/>
-    <g transform="translate(69,21) rotate(-10 69 80)" stroke="#144d49" strokeWidth="3" strokeLinejoin="round">
-      <rect x="1" y="8" width="125" height="153" rx="10" fill="#165957"/>
+    <path d="M29 147Q3 121 29 103C50 91 63 119 37 122C8 126 2 60 81 60" stroke="#c78154" strokeWidth="2" strokeDasharray="4 5"/>
+    <ellipse cx="145" cy="181" rx="89" ry="8" fill="#efbe8d"/>
+    <g transform="translate(69,21) rotate(-10 69 80)" stroke="#632e1c" strokeWidth="3" strokeLinejoin="round">
+      <rect x="1" y="8" width="125" height="153" rx="10" fill="#963822"/>
       <rect x="4" y="2" width="122" height="154" rx="9" fill="#fff9e9"/>
       <path d="M21 151h95" stroke="#c2ac88" strokeWidth="1.6"/>
-      <rect width="126" height="146" rx="9" fill="#288273"/>
-      <path d="M17 1v144" stroke="#15554e"/>
-      <path d="M21 5v135" stroke="#60ad98" strokeWidth="1.5"/>
+      <rect width="126" height="146" rx="9" fill="#d25a29"/>
+      <path d="M17 1v144" stroke="#632e1c"/>
+      <path d="M21 5v135" stroke="#ffb472" strokeWidth="1.5"/>
       <rect x="30" y="26" width="81" height="63" rx="4" fill="#fff9e9" strokeWidth="2"/>
-      <text x="70" y="69" textAnchor="middle" fill="#174e48" stroke="none" fontSize="42" fontWeight="bold" fontFamily="Georgia,serif">Aa</text>
+      <text x="70" y="69" textAnchor="middle" fill="#632e1c" stroke="none" fontSize="42" fontWeight="bold" fontFamily="Georgia,serif">Aa</text>
       <path d="M47 78h47" stroke="#dd8555" strokeWidth="2"/>
-      <path d="M32 146v22l9-6 9 6v-22" fill="#ed9657"/>
+      <path d="M32 146v22l9-6 9 6v-22" fill="#ffce69"/>
     </g>
     <g transform="translate(217,46) rotate(24)" stroke="#684329" strokeWidth="2.5" strokeLinejoin="round">
       <rect x="0" width="16" height="116" rx="5" fill="#e88b74"/>
-      <path d="M0 16h16v100l-8 19-8-19z" fill="#ffcf67"/>
+      <path d="M0 16h16v100l-8 19-8-19z" fill="#ffce69"/>
       <path d="M0 116h16l-8 19z" fill="#ffe5c3"/>
       <path d="M6 130l2 5 2-5z" fill="#684329"/>
       <path d="M1 12h14v10H1z" fill="#fffcf2"/>
       <path d="M5 25v86" stroke="#fff0b0" strokeWidth="2"/>
     </g>
     <path d="m35 42 3 10 10 3-10 3-3 10-3-10-10-3 10-3zm186 105 3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#e59a33"/>
-    <path d="M181 15v10m-5-5h10m56 90v12m-6-6h12" stroke="#509587" strokeWidth="3" strokeLinecap="round"/>
+    <path d="M181 15v10m-5-5h10m56 90v12m-6-6h12" stroke="#ad475b" strokeWidth="3" strokeLinecap="round"/>
   </svg>;
 }
 

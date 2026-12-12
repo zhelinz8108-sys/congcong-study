@@ -196,7 +196,7 @@ export default function SentenceTrainingPage() {
         </div>
 
         <section className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="rounded-[32px] border border-white/80 bg-white p-6 shadow-[0_24px_70px_rgba(15,23,42,0.08)] sm:p-7">
+          <div className="rounded-[32px] border border-white/80 bg-white p-6 shadow-[0_24px_70px_rgba(73,43,32,0.08)] sm:p-7">
             <p className="text-sm font-semibold text-sky-600">
               English Sentence Workshop
             </p>
@@ -233,7 +233,7 @@ export default function SentenceTrainingPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-2">
-            <div className="rounded-[28px] border border-white/80 bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.06)]">
+            <div className="rounded-[28px] border border-white/80 bg-white p-5 shadow-[0_18px_50px_rgba(73,43,32,0.06)]">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-400">
                 词汇阶段
               </p>
@@ -242,7 +242,7 @@ export default function SentenceTrainingPage() {
                 1200 / 2000 / 7000
               </p>
             </div>
-            <div className="rounded-[28px] border border-white/80 bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.06)]">
+            <div className="rounded-[28px] border border-white/80 bg-white p-5 shadow-[0_18px_50px_rgba(73,43,32,0.06)]">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-400">
                 训练单元
               </p>
@@ -253,7 +253,7 @@ export default function SentenceTrainingPage() {
                 按主题和表达任务拆分
               </p>
             </div>
-            <div className="rounded-[28px] border border-white/80 bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.06)]">
+            <div className="rounded-[28px] border border-white/80 bg-white p-5 shadow-[0_18px_50px_rgba(73,43,32,0.06)]">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-400">
                 示范句
               </p>
@@ -264,7 +264,7 @@ export default function SentenceTrainingPage() {
                 每句都可单独朗读
               </p>
             </div>
-            <div className="rounded-[28px] border border-white/80 bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.06)]">
+            <div className="rounded-[28px] border border-white/80 bg-white p-5 shadow-[0_18px_50px_rgba(73,43,32,0.06)]">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-400">
                 训练题
               </p>
@@ -304,7 +304,7 @@ export default function SentenceTrainingPage() {
               return (
                 <section
                   key={chapter.key}
-                  className="overflow-hidden rounded-[32px] border border-stone-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.06)]"
+                  className="overflow-hidden rounded-[32px] border border-stone-200 bg-white shadow-[0_18px_50px_rgba(73,43,32,0.06)]"
                 >
                   <button
                     type="button"

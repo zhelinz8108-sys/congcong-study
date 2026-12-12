@@ -118,14 +118,14 @@ const QuestionCard = memo(function QuestionCard({ question, sectionId, tone, rea
                 ? <select id={inputId} data-math-input={question.id} data-field-id={field.id} value={values[field.id] ?? ""} disabled={!ready || pending || locked} onChange={event => changeField(field.id, event.target.value)} className={className}><option value="">请选择你的判断……</option>{field.options?.map(option => <option key={option} value={option}>{option}</option>)}</select>
                 : <input id={inputId} data-math-input={question.id} data-field-id={field.id} type="text" autoComplete="off" value={values[field.id] ?? ""} disabled={!ready || pending || locked} maxLength={200} onChange={event => changeField(field.id, event.target.value)} placeholder={ready ? "输入这一小问的答案……" : "正在载入学习记录……"} className={className} />}
               {field.hint && <p className="mt-1 text-xs leading-6 text-slate-500">{field.hint}</p>}
-              {result && <p data-math-field-result={field.id} className={`mt-2 text-sm leading-7 ${result.correct ? "text-teal-700" : "text-amber-800"}`}>{result.correct ? "✓ 这一项正确" : "✗ 这一项需要订正"} · 正确答案：<MathText text={result.expected} /></p>}
+              {result && <p data-math-field-result={field.id} data-correct={result.correct} className={`mt-2 text-sm leading-7 ${result.correct ? "text-teal-700" : "text-amber-800"}`}>{result.correct ? "✓ 这一项正确" : "✗ 这一项需要订正"} · 正确答案：<MathText text={result.expected} /></p>}
             </div>;
           })}
         </div>
         <p className="mt-3 text-xs leading-6 text-slate-500">填写每个小问后提交，系统会自动判分，并显示正确答案与解析。提交前不会显示解答。</p>
         <button type="submit" disabled={!ready || pending || locked} className={`mt-3 block w-full rounded-xl border px-4 py-3 text-sm font-bold transition disabled:opacity-50 ${styles.checkButton}`}>{pending ? "正在提交判题……" : locked ? "已提交 · 已锁定" : "提交答案"}</button>
         {notice && <p role="alert" className="mt-3 rounded-xl border border-amber-100 bg-white px-4 py-3 text-sm leading-7 text-amber-800">{notice}</p>}
-        {feedback && <p data-math-feedback={question.id} role="status" className={`mt-3 rounded-xl border bg-white px-4 py-3 text-sm font-bold leading-7 ${feedback.correct ? "border-teal-200 text-teal-800" : "border-amber-200 text-amber-800"}`}>{feedback.correct ? "✓ 回答正确！" : "✗ 还有小问需要订正。"} 本题答对 {feedback.fields.filter(field => field.correct).length} / {feedback.fields.length} 项。</p>}
+        {feedback && <p data-math-feedback={question.id} data-correct={feedback.correct} role="status" className={`mt-3 rounded-xl border bg-white px-4 py-3 text-sm font-bold leading-7 ${feedback.correct ? "border-teal-200 text-teal-800" : "border-amber-200 text-amber-800"}`}>{feedback.correct ? "✓ 回答正确！" : "✗ 还有小问需要订正。"} 本题答对 {feedback.fields.filter(field => field.correct).length} / {feedback.fields.length} 项。</p>}
         {!feedback && locked && <p className="mt-3 text-xs leading-6 text-slate-500">已提交，正在读取原答案与解析。</p>}
       </form>}
       {solution && <div data-math-answer={question.id} className="mt-5 border-t border-slate-200/80 pt-4">

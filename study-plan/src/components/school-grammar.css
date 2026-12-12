@@ -1,7 +1,7 @@
 .sg {
-  --sg-ink: #332b25;
+  --sg-ink: #492b20;
   --sg-russet: #8a4124;
-  --sg-green: #38584d;
+  --sg-berry: #813748;
   --sg-muted: #665b50;
   --sg-rule: #dfd3bf;
   --sg-paper: #fffdf8;
@@ -32,7 +32,7 @@
 .sg .sg-jumps a { border: 1px solid #d9c7ad; border-radius: 18px; background: #fbf5e9; padding: 3px 13px; font-size: .9rem; text-decoration: none; }
 .sg .sg-jumps a:hover, .sg .sg-index-group li a:hover { background: #f6eeda; }
 .sg .sg-index-group { scroll-margin-top: 18px; margin-top: 22px; }
-.sg .sg-index-group h2 { font-size: 1.42rem; color: var(--sg-green); border-bottom: 2px solid #a88869; padding-bottom: 8px; }
+.sg .sg-index-group h2 { font-size: 1.42rem; color: var(--sg-berry); border-bottom: 2px solid #a88869; padding-bottom: 8px; }
 .sg .sg-index-group ol { list-style: none; padding: 0; }
 .sg .sg-index-group li a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 4px; border-bottom: 1px solid var(--sg-rule); text-decoration: none; }
 .sg .sg-index-group strong { font-weight: 650; color: var(--sg-ink); }
@@ -46,7 +46,7 @@
 .sg .sg-hero img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 .sg .sg-hero figcaption { min-width: 0; }
 .sg .sg-scenario + .sg-scenario { border-top: 1px solid var(--sg-rule); margin-top: 10px; padding-top: 8px; }
-.sg .sg-scenario strong, .sg .sg-label { font-size: .8rem; font-weight: 700; color: var(--sg-green); }
+.sg .sg-scenario strong, .sg .sg-label { font-size: .8rem; font-weight: 700; color: var(--sg-berry); }
 .sg .sg-zh, .sg .sg-memo, .sg .sg-also-zh { color: var(--sg-muted); font-size: .91em; }
 .sg .sg-point { margin-top: 22px; border-top: 1px solid var(--sg-rule); padding-top: 15px; }
 .sg .sg-point h2, .sg .sg-ref h2 { font-size: 1.33rem; }
@@ -64,22 +64,22 @@
 .sg .sg-pit { padding: 10px 14px; border-left: 3px solid #bd875d; border-top: 0; background: #faf1e1; }
 .sg .sg-pit p { margin: 2px 0; }
 .sg .sg-pit b { margin-right: 8px; color: var(--sg-russet); font-size: .82em; }
-.sg .sg-quiz h2 { font-size: 1.08rem; color: var(--sg-green); margin-bottom: 3px; }
+.sg .sg-quiz h2 { font-size: 1.08rem; color: var(--sg-berry); margin-bottom: 3px; }
 .sg .sg-quiz summary { color: var(--sg-russet); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 5px 0; width: fit-content; }
 .sg .sg-next { margin-top: 28px; border-top: 1px solid var(--sg-rule); padding-top: 12px; }
 .sg table { border-collapse: collapse; width: 100%; color: var(--sg-ink); }
 .sg th,.sg td { text-align: left; border-bottom: 1px solid var(--sg-rule); padding: 6px 4px; vertical-align: top; overflow-wrap: anywhere; }
-.sg th { font-size: .82em; font-weight: 700; background: #f4ecdc; color: var(--sg-green); }
+.sg th { font-size: .82em; font-weight: 700; background: #f4ecdc; color: var(--sg-berry); }
 .sg .sg-ref { margin-top: 16px; }
 .sg .sg-ref h2 { margin: 15px 0 6px; }
 .sg .sg-ref-row { padding: 9px 0; border-bottom: 1px solid var(--sg-rule); }
-.sg .sg-ref-row h3 { color: var(--sg-green); font-size: 1rem; font-weight: 700; }
+.sg .sg-ref-row h3 { color: var(--sg-berry); font-size: 1rem; font-weight: 700; }
 .sg .sg-ref-row p+ p { margin-top: 2px; }
 .sg .sg-ref p.sg-note { color: var(--sg-muted); margin-top: 8px; }
-.sg .sg-verbforms { color: var(--sg-green); white-space: normal; }
+.sg .sg-verbforms { color: var(--sg-berry); white-space: normal; }
 .sg .sg-verbforms span { white-space: nowrap; }
 .sg .sg-ref .sg-inline { display: inline; }
-.sg .sg-term { color: var(--sg-green); font-weight: 700; margin-right: .4em; }
+.sg .sg-term { color: var(--sg-berry); font-weight: 700; margin-right: .4em; }
 .sg .sg-xrefs a { display: inline-block; margin-right: 7px; }
 @media(max-width:1160px) {
   .sg { padding-top: max(62px, calc(env(safe-area-inset-top, 0px) + 58px)); }
@@ -105,4 +105,4 @@
 .sg .sg-pair .sg-memo { margin-top: 5px; }
 .sg .sg-more-link { margin-top: 13px; font-size: .9em; }
 .sg .sg-more-link a { text-decoration: underline; }
-.sg .sg-mini-label { font-size: .83em; color: var(--sg-green); font-weight: 700; margin-top: .4em; }
+.sg .sg-mini-label { font-size: .83em; color: var(--sg-berry); font-weight: 700; margin-top: .4em; }

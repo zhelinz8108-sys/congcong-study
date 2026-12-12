@@ -36,8 +36,8 @@ function wrapHtml(title: string, body: string) {
       :root { color-scheme: light; }
       body {
         margin: 0;
-        background: #fff;
-        color: #111827;
+        background: #fffefd;
+        color: #492b20;
         font-family: Arial, Helvetica, "Microsoft YaHei", "PingFang SC", sans-serif;
         line-height: 1.75;
       }
@@ -58,22 +58,22 @@ function wrapHtml(title: string, body: string) {
         margin: 12px 0;
       }
       td, th {
-        border: 1px solid #d4d4d4;
+        border: 1px solid #dfc4ac;
         padding: 6px 8px;
         vertical-align: top;
       }
       p { margin: 0 0 10px; }
       .notice {
-        border: 1px solid #bfdbfe;
+        border: 1px solid #efc9a9;
         border-radius: 10px;
-        background: #eff6ff;
-        color: #1d4ed8;
+        background: #fff0df;
+        color: #9a3e17;
         padding: 10px 12px;
         font-size: 13px;
         margin-bottom: 18px;
       }
       .media-gallery {
-        border-top: 1px solid #e5e5e5;
+        border-top: 1px solid #eed9c7;
         margin-top: 28px;
         padding-top: 18px;
       }
@@ -87,15 +87,15 @@ function wrapHtml(title: string, body: string) {
         gap: 12px;
       }
       .media-grid figure {
-        border: 1px solid #e5e5e5;
+        border: 1px solid #eed9c7;
         border-radius: 10px;
         margin: 0;
         padding: 8px;
-        background: #fafafa;
+        background: #fff9f2;
       }
       .media-grid figcaption {
         margin-top: 6px;
-        color: #737373;
+        color: #775542;
         font-size: 12px;
         word-break: break-all;
       }

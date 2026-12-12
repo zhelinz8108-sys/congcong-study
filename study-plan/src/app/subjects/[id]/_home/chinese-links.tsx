@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { AnnualKnowledgeLink } from "@/components/annual-knowledge-link";
 import { countChineseTopics } from "@/lib/chinese-curriculum";
-import type { Subject } from "@/lib/types";
 
-export default function ChineseLinks({ id, subject }: { id: string; subject: Subject }) {
+export default function ChineseLinks({ id }: { id: string }) {
   return (
     <div className="space-y-4">
       <Link
         href={`/subjects/${id}/chinese`}
         className="block rounded-2xl border border-rose-200 bg-white p-5 shadow-sm transition-colors hover:border-rose-300 hover:bg-rose-50"
-        style={{ borderLeftWidth: 4, borderLeftColor: subject.color }}
+        style={{ borderLeftWidth: 4, borderLeftColor: "var(--subject-accent)" }}
       >
         <div className="flex items-center justify-between gap-4">
           <div>
@@ -41,7 +40,7 @@ export default function ChineseLinks({ id, subject }: { id: string; subject: Sub
       <Link
         href={`/subjects/${id}/chinese/six`}
         className="block rounded-lg border border-rose-200 bg-white p-5 shadow-sm transition-colors hover:border-rose-300 hover:bg-rose-50"
-        style={{ borderLeftWidth: 4, borderLeftColor: subject.color }}
+        style={{ borderLeftWidth: 4, borderLeftColor: "var(--subject-accent)" }}
       >
         <div className="flex items-center justify-between gap-4">
           <div>

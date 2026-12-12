@@ -13,6 +13,12 @@ type AnswerRecord = {
 };
 
 const optionLetters = ["A", "B", "C", "D"];
+const numberTone = {
+  active: "bg-blue-600 text-white",
+  correct: "bg-emerald-100 text-emerald-800",
+  wrong: "bg-rose-100 text-rose-800",
+  pending: "bg-neutral-100 text-neutral-600 hover:bg-neutral-200",
+};
 const typeLabel = (type: MathGeneratedQuestion["type"]) =>
   type === "choice" ? "选择题" : "填空题";
 
@@ -72,7 +78,7 @@ export function PracticeSession({ selectedUnit, difficulty, difficultyLabel, ton
 
   const currentQuestion = questions[currentIndex];
   if (!currentQuestion) {
-    return <main className="min-h-screen bg-[#fff8ef] p-8 text-center">
+    return <main className="min-h-screen bg-[#fff9f2] p-8 text-center">
       <p role="status">{notice || "正在读取学习记录…"}</p>
       {notice && <button className="mr-4 py-3 text-blue-700" onClick={() => {
         setNotice("");
@@ -138,7 +144,7 @@ export function PracticeSession({ selectedUnit, difficulty, difficultyLabel, ton
     : "";
 
   return (
-    <main className="min-h-screen bg-[#f7f8fb] px-4 py-5 text-neutral-950 sm:px-6">
+    <main className="min-h-screen bg-[#fff9f2] px-4 py-5 text-neutral-950 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <header className="mb-5 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -420,33 +426,29 @@ const QuestionNavigator = memo(function QuestionNavigator({ questions, answers, 
       <p className="mt-1 text-sm text-neutral-500">
         {correctCount}/{Object.keys(answers).length} 正确
       </p>
+      <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+        <span className={`rounded-lg px-2 py-1 ${numberTone.active}`}>当前题</span>
+        <span className={`rounded-lg px-2 py-1 ${numberTone.correct}`}>✓ 正确</span>
+        <span className={`rounded-lg px-2 py-1 ${numberTone.wrong}`}>× 错误</span>
+      </div>
       <div className="mt-5 grid grid-cols-5 gap-2 sm:grid-cols-10">
         {questions.map((question, index) => {
           const answer = answers[question.id];
           const active = index === currentIndex;
+          const status = !answer ? "pending" : answer.isCorrect ? "correct" : "wrong";
           return (
             <button
               key={question.id}
+              aria-current={active ? "step" : undefined}
+              aria-label={`第 ${index + 1} 题，${!answer ? "未答" : answer.isCorrect ? "正确" : "错误"}`}
               onClick={() => onSelect(index)}
-              className={`h-10 rounded-xl text-sm font-bold transition ${
-                active
-                  ? "bg-blue-600 text-white"
-                  : answer?.isCorrect
-                    ? "bg-emerald-100 text-emerald-700"
-                    : answer
-                      ? "bg-rose-100 text-rose-700"
-                      : "bg-neutral-100 text-neutral-500 hover:bg-neutral-200"
-              }`}
+              className={`flex min-h-10 flex-col items-center justify-center rounded-xl text-sm font-bold transition ${active ? numberTone.active : numberTone[status]}`}
             >
               {index + 1}
+              {answer && <span className="text-xs leading-none" aria-hidden="true">{answer.isCorrect ? "✓" : "×"}</span>}
             </button>
           );
         })}
-      </div>
-      <div className="mt-5 space-y-2 text-xs text-neutral-500">
-        <p>绿色：正确</p>
-        <p>红色：错误</p>
-        <p>蓝色：当前题</p>
       </div>
     </aside>
   );

@@ -95,8 +95,8 @@ export default function GrammarGuidePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f7fc] text-slate-900">
-      <header className="sticky top-0 z-50 border-b border-white/80 bg-[#f8f7fc]/90 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#fff9f2] text-slate-900">
+      <header className="sticky top-0 z-50 border-b border-white/80 bg-[#fff9f2]/90 backdrop-blur-xl">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Link href={`/subjects/${id}`} className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-lg font-black text-slate-500 shadow-sm transition hover:border-violet-300 hover:text-violet-700" aria-label="返回英语主页">←</Link>
@@ -115,7 +115,7 @@ export default function GrammarGuidePage() {
       </header>
 
       <main>
-        <section className="relative overflow-hidden border-b border-violet-100 bg-[radial-gradient(circle_at_top_left,_#ede9fe_0,_#faf5ff_32%,_#ffffff_68%)]">
+        <section className="relative overflow-hidden border-b border-violet-100 bg-[radial-gradient(circle_at_top_left,_#ffe3ce_0,_#fff4ea_32%,_#ffffff_68%)]">
           <div className="absolute -right-28 top-10 h-80 w-80 rounded-full bg-fuchsia-200/35 blur-3xl" />
           <div className="absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-sky-200/35 blur-3xl" />
           <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:py-20">
@@ -141,7 +141,7 @@ export default function GrammarGuidePage() {
               </div>
             </div>
 
-            <div className="relative min-h-[420px] overflow-hidden rounded-[36px] border border-white bg-[#17132b] p-6 text-white shadow-[0_30px_80px_rgba(76,29,149,0.25)] sm:p-8">
+            <div className="relative min-h-[420px] overflow-hidden rounded-[36px] border border-white bg-[#492b20] p-6 text-white shadow-[0_30px_80px_rgba(150,57,24,0.25)] sm:p-8">
               <div className="absolute -right-14 -top-14 h-48 w-48 rounded-full border border-violet-400/25" />
               <div className="absolute -right-3 top-1 h-28 w-28 rounded-full border border-fuchsia-300/20" />
               <div className="relative">
@@ -234,7 +234,7 @@ export default function GrammarGuidePage() {
                     <p className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-400">核心形式</p>
                     <p className="mt-3 text-lg font-black leading-7 text-slate-950">{activeTopic.formula}</p>
                   </div>
-                  <div className="rounded-2xl bg-[#17132b] p-5 text-white shadow-sm">
+                  <div className="rounded-2xl bg-[#492b20] p-5 text-white shadow-sm">
                     <div className="flex items-center justify-between gap-3">
                       <p className="text-[11px] font-black uppercase tracking-[0.16em] text-violet-300">Example</p>
                       <button type="button" onClick={() => speakEnglish(activeTopic.example)} className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-xs transition hover:bg-white/20" aria-label="朗读例句">▶</button>
@@ -250,7 +250,7 @@ export default function GrammarGuidePage() {
             </div>
           </section>
 
-          <section id="engine" className="scroll-mt-24 overflow-hidden rounded-[36px] bg-[#17132b] p-6 text-white shadow-[0_24px_70px_rgba(30,25,60,0.2)] sm:p-10">
+          <section id="engine" className="scroll-mt-24 overflow-hidden rounded-[36px] bg-[#492b20] p-6 text-white shadow-[0_24px_70px_rgba(73,43,32,0.2)] sm:p-10">
             <SectionHeading eyebrow="02 · Verb Engine" title="先认动词系统，否定和疑问就不会乱" description="be 动词、普通动词、情态动词各有自己的操作方式。选择一种系统，看同一句话怎样在肯定、否定和疑问之间切换。" dark />
             <div className="mt-8 grid gap-6 lg:grid-cols-[0.34fr_0.66fr]">
               <div className="space-y-2">
@@ -386,15 +386,15 @@ export default function GrammarGuidePage() {
             </div>
           </section>
 
-          <section className="grid gap-6 lg:grid-cols-[0.58fr_0.42fr]">
+          <section className="grid grid-cols-1 gap-6">
             <div className="rounded-[32px] border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
               <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-black uppercase tracking-[0.18em] text-violet-500">Mother Sentences</p><h3 className="mt-2 text-2xl font-black">20 个母句，练出数百个句子</h3></div><span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-black text-violet-700">{motherIndex + 1} / 20</span></div>
-              <div className="mt-6 rounded-[28px] bg-[#17132b] p-6 text-white sm:p-8">
+              <div className="mt-6 rounded-[28px] bg-[#492b20] p-6 text-white sm:p-8">
                 <p className="text-xs font-black uppercase tracking-[0.16em] text-violet-300">{MOTHER_SENTENCES[motherIndex][1]}</p>
-                <div className="mt-5 flex items-start justify-between gap-4"><p className="text-2xl font-black leading-10 sm:text-3xl">{MOTHER_SENTENCES[motherIndex][0]}</p><button type="button" onClick={() => speakEnglish(MOTHER_SENTENCES[motherIndex][0])} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-sm transition hover:bg-white/20">▶</button></div>
+                <div className="mt-5 flex items-start justify-between gap-4"><p className="min-w-0 wrap-anywhere text-2xl font-black leading-10 sm:text-3xl">{MOTHER_SENTENCES[motherIndex][0]}</p><button type="button" aria-label="朗读例句" onClick={() => speakEnglish(MOTHER_SENTENCES[motherIndex][0])} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-sm transition hover:bg-white/20">▶</button></div>
                 <div className="mt-6 flex flex-wrap gap-2">{["改人称", "改时间", "改否定", "改疑问", "换核心词"].map((action) => <span key={action} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-black text-white/70">{action}</span>)}</div>
               </div>
-              <div className="mt-4 flex gap-2 overflow-x-auto pb-1">{MOTHER_SENTENCES.map((sentence, index) => <button key={sentence[0]} type="button" onClick={() => setMotherIndex(index)} className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-xs font-black transition ${index === motherIndex ? "bg-violet-600 text-white shadow-md" : "bg-slate-100 text-slate-400 hover:bg-violet-50 hover:text-violet-700"}`}>{index + 1}</button>)}</div>
+              <div className="mt-4 flex flex-wrap gap-2">{MOTHER_SENTENCES.map((sentence, index) => <button key={sentence[0]} type="button" aria-pressed={index === motherIndex} onClick={() => setMotherIndex(index)} className={`grid h-10 w-10 place-items-center rounded-xl text-sm font-black transition ${index === motherIndex ? "bg-violet-600 text-white shadow-md" : "bg-slate-100 text-slate-600 hover:bg-violet-50 hover:text-violet-700"}`}>{index + 1}</button>)}</div>
             </div>
 
             <div className="rounded-[32px] bg-violet-600 p-5 text-white shadow-xl shadow-violet-200 sm:p-8">
@@ -422,7 +422,7 @@ export default function GrammarGuidePage() {
             </div>
           </section>
 
-          <section className="rounded-[32px] bg-[#17132b] px-6 py-9 text-center text-white sm:px-10">
+          <section className="rounded-[32px] bg-[#492b20] px-6 py-9 text-center text-white sm:px-10">
             <p className="text-xs font-black uppercase tracking-[0.2em] text-violet-300">The real goal</p>
             <p className="mx-auto mt-4 max-w-4xl text-2xl font-black leading-10 sm:text-3xl">把语法学成一套随时能调用的句子系统，而不是一张需要背诵的规则表。</p>
             <p className="mt-4 text-xs font-bold text-white/40">内容基于《六年级至初中英语语法完整知识体系》整理</p>

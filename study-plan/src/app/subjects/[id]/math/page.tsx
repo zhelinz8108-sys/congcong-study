@@ -42,7 +42,7 @@ export default function MathCurriculumPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#faf9f6] px-4 py-6 text-neutral-950 sm:px-6">
+    <main className="min-h-screen bg-[#fff9f2] px-4 py-6 text-neutral-950 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
@@ -160,7 +160,7 @@ export default function MathCurriculumPage() {
                         return (
                           <article
                             key={domain.domain}
-                            className="rounded-2xl border border-neutral-200 bg-[#fbfbfa] p-4"
+                            className="rounded-2xl border border-neutral-200 bg-[#fffefd] p-4"
                           >
                             <div className="flex items-center justify-between gap-3">
                               <h3 className="font-semibold">{meta.name}</h3>

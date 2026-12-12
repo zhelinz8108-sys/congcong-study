@@ -63,7 +63,7 @@ function QuestionSetSession({ id, setId }: { id: string; setId: string }) {
     } catch (err) { setError(err instanceof Error ? err.message : "保存失败，请稍后重试"); }
     finally { inflight.current = false; setBusy(false); }
   };
-  return <main className="min-h-screen bg-[#fffaf3] px-4 py-8 text-[#65452d]">
+  return <main className="min-h-screen bg-[#fff9f2] px-4 py-8 text-[#492b20]">
     <div className="mx-auto max-w-3xl">
       <Link href={`/subjects/${id}/math/question-bank`} className="text-sm">← 返回题库</Link>
       <h1 className="my-5 text-2xl font-bold">{title || "数学练习"}</h1>
@@ -77,15 +77,18 @@ function QuestionSetSession({ id, setId }: { id: string; setId: string }) {
           </label>) : question.question_type === "true_false" ? ["√", "×"].map(option => <label key={option} className="flex gap-3 rounded-xl border border-orange-100 p-4"><input type="radio" name={question.id} checked={value === option} onChange={() => setDrafts(prev => ({ ...prev, [question.id]: option }))} />{option}</label>)
           : <textarea aria-label="答案" value={value} onChange={event => setDrafts(prev => ({ ...prev, [question.id]: event.target.value }))} className="min-h-28 w-full rounded-xl border border-orange-200 p-4" />}
         </fieldset>
-        {question.locked && <div aria-live="polite" className="mb-6 rounded-xl bg-orange-50 p-4 leading-7">
+        {question.locked && <div aria-live="polite" className={`mb-6 rounded-xl p-4 leading-7 ${
+          question.grading_status === "self_review" ? "bg-orange-50" :
+            question.is_correct ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-800"
+        }`}>
           <p className="font-bold">{question.grading_status === "self_review" ? "已锁定 · 待评阅" : question.is_correct ? "回答正确 · 已锁定" : "回答错误 · 已锁定"}</p>
           <p>参考答案：<MathText text={formatMathAnswer(question.correct_answer as Parameters<typeof formatMathAnswer>[0])} /></p>
           {question.explanation && <MathText text={question.explanation} />}
         </div>}
-        <p className="mb-3 text-xs text-[#95765c]">提交后不能修改，不会自动跳题。</p>
+        <p className="mb-3 text-xs text-[#805d48]">提交后不能修改，不会自动跳题。</p>
         <div className="flex gap-3">
           <button disabled={index === 0 || busy} onClick={() => setIndex(i => i - 1)} className="rounded-xl border border-orange-200 px-4 py-3 disabled:opacity-40">上一题</button>
-          <button disabled={question.locked || busy || !value.trim()} onClick={() => void submit()} className="flex-1 rounded-xl bg-[#bc7439] py-3 font-bold text-white disabled:opacity-40">{question.locked ? "已锁定" : busy ? "正在提交…" : "提交答案"}</button>
+          <button disabled={question.locked || busy || !value.trim()} onClick={() => void submit()} className="flex-1 rounded-xl bg-[#b44719] py-3 font-bold text-white disabled:opacity-40">{question.locked ? "已锁定" : busy ? "正在提交…" : "提交答案"}</button>
           <button disabled={index >= questions.length - 1 || busy} onClick={() => setIndex(i => i + 1)} className="rounded-xl border border-orange-200 px-4 py-3 disabled:opacity-40">下一题</button>
         </div>
       </section> : <p>此题集没有题目。</p>}

@@ -1,9 +1,9 @@
 .math-atlas-web {
-  --paper: #fffbf3;
-  --ink: #35291f;
-  --muted: #725c49;
-  --clay: #8a432d;
-  --rule: #dfcfb9;
+  --paper: #fff9f2;
+  --ink: #492b20;
+  --muted: #755644;
+  --clay: #a44119;
+  --rule: #eed9c7;
   --serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
   flex: 1; width: 100%; min-width: 0;
   color: var(--ink); background: var(--paper);
@@ -95,9 +95,9 @@
 .atlas-article .artcrop { display: block; width: min(100%, 19rem); height: auto; margin: .7rem auto; }
 .atlas-article .worked { padding: .85rem 1rem; background: #f8efdf; border-left: 3px solid #af734d; }
 .atlas-article .prompt { margin: .4rem 0 .75rem; font-weight: 650; }
-.atlas-article .exfig { background: #fffdf8; margin-bottom: .65rem; }
+.atlas-article .exfig { background: #fffefd; margin-bottom: .65rem; }
 .atlas-article .exfig figcaption { font-weight: 650; color: var(--clay); }
-.atlas-article .check, .atlas-article .inset { padding: .65rem .9rem; margin-top: 1.2rem; background: #fcf2de; }
+.atlas-article .check, .atlas-article .inset { padding: .65rem .9rem; margin-top: 1.2rem; background: #fff0df; }
 .atlas-article .check b, .atlas-article .sol { color: var(--clay); }
 .atlas-article .write { height: 1.8rem; border-bottom: 1px dotted #af987d; }
 .atlas-article .indexgroups h3 { padding-bottom: .4rem; margin-top: 1rem; border-bottom: 1px solid var(--rule); }
@@ -109,7 +109,7 @@
 .atlas-article .foot { margin-top: 1.25rem; font-size: .82rem; }
 .atlas-article .foot > span:last-child { display: none; }
 .atlas-article .foot a { margin-right: .85rem; }
-.atlas-detail { position: fixed; inset: 0; margin: auto; width: fit-content; max-width: min(94vw, 64rem); max-height: 90dvh; padding: 0; background: #fffaf1; color: var(--ink); border: 1px solid #b49678; }
+.atlas-detail { position: fixed; inset: 0; margin: auto; width: fit-content; max-width: min(94vw, 64rem); max-height: 90dvh; padding: 0; background: #fffefd; color: var(--ink); border: 1px solid #b49678; }
 .atlas-detail::backdrop { background: rgb(39 32 27 / 58%); }
 .atlas-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .35rem .85rem; border-bottom: 1px solid var(--rule); }
 .atlas-detail-heading p { margin: 0 auto 0 0; font: 700 1rem/1.5 var(--serif); }

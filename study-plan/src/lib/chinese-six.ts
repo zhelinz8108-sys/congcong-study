@@ -37,10 +37,10 @@ export function sixFirstAttempt(state: SixProgress, itemId: string): SixAttempt 
 }
 
 export const SIX_MODULES: { key: SixModule; name: string; sub: string; color: string }[] = [
-  { key: "lessons", name: "课内复习", sub: "课文与语文园地", color: "#be123c" },
-  { key: "sentences", name: "句子专项", sub: "13 类语言运用训练", color: "#0369a1" },
-  { key: "reading", name: "阅读训练", sub: "阅读方法与整篇小练", color: "#047857" },
-  { key: "writing", name: "作文训练", sub: "范文精读与分步练笔", color: "#a16207" },
+  { key: "lessons", name: "课内复习", sub: "课文与语文园地", color: "#a53945" },
+  { key: "sentences", name: "句子专项", sub: "13 类语言运用训练", color: "#b44719" },
+  { key: "reading", name: "阅读训练", sub: "阅读方法与整篇小练", color: "#8a460d" },
+  { key: "writing", name: "作文训练", sub: "范文精读与分步练笔", color: "#914833" },
 ];
 
 export function scoreSixResponse(response: SixResponse) {

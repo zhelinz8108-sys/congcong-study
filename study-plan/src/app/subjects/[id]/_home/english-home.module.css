@@ -1,22 +1,20 @@
 .home {
   container-type: inline-size;
-  --ink: #143e37;
-  --teal: #10675c;
-  --line: #dce7e0;
+  --ink: var(--foreground);
   display: flex;
   flex-direction: column;
   gap: 1rem;
   color: var(--ink);
 }
-.home :is(a, button):focus-visible { outline: 3px solid #257eac; outline-offset: -3px; }
+.home :is(a, button):focus-visible { outline: 3px solid #a74516; outline-offset: -3px; }
 .lesson, .tools {
   background: white;
   overflow: hidden;
   border-radius: 1.35rem;
-  border: 1px solid var(--line);
-  box-shadow: 0 .25rem 1.2rem #143e3708;
+  border: 1px solid var(--study-line);
+  box-shadow: 0 .25rem 1.2rem #7d3d1d08;
 }
-.lesson { box-shadow: 0 .35rem 1.4rem #143e3710; }
+.lesson { box-shadow: 0 .35rem 1.4rem #7d3d1d10; }
 .story {
   position: relative;
   isolation: isolate;
@@ -48,11 +46,11 @@
   display: flex;
   align-items: center;
   gap: .75em;
-  color: var(--teal);
+  color: var(--study-accent);
   font-weight: 700;
   font-size: .94rem;
 }
-.edition span { border-left: 1px solid #96b4a8; padding-left: .75em; line-height: 1; }
+.edition span { border-left: 1px solid #cd9875; padding-left: .75em; line-height: 1; }
 .copy h2 {
   position: relative;
   width: fit-content;
@@ -68,11 +66,11 @@
   content: "";
   height: .26em;
   inset: auto -.1em .06em 0;
-  background: #ffda81;
+  background: var(--study-gold);
   border-radius: 60% 30% 45% 60%;
   transform: rotate(-2deg);
 }
-.prompt { color: #53655a; font-size: 1.0625rem; line-height: 1.6; }
+.prompt { color: #74503d; font-size: 1.0625rem; line-height: 1.6; }
 .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
 .actions a {
   display: inline-flex;
@@ -84,15 +82,15 @@
   font-size: 1.04rem;
   font-weight: 700;
   border-radius: .9rem;
-  color: var(--teal);
+  color: var(--study-accent);
   background: #fffefa;
-  border: 1px solid #a4c6b6;
+  border: 1px solid #dba378;
 }
 .actions a:first-child {
-  background: var(--teal);
+  background: var(--study-accent);
   color: white;
-  border-color: var(--teal);
-  box-shadow: 0 .2rem 0 #0d4f46;
+  border-color: var(--study-accent);
+  box-shadow: 0 .2rem 0 #873315;
 }
 .actions a:first-child:focus-visible { outline-color: #ffdc8a; }
 .actions a:active { transform: translateY(2px); }
@@ -102,9 +100,9 @@
   gap: 1.6rem;
   padding: 1rem 5%;
   background: #fff;
-  border-top: 1px solid #143e370e;
+  border-top: 1px solid #7d3d1d0e;
 }
-.selector > span { font-size: .95rem; font-weight: 650; color: #526961; }
+.selector > span { font-size: .95rem; font-weight: 650; color: #795540; }
 .numbers {
   position: relative;
   isolation: isolate;
@@ -118,7 +116,7 @@
   z-index: -1;
   content: "";
   inset: 50% .5rem auto;
-  border-top: 2px dashed #cfe3da;
+  border-top: 2px dashed #efd0b3;
 }
 .numbers button {
   display: grid;
@@ -126,7 +124,7 @@
   place-items: center;
   width: min(11.4%,2.75rem);
   height: 2.75rem;
-  color: #36594f;
+  color: #794427;
   font-size: 1rem;
   font-weight: bold;
   font-variant-numeric: tabular-nums;
@@ -139,15 +137,15 @@
   z-index: -1;
   width: 100%;
   aspect-ratio: 1;
-  background: #f1f7f3;
+  background: #fff6ec;
   border-radius: 50%;
-  border: 1px solid #deebe3;
+  border: 1px solid #f6dec6;
 }
 .numbers [aria-pressed=true] { color: white; }
 .numbers [aria-pressed=true]::before {
-  background: var(--teal);
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px #d2f0e3;
+  background: var(--study-accent);
+  border-color: var(--study-accent);
+  box-shadow: 0 0 0 3px #ffdfbe;
 }
 .tools { border-radius: 1rem; }
 .tools a {
@@ -159,23 +157,23 @@
   font-size: 1.06rem;
   font-weight: 650;
 }
-.tools a + a { border-top: 1px solid #ebf0ed; }
-.tools svg { width: 2rem; flex: none; fill: none; stroke: #234c46; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tools a + a { border-top: 1px solid #f8eadd; }
+.tools svg { width: 2rem; flex: none; fill: none; stroke: #653525; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tools a::after {
   content: "";
   flex: none;
-  border: solid #829990;
+  border: solid #a7785b;
   border-width: 2px 2px 0 0;
   width: .47em;
   height: .47em;
   transform: rotate(45deg);
   margin-left: auto;
 }
-.tools small { font-size: .78rem; color: #66766e; font-weight: 500; }
+.tools small { font-size: .78rem; color: #7d5e4e; font-weight: 500; }
 @media (hover: hover) {
-  .numbers [aria-pressed=false]:hover::before { border-color: var(--teal); background: #e1f4e9; }
-  .tools a:hover, .actions a:hover { background: #f0faf4; }
-  .actions a:first-child:hover { background: #0b564d; }
+  .numbers [aria-pressed=false]:hover::before { border-color: var(--study-accent); background: #ffdfbc; }
+  .tools a:hover, .actions a:hover { background: #fff2e4; }
+  .actions a:first-child:hover { background: var(--study-accent-dark); }
 }
 @container (max-width: 38rem) {
   .story { min-height: 0; padding: 1.25rem; }
@@ -212,15 +210,15 @@
   display: flex;
   align-items: center;
   gap: clamp(.5rem, 3cqi, 1.4rem);
-  border: 1px solid #c8e5d8;
+  border: 1px solid #efcbab;
   border-radius: 1.2rem;
   padding: .38rem 4.5% .38rem 2.5%;
-  background: linear-gradient(105deg, #e1f6ea, #f0f9f0);
-  box-shadow: 0 .25rem .9rem #143e3706;
+  background: linear-gradient(105deg, #ffebce, #fff4e5);
+  box-shadow: 0 .25rem .9rem #7d3d1d06;
 }
 .vocabulary img { width: clamp(4.5rem, 24cqi, 7.25rem); flex: none; }
 .vocabulary strong { font-size: 1.25rem; letter-spacing: .02em; font-weight: 800; }
-.vocabulary small { display: block; margin-top: .1rem; font-size: .9rem; color: #486f62; }
+.vocabulary small { display: block; margin-top: .1rem; font-size: .9rem; color: #845335; }
 .vocabulary > svg {
   flex: none;
   margin-left: auto;
@@ -228,12 +226,12 @@
   height: 2.35rem;
   padding: .44rem;
   background: #fff;
-  color: var(--teal);
+  color: var(--study-accent);
   border-radius: 50%;
-  box-shadow: 0 2px 4px #08443b10;
+  box-shadow: 0 2px 4px #86411910;
 }
-.vocabulary:hover { border-color: #7eba9d; }
-.vocabulary:hover > svg { background: var(--teal); color: white; }
+.vocabulary:hover { border-color: #d88a56; }
+.vocabulary:hover > svg { background: var(--study-accent); color: white; }
 @container (max-width: 21rem) {
   .vocabulary { padding-block: .75rem; }
   .vocabulary small { font-size: .78rem; }

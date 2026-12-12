@@ -88,7 +88,7 @@ export default function GrammarStageReview({
           <span className="block w-fit rounded-full bg-cyan-50 px-4 py-2 text-xs font-black text-cyan-800 ring-1 ring-cyan-200">阶段 {stage.number} / 12</span>
         </nav>
 
-        <header className="mt-7 overflow-hidden rounded-[38px] border border-cyan-200 bg-cyan-50 p-6 text-slate-900 shadow-[0_16px_48px_rgba(15,23,42,0.06)] sm:p-10">
+        <header className="mt-7 overflow-hidden rounded-[38px] border border-cyan-200 bg-cyan-50 p-6 text-slate-900 shadow-[0_16px_48px_rgba(73,43,32,0.06)] sm:p-10">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-cyan-700">Stage {String(stage.number).padStart(2, "0")} · Read, think, write</p>
           <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">{stage.title} · 阶段迁移站</h1>
           <p className="mt-5 max-w-3xl text-sm font-semibold leading-7 text-slate-600">读一段完整语料，检查6个关键判断，再用80-120词完成一次真实表达。这里检验的不是背诵，而是能不能把前6课用起来。</p>

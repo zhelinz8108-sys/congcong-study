@@ -92,7 +92,7 @@ export default function GrammarLessonExperience({
       </div>
 
       <div className="mx-auto max-w-4xl px-4 pb-20 pt-7 sm:px-7">
-        <header className="overflow-hidden rounded-[36px] border border-cyan-100 bg-cyan-50/60 text-slate-900 shadow-[0_16px_48px_rgba(15,23,42,0.06)]">
+        <header className="overflow-hidden rounded-[36px] border border-cyan-100 bg-cyan-50/60 text-slate-900 shadow-[0_16px_48px_rgba(73,43,32,0.06)]">
           <div className="p-6 sm:p-9">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -157,7 +157,7 @@ export default function GrammarLessonExperience({
               ) : <p className="mt-5 rounded-2xl bg-white p-5 text-sm font-bold leading-7 text-rose-900 ring-1 ring-rose-200">{lesson.pitfall}</p>}
             </section>
 
-            <section className="overflow-hidden rounded-[34px] border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.07)]">
+            <section className="overflow-hidden rounded-[34px] border border-slate-200 bg-white shadow-[0_18px_50px_rgba(73,43,32,0.07)]">
               <div className="border-b border-cyan-100 bg-cyan-50 p-5 text-slate-900 sm:p-7">
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.18em] text-cyan-700">04 · Transfer lab</p>

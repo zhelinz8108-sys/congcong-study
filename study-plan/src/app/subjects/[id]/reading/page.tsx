@@ -43,7 +43,7 @@ export default async function EnglishReadingPage({ params, searchParams }: Param
     : 0;
 
   return (
-    <main className="min-h-screen bg-[#f7f6f2] px-4 py-6 text-slate-950 sm:px-6">
+    <main className="min-h-screen bg-[#fff9f2] px-4 py-6 text-slate-950 sm:px-6">
       <div className="mx-auto max-w-6xl space-y-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <Link

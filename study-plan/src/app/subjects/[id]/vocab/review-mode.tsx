@@ -30,20 +30,20 @@ function Listen({ word }: { word: Word }) {
 
 function Finished({ count, onFinish }: { count: number; onFinish: () => void }) {
   return <section className={`${s.paper} ${s.done}`}>
-    <svg width="170" height="128" viewBox="0 0 170 128" aria-hidden="true" fill="none" stroke="#16574f" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <ellipse cx="86" cy="112" rx="66" ry="8" fill="#deeee6" stroke="none" />
+    <svg width="170" height="128" viewBox="0 0 170 128" aria-hidden="true" fill="none" stroke="#68391f" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx="86" cy="112" rx="66" ry="8" fill="#f6e4ce" stroke="none" />
       <g transform="rotate(-12 75 65)">
-        <rect x="35" y="24" width="88" height="78" rx="9" fill="#8ed4bf" />
+        <rect x="35" y="24" width="88" height="78" rx="9" fill="#e6898b" />
         <rect x="42" y="17" width="88" height="78" rx="9" fill="#fffef6" />
-        <path d="M55 34h26m-26 12h56M55 58h56" stroke="#89b2ab" />
+        <path d="M55 34h26m-26 12h56M55 58h56" stroke="#cb9673" />
       </g>
-      <path d="M28 64q-1-6 5-6h35l8 8h64q5 0 4 6l-6 32q-1 6-8 6H43q-7 0-8-7z" fill="#ffcf69"/>
+      <path d="M28 64q-1-6 5-6h35l8 8h64q5 0 4 6l-6 32q-1 6-8 6H43q-7 0-8-7z" fill="#ffce69"/>
       <path d="M38 70l5 27" stroke="#fff2c2" strokeWidth="4"/>
       <circle cx="88" cy="87" r="16" fill="#fffef6"/>
       {count ? <path d="M81 87l5 5 10-11" strokeWidth="3"/> :
         <path d="M82 85v1m12-1v1m-10 5q4 4 8 0" />}
-      <path d="m142 19 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM19 34l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffcf69" stroke="#d38b26" strokeWidth="1.5"/>
-      <path d="m22 18 5 5M148 50h7" stroke="#78b9a2" strokeWidth="4"/>
+      <path d="m142 19 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM19 34l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffce69" stroke="#d38b26" strokeWidth="1.5"/>
+      <path d="m22 18 5 5M148 50h7" stroke="#da795b" strokeWidth="4"/>
     </svg>
     <h1>{count ? "复习完成！" : "暂时没有待复习的单词"}</h1>
     <p>{count ? <>这次复习了 <strong>{count}</strong> 个单词。</> : "可以回词书挑几个新词学一学。"}</p>

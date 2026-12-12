@@ -117,7 +117,7 @@ export function GrammarOriginal500Practice({
 
   if (!isActive) {
     return (
-      <section className="mt-8 rounded-[32px] border border-violet-100 bg-white p-5 shadow-[0_16px_48px_rgba(15,23,42,0.05)] sm:p-7">
+      <section className="mt-8 rounded-[32px] border border-violet-100 bg-white p-5 shadow-[0_16px_48px_rgba(73,43,32,0.05)] sm:p-7">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
@@ -181,7 +181,7 @@ export function GrammarOriginal500Practice({
               回看首次作答
             </button>
           </div>
-          <section className="mt-8 rounded-[32px] border border-stone-200 bg-white p-7 shadow-[0_18px_50px_rgba(15,23,42,0.06)]">
+          <section className="mt-8 rounded-[32px] border border-stone-200 bg-white p-7 shadow-[0_18px_50px_rgba(73,43,32,0.06)]">
             <p className="text-sm font-semibold text-violet-600">{reviewMistakes ? "错题再练" : bank.practiceLabel}</p>
             <h2 className="mt-3 text-3xl font-semibold text-slate-950">
               首次答对 {sessionCorrect} / {sessionRecords.length} 题
@@ -226,7 +226,7 @@ export function GrammarOriginal500Practice({
         </div>
 
         <main className="flex flex-1 items-center justify-center py-7">
-          <div className="w-full rounded-[34px] border border-stone-200 bg-white p-5 shadow-[0_18px_55px_rgba(15,23,42,0.07)] sm:p-8">
+          <div className="w-full rounded-[34px] border border-stone-200 bg-white p-5 shadow-[0_18px_55px_rgba(73,43,32,0.07)] sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold text-violet-600">{bank.practiceLabel}</p>

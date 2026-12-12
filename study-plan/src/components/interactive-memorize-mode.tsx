@@ -306,8 +306,8 @@ function PracticeHistory({ history, limit }: { history: SessionHistoryRecord[]; 
 
 function Medal() {
   return <svg aria-hidden="true" width="100" height="88" viewBox="0 0 100 88" fill="none"
-    stroke="#19584d" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
-    <path d="M31 50 22 78l13-4 8 10 9-31M69 50l9 28-13-4-8 10-9-31" fill="#7fd1b7" />
+    stroke="#69391d" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M31 50 22 78l13-4 8 10 9-31M69 50l9 28-13-4-8 10-9-31" fill="#e58882" />
     <circle cx="50" cy="34" r="29" fill="#ffda76" />
     <circle cx="50" cy="34" r="23" fill="#fff4c3" stroke="#efb13e" />
     <path d="m50 17 5.1 10.5 11.6 1.7-8.4 8.2 2 11.5L50 43.5l-10.3 5.4 2-11.5-8.4-8.2 11.6-1.7Z" fill="#ffce56" />
@@ -850,7 +850,7 @@ export function InteractiveMemorizeMode({
                 const isCorrect = currentRecord?.feedback.answer === answerText(option, mode);
                 const selected = option.word.id === selectedId;
                 const state = isCorrect ? "correct" : selected ? answered ? "wrong" : "pending" : undefined;
-                const border = state === "correct" ? "border-emerald-600" : state === "wrong" ? "border-rose-500" : "border-[#d6e5df]";
+                const border = state === "correct" ? "border-emerald-600" : state === "wrong" ? "border-rose-500" : "border-[#eed9c7]";
                 return <button
                   key={`${option.word.id}-${index}`}
                   onClick={() => void submitAnswer(option.word.id)}

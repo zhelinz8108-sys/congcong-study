@@ -81,7 +81,7 @@ export default function YibenListeningIndex({ subjectId, title, exercises }: Pro
   }, 0);
 
   return (
-    <main className="min-h-screen bg-[#f6f8f7] px-4 py-6 text-neutral-950 sm:px-6 sm:py-9">
+    <main className="min-h-screen bg-[#fff9f2] px-4 py-6 text-neutral-950 sm:px-6 sm:py-9">
       <div className="mx-auto max-w-6xl">
         <header className="border-b border-neutral-200 pb-7">
           <Link

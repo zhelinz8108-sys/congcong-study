@@ -1,12 +1,12 @@
 .book {
-  background: white;
+  background: #fffefd;
   overflow: hidden;
   border: 1px solid var(--edge);
-  box-shadow: 0 3px 10px #193f3605;
+  box-shadow: 0 3px 10px #71341208;
   border-radius: 1.2rem;
   container-type: inline-size;
 }
-.book:has(.details[aria-expanded=true]) { border-color: #87bbaa; }
+.book:has(.details[aria-expanded=true]) { border-color: #d99868; }
 .book :is(.details, .sentence > button):focus-visible { outline-offset: -3px; }
 .row {
   display: flex;
@@ -38,7 +38,7 @@
   stroke-linecap: round;
   fill: none;
 }
-.chevron { color: #557e71; margin-left: auto; }
+.chevron { color: #95603f; margin-left: auto; }
 [aria-expanded=true] > .chevron { transform: rotate(180deg); }
 .practice {
   flex-shrink: 0;
@@ -51,13 +51,13 @@
   border-radius: .85rem;
   font-size: .95rem;
   font-weight: 700;
-  color: var(--teal);
-  background: #eef8f3;
-  border: 1px solid #daebe2;
+  color: var(--accent);
+  background: #fff0df;
+  border: 1px solid #f2d8bc;
 }
 .practice svg { width: .8rem; height: .8rem; stroke-width: 2.2; }
 .range, .sentence {
-  border-top: 1px solid #e2eee7;
+  border-top: 1px solid #f1e0d2;
 }
 .range, .sentence > button {
   display: flex;
@@ -69,13 +69,13 @@
   width: 100%;
   padding: .9rem clamp(.65rem, 4cqi, 1.75rem);
 }
-.range { color: var(--teal); font-size: .93rem; padding-block: .6rem; gap: .4rem; background: #f1f8f4; }
+.range { color: var(--accent); font-size: .93rem; padding-block: .6rem; gap: .4rem; background: #fff6ed; }
 .range span { margin-right: auto; }
 .range select, .range button {
-  background: white;
+  background: #fffefd;
   text-align: center;
   border-radius: .6rem;
-  border: 1px solid #c8e0d3;
+  border: 1px solid #e9cdb5;
   height: 2.55rem;
   font-variant-numeric: tabular-nums;
 }
@@ -84,15 +84,15 @@
 .range button .chevron { margin: 0; }
 .range button:first-of-type svg { transform: rotate(90deg); }
 .range button:last-of-type svg { transform: rotate(-90deg); }
-.wave { color: #238474; }
+.wave { color: #b44719; }
 .sentence > button > span { overflow-wrap: anywhere; }
-.sentence > button[aria-expanded=true] { background: #edf7f2; color: var(--teal); }
+.sentence > button[aria-expanded=true] { background: #fff0df; color: var(--accent); }
 .sentence small { margin-left: auto; font-weight: 500; white-space: nowrap; }
 .sentence .chevron { margin-left: .25rem; }
 @media (hover: hover) {
-  .row:has(.details:hover), .sentence > button:hover { background: #f8fbf7; }
-  .details:hover .name strong { color: var(--teal); }
-  .practice:hover:not(:disabled), .range button:hover:not(:disabled) { background: #d9f1e5; }
+  .row:has(.details:hover), .sentence > button:hover { background: #fffbf6; }
+  .details:hover .name strong { color: var(--accent); }
+  .practice:hover:not(:disabled), .range button:hover:not(:disabled) { background: #ffe8d3; }
 }
 @container (max-width: 30rem) {
   .details { padding-block: 1rem; gap: .65rem; }
