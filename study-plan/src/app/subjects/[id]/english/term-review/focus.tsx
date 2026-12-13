@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Heading, Listen, Sample, Sound, type Chapter } from "./common";
-import s from "./review.module.css";
+import s from "@/components/term-review/review.module.css";
 
 const frames = [
   { label: "昨天", when: "Yesterday", phrase: "I painted a can yellow.", note: "涂色的动作已经结束，paint 加上 -ed。" },

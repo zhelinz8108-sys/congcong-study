@@ -40,6 +40,10 @@ export default function ChineseSixHub({ subjectId }: { subjectId: string }) {
           <div><strong>4</strong><span>学习板块</span></div>
         </div>
       </header>
+      <Link className="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-orange-200 bg-amber-50 px-5 py-4 font-bold text-orange-900 hover:border-orange-400"
+        href={`/subjects/${subjectId}/chinese/term-review`} prefetch={false}>
+        六上语文期末总复习 <span className="text-sm">看图复习 →</span>
+      </Link>
       <AnnualKnowledgeLink subjectId={subjectId} subject="chinese" />
       <div className={styles.tabs} role="tablist" aria-label="学习板块">
         {SIX_MODULES.map(tab => <button key={tab.key} className={styles.tab} role="tab" aria-selected={module === tab.key} aria-controls="six-items" id={`tab-${tab.key}`} onClick={() => { setModule(tab.key); setGroup(""); setQuery(""); }}>

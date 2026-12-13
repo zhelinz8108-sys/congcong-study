@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChapterLinks, Heading, Listen, Picture, Sample, Sound, type Chapter } from "./common";
 import { Quiz } from "./quiz";
-import s from "./review.module.css";
+import s from "@/components/term-review/review.module.css";
 
 function WordCards({ unit }: { unit: Chapter }) {
   const [phrases, setPhrases] = useState(false);

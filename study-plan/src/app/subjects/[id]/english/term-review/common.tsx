@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext } from "react";
 import type { ReviewUnit } from "@/lib/english-term/types";
 import type { EnglishKnowledgeSpeechApi } from "@/components/use-english-knowledge-speech";
-import s from "./review.module.css";
+import s from "@/components/term-review/review.module.css";
 
 export type Chapter = ReviewUnit & { sections: { id: string; title: string }[] };
 export const ReadAloud = createContext<EnglishKnowledgeSpeechApi | null>(null);
@@ -43,9 +43,7 @@ export function Picture({ unit }: { unit: number }) {
   </div>;
 }
 
-export function Heading({ n, children }: { n: number; children: ReactNode }) {
-  return <h3 className={s.heading}><span>{String(n).padStart(2, "0")}</span>{children}</h3>;
-}
+export { Heading } from "@/components/term-review/navigation";
 
 export function Sample({ text }: { text: string }) {
   return <div className={s.sample}><p lang="en">{text}</p><Listen text={text} /></div>;

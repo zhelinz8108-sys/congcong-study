@@ -108,6 +108,8 @@ for (const [subject, name, existingHub, count, sample, expectedRows] of [
   };
   const index = await read(directory);
   if (subject === 'chinese') {
+    const { checkChineseTerm } = await import("./scripts/check-chinese-term-release.mjs");
+    await checkChineseTerm(base, home, headers);
     assert.ok((await read(home + '/' + existingHub)).includes('href="' + directory + '"'), 'Missing annual knowledge entrance: ' + subject);
   } else {
     assert.ok(index.includes('data-knowledge-hub') && index.includes('/english-knowledge/cover.webp'));

@@ -1,0 +1,15 @@
+.review h1, .review h2 { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif; }
+.review h2 { line-height: 1.32; }
+.review details a { display: inline-flex; margin-top: .45rem; }
+.review .answer { margin: .35rem 0; }
+.answer p, .example { background: #fff4e2; border-radius: .8rem; line-height: 1.85; padding: .85rem 1rem; }
+.example { margin-top: .8rem; }
+.flash { margin-inline: var(--inset); border-top: 1px solid var(--line); }
+.flash button { display: flex; align-items: center; justify-content: space-between; gap: .65rem; width: 100%; min-height: 3.6rem; text-align: left; }
+.flash b { font-size: 1.16rem; }
+.flash span { font-weight: 600; color: var(--rust); }
+.flash button[aria-expanded=false] span { flex: none; font-size: .85rem; font-weight: 500; padding: .22rem .6rem; border: 1px dashed #d4a97c; border-radius: .6rem; }
+.flash p { color: var(--muted); font-size: .97rem; padding-bottom: .85rem; }
+.review details div a[data-term-material], .review details .group { display: flex; margin: 0; }
+.review details .group { color: var(--rust); background: var(--warm); font-weight: 700; }
+.group b { white-space: nowrap; }
