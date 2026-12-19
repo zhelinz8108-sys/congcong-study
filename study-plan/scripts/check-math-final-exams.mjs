@@ -1,5 +1,34 @@
 import assert from "node:assert/strict";
 
+// Inspect the displayed stem and the area BEFORE the controls only. Neither
+// marked answers nor the student's own drawing count as a supplied diagram.
+export function auditExamFigures(article, paper) {
+  const entries = [...article.matchAll(/<li id="q(\d+)"[^>]*>[\s\S]*?<div class="exam-stem">([\s\S]*?)<div class="exam-inputs">/g)];
+  assert.equal(entries.length, 50, "Unverified questions on paper " + paper);
+  const counts = { original: 0, grid: 0, compass: 0, route: 0, reference: 0, missing: 0, geometry: 0, pending: 0 };
+  for (const [, id, question] of entries) {
+    const stem = question.split("</div>")[0].replace(/<[^>]*>|&nbsp;|\s/g, "").normalize("NFKC");
+    const position = /偏[东西南北]|方位|观测点|偏角|方向|[向往沿朝正][东西南北]|东南|东北|西南|西北|数对|坐标|格点|方格|位置|路线|比例尺|图上|距离|相距/.test(stem);
+    const geometry = /圆|半径|直径|周长|面积|底面|体积|侧面|三角|四边形|梯形|长方|正方|扇形|几何|棱长|立方体|放大|缩小|对称|旋转|跑道|车轮/.test(stem);
+    const kind = /data-position-diagram="(grid|route|compass)"/.exec(question)?.[1];
+    const pictured = /<(?:img|svg|canvas)\b/.test(question);
+    if (kind) {
+      assert.ok(pictured && !/NaN|Infinity/.test(question), "Invalid diagram " + paper + "/" + id);
+      counts[kind]++;
+      if (/方向参考/.test(question)) counts.reference++;
+    } else if (position) {
+      if (pictured) counts.original++;
+      else counts.missing++;
+    }
+    if (geometry) {
+      counts.geometry++;
+      if (!pictured) counts.pending++;
+    }
+  }
+  console.log("Exam diagrams paper=" + paper + " checked=50 " + Object.entries(counts).map(([key,n]) => key + "=" + n).join(" "));
+  return counts;
+}
+
 export async function verifyMathFinalExams(base, headers) {
   const directory = "/subjects/4ea6b4fe-bfd3-440f-b780-6d71c2011609/math/final-exams";
   const files = "/api/grade-six-reviews/math-final-";
@@ -25,6 +54,7 @@ export async function verifyMathFinalExams(base, headers) {
     assert.deepEqual([...article.matchAll(/<li id="q(\d+)"/g)].map(m => Number(m[1])), Array.from({length:50},(_,i)=>i+1));
     assert.ok(article.includes("<mfrac>") && article.includes("<svg") && article.includes('class="draw-layer"'));
     assert.ok((article.match(/type="radio"/g) ?? []).length >= 60 && article.includes('name="field-50.'));
+    auditExamFigures(article, number);
     const submitted = html.includes('aria-label="考试成绩"');
     assert.ok(html.includes('<dialog') && html.includes('aria-labelledby="sheet-title"') && html.includes('aria-label="第 50 题，'));
     assert.equal(html.includes('aria-label="逐题作答"'), !submitted);

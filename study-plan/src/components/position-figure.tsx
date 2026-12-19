@@ -196,7 +196,7 @@ function routePlot(r: Route) {
   const xs = all.map(([x]) => x), ys = all.map(([,y]) => y);
   const minX = Math.min(...xs), maxY = Math.max(...ys);
   const dx = Math.max(...xs) - minX, dy = maxY - Math.min(...ys);
-  const scale = Math.min(252 / dx, 195 / dy);
+  const scale = dx || dy ? Math.min(252 / dx, 195 / dy) : 1;
   const width = Math.max(270, dx * scale + 126), height = dy * scale + 102;
   const project: Project = (x, y) => [(width - dx * scale) / 2 + (x - minX) * scale, 51 + (maxY - y) * scale];
   const title = "路线示意图，" + r.points.map(p => p[2]).filter(Boolean).join("、");
