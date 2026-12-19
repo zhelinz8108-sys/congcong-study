@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const cwd = fileURLToPath(new URL("../", import.meta.url));
 for (const name of [
   "subject-home", "english-term", "chinese-term", "warm-theme", "english-extension-round", "study-catalogue", "parse-word-list", "vocabulary-workspace",
-  "cloud-progress-sync", "first-submission", "math-generated-practice", "review-audio",
+  "cloud-progress-sync", "first-submission", "math-generated-practice", "position-diagrams", "review-audio",
   "review-downloads", "media-routes",
 ]) {
   const run = spawnSync(process.execPath, ["scripts/test-" + name + ".mjs"], {

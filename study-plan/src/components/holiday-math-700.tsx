@@ -3,6 +3,8 @@ import { submitInPracticeRound } from "@/lib/practice-round";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { holidayPositions } from "@/lib/position-holiday";
+import { PositionFigure } from "./position-figure";
 import type {
   HolidayChapter,
   HolidayFeedback,
@@ -422,7 +424,7 @@ function QuestionCard({
         <Rich text={question.stem} />
       </div>
       {/* SVG is a passive image, never injected as executable markup. */}
-      {question.diagram && (
+      {question.diagram ? (
         <figure className={s.diagram}>
           {/* Original SVG dimensions stay responsive without image transformation. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -435,7 +437,7 @@ function QuestionCard({
             <Rich text={question.diagram.alt} />
           </figcaption>
         </figure>
-      )}
+      ) : <PositionFigure diagram={holidayPositions[question.id]} />}
       <form
         onSubmit={(e) => {
           e.preventDefault();

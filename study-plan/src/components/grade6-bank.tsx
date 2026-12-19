@@ -10,6 +10,8 @@ import { bankDrawingCompleted, Grade6BankNative } from "./grade6-bank-native";
 import { Grade6BankSolution } from "./grade6-bank-solution";
 import styles from "./grade6-bank.module.css";
 import { MathText } from "./math-text";
+import { bankPositionDiagram } from "@/lib/position-bank";
+import { PositionFigure } from "./position-figure";
 
 // Remaining legacy crops and post-submit private images must bypass the public
 // image optimizer/cache. Reviewed native questions do not display these crops.
@@ -122,6 +124,9 @@ function QuestionSession({ question, collection, position, count, progress, go, 
       setFeedback({ revision: progress.getResponse(question.id)?.revision ?? -1, value });
     } catch (e) { setError(e instanceof Error ? e.message : "提交失败，请稍后重试"); } finally { setBusy(false); }
   };
+  const hasPicture = question.questionImages.length || question.native?.blocks.some(block => block.type === "diagram" || block.type === "drawing");
+  const diagram = !hasPicture && bankPositionDiagram(question.id);
+  const figure = diagram && <PositionFigure diagram={diagram} />;
   const resultTitle = feedback?.outcome === "correct" ? "回答正确" : feedback?.outcome === "incorrect" ? "回答错误" : feedback?.outcome === "missing" ? "答案待核对" : "结果待核验";
   const resultIcon = feedback?.outcome === "correct" ? "✓" : feedback?.outcome === "incorrect" ? "✗" : "…";
   return <article className={styles.question} style={palette(collection.palette)}>
@@ -130,8 +135,9 @@ function QuestionSession({ question, collection, position, count, progress, go, 
       {question.resultInputIds && <p className={styles.note}>{choiceOnly ? "请选择正确答案，提交后查看判定和完整解析。" : question.id.startsWith("EX-") ? "根据题目要求填写答案，注意词形和词数；提交后查看判定与解析。" : "填写各小问的最终答案即可，分数与小数会自动按数值比较；计算过程和说明可选填，不参与判分。"}</p>}
       {existing?.previousSubmission?.submitted && <p className={styles.note}>{locked ? "本题已调整为明确作答形式，本次答案已提交。原作答保留在下方。" : "本题已调整为明确作答形式。原作答保留在下方，请提交本次答案。"}</p>}
       {question.resultPartCounts && <p className={styles.note}>同一栏有多个结果时，请按题目顺序填写，用分号分隔。</p>}
-      {question.native ? <Grade6BankNative content={question.native} inputs={question.inputs} answers={answers} disabled={busy || controlsDisabled} onChange={change} results={feedback?.fields} /> : <>
+      {question.native ? <><Grade6BankNative content={question.native} inputs={question.inputs} answers={answers} disabled={busy || controlsDisabled} onChange={change} results={feedback?.fields} />{figure}</> : <>
       {question.questionImages.length ? question.questionImages.map((src, index) => <SourceImage key={src} src={src} alt={`第${question.number}题，第${index + 1}部分`} />) : <p className={styles.prompt}>{question.id.startsWith("MX-") ? <MathText text={question.prompt} /> : question.prompt}</p>}
+      {figure}
       <div className={styles.inputArea}>
         {question.inputs.map((field) => <div key={field.id} className={styles.field}>
           {question.inputs.length > 1 && <span>{field.label}</span>}

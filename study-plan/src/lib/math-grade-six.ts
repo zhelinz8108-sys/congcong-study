@@ -13,6 +13,7 @@ export type GradeSixUnit = {
 };
 
 export type GradeSixQuestion = {
+  diagram?: import("./position-diagrams").PositionDiagram;
   id: string;
   difficulty: GradeSixDifficulty;
   prompt: string;

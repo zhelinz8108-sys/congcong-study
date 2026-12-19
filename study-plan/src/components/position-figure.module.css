@@ -1,0 +1,46 @@
+.figure {
+  width: min(100%, 410px);
+  margin: 18px auto;
+  border: 1px solid #ecdac3;
+  border-radius: 16px;
+  background: #fffdf8;
+  color: #684635;
+  break-inside: avoid;
+}
+.figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 336px;
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px 5px 14px;
+  background: #fbf3e7;
+  border-top: 1px solid #f1e2ce;
+  border-radius: 0 0 15px 15px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.figure button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 10px;
+  color: #94370e;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.figure button:hover { background: #f4e2c9; }
+.zoom { margin: auto; width: min(96vw, 820px); max-height: 92dvh; border-radius: 18px; background: #fffdf8; }
+.zoom::backdrop { background: rgb(49 28 14 / 60%); }
+.zoom header { text-align: right; padding: 5px; }
+.zoom div { overflow: auto; max-height: calc(92dvh - 48px); }
+.zoom div svg { min-width: 560px; max-width: none; max-height: none; }
+@media print { .figure button { display: none; } }

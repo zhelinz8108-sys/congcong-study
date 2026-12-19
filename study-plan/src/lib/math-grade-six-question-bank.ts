@@ -1,3 +1,4 @@
+import { bearing, box, compass, grid, guide, seats, walk, type PositionDiagram } from "./position-diagrams";
 import {
   MATH_GRADE_SIX_UNIT_ONE_QUESTIONS,
   MATH_GRADE_SIX_UNITS,
@@ -1545,6 +1546,10 @@ function sportsMathQuestion(difficulty: GradeSixDifficulty, index: number) {
   }
 }
 
+function illustrated(diagram: PositionDiagram, question: GradeSixQuestion): GradeSixQuestion {
+  return { ...question, diagram };
+}
+
 function scalingQuestion(difficulty: GradeSixDifficulty, index: number) {
   const unitKey = "unit-6";
   const kind = index % 10;
@@ -1578,7 +1583,10 @@ function scalingQuestion(difficulty: GradeSixDifficulty, index: number) {
       case 7: {
         const x = 2 + variant;
         const y = 3 + variant;
-        return choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 以原点为中心按 ${factor}:1 放大，坐标变为？`, `(${x * factor}, ${y * factor})`, [`(${x + factor}, ${y + factor})`, `(${x * factor}, ${y})`, `(${x}, ${y * factor})`], "以原点为中心放大，横、纵坐标都乘同一倍数。", ["放大", "坐标"]);
+        return illustrated(
+          grid(x + 3, y + 3, [[0,0,"O"],[x,y,"P"]], { axes:["x","y"], caption:"放大前" }),
+          choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 以原点为中心按 ${factor}:1 放大，坐标变为？`, `(${x * factor}, ${y * factor})`, [`(${x + factor}, ${y + factor})`, `(${x * factor}, ${y})`, `(${x}, ${y * factor})`], "以原点为中心放大，横、纵坐标都乘同一倍数。", ["放大", "坐标"])
+        );
       }
       case 8: {
         return numberQuestion(unitKey, difficulty, index, `正方形按 ${factor}:1 放大，周长变为原来的多少倍？`, factor, `所有边长都乘 ${factor}，周长也乘 ${factor}。`, ["放大", "周长"], (v) => `${v}倍`);
@@ -1611,7 +1619,10 @@ function scalingQuestion(difficulty: GradeSixDifficulty, index: number) {
         const centerY = 1;
         const newX = centerX + (x - centerX) * factor;
         const newY = centerY + (y - centerY) * factor;
-        return choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 以 (1,1) 为中心放大 ${factor} 倍，新坐标是？`, `(${newX}, ${newY})`, [`(${x * factor}, ${y * factor})`, `(${x + factor}, ${y + factor})`, `(${newX}, ${y * factor})`], "先求点到中心的横纵位移，分别乘放大倍数，再加回中心坐标。", ["放大", "中心"]);
+        return illustrated(
+          grid(x + 3, y + 3, [[1,1,"中心"],[x,y,"P"]], { axes:["x","y"], caption:"放大前" }),
+          choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 以 (1,1) 为中心放大 ${factor} 倍，新坐标是？`, `(${newX}, ${newY})`, [`(${x * factor}, ${y * factor})`, `(${x + factor}, ${y + factor})`, `(${newX}, ${y * factor})`], "先求点到中心的横纵位移，分别乘放大倍数，再加回中心坐标。", ["放大", "中心"])
+        );
       }
       case 4: {
         return choiceQuestion(unitKey, difficulty, index, `一个正方体模型按 1:${factor} 缩小，体积变为原来的多少？`, formatFraction(1, factor ** 3), [formatFraction(1, factor), formatFraction(1, factor ** 2), String(factor ** 3)], `三条棱都缩小到 1/${factor}，体积缩为 (1/${factor})³ = ${formatFraction(1, factor ** 3)}。`, ["缩小", "体积比"]);
@@ -1652,7 +1663,10 @@ function scalingQuestion(difficulty: GradeSixDifficulty, index: number) {
       const y = 4 + variant;
       const newX = -x * factor;
       const newY = y * factor;
-      return choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 先关于 y 轴对称，再以原点为中心放大 ${factor} 倍，坐标是？`, `(${newX}, ${newY})`, [`(${x * factor}, ${y * factor})`, `(${-x}, ${y})`, `(${newX}, ${y})`], "关于 y 轴对称后为 (-x,y)，再把两坐标都乘放大倍数。", ["复合变换", "坐标"]);
+      return illustrated(
+        grid(x + 2, y + 2, [[x,y,"P"]], { min:[-x - 2,0], axes:["x","y"], caption:"对称前" }),
+        choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 先关于 y 轴对称，再以原点为中心放大 ${factor} 倍，坐标是？`, `(${newX}, ${newY})`, [`(${x * factor}, ${y * factor})`, `(${-x}, ${y})`, `(${newX}, ${y})`], "关于 y 轴对称后为 (-x,y)，再把两坐标都乘放大倍数。", ["复合变换", "坐标"])
+      );
     }
     case 2: {
       const originalArea = 96 + variant * 48;
@@ -1710,27 +1724,57 @@ function positionQuestion(difficulty: GradeSixDifficulty, index: number) {
   if (difficulty === "medium") {
     switch (kind) {
       case 0:
-        return choiceQuestion(unitKey, difficulty, index, `点在第 ${x} 列、第 ${y} 行，用数对表示是？`, `(${x}, ${y})`, [`(${y}, ${x})`, `(${x + 1}, ${y})`, `(${x}, ${y + 1})`], "数对先写列，再写行。", ["数对", "列与行"]);
+        return illustrated(
+          grid(8, 7, [[x,y,"P"]]),
+          choiceQuestion(unitKey, difficulty, index, `点在第 ${x} 列、第 ${y} 行，用数对表示是？`, `(${x}, ${y})`, [`(${y}, ${x})`, `(${x + 1}, ${y})`, `(${x}, ${y + 1})`], "数对先写列，再写行。", ["数对", "列与行"])
+        );
       case 1:
-        return choiceQuestion(unitKey, difficulty, index, `数对 (${x}, ${y}) 表示？`, `第 ${x} 列第 ${y} 行`, [`第 ${y} 列第 ${x} 行`, `第 ${x} 行第 ${y} 列`, `距离原点 ${x + y} 格`], "数对第一个数表示列，第二个数表示行。", ["数对", "含义"]);
+        return illustrated(
+          grid(8, 7, [[x,y,"P"]]),
+          choiceQuestion(unitKey, difficulty, index, `数对 (${x}, ${y}) 表示？`, `第 ${x} 列第 ${y} 行`, [`第 ${y} 列第 ${x} 行`, `第 ${x} 行第 ${y} 列`, `距离原点 ${x + y} 格`], "数对第一个数表示列，第二个数表示行。", ["数对", "含义"])
+        );
       case 2:
-        return choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 向右移动 ${variant + 2} 格后是？`, `(${x + variant + 2}, ${y})`, [`(${x}, ${y + variant + 2})`, `(${x - variant - 2}, ${y})`, `(${x + variant + 2}, ${y + variant + 2})`], "向右只增加横坐标，纵坐标不变。", ["数对", "平移"]);
+        return illustrated(
+          grid(x + variant + 4, 7, [[x,y,"P"]], { caption:"移动前" }),
+          choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 向右移动 ${variant + 2} 格后是？`, `(${x + variant + 2}, ${y})`, [`(${x}, ${y + variant + 2})`, `(${x - variant - 2}, ${y})`, `(${x + variant + 2}, ${y + variant + 2})`], "向右只增加横坐标，纵坐标不变。", ["数对", "平移"])
+        );
       case 3:
-        return choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 向上移动 ${variant + 2} 格后是？`, `(${x}, ${y + variant + 2})`, [`(${x + variant + 2}, ${y})`, `(${x}, ${y - variant - 2})`, `(${x + variant + 2}, ${y + variant + 2})`], "向上只增加纵坐标。", ["数对", "平移"]);
+        return illustrated(
+          grid(8, y + variant + 4, [[x,y,"P"]], { caption:"移动前" }),
+          choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 向上移动 ${variant + 2} 格后是？`, `(${x}, ${y + variant + 2})`, [`(${x + variant + 2}, ${y})`, `(${x}, ${y - variant - 2})`, `(${x + variant + 2}, ${y + variant + 2})`], "向上只增加纵坐标。", ["数对", "平移"])
+        );
       case 4: {
         const distance = 5 + variant * 2;
-        return choiceQuestion(unitKey, difficulty, index, `学校在小明家北偏东 30°、${distance} 千米处。确定学校位置至少需要哪些信息？`, "方向和距离", ["只有方向", "只有距离", "只有时间"], "从一个已知点出发，方向和距离共同确定另一个位置。", ["方向", "距离"]);
+        return illustrated(
+          bearing("小明家", "学校", "北偏东", 30, distance + " 千米"),
+          choiceQuestion(unitKey, difficulty, index, `学校在小明家北偏东 30°、${distance} 千米处。确定学校位置至少需要哪些信息？`, "方向和距离", ["只有方向", "只有距离", "只有时间"], "从一个已知点出发，方向和距离共同确定另一个位置。", ["方向", "距离"])
+        );
       }
       case 5:
-        return choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 与点 (${x}, ${y + 4}) 的位置关系是？`, "在同一列，后者在上方", ["在同一行", "前者在右边", "重合"], "横坐标相同表示同一列，纵坐标较大的点在上方。", ["数对", "位置关系"]);
+        return illustrated(
+          grid(8, y + 5, [[x,y,"A"],[x,y + 4,"B"]]),
+          choiceQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 与点 (${x}, ${y + 4}) 的位置关系是？`, "在同一列，后者在上方", ["在同一行", "前者在右边", "重合"], "横坐标相同表示同一列，纵坐标较大的点在上方。", ["数对", "位置关系"])
+        );
       case 6:
-        return numberQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 到点 (${x + 5}, ${y}) 的格数距离是多少？`, 5, "两点在同一行，横坐标相差 5，所以距离 5 格。", ["数对", "距离"], formatWithUnit("格"));
+        return illustrated(
+          grid(x + 6, 7, [[x,y,"A"],[x + 5,y,"B"]], { join:"line" }),
+          numberQuestion(unitKey, difficulty, index, `点 (${x}, ${y}) 到点 (${x + 5}, ${y}) 的格数距离是多少？`, 5, "两点在同一行，横坐标相差 5，所以距离 5 格。", ["数对", "距离"], formatWithUnit("格"))
+        );
       case 7:
-        return choiceQuestion(unitKey, difficulty, index, `面向北方时，右手方向是？（组 ${variant + 1}）`, "东方", ["西方", "南方", "北方"], "面向北，右手指向东。", ["方向", "方位"]);
+        return illustrated(
+          compass("你", [{ heading:0, label:"" }], { caption:"面向正北" }),
+          choiceQuestion(unitKey, difficulty, index, `面向北方时，右手方向是？（组 ${variant + 1}）`, "东方", ["西方", "南方", "北方"], "面向北，右手指向东。", ["方向", "方位"])
+        );
       case 8:
-        return choiceQuestion(unitKey, difficulty, index, `“北偏东 ${40 + variant * 10}°”是从哪个方向向哪个方向偏？`, `从北向东偏 ${40 + variant * 10}°`, [`从东向北偏 ${40 + variant * 10}°`, `从南向西偏 ${40 + variant * 10}°`, `从西向北偏 ${40 + variant * 10}°`], "名称先写基准方向“北”，再说明向东偏。", ["方向", "角度"]);
+        return illustrated(
+          bearing("O", "", "北偏东", 40 + variant * 10),
+          choiceQuestion(unitKey, difficulty, index, `“北偏东 ${40 + variant * 10}°”是从哪个方向向哪个方向偏？`, `从北向东偏 ${40 + variant * 10}°`, [`从东向北偏 ${40 + variant * 10}°`, `从南向西偏 ${40 + variant * 10}°`, `从西向北偏 ${40 + variant * 10}°`], "名称先写基准方向“北”，再说明向东偏。", ["方向", "角度"])
+        );
       default:
-        return choiceQuestion(unitKey, difficulty, index, `用数对表示位置时，通常先写什么？（组 ${variant + 1}）`, "列数", ["行数", "距离", "角度"], "教材约定先写列，再写行。", ["数对", "规则"]);
+        return illustrated(
+          grid(x + 2, y + 2, [[x,y,"P"]], { caption:"格点示例" }),
+          choiceQuestion(unitKey, difficulty, index, `用数对表示位置时，通常先写什么？（组 ${variant + 1}）`, "列数", ["行数", "距离", "角度"], "教材约定先写列，再写行。", ["数对", "规则"])
+        );
     }
   }
 
@@ -1740,44 +1784,74 @@ function positionQuestion(difficulty: GradeSixDifficulty, index: number) {
         const dx = 3 + variant;
         const dy = 4 + variant;
         const distance = Math.sqrt(dx ** 2 + dy ** 2);
-        return numberQuestion(unitKey, difficulty, index, `点 A(${x},${y}) 到 B(${x + dx},${y + dy}) 的直线距离是多少格？`, distance, `横向差 ${dx}、纵向差 ${dy}，用勾股关系得 √(${dx}²+${dy}²) = ${formatNumber(distance)} 格。`, ["数对", "直线距离"]);
+        return illustrated(
+          grid(x + dx + 1, y + dy + 1, [[x,y,"A"],[x + dx,y + dy,"B"]], { join:"line" }),
+          numberQuestion(unitKey, difficulty, index, `点 A(${x},${y}) 到 B(${x + dx},${y + dy}) 的直线距离是多少格？`, distance, `横向差 ${dx}、纵向差 ${dy}，用勾股关系得 √(${dx}²+${dy}²) = ${formatNumber(distance)} 格。`, ["数对", "直线距离"])
+        );
       }
       case 1: {
         const newX = x + 4 + variant;
         const newY = y - 2;
-        return choiceQuestion(unitKey, difficulty, index, `点 (${x},${y}) 先向右 ${4 + variant} 格，再向下 2 格，终点是？`, `(${newX}, ${newY})`, [`(${x + 2}, ${y + 4 + variant})`, `(${newX}, ${y + 2})`, `(${x - 4 - variant}, ${newY})`], "向右增加横坐标，向下减少纵坐标。", ["数对", "路线"]);
+        return illustrated(
+          grid(x + variant + 6, 7, [[x,y,"起点"]]),
+          choiceQuestion(unitKey, difficulty, index, `点 (${x},${y}) 先向右 ${4 + variant} 格，再向下 2 格，终点是？`, `(${newX}, ${newY})`, [`(${x + 2}, ${y + 4 + variant})`, `(${newX}, ${y + 2})`, `(${x - 4 - variant}, ${newY})`], "向右增加横坐标，向下减少纵坐标。", ["数对", "路线"])
+        );
       }
       case 2: {
         const midpointX = x + 3;
         const midpointY = y + 2;
-        return choiceQuestion(unitKey, difficulty, index, `A(${x},${y})、B(${x + 6},${y + 4}) 的中点坐标是？`, `(${midpointX}, ${midpointY})`, [`(${x + 6}, ${y + 4})`, `(${x + 3}, ${y + 4})`, `(${x + 6}, ${y + 2})`], "中点横、纵坐标分别取两端点对应坐标的平均数。", ["数对", "中点"]);
+        return illustrated(
+          grid(x + 8, y + 6, [[x,y,"A"],[x + 6,y + 4,"B"]], { join:"line" }),
+          choiceQuestion(unitKey, difficulty, index, `A(${x},${y})、B(${x + 6},${y + 4}) 的中点坐标是？`, `(${midpointX}, ${midpointY})`, [`(${x + 6}, ${y + 4})`, `(${x + 3}, ${y + 4})`, `(${x + 6}, ${y + 2})`], "中点横、纵坐标分别取两端点对应坐标的平均数。", ["数对", "中点"])
+        );
       }
       case 3: {
         const scale = 2 + variant;
         const actual = 3 + variant;
-        return numberQuestion(unitKey, difficulty, index, `平面图每格表示 ${scale} 千米，两点横差 ${actual} 格、纵差 4 格，沿网格最短路程多少千米？`, (actual + 4) * scale, `沿横纵网格走，需 ${actual + 4} 格，每格 ${scale} 千米，共 ${(actual + 4) * scale} 千米。`, ["位置", "网格路线"], formatWithUnit("千米"));
+        return illustrated(
+          grid(actual + 2, 6, [[1,1,"A"],[1 + actual,5,"B"]], { caption:"相对位置示例 · 每格 " + scale + " 千米" }),
+          numberQuestion(unitKey, difficulty, index, `平面图每格表示 ${scale} 千米，两点横差 ${actual} 格、纵差 4 格，沿网格最短路程多少千米？`, (actual + 4) * scale, `沿横纵网格走，需 ${actual + 4} 格，每格 ${scale} 千米，共 ${(actual + 4) * scale} 千米。`, ["位置", "网格路线"], formatWithUnit("千米"))
+        );
       }
       case 4:
-        return choiceQuestion(unitKey, difficulty, index, `A 在 B 的北偏东 ${30 + variant * 5}°方向，那么 B 在 A 的什么方向？`, `南偏西 ${30 + variant * 5}°`, [`北偏西 ${30 + variant * 5}°`, `东偏北 ${30 + variant * 5}°`, `南偏东 ${30 + variant * 5}°`], "相反方向要把南北、东西同时反向，角度保持不变。", ["方向", "相对位置"]);
+        return illustrated(
+          bearing("B", "A", "北偏东", 30 + variant * 5),
+          choiceQuestion(unitKey, difficulty, index, `A 在 B 的北偏东 ${30 + variant * 5}°方向，那么 B 在 A 的什么方向？`, `南偏西 ${30 + variant * 5}°`, [`北偏西 ${30 + variant * 5}°`, `东偏北 ${30 + variant * 5}°`, `南偏东 ${30 + variant * 5}°`], "相反方向要把南北、东西同时反向，角度保持不变。", ["方向", "相对位置"])
+        );
       case 5: {
         const east = 6 + variant * 2;
         const north = 8 + variant * 2;
         const distance = Math.sqrt(east ** 2 + north ** 2);
-        return numberQuestion(unitKey, difficulty, index, `从起点向东 ${east} 千米、再向北 ${north} 千米，终点到起点直线距离多少？`, distance, `东西与南北路线互相垂直，直线距离 = √(${east}²+${north}²) = ${formatNumber(distance)} 千米。`, ["方向", "直线距离"], formatWithUnit("千米"));
+        return illustrated(
+          walk("起点", [["",90,east],["终点",0,north]], "先向东 " + east + " 千米，再向北 " + north + " 千米"),
+          numberQuestion(unitKey, difficulty, index, `从起点向东 ${east} 千米、再向北 ${north} 千米，终点到起点直线距离多少？`, distance, `东西与南北路线互相垂直，直线距离 = √(${east}²+${north}²) = ${formatNumber(distance)} 千米。`, ["方向", "直线距离"], formatWithUnit("千米"))
+        );
       }
       case 6: {
         const reflectedX = 10 - x;
-        return choiceQuestion(unitKey, difficulty, index, `点 (${x},${y}) 关于直线 x=5 对称后的坐标是？`, `(${reflectedX}, ${y})`, [`(${-x}, ${y})`, `(${x}, ${10 - y})`, `(${x + 5}, ${y})`], "对称点到 x=5 的水平距离相等，横坐标和为 10，纵坐标不变。", ["数对", "对称"]);
+        return illustrated(
+          grid(10, 7, [[x,y,"P"]], { traces:[guide([5,0],[5,7])], axes:["x","y"], caption:"虚线为对称轴 x = 5" }),
+          choiceQuestion(unitKey, difficulty, index, `点 (${x},${y}) 关于直线 x=5 对称后的坐标是？`, `(${reflectedX}, ${y})`, [`(${-x}, ${y})`, `(${x}, ${10 - y})`, `(${x + 5}, ${y})`], "对称点到 x=5 的水平距离相等，横坐标和为 10，纵坐标不变。", ["数对", "对称"])
+        );
       }
       case 7: {
         const rows = 8 + variant;
         const columns = 10 + variant;
-        return numberQuestion(unitKey, difficulty, index, `${columns} 列、${rows} 行的座位表一共有多少个可用数对位置？`, rows * columns, `每一列可配 ${rows} 个行数，共 ${columns} × ${rows} = ${rows * columns} 个位置。`, ["数对", "组合"]);
+        return illustrated(
+          seats(columns, rows),
+          numberQuestion(unitKey, difficulty, index, `${columns} 列、${rows} 行的座位表一共有多少个可用数对位置？`, rows * columns, `每一列可配 ${rows} 个行数，共 ${columns} × ${rows} = ${rows * columns} 个位置。`, ["数对", "组合"])
+        );
       }
       case 8:
-        return choiceQuestion(unitKey, difficulty, index, `船向北航行，前方目标在“北偏西 ${25 + variant * 5}°”。转向时应向哪边偏？`, `向左（西）偏 ${25 + variant * 5}°`, [`向右（东）偏 ${25 + variant * 5}°`, `向后转 ${25 + variant * 5}°`, "继续正北不转"], "面向北时西方在左侧，北偏西就是向左偏。", ["方向", "航行"]);
+        return illustrated(
+          bearing("船", "目标", "北偏西", 25 + variant * 5),
+          choiceQuestion(unitKey, difficulty, index, `船向北航行，前方目标在“北偏西 ${25 + variant * 5}°”。转向时应向哪边偏？`, `向左（西）偏 ${25 + variant * 5}°`, [`向右（东）偏 ${25 + variant * 5}°`, `向后转 ${25 + variant * 5}°`, "继续正北不转"], "面向北时西方在左侧，北偏西就是向左偏。", ["方向", "航行"])
+        );
       default:
-        return choiceQuestion(unitKey, difficulty, index, `若只知道目标“在东偏北 ${20 + variant * 10}°方向”，能唯一确定位置吗？`, "不能，还需要距离", ["能，方向足够", "不能，还需要颜色", "能，角度就是距离"], "同一方向射线上有无数个点，还需给出距离才能唯一确定。", ["方向", "位置确定"]);
+        return illustrated(
+          bearing("O", "", "东偏北", 20 + variant * 10),
+          choiceQuestion(unitKey, difficulty, index, `若只知道目标“在东偏北 ${20 + variant * 10}°方向”，能唯一确定位置吗？`, "不能，还需要距离", ["能，方向足够", "不能，还需要颜色", "能，角度就是距离"], "同一方向射线上有无数个点，还需给出距离才能唯一确定。", ["方向", "位置确定"])
+        );
     }
   }
 
@@ -1786,7 +1860,10 @@ function positionQuestion(difficulty: GradeSixDifficulty, index: number) {
       const dx = 6 + variant * 2;
       const dy = 8 + variant * 2;
       const distance = Math.sqrt(dx ** 2 + dy ** 2);
-      return numberQuestion(unitKey, difficulty, index, `A(${x},${y})、B(${x + dx},${y + dy})，若每格表示 1.5 千米，两地直线距离是多少？`, distance * 1.5, `坐标差构成直角三角形，格数距离 ${formatNumber(distance)}，乘 1.5 得 ${formatNumber(distance * 1.5)} 千米。`, ["数对", "比例距离"], formatWithUnit("千米"));
+      return illustrated(
+        grid(x + dx + 1, y + dy + 1, [[x,y,"A"],[x + dx,y + dy,"B"]], { join:"line", caption:"每格 1.5 千米" }),
+        numberQuestion(unitKey, difficulty, index, `A(${x},${y})、B(${x + dx},${y + dy})，若每格表示 1.5 千米，两地直线距离是多少？`, distance * 1.5, `坐标差构成直角三角形，格数距离 ${formatNumber(distance)}，乘 1.5 得 ${formatNumber(distance * 1.5)} 千米。`, ["数对", "比例距离"], formatWithUnit("千米"))
+      );
     }
     case 1: {
       const east = 12 + variant * 3;
@@ -1794,7 +1871,10 @@ function positionQuestion(difficulty: GradeSixDifficulty, index: number) {
       const west = 7 + variant;
       const finalEast = east - west;
       const distance = Math.sqrt(finalEast ** 2 + north ** 2);
-      return numberQuestion(unitKey, difficulty, index, `从起点向东 ${east} 千米、向北 ${north} 千米、再向西 ${west} 千米，终点距起点多远？`, distance, `净向东 ${finalEast} 千米、向北 ${north} 千米，直线距离 ${formatNumber(distance)} 千米。`, ["方向", "综合路线"], formatWithUnit("千米"));
+      return illustrated(
+        walk("起点", [["",90,east],["",0,north],["终点",270,west]], "依次向东、向北、向西"),
+        numberQuestion(unitKey, difficulty, index, `从起点向东 ${east} 千米、向北 ${north} 千米、再向西 ${west} 千米，终点距起点多远？`, distance, `净向东 ${finalEast} 千米、向北 ${north} 千米，直线距离 ${formatNumber(distance)} 千米。`, ["方向", "综合路线"], formatWithUnit("千米"))
+      );
     }
     case 2: {
       const ax = x;
@@ -1804,30 +1884,45 @@ function positionQuestion(difficulty: GradeSixDifficulty, index: number) {
       const cx = x + 2;
       const cy = y + 5;
       const area = Math.abs((bx - ax) * (cy - ay) - (by - ay) * (cx - ax)) / 2;
-      return numberQuestion(unitKey, difficulty, index, `三角形顶点 A(${ax},${ay})、B(${bx},${by})、C(${cx},${cy})，面积是多少平方格？`, area, `AB 水平，底为 ${bx - ax} 格，高为 ${cy - ay} 格，面积 = ${bx - ax} × ${cy - ay} ÷ 2 = ${area}。`, ["数对", "图形面积"]);
+      return illustrated(
+        grid(bx + 1, cy + 1, [[ax,ay,"A"],[bx,by,"B"],[cx,cy,"C"]], { join:"area" }),
+        numberQuestion(unitKey, difficulty, index, `三角形顶点 A(${ax},${ay})、B(${bx},${by})、C(${cx},${cy})，面积是多少平方格？`, area, `AB 水平，底为 ${bx - ax} 格，高为 ${cy - ay} 格，面积 = ${bx - ax} × ${cy - ay} ÷ 2 = ${area}。`, ["数对", "图形面积"])
+      );
     }
     case 3: {
       const points = [`(${x},${y})`, `(${x + 3},${y})`, `(${x + 3},${y + 4})`, `(${x},${y + 4})`];
-      return numberQuestion(unitKey, difficulty, index, `四点 ${points.join("、")} 围成长方形，其周长是多少格？`, 14, "长 3 格、宽 4 格，周长 2 × (3 + 4) = 14 格。", ["数对", "长方形"]);
+      return illustrated(
+        grid(x + 5, y + 6, [[x,y],[x + 3,y],[x + 3,y + 4],[x,y + 4]], { join:"area" }),
+        numberQuestion(unitKey, difficulty, index, `四点 ${points.join("、")} 围成长方形，其周长是多少格？`, 14, "长 3 格、宽 4 格，周长 2 × (3 + 4) = 14 格。", ["数对", "长方形"])
+      );
     }
     case 4: {
       const scale = 5 + variant * 5;
       const mapDistance = 4 + variant;
-      return numberQuestion(unitKey, difficulty, index, `地图上某地在学校北偏东 40°、${mapDistance} 厘米处，每厘米表示 ${scale} 千米，实际距离多少？`, mapDistance * scale, `方向不影响长度换算，${mapDistance} × ${scale} = ${mapDistance * scale} 千米。`, ["方向", "比例尺"], formatWithUnit("千米"));
+      return illustrated(
+        bearing("学校", "某地", "北偏东", 40, "图上 " + mapDistance + " 厘米"),
+        numberQuestion(unitKey, difficulty, index, `地图上某地在学校北偏东 40°、${mapDistance} 厘米处，每厘米表示 ${scale} 千米，实际距离多少？`, mapDistance * scale, `方向不影响长度换算，${mapDistance} × ${scale} = ${mapDistance * scale} 千米。`, ["方向", "比例尺"], formatWithUnit("千米"))
+      );
     }
     case 5: {
       const px = x + 5;
       const py = y + 7;
       const rotatedX = -py;
       const rotatedY = px;
-      return choiceQuestion(unitKey, difficulty, index, `点 (${px},${py}) 绕原点逆时针旋转 90° 后是？`, `(${rotatedX}, ${rotatedY})`, [`(${py}, ${-px})`, `(${-px}, ${-py})`, `(${px}, ${py})`], "绕原点逆时针 90°，坐标变换为 (x,y)→(-y,x)。", ["数对", "旋转"]);
+      return illustrated(
+        grid(px + 1, py + 1, [[0,0,"O"],[px,py,"P"]], { min:[-py - 1,0], axes:["x","y"], caption:"旋转前" }),
+        choiceQuestion(unitKey, difficulty, index, `点 (${px},${py}) 绕原点逆时针旋转 90° 后是？`, `(${rotatedX}, ${rotatedY})`, [`(${py}, ${-px})`, `(${-px}, ${-py})`, `(${px}, ${py})`], "绕原点逆时针 90°，坐标变换为 (x,y)→(-y,x)。", ["数对", "旋转"])
+      );
     }
     case 6: {
       const aDistance = 10 + variant * 5;
       const bDistance = 12 + variant * 4;
       const angle = 90;
       const value = Math.sqrt(aDistance ** 2 + bDistance ** 2);
-      return numberQuestion(unitKey, difficulty, index, `A 在 O 正东 ${aDistance} 千米，B 在 O 正北 ${bDistance} 千米，A、B 相距多少？`, value, `OA 与 OB 垂直，AB = √(${aDistance}²+${bDistance}²) = ${formatNumber(value)} 千米。`, ["方向", "勾股"], formatWithUnit("千米"), [aDistance + bDistance, Math.abs(aDistance - bDistance), angle]);
+      return illustrated(
+        compass("O", [{ heading:90, length:aDistance, label:"A" }, { heading:0, length:bDistance, label:"B" }], { caption:"OA 长 " + aDistance + " 千米 · OB 长 " + bDistance + " 千米" }),
+        numberQuestion(unitKey, difficulty, index, `A 在 O 正东 ${aDistance} 千米，B 在 O 正北 ${bDistance} 千米，A、B 相距多少？`, value, `OA 与 OB 垂直，AB = √(${aDistance}²+${bDistance}²) = ${formatNumber(value)} 千米。`, ["方向", "勾股"], formatWithUnit("千米"), [aDistance + bDistance, Math.abs(aDistance - bDistance), angle])
+      );
     }
     case 7: {
       const minX = 2 + variant;
@@ -1835,17 +1930,26 @@ function positionQuestion(difficulty: GradeSixDifficulty, index: number) {
       const minY = 1 + variant;
       const maxY = 6 + variant;
       const count = (maxX - minX + 1) * (maxY - minY + 1);
-      return numberQuestion(unitKey, difficulty, index, `横坐标从 ${minX} 到 ${maxX}、纵坐标从 ${minY} 到 ${maxY} 的整数格点共有多少个？`, count, `横坐标有 ${maxX - minX + 1} 种，纵坐标有 ${maxY - minY + 1} 种，共 ${count} 个。`, ["数对", "格点计数"]);
+      return illustrated(
+        grid(maxX + 1, maxY + 1, [], { axes:["x","y"], traces:[box(minX,minY,maxX,maxY)], caption:"题设范围" }),
+        numberQuestion(unitKey, difficulty, index, `横坐标从 ${minX} 到 ${maxX}、纵坐标从 ${minY} 到 ${maxY} 的整数格点共有多少个？`, count, `横坐标有 ${maxX - minX + 1} 种，纵坐标有 ${maxY - minY + 1} 种，共 ${count} 个。`, ["数对", "格点计数"])
+      );
     }
     case 8: {
       const x1 = x;
       const y1 = y;
       const x2 = x + 8;
       const y2 = y + 6;
-      return choiceQuestion(unitKey, difficulty, index, `从 A(${x1},${y1}) 到 B(${x2},${y2})，若只能向右或向上走，最短要走多少格？`, "14格", ["10格", "8格", "6格"], `必须向右 ${x2 - x1} 格、向上 ${y2 - y1} 格，共 ${x2 - x1 + y2 - y1} 格。`, ["数对", "最短网格路线"]);
+      return illustrated(
+        grid(x2 + 1, y2 + 1, [[x1,y1,"A"],[x2,y2,"B"]]),
+        choiceQuestion(unitKey, difficulty, index, `从 A(${x1},${y1}) 到 B(${x2},${y2})，若只能向右或向上走，最短要走多少格？`, "14格", ["10格", "8格", "6格"], `必须向右 ${x2 - x1} 格、向上 ${y2 - y1} 格，共 ${x2 - x1 + y2 - y1} 格。`, ["数对", "最短网格路线"])
+      );
     }
     default:
-      return choiceQuestion(unitKey, difficulty, index, `描述海上目标位置时，“北偏东 30°、8 海里”比只给数对更合适的原因是？（组 ${variant + 1}）`, "航行通常以观察点、方向和距离描述", ["海上没有任何坐标", "数对不能表示数字", "角度可以代替距离"], "在以舰艇为观察点的情境中，方位角和距离能直接给出航行方向与路程。", ["方向", "情境选择"]);
+      return illustrated(
+        bearing("舰艇", "目标", "北偏东", 30, "8 海里"),
+        choiceQuestion(unitKey, difficulty, index, `描述海上目标位置时，“北偏东 30°、8 海里”比只给数对更合适的原因是？（组 ${variant + 1}）`, "航行通常以观察点、方向和距离描述", ["海上没有任何坐标", "数对不能表示数字", "角度可以代替距离"], "在以舰艇为观察点的情境中，方位角和距离能直接给出航行方向与路程。", ["方向", "情境选择"])
+      );
   }
 }
 
