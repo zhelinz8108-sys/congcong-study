@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react";
+import { QuestionFigure } from "@/components/question-figure";
 import { MathText } from "@/components/math-text";
 import { finishPracticeRound, submitInPracticeRound } from "@/lib/practice-round";
 import type { MathGeneratedDifficulty, MathGeneratedQuestion, MathGeneratedUnit } from "@/lib/math-generated-practice";
@@ -251,6 +252,7 @@ export function PracticeSession({ selectedUnit, difficulty, difficultyLabel, ton
             <p className="rounded-2xl border border-amber-100 bg-amber-50 px-5 py-6 text-2xl font-bold leading-relaxed tracking-tight text-neutral-950">
               <MathText text={currentQuestion.prompt} />
             </p>
+              <QuestionFigure stem={currentQuestion.prompt} />
             {notice && <p role="alert" className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3">{notice}</p>}
 
             {currentQuestion.type === "choice" ? (

@@ -3,7 +3,7 @@ import { submitInPracticeRound } from "@/lib/practice-round";
 
 import Link from "next/link";
 import { workbookPositions } from "@/lib/position-holiday";
-import { PositionFigure } from "./position-figure";
+import { QuestionFigure } from "./question-figure";
 import { memo, useEffect, useState, type CSSProperties } from "react";
 import NationalDayMathDiagram from "@/components/national-day-math-diagram";
 import { getNationalDayMathPalette } from "@/lib/national-day-math-colors";
@@ -108,7 +108,7 @@ const QuestionCard = memo(function QuestionCard({ question, sectionId, tone, rea
       <p className={`text-xs font-bold tracking-wide ${isQuiz ? styles.practiceAccent : styles.accent}`}>{question.label}</p>
       {question.title && <h4 className="mt-2 text-lg font-bold leading-8 text-slate-800"><MathText text={question.title} /></h4>}
       <p className="mt-3 whitespace-pre-wrap text-[16px] leading-8 text-slate-700"><MathText text={question.question} /></p>
-      <PositionFigure diagram={workbookPositions[question.id]} />
+      <QuestionFigure id={question.id} stem={question.question} position={workbookPositions[question.id]} />
       {question.type === "quiz" && <form className="mt-5" onSubmit={event => { event.preventDefault(); void submit(); }} noValidate>
         <div className="space-y-4">
           {question.fields.map((field, index) => {

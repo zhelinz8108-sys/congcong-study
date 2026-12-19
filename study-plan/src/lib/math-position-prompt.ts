@@ -47,6 +47,7 @@ export function positionForPrompt(stem: string): PositionDiagram | undefined {
     if (/三角形/.test(text) && points.points.length === 3) points.join = "area";
     return points;
   }
+  if (/正整数/.test(text) && /数对\([xy],[xy]\)/i.test(text)) return;
   if (/数对|坐标|第\d+列第\d+行|方格纸|格点/.test(text)) {
     const seat = text.match(/第(\d+)列第(\d+)行/);
     if (seat && +seat[1] <= 16 && +seat[2] <= 14 && !/从右|从后/.test(text)) {
@@ -54,18 +55,20 @@ export function positionForPrompt(stem: string): PositionDiagram | undefined {
     }
     return grid(10, 8, [], { caption: "辅助方格 · 先看列，再看行" });
   }
-  if (/偏[东西南北]|偏角|观测点|方位|[东西南北]面|[东西南北]方|[向往沿朝正][东西南北]|[东西南北]方向|方向.{0,12}距离|距离.{0,12}方向|方向和角度|方向与角度|方向.{0,6}(?:走|行|米)|行走路线|东南|东北|西南|西北|上北下南/.test(text)) {
+  if (/偏[东西南北]|偏角|观测点|方位|[东西南北]面|[东西南北]方|[向往沿朝正][东西南北]|[东西南北]方向|方向.{0,12}距离|距离.{0,12}方向|方向和角度|方向与角度|方向.{0,6}(?:走|行|米)|行走路线|方向角|东南|东北|西南|西北|上北下南/.test(text)) {
     const legs = readLegs(text);
     const first = legs[0];
     if (!first) return compass("观测点", [], { caption: "方向参考图 · 以题中观测点为中心" });
     const caption = legs.map(leg => leg.text).join(" · ");
     const comparable = legs.every(leg => leg.distance && (leg.unit === first.unit || (leg.unit && first.unit && leg.unit in lengths && first.unit in lengths)));
     const sequential = legs.length > 1 && /然后|再[向往沿朝从走行转]|接着|依次|第二段|先.{1,35}再|转向|又[向往]|继续|改向/.test(text);
-    if (sequential && comparable) {
+    if (sequential) {
+      // A common schematic length preserves turns when a length is unknown.
+      // Do not treat distances in mixed steps and metres as commensurate.
       return walk(first.start ?? "起点", legs.map((leg, i) =>
-        [leg.end ?? (i + 1 === legs.length ? "终点" : "转点" + (i+1)), leg.vector.heading, leg.distance!]), caption);
+        [leg.end ?? (i + 1 === legs.length ? "终点" : "转点" + (i+1)), leg.vector.heading, comparable ? leg.distance! : 1]), comparable ? caption : caption + " · 仅示转向");
     }
-    if (sequential || legs.length > 3 || legs.some(leg => leg.start && first.start && leg.start !== first.start)) {
+    if (legs.length > 3 || legs.some(leg => leg.start && first.start && leg.start !== first.start)) {
       // Never draw successive displacements as rays from the same landmark.
       return compass("方向", [], { caption: "方向参考 · " + caption });
     }
@@ -74,7 +77,10 @@ export function positionForPrompt(stem: string): PositionDiagram | undefined {
       length: comparable ? leg.distance! / Math.max(...legs.map(l => l.distance!)) : 1,
     })), { caption: caption + (legs.length > 1 && !comparable ? " · 仅示方向" : "") });
   }
-  if (/比例尺|图上距离|实际距离|地图上|两地.{0,8}(距离|相距)|相距|路线|方向和位置|确定位置/.test(text)
+  if (/方向|确定位置|面向|方位|偏角/.test(text) && !/顺时针|逆时针|旋转|圆|三角|长方|正方|数位|小数点|平移/.test(text)) {
+    return compass("观测点", [], { caption: "方向参考图 · 以题中观测点为中心" });
+  }
+  if (/比例尺|图上距离|实际距离|地图上|两地.{0,8}(距离|相距)|相距|路线|方向和位置|确定位置|路程图|线路图|路径|直线距离/.test(text)
     && !/圆|扇形|三角形|长方形|正方形|面积|体积|跑道/.test(text)) {
     const ratio = text.match(/\d+(?:\.\d+)?[:∶]\d+(?:\.\d+)?/)?.[0];
     const length = text.match(/(?:图上|量得|图长)[^。?？,]{0,12}?(\d+(?:\.\d+)?(?:厘米|毫米|cm|mm))/)?.[1];

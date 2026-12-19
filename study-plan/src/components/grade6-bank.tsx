@@ -11,7 +11,7 @@ import { Grade6BankSolution } from "./grade6-bank-solution";
 import styles from "./grade6-bank.module.css";
 import { MathText } from "./math-text";
 import { bankPositionDiagram } from "@/lib/position-bank";
-import { PositionFigure } from "./position-figure";
+import { QuestionFigure } from "./question-figure";
 
 // Remaining legacy crops and post-submit private images must bypass the public
 // image optimizer/cache. Reviewed native questions do not display these crops.
@@ -125,8 +125,7 @@ function QuestionSession({ question, collection, position, count, progress, go, 
     } catch (e) { setError(e instanceof Error ? e.message : "提交失败，请稍后重试"); } finally { setBusy(false); }
   };
   const hasPicture = question.questionImages.length || question.native?.blocks.some(block => block.type === "diagram" || block.type === "drawing");
-  const diagram = !hasPicture && bankPositionDiagram(question.id);
-  const figure = diagram && <PositionFigure diagram={diagram} />;
+  const figure = !hasPicture && <QuestionFigure stem={question.prompt} id={question.id} native={question.native} position={bankPositionDiagram(question.id)} />;
   const resultTitle = feedback?.outcome === "correct" ? "回答正确" : feedback?.outcome === "incorrect" ? "回答错误" : feedback?.outcome === "missing" ? "答案待核对" : "结果待核验";
   const resultIcon = feedback?.outcome === "correct" ? "✓" : feedback?.outcome === "incorrect" ? "✗" : "…";
   return <article className={styles.question} style={palette(collection.palette)}>

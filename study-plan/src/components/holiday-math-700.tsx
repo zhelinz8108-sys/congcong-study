@@ -4,7 +4,7 @@ import { submitInPracticeRound } from "@/lib/practice-round";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { holidayPositions } from "@/lib/position-holiday";
-import { PositionFigure } from "./position-figure";
+import { QuestionFigure } from "./question-figure";
 import type {
   HolidayChapter,
   HolidayFeedback,
@@ -437,7 +437,7 @@ function QuestionCard({
             <Rich text={question.diagram.alt} />
           </figcaption>
         </figure>
-      ) : <PositionFigure diagram={holidayPositions[question.id]} />}
+      ) : <QuestionFigure id={question.id} stem={question.stem} position={holidayPositions[question.id]} />}
       <form
         onSubmit={(e) => {
           e.preventDefault();

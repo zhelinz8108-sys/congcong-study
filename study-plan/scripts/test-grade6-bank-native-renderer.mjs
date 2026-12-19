@@ -207,7 +207,7 @@ const sessionCode = ts.transpileModule(`${sessionSource}\nexport { QuestionSessi
 const sessionContext = { module: { exports: {} }, exports: {}, require(name) {
   if (name === "next/link") return () => null;
   if (name === "@/lib/practice-round") return { finishPracticeRound: () => {} };
-  if (name === "./position-figure") return { PositionFigure: () => null };
+  if (name === "./question-figure") return { QuestionFigure: () => null };
   if (name === "@/lib/position-bank") return { bankPositionDiagram: () => undefined };
   if (name === "./math-text") return { MathText: ({ text }) => text };
   if (name.endsWith("grade6-bank-progress")) return { useGrade6BankProgress: () => null };

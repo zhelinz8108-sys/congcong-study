@@ -207,6 +207,29 @@ checks.append('duplicate-exclusions-cover-independent-media-databases-archives-c
 
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory); live, releases, backups, protected, older, _ = fixture(root)
+    relative = helper.COURSE_INDEX
+    checked_in = Path(__file__).resolve().parents[1] / 'study-plan' / relative
+    assert helper.hashlib.sha256(checked_in.read_bytes()).hexdigest() == helper.COURSE_INDEX_DIGEST
+    for folder in (live, protected, older):
+        write(folder / relative, 'different edition')
+        write(folder / relative.parent / 'other.json', 'independent copy')
+    def indexes():
+        plans, _ = helper.duplicate_plan(live, releases, live.stat().st_dev)
+        return [row['paths'][0] for row in plans if row['paths'][0].parent == older / relative.parent]
+    assert indexes() == []
+    for folder in (live, protected, older):
+        (folder / relative).write_bytes(checked_in.read_bytes())
+    assert indexes() == [older / relative]
+    (protected / relative).write_text('different edition')
+    assert indexes() == []
+    (protected / relative).unlink()
+    (protected / relative).symlink_to(live / relative)
+    assert indexes() == []
+    checks.append('checked-in-index-only-with-pinned-edition-and-three-real-identical-files')
+
+
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory); live, releases, backups, protected, older, _ = fixture(root)
     matched = Path('scripts/test-atlas.mjs')
     changed = Path('scripts/check-figures.mjs')
     for folder in (live, protected, older):

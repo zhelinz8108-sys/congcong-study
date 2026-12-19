@@ -5,20 +5,26 @@ import assert from "node:assert/strict";
 export function auditExamFigures(article, paper) {
   const entries = [...article.matchAll(/<li id="q(\d+)"[^>]*>[\s\S]*?<div class="exam-stem">([\s\S]*?)<div class="exam-inputs">/g)];
   assert.equal(entries.length, 50, "Unverified questions on paper " + paper);
-  const counts = { original: 0, grid: 0, compass: 0, route: 0, reference: 0, missing: 0, geometry: 0, pending: 0 };
+  const counts = { original: 0, grid: 0, compass: 0, route: 0, reference: 0, missing: 0, geometry: 0, pending: 0, added: 0, positionAdded: 0, geometryAdded: 0 };
   for (const [, id, question] of entries) {
     const stem = question.split("</div>")[0].replace(/<[^>]*>|&nbsp;|\s/g, "").normalize("NFKC");
-    const position = /偏[东西南北]|方位|观测点|偏角|方向|[向往沿朝正][东西南北]|东南|东北|西南|西北|数对|坐标|格点|方格|位置|路线|比例尺|图上|距离|相距/.test(stem);
-    const geometry = /圆|半径|直径|周长|面积|底面|体积|侧面|三角|四边形|梯形|长方|正方|扇形|几何|棱长|立方体|放大|缩小|对称|旋转|跑道|车轮/.test(stem);
+    const position = /偏[东西南北]|方位|观测点|偏角|方向|[向往沿朝正][东西南北]|东南|东北|西南|西北|数对|坐标|格点|方格|确定位置|路线|路径|面向|比例尺|图上|距离|相距/.test(stem);
+    const geometry = /圆(?!珠笔|梦|满)|半径|直径|底面|侧面|表面积|三角形|四边形|梯形|长方形|正方形|长方体|正方体|扇形|棱长|立方体|球体|图形.{0,10}(?:放大|缩小|周长|面积)|轴对称|旋转|跑道|车轮/.test(stem);
     const kind = /data-position-diagram="(grid|route|compass)"/.exec(question)?.[1];
     const pictured = /<(?:img|svg|canvas)\b/.test(question);
-    if (kind) {
+    const supplemental = Boolean(kind || question.includes("data-math-diagram="));
+    if (supplemental) {
       assert.ok(pictured && !/NaN|Infinity/.test(question), "Invalid diagram " + paper + "/" + id);
+      counts.added++;
+      if (position || kind) counts.positionAdded++;
+      if (geometry) counts.geometryAdded++;
+    }
+    if (kind) {
       counts[kind]++;
       if (/方向参考/.test(question)) counts.reference++;
     } else if (position) {
-      if (pictured) counts.original++;
-      else counts.missing++;
+      if (!pictured) counts.missing++;
+      else if (!supplemental) counts.original++;
     }
     if (geometry) {
       counts.geometry++;

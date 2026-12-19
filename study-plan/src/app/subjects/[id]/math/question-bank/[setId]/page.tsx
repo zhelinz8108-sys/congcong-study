@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { QuestionFigure } from "@/components/question-figure";
 import { MathText } from "@/components/math-text";
 import { formatMathAnswer } from "@/lib/math-explanation-display";
 
@@ -71,6 +72,7 @@ function QuestionSetSession({ id, setId }: { id: string; setId: string }) {
       {!ready ? <p>正在读取首次答题记录…</p> : question ? <section className="rounded-3xl border border-orange-200 bg-white p-6 shadow-sm">
         <div className="mb-6 flex justify-between"><h2 className="font-bold">第 {question.question_number || index + 1} 题 / {questions.length}</h2><span>{question.locked ? "已提交 · 已锁定" : "未提交"}</span></div>
         <div className="whitespace-pre-wrap text-lg leading-9"><MathText text={question.prompt} /></div>
+        <QuestionFigure stem={question.prompt} />
         <fieldset disabled={question.locked || busy || !ready} className="my-6 space-y-3">
           {question.question_type === "choice" ? question.options.map(option => <label key={option.key} className={`flex cursor-pointer gap-3 rounded-xl border p-4 ${value === option.key ? "border-orange-400 bg-orange-50" : "border-orange-100"}`}>
             <input type="radio" name={question.id} checked={value === option.key} onChange={() => setDrafts(prev => ({ ...prev, [question.id]: option.key }))} />{option.key} <MathText text={option.text} />

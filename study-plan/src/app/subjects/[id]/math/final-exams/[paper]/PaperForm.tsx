@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 import { finalExamGroups, finalExamPdf, finalExamQuestionPoints, finalExamSections, questionAnswered, type ExamField, type ExamQuestion, type ExamState } from "@/lib/math-final-exams";
 import AnswerSheet from "./AnswerSheet";
 import ExamDrawing from "./ExamDrawing";
-import { PositionFigure } from "@/components/position-figure";
-import { positionForPrompt } from "@/lib/math-position-prompt";
+import { QuestionFigure } from "@/components/question-figure";
 import { useExamDraft } from "./useExamDraft";
 
 function Field({ field, value, locked, change }: { field: ExamField; value: string; locked: boolean; change: (v: string) => void }) {
@@ -128,7 +127,7 @@ export default function PaperForm({ number, student, initial, questions, directo
                 <div className="exam-stem" dangerouslySetInnerHTML={{ __html: question.stem }} />
                 {question.grid ? <ExamDrawing question={question} values={values} locked={locked} change={draft.change} />
                   : question.figure ? <figure dangerouslySetInnerHTML={{ __html: question.figure }} />
-                  : <PositionFigure diagram={positionForPrompt(question.stem)} />}
+                  : <QuestionFigure stem={question.stem} />}
                 <div className="exam-inputs">{question.fields.map(field => <Field key={field.id} field={field} value={values[field.id] ?? ""} locked={locked} change={v => draft.change(field.id,v)}/>)}</div>
                 {n >= 27 && (!result || values[workId]) && <details className="exam-work" open={result ? true : undefined}><summary>我的解题过程{!result && "（选填）"}</summary>
                   {result ? <p>{values[workId]}</p> : <textarea aria-label={"第 "+n+" 题解题过程"} maxLength={800} disabled={locked} rows={2} value={values[workId] ?? ""} onChange={e => draft.change(workId,e.target.value)} />}</details>}

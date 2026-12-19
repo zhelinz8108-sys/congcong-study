@@ -217,17 +217,24 @@ export function PositionFigure({ diagram }: { diagram?: PositionDiagram }) {
 }
 
 function Figure({ diagram }: { diagram: PositionDiagram }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [enlarged, setEnlarged] = useState(false);
   const { width, height, title, plot } = diagram.kind === "grid" ? gridPlot(diagram)
     : diagram.kind === "compass" ? compassPlot(diagram) : routePlot(diagram);
+  const caption = diagram.caption ?? (diagram.kind === "grid" ? "方格图" : "方位示意图");
+  return <FigureFrame kind={diagram.kind} position width={width} height={height} title={title} caption={caption} plot={plot} />;
+}
+
+export type DiagramPlot = { kind: string; width: number; height: number; title: string; caption: string; plot: ReactNode };
+
+export function FigureFrame({ kind, position, width, height, title, caption, plot }: DiagramPlot & { position?: boolean }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [enlarged, setEnlarged] = useState(false);
   const svg = <svg role="img" aria-label={title} viewBox={`0 0 ${width} ${height}`} fill={ink} textAnchor="middle" fontSize={15}>
     <title>{title}</title>{plot}
   </svg>;
-  return <figure className={styles.figure} data-position-diagram={diagram.kind}>
+  return <figure className={styles.figure} data-position-diagram={position ? kind : undefined} data-math-diagram={position ? undefined : kind}>
     {svg}
     <figcaption>
-      <span>{diagram.caption ?? (diagram.kind === "grid" ? "方格图" : "方位示意图")}</span>
+      <span>{caption}</span>
       <button type="button" onClick={() => { setEnlarged(true); dialog.current?.showModal(); }} aria-label="放大示意图">放大</button>
     </figcaption>
     <dialog ref={dialog} className={styles.zoom} aria-label="放大示意图" onClose={() => setEnlarged(false)}

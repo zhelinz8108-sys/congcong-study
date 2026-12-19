@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { QuestionFigure } from "@/components/question-figure";
 import { MathText } from "@/components/math-text";
 import { MATH_GRADE_FIVE_UNITS, countMathGradeFivePoints } from "@/lib/math-grade-five";
 
@@ -192,6 +193,7 @@ export default function MathGradeFivePage() {
                                         <p className="text-sm font-semibold leading-6">
                                           {index + 1}. <MathText text={example.question} />
                                         </p>
+                                        <QuestionFigure stem={example.question} />
                                         <p className="mt-2 text-sm leading-6 text-neutral-600">
                                           解析：<MathText text={example.solution} />
                                         </p>

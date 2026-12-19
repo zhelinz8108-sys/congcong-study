@@ -2,7 +2,7 @@
 import { finishPracticeRound, submitInPracticeRound } from "@/lib/practice-round";
 
 import Link from "next/link";
-import { PositionFigure } from "@/components/position-figure";
+import { QuestionFigure } from "@/components/question-figure";
 import { GradeSixReview } from "@/components/grade-six-review";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -77,7 +77,7 @@ function QuestionCard({
         </div>
       </div>
 
-      <PositionFigure diagram={question.diagram} />
+      <QuestionFigure stem={question.prompt} position={question.diagram} />
       <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-5">
         {question.options.map((option, index) => {
           const isCorrect = index === feedback?.answerIndex;

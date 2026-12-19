@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { QuestionFigure } from "@/components/question-figure";
 import { MathText } from "@/components/math-text";
 import { buildMathExplanation, formatMathAnswer } from "@/lib/math-explanation-display";
 
@@ -107,6 +108,7 @@ export default function MathMistakesPage() {
                   {mistake.question_number ? `${mistake.question_number}. ` : ""}
                   <MathText text={mistake.prompt} />
                 </p>
+                  <QuestionFigure stem={mistake.prompt} />
 
                 <div className="mt-4 grid gap-3 md:grid-cols-2">
                   <div className="rounded-lg bg-red-50 p-3">

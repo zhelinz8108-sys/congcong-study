@@ -75,6 +75,10 @@ TRANSFER_HEADROOM = 64 * 1024**2
 DIRECTORY_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
 DUPLICATE_ROOTS = ('src', 'content', 'public', 'scripts')
+# Only the checked-in static exercise catalogue, never the audio directory,
+# uploads, generated records, or an alternate edition of the catalogue.
+COURSE_INDEX = Path('src/data/listening/yiben-grade-6.json')
+COURSE_INDEX_DIGEST = '0be2bbaa41e385cc0bbd7d48e33609447af2e881d22371be138f0914e33dd8c9'
 
 
 class SpaceError(ValueError):
@@ -351,6 +355,15 @@ def duplicate_plan(live, releases, device, older_release=OLDER):
                         plans.append(candidate)
                 except (OSError, SpaceError):
                     skipped += 1
+    if older_release in (OLDER, *DUPLICATE_RELEASES):
+        # Check the exact pinned path separately. Never traverse the listening
+        # tree. The normal retained-copy and final identity checks still apply.
+        try:
+            index = inspect_duplicate(tuple(root / COURSE_INDEX for root in (older, live, protected)), device)
+            if index['allocated'] and index['sha256'] == COURSE_INDEX_DIGEST:
+                plans.append(index)
+        except (OSError, SpaceError):
+            pass
     return sorted(plans, key=lambda row: row['allocated'], reverse=True), skipped
 
 
