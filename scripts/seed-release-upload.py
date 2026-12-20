@@ -98,14 +98,14 @@ def make_manifest(repository, project='study-plan'):
     return raw
 
 
-def release_payload(checkout, manifest):
+def release_payload(checkout, manifest, destination):
     """Omit only identical authoring copies already served under public/audio.
 
-    Both files must be regular, tracked paths from this checkout. The literal
-    filters feed both du and rsync. Never exclude public files or unique takes.
+    Both files must be regular, tracked paths from this checkout. Measure and
+    transfer one materialized directory so filters cannot disagree across tools.
     """
     keep = set(decode_manifest(manifest))
-    filters = []
+    omitted = 0
     for n in range(1, 101):
         name = f'{n:03d}.mp3'
         original = 'src/音频/1. 完整版：朗读句子和单词/' + name
@@ -117,8 +117,18 @@ def release_payload(checkout, manifest):
         require(authoring and served, 'Missing tracked English audio')
         if authoring.read_bytes() == served.read_bytes():
             keep.remove(original)
-            filters.append(original + '\n')
-    return b''.join(name.encode('utf-8') + b'\0' for name in sorted(keep)), ''.join(filters)
+            omitted += 1
+    raw = b''.join(name.encode('utf-8') + b'\0' for name in sorted(keep))
+    no_link(destination)
+    destination.mkdir(mode=0o700, exist_ok=False)
+    report = seed(checkout, destination, raw)
+    require(report['missingFilesForRunner'] == 0, 'Checkout changed while preparing release')
+    # The runner uses a private umask for the manifest. Restore the checkout
+    # directory modes before rsync so nginx can traverse public asset paths.
+    for directory, _, _ in os.walk(destination, topdown=False):
+        source = checkout / Path(directory).relative_to(destination)
+        os.chmod(directory, stat.S_IMODE(source.stat().st_mode) & 0o777)
+    return raw, omitted
 
 
 def seed(source, destination, raw):
@@ -166,18 +176,15 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     manifest = sub.add_parser('manifest')
     manifest.add_argument('--output', required=True)
-    manifest.add_argument('--audio-filter')
+    manifest.add_argument('--payload', type=Path)
     remote = sub.add_parser('seed')
     remote.add_argument('--release', required=True)
     args = parser.parse_args()
     if args.command == 'manifest':
         raw = make_manifest(Path.cwd())
-        if args.audio_filter:
-            raw, excludes = release_payload(Path.cwd() / 'study-plan', raw)
-            no_link(Path(args.audio_filter))
-            with open(args.audio_filter, 'x', encoding='utf-8') as stream:
-                stream.write(excludes)
-            print(json.dumps({'omittedDuplicateAuthoringTracks': len(excludes.splitlines())}))
+        if args.payload:
+            raw, omitted = release_payload(Path.cwd() / 'study-plan', raw, args.payload)
+            print(json.dumps({'omittedDuplicateAuthoringTracks': omitted}))
         output = Path(args.output)
         no_link(output)
         with output.open('xb') as stream:

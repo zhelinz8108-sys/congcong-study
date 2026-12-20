@@ -92,9 +92,19 @@ try:
         write(samples, name, value)
     write(samples, 'public/audio/021.mp3', 'unique')  # untracked
     initial = b''.join(name.encode() + b'\0' for name in tracks)
-    payload, filters = helper.release_payload(samples, initial)
-    assert filters == originals + '001.mp3\n'
-    assert set(helper.decode_manifest(payload)) == set(tracks) - {originals + '001.mp3'}
+    output = root / 'release-input'
+    mask = os.umask(0o077)
+    try:
+        payload, omitted = helper.release_payload(samples, initial, output)
+    finally:
+        os.umask(mask)
+    assert omitted == 1
+    kept = set(helper.decode_manifest(payload))
+    assert kept == set(tracks) - {originals + '001.mp3'}
+    assert {p.relative_to(output).as_posix() for p in output.rglob('*') if p.is_file()} == kept
+    assert all((output / name).read_bytes() == (samples / name).read_bytes() for name in kept)
+    assert stat.S_IMODE((output / 'public/audio').stat().st_mode) == stat.S_IMODE((samples / 'public/audio').stat().st_mode)
+    expect_reject('release-payload-cannot-reuse-an-existing-directory', lambda: helper.release_payload(samples, initial, output))
     assert all((samples / name).read_text() == value for name, value in tracks.items())
     results.append('only-identical-tracked-authoring-track-omitted-and-all-public-tracks-retained')
     old = empty('active')
