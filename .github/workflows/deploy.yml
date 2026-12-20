@@ -99,7 +99,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          upload_bytes=$(du -s -B1 --count-links -- study-plan | cut -f1)
+          umask 077
+          # Use the same validated list for capacity, seeding and final transfer.
+          python3 scripts/seed-release-upload.py manifest --output "$RUNNER_TEMP/release-seed-$RELEASE_NAME.nul" \
+            --audio-filter "$RUNNER_TEMP/duplicate-tracks-$RELEASE_NAME"
+          upload_bytes=$(du -s -B1 --count-links --exclude-from="$RUNNER_TEMP/duplicate-tracks-$RELEASE_NAME" -- study-plan | cut -f1)
           largest_file_bytes=$(find study-plan -type f -printf '%s\n' | sort -n | tail -n 1)
           [[ $upload_bytes =~ ^[1-9][0-9]*$ && $largest_file_bytes =~ ^[1-9][0-9]*$ ]]
           prepare_space() {
@@ -165,7 +169,6 @@ jobs:
           set -euo pipefail
           umask 077
           manifest="$RUNNER_TEMP/release-seed-$RELEASE_NAME.nul"
-          python3 scripts/seed-release-upload.py manifest --output "$manifest"
           seed_code="$(base64 -w0 scripts/seed-release-upload.py)"
           ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
             "python3 -c 'import base64;exec(compile(base64.b64decode(\"$seed_code\"),\"<release-seed>\",\"exec\"))' seed --release '$RELEASE_NAME'" < "$manifest"
@@ -179,6 +182,7 @@ jobs:
             status=0
             rsync -az --checksum --partial \
               -e "ssh -i ~/.ssh/deploy_key -p $SERVER_PORT" \
+              --exclude-from="$RUNNER_TEMP/duplicate-tracks-$RELEASE_NAME" \
               --exclude ".env*" \
               --exclude ".data/" \
               --exclude "node_modules/" \

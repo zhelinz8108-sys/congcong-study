@@ -83,6 +83,20 @@ try:
     names = helper.decode_manifest(raw)
     assert set(names) == set(expected)
     results.append('HEAD-regular-whitelist-excludes-runtime-and-untracked')
+    samples = empty('audio-fixture')
+    originals = 'src/音频/1. 完整版：朗读句子和单词/'
+    tracks = {originals + '001.mp3': 'same', 'public/audio/001.mp3': 'same',
+              originals + '020.mp3': 'other take', 'public/audio/020.mp3': 'published',
+              originals + '021.mp3': 'unique', 'src/other/001.mp3': 'same'}
+    for name, value in tracks.items():
+        write(samples, name, value)
+    write(samples, 'public/audio/021.mp3', 'unique')  # untracked
+    initial = b''.join(name.encode() + b'\0' for name in tracks)
+    payload, filters = helper.release_payload(samples, initial)
+    assert filters == originals + '001.mp3\n'
+    assert set(helper.decode_manifest(payload)) == set(tracks) - {originals + '001.mp3'}
+    assert all((samples / name).read_text() == value for name, value in tracks.items())
+    results.append('only-identical-tracked-authoring-track-omitted-and-all-public-tracks-retained')
     old = empty('active')
     for name, text in expected.items():
         if name != 'brand-new.txt':

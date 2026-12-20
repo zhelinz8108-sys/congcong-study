@@ -98,6 +98,29 @@ def make_manifest(repository, project='study-plan'):
     return raw
 
 
+def release_payload(checkout, manifest):
+    """Omit only identical authoring copies already served under public/audio.
+
+    Both files must be regular, tracked paths from this checkout. The literal
+    filters feed both du and rsync. Never exclude public files or unique takes.
+    """
+    keep = set(decode_manifest(manifest))
+    filters = []
+    for n in range(1, 101):
+        name = f'{n:03d}.mp3'
+        original = 'src/音频/1. 完整版：朗读句子和单词/' + name
+        public = 'public/audio/' + name
+        if original not in keep or public not in keep:
+            continue
+        authoring = source_file(checkout, original)
+        served = source_file(checkout, public)
+        require(authoring and served, 'Missing tracked English audio')
+        if authoring.read_bytes() == served.read_bytes():
+            keep.remove(original)
+            filters.append(original + '\n')
+    return b''.join(name.encode('utf-8') + b'\0' for name in sorted(keep)), ''.join(filters)
+
+
 def seed(source, destination, raw):
     paths = decode_manifest(raw)
     source = Path(os.path.abspath(source))
@@ -143,11 +166,18 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     manifest = sub.add_parser('manifest')
     manifest.add_argument('--output', required=True)
+    manifest.add_argument('--audio-filter')
     remote = sub.add_parser('seed')
     remote.add_argument('--release', required=True)
     args = parser.parse_args()
     if args.command == 'manifest':
         raw = make_manifest(Path.cwd())
+        if args.audio_filter:
+            raw, excludes = release_payload(Path.cwd() / 'study-plan', raw)
+            no_link(Path(args.audio_filter))
+            with open(args.audio_filter, 'x', encoding='utf-8') as stream:
+                stream.write(excludes)
+            print(json.dumps({'omittedDuplicateAuthoringTracks': len(excludes.splitlines())}))
         output = Path(args.output)
         no_link(output)
         with output.open('xb') as stream:
