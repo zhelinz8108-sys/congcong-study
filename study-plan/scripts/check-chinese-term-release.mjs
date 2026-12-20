@@ -10,6 +10,10 @@ export async function checkChineseTerm(base, home, headers) {
     assert.equal(response.status, 200, path);
     return response.text();
   };
+  for (const path of [home, "/chinese"]) {
+    assert.match(await get(path, headers), /data-chinese-path="v1"/);
+    assert.doesNotMatch(await get(path, {}), /data-chinese-path|五年语文课/);
+  }
   const page = await get(route, headers);
   assert.match(page, /data-chinese-term/);
   assert.equal((page.match(/data-term-material="/g) ?? []).length, ids.length);

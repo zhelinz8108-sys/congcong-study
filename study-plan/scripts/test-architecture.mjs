@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 const cwd = fileURLToPath(new URL("../", import.meta.url));
 for (const name of [
-  "subject-home", "english-term", "chinese-term", "warm-theme", "english-extension-round", "study-catalogue", "parse-word-list", "vocabulary-workspace",
+  "subject-home", "english-term", "chinese-term", "chinese-path", "warm-theme", "english-extension-round", "study-catalogue", "parse-word-list", "vocabulary-workspace",
   "cloud-progress-sync", "first-submission", "math-generated-practice", "position-diagrams", "question-figures", "review-audio",
   "review-downloads", "media-routes",
 ]) {

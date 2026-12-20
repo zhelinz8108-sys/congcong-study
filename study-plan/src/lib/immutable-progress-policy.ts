@@ -2,7 +2,7 @@ type ObjectValue = Record<string, unknown>;
 const object = (value: unknown): ObjectValue => value && typeof value === "object" && !Array.isArray(value) ? value as ObjectValue : {};
 
 export function dedicatedProgressScope(scope: string) {
-  return scope === "chinese:six:v1" || scope === "chinese:reading:attempts:v1" || scope === "chinese:reading:mistakes:v1";
+  return scope === "chinese:path:v1" || scope === "chinese:six:v1" || scope === "chinese:reading:attempts:v1" || scope === "chinese:reading:mistakes:v1";
 }
 
 /** Generic progress is for drafts/bookmarks, never for accepting grades.

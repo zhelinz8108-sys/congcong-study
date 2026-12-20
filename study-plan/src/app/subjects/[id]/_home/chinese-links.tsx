@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnnualKnowledgeLink } from "@/components/annual-knowledge-link";
-import { countChineseTopics } from "@/lib/chinese-curriculum";
 
 export default function ChineseLinks({ id }: { id: string }) {
   return (
@@ -28,15 +27,15 @@ export default function ChineseLinks({ id }: { id: string }) {
       >
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-stone-900">语文学习体系</h2>
+            <h2 className="text-2xl font-bold text-stone-900">五年语文课</h2>
             <p className="mt-1 text-sm text-stone-400">
-              小学一年级至初中三年级
+              五上至初三 · 10 个学期 · 180 周学习计划
             </p>
           </div>
           <span className="text-stone-400">→</span>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          {["基础积累", "阅读理解", "古诗文", "作文训练", "朗读背诵"].map((label) => (
+          {["起点诊断", "今日学习", "阅读理解", "作文档案", "古诗文"].map((label) => (
             <span
               key={label}
               className="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700"
@@ -45,7 +44,7 @@ export default function ChineseLinks({ id }: { id: string }) {
             </span>
           ))}
           <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-500">
-            {countChineseTopics()} 个主题
+            113 项技能
           </span>
         </div>
       </Link>
