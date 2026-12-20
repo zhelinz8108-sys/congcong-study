@@ -1,21 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { createContext, useContext } from "react";
 import type { ReviewUnit } from "@/lib/english-term/types";
 import type { EnglishKnowledgeSpeechApi } from "@/components/use-english-knowledge-speech";
 import s from "@/components/term-review/review.module.css";
+import r from "./reader.module.css";
 
 export type Chapter = ReviewUnit & { sections: { id: string; title: string }[] };
 export const ReadAloud = createContext<EnglishKnowledgeSpeechApi | null>(null);
 
 export function Listen({ text, label }: { text: string; label?: string }) {
   const speech = useContext(ReadAloud);
-  if (!speech?.supported) return null;
+  // Reserve the same space before speech support is known. Otherwise hundreds
+  // of controls inserted on hydration can displace a deep-linked paragraph.
+  const speaker = s.listen + " " + r.speaker;
+  if (!speech?.supported) return <span className={speaker} aria-hidden="true" style={{ visibility: "hidden" }}>{label}</span>;
   const same = speech.activeItemId === text;
   const active = same && (speech.status === "playing" || speech.status === "loading");
-  return <button type="button" aria-pressed={active} className={s.listen}
+  if (same && speech.status === "error") return <button className={r.error} type="button" onClick={speech.retry}
+    aria-label={"朗读暂时不可用，重试" + (label ?? "朗读 " + text)}>重试</button>;
+  return <button type="button" aria-pressed={active} className={speaker}
     aria-label={active ? "停止朗读" : label ?? "朗读 " + text}
     onClick={() => active ? speech.stop() : speech.play([{ id: text, text }])}>
     <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
@@ -43,10 +48,15 @@ export function Picture({ unit }: { unit: number }) {
   </div>;
 }
 
-export { Heading } from "@/components/term-review/navigation";
-
 export function Sample({ text }: { text: string }) {
   return <div className={s.sample}><p lang="en">{text}</p><Listen text={text} /></div>;
+}
+
+export function Example({ text, meaning }: { text: string; meaning: string }) {
+  return <blockquote className={r.example}>
+    <Sample text={text} />
+    <p>{meaning}</p>
+  </blockquote>;
 }
 
 export function Sound({ sound, unit }: { sound: ReviewUnit["sound"]; unit: number }) {
@@ -57,16 +67,4 @@ export function Sound({ sound, unit }: { sound: ReviewUnit["sound"]; unit: numbe
     <p>{sound.hint}</p>
     {unit === 1 && <div className={s.extraSound}><b>ee 也常读 /iː/</b><Sample text="keep, green, tree" /></div>}
   </div>;
-}
-
-export function ChapterLinks({ unit, base, index = false, expand = false }: {
-  unit: Chapter; base: string; index?: boolean; expand?: boolean;
-}) {
-  return <details className={s.chapters} open={expand}>
-    <summary>{index ? "查看" : "本单元完整讲解 · "} {unit.sections.length} 节{index ? "完整讲解" : ""}</summary>
-    {unit.sections.map(section => <Link key={section.id} prefetch={false} data-reference={index ? section.id : undefined}
-      href={base + "/six-knowledge/" + unit.id + "#" + section.id}>
-      {section.title}<span aria-hidden="true">→</span>
-    </Link>)}
-  </details>;
 }

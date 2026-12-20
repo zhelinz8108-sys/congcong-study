@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { checkEnglishTerm } from "./check-english-term.mjs";
 import { createHmac } from "node:crypto";
 import nextEnv from "@next/env";
 import { loadHolidayTestModule } from "./holiday-math-test-utils.mjs";
@@ -32,8 +33,9 @@ const book = await getEnglishSixKnowledgeBook();
 const reviewPath = `/subjects/${subject}/english/term-review`;
 const review = await get(reviewPath);
 assert.equal(review.response.status, 200);
-assert.ok(review.text.includes("data-term-review"));
-assert.equal((review.text.match(/data-reference="/g) ?? []).length, 64);
+const { firstHalf } = await loadHolidayTestModule("src/lib/english-term/units-1-4.ts");
+const { secondHalf } = await loadHolidayTestModule("src/lib/english-term/units-5-8.ts");
+checkEnglishTerm(review.text, [...firstHalf, ...secondHalf]);
 for (const unit of book.units) for (const section of unit.sections) {
   assert.ok(review.text.includes(`href="${hub}/${unit.number}#${section.id}"`), section.id);
 }
@@ -47,7 +49,7 @@ for (const name of ["cover", "autumn", "winter", "tense"]) {
   assert.equal(asset.status, 200);
   assert.equal(Buffer.from(await asset.arrayBuffer()).toString("ascii", 8, 12), "WEBP");
 }
-console.log("English term review verified: 64 lesson links, 4 illustration assets and private access.");
+console.log("English continuous review verified with 8 units, 56 study points, 64 lesson links, 4 illustration assets and private access.");
 const home = await get(hub);
 assert.equal(home.response.status, 200);
 assert.ok(home.text.includes("data-knowledge-hub"));

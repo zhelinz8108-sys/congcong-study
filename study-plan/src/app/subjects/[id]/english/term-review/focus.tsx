@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { Heading, Listen, Sample, Sound, type Chapter } from "./common";
-import s from "@/components/term-review/review.module.css";
+import { Listen, Sample, Sound, type Chapter } from "./common";
+import r from "./reader.module.css";
 
 const frames = [
   { label: "昨天", when: "Yesterday", phrase: "I painted a can yellow.", note: "涂色的动作已经结束，paint 加上 -ed。" },
@@ -30,50 +29,43 @@ const verbs = [
 ];
 
 export function Focus({ units }: { units: Chapter[] }) {
-  const [frame, setFrame] = useState(0);
-  const scene = frames[frame];
-  return <article className={s.focus}>
-    <Heading n={1}>一个旧罐子，三个时间</Heading>
-    <div className={s.paper}>
-      <Image src="/english-term/tense.webp" width={2172} height={724} alt="女孩先把罐子涂成黄色，再画上花，最后用它装铅笔" unoptimized />
-      <div className={s.timeline} role="group" aria-label="切换时间">
-        {frames.map((part, i) => <button key={part.when} aria-pressed={frame === i} onClick={() => setFrame(i)}>
-          {part.label}<span lang="en">{part.when}</span>
-        </button>)}
-      </div>
-      <div className={s.explain} aria-live="polite">
-        <Sample text={scene.phrase} />
-        <p>{scene.note}</p>
-      </div>
-    </div>
-    <Heading n={2}>放在一起比一比</Heading>
-    <div className={s.paper}>
-      {tips.map(([cue, a, b, tip], i) => <details className={s.rule} key={cue} open={i === 0}>
-        <summary><span className={s.counter}>{i + 1}</span>{cue}</summary>
-        <div className={s.explain}><Sample text={a} /><Sample text={b} /><p>{tip}</p></div>
-      </details>)}
-    </div>
-    <Heading n={3}>动词变过去式</Heading>
-    <div className={s.paper}>
-      <div className={s.explain}>
-        <b>规则变化，先看词尾</b>
-        <p>一般加 -ed，如 play → played。以不发音的 e 结尾只加 d，如 live → lived。</p>
-        <p>辅音字母加 y 结尾，把 y 改成 i 再加 -ed，如 study → studied。重读闭音节末尾只有一个辅音字母时，常双写再加 -ed，如 stop → stopped。</p>
-      </div>
-      {verbs.map(([cue, list]) => <details className={s.rule} key={cue}>
-        <summary>{cue}</summary>
-        <div className={s.verbList}>{list.split("    ").map(pair => <div key={pair} lang="en">{pair}<Listen text={pair.replace(" → ", ", ")} /></div>)}</div>
-      </details>)}
-    </div>
-    <Heading n={4}>全册语音速查</Heading>
-    <div className={s.paper}>
-      {units.map(({ id, sound }) => <details className={s.rule} key={id}>
-        <summary><span className={s.counter}>{id}</span>{id === 1 ? "ee 与过去式 -ed" : sound.label}</summary>
-        <Sound sound={sound} unit={id} />
-      </details>)}
-    </div>
-    <Heading n={5}>听读写，抓住线索</Heading>
-    <section className={s.writing}>
+  return <article id="focus" className={r.focus}>
+    <h2>考点串讲</h2>
+    <h3>一个旧罐子，三个时间</h3>
+    <Image src="/english-term/tense.webp" width={2172} height={724} alt="女孩先把罐子涂成黄色，再画上花，最后用它装铅笔" unoptimized />
+    {frames.map(scene => <section className={r.comparison} key={scene.when}>
+      <h4>{scene.label} · <span lang="en">{scene.when}</span></h4>
+      <Sample text={scene.phrase} />
+      <p>{scene.note}</p>
+    </section>)}
+
+    <h3>放在一起比一比</h3>
+    {tips.map(([cue, a, b, tip]) => <section className={r.comparison} key={cue}>
+      <h4>{cue}</h4>
+      <Sample text={a} />
+      <Sample text={b} />
+      <p>{tip}</p>
+    </section>)}
+
+    <h3>动词变过去式</h3>
+    <h4>规则变化，先看词尾</h4>
+    <p>一般加 -ed，如 play → played。以不发音的 e 结尾只加 d，如 live → lived。</p>
+    <p>辅音字母加 y 结尾，把 y 改成 i 再加 -ed，如 study → studied。重读闭音节末尾只有一个辅音字母时，常双写再加 -ed，如 stop → stopped。</p>
+    {verbs.map(([cue, list]) => <section key={cue}>
+      <h4>{cue}</h4>
+      <ul className={r.verbs}>{list.split("    ").map(pair => <li key={pair} lang="en">
+        {pair}<Listen text={pair.replace(" → ", ", ")} />
+      </li>)}</ul>
+    </section>)}
+
+    <h3>全册语音速查</h3>
+    {units.map(({ id, sound }) => <section key={id}>
+      <h4><a href={"#unit-" + id}>Unit {id} ↑</a></h4>
+      <Sound sound={sound} unit={id} />
+    </section>)}
+
+    <h3>听读写，抓住线索</h3>
+    <section className={r.compose}>
       <h4>听力 · 最后选了什么？</h4>
       <Sample text="I wanted to walk, but it rained, so I took a bus." />
       <p>wanted 说起初的打算。听到 but 要留心，so 后面才是最后的选择。</p>
@@ -81,10 +73,9 @@ export function Focus({ units }: { units: Chapter[] }) {
       <Sample text="Only Mia and Tom came by bike. Amy walked." />
       <p>题目说“三人都骑车”，先圈出 only 和 walked。艾米是走来的，不能选“全部”。</p>
       <h4>写作 · 写完读三遍</h4>
-      <ol><li><span>1</span>读题目，人物、时间和要求写的事都齐了吗？</li>
-        <li><span>2</span>圈出每一句的主语和动词，时态和单复数配得上吗？</li>
-        <li><span>3</span>人名、月份、句首大写了吗？句末有没有标点？</li></ol>
+      <ol><li>读题目，人物、时间和要求写的事都齐了吗？</li>
+        <li>圈出每一句的主语和动词，时态和单复数配得上吗？</li>
+        <li>人名、月份、句首大写了吗？句末有没有标点？</li></ol>
     </section>
-    <div className={s.buttons}><a className={s.primary} href="#exam">开始期末自测 →</a></div>
   </article>;
 }

@@ -1,0 +1,112 @@
+/* Keep the profile controls in the top margin while the text scrolls. */
+:global(body):has(.reader) > :global(.family-profile-bar) { position: absolute; }
+main.reader {
+  --serif: "Songti SC", STSong, "Noto Serif CJK SC", Georgia, serif;
+  --ink: #492b20;
+  --accent: #984019;
+  width: min(calc(100% - 2.25rem), 46rem);
+  padding-inline: 0;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(1rem, .95rem + .3vw, 1.1rem);
+  color: var(--ink);
+  line-height: 1.8;
+}
+.reader :is(a:hover, a:focus-visible) { text-decoration: underline; text-underline-offset: .23em; }
+.shortcuts {
+  display: flex;
+  gap: 0 clamp(.75rem, 3vw, 1.65rem);
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: .6rem;
+  color: var(--accent);
+  font-size: .92rem;
+  font-weight: 650;
+  border-bottom: 1px solid var(--line);
+}
+.shortcuts a, .references > a { display: flex; align-items: center; min-height: 44px; }
+.shortcuts small { margin-left: auto; color: var(--muted); font-size: .85rem; font-weight: 500; }
+.reader > :is(article, section) {
+  padding-block: clamp(2rem, 5vw, 3rem);
+  scroll-margin-top: .5rem;
+  border-bottom: 1px solid var(--line);
+}
+.reader > article:first-of-type { padding-top: 1.75rem; }
+.reader > section:last-child { border-bottom: 0; }
+.reader > :is(article, section) h2, .reader :is(h3, h4) {
+  line-height: 1.45;
+  text-wrap: pretty;
+  font-weight: 700;
+}
+.reader > :is(article, section) h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  margin-bottom: .55rem;
+}
+.reader h2[lang="en"] { font-family: Georgia, "Times New Roman", serif; }
+.chapter h3, .focus h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.23rem, 3vw, 1.45rem);
+  margin: 2rem 0 .45rem;
+  color: #773618;
+}
+.reader h4 { margin: 1.2rem 0 .4rem; font-size: 1.05em; }
+.lead { display: flow-root; }
+.lead > div { float: right; width: min(29%, 11rem); border-radius: .6rem; margin: 0 0 .4rem 1rem; }
+.kicker { color: var(--rust); font-weight: 700; font-size: .9rem; letter-spacing: .045em; }
+.point { margin-top: 1.65rem; border-top: 1px solid var(--line); }
+.point h3 { margin-top: 1.35rem; }
+.point h3 span { font: 600 .78em Georgia, serif; margin-right: .75em; color: var(--rust); }
+.rule { font-weight: 650; }
+.example {
+  margin: .85rem 0;
+  padding: .1rem 0 .1rem clamp(.75rem, 2.5vw, 1.15rem);
+  border-left: 3px solid #eabb78;
+}
+.example > p { color: #70503e; font-size: .97em; }
+.example [lang="en"], .comparison [lang="en"], .compose [lang="en"] { color: #422518; }
+.reader .speaker { min-width: 2.5rem; min-height: 2.5rem; }
+.correction { background: #fcf0e2; padding: 1rem 1.2rem; margin-top: 1.6rem; }
+.correction h3 { margin: 0 0 .55rem; font-size: 1.1em; }
+.correction p[lang] { margin-bottom: .4rem; }
+.correction p[lang] > :first-child { margin-right: .4rem; font-weight: 700; }
+.correction span, .correction s { color: var(--berry); }
+.correction strong { color: #35704e; }
+.vocabulary header, .vocabulary li, .verbs li { display: flex; align-items: center; gap: .65rem; }
+.vocabulary header { justify-content: space-between; margin-top: .55rem; }
+.vocabulary h4 { margin: 0; }
+.vocabulary button:not([aria-pressed]) { color: var(--accent); min-height: 44px; font-size: .88rem; font-weight: 600; }
+.vocabulary li, .verbs li { min-height: 3rem; padding: .22rem 0; border-top: 1px solid #efdfd2; }
+.vocabulary li > div { flex: 1; }
+.vocabulary li b { margin-right: .7rem; font-weight: 650; }
+.vocabulary li div span { color: #70503e; font-size: .96em; }
+.compose ol { list-style: decimal; padding-left: 1.5em; margin-block: .5rem 1rem; }
+.compose li::marker { color: var(--rust); font-weight: 600; }
+.compose p[lang] { font-size: 1.06em; }
+.compose button, .compose > span { padding-inline: .95rem; font-weight: 650; margin-block: .65rem; }
+.practice { border-top: 1px solid var(--line); margin-top: 1.6rem; }
+.reader .practice summary { padding-block: .8rem; }
+.chapter footer { padding-top: .55rem; margin: 0; font-size: .94rem; }
+.chapter + .chapter, .reader .focus { border-top: 3px solid #dbab6e; }
+.comparison { margin-block: 1.25rem; }
+.verbs li, .references > a { justify-content: space-between; gap: .65rem; }
+.focus a { color: var(--accent); }
+.references { margin-block: 1.5rem; }
+.references h3 { color: var(--accent); margin-bottom: .65rem; }
+.references > a { padding: .4rem 0; font-size: .94em; border-top: 1px solid var(--line); }
+.error { color: var(--berry); font-size: .9rem; }
+/* The floating site button would cover the last words of a line on phones. */
+@media (max-width: 56rem) {
+  :global(body):has(.reader) > :global(button[aria-label="回到顶部"]) {
+    position: static;
+    align-self: center;
+    margin-bottom: 1.5rem;
+  }
+}
+@media (max-width: 30rem) {
+  .shortcuts { gap: 0 .95rem; justify-content: space-between; font-size: .88rem; }
+  .shortcuts small { margin-left: 0; font-size: .8rem; }
+  .lead > div { margin: .2rem 0 .45rem .8rem; }
+  .reader h2[lang="en"] { line-height: 1.23; margin-top: .35rem; }
+  .reader h4 { font-size: 1rem; }
+  .vocabulary button:not([aria-pressed]) { font-size: .82rem; }
+}

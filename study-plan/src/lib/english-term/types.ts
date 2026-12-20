@@ -19,10 +19,26 @@ export type ReviewUnit = {
   goal: string;
   words: [string, string][];
   chunks: [string, string][];
-  steps: { cue: string; rule: string; example: string; tip: string }[];
+  steps: {
+    cue: string;
+    rule: string;
+    example: string;
+    meaning: string;
+    tip: string;
+    another: string;
+    note: string;
+  }[];
   sound: { label: string; examples: string[]; hint: string };
   mistake: { wrong: string; right: string; why: string };
   dialogue: [string, string];
-  writing: { task: string; plan: [string, string, string]; model: string[] };
+  dialogueMeaning: [string, string];
+  dialogueNote: string;
+  writing: {
+    task: string;
+    plan: [string, string, string];
+    model: string[];
+    meaning: string;
+    coaching: string;
+  };
   quiz: CheckQuestion[];
 };
