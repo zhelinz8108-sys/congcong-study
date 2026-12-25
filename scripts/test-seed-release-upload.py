@@ -83,6 +83,17 @@ try:
     names = helper.decode_manifest(raw)
     assert set(names) == set(expected)
     results.append('HEAD-regular-whitelist-excludes-runtime-and-untracked')
+    offline = 'src/音频/100个句子记完2000个中考单词-配套音频/'
+    masters = [offline + f'{i:02d}.mp3' for i in range(1, 101)] + [offline + '所有句子 01-100.mp3']
+    kept_audio = [offline + 'notes.txt', offline + '101.mp3', 'public/audio/001.mp3',
+                  'public/audio2/01.mp3', 'public/audio3/001.mp3', 'public/generated-audio/01.mp3']
+    for name in masters + kept_audio:
+        write(checkout, name, 'fixture ' + name)
+    git('add', '-f', '--', *('study-plan/' + p for p in masters + kept_audio))
+    git('commit', '-qm', 'Synthetic offline and playback tracks')
+    assert set(helper.decode_manifest(helper.make_manifest(repo))) == set(expected) | set(kept_audio)
+    assert all((checkout / name).read_text() == 'fixture ' + name for name in masters)
+    results.append('offline-source-tracks-only-remain-in-git-and-all-playback-tracks-are-in-the-manifest')
     samples = empty('audio-fixture')
     originals = 'src/音频/1. 完整版：朗读句子和单词/'
     tracks = {originals + '001.mp3': 'same', 'public/audio/001.mp3': 'same',

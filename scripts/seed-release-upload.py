@@ -20,6 +20,10 @@ def require(condition, message):
 
 
 def excluded(name):
+    # Offline source recordings are versioned in Git, but are neither input to
+    # the build nor played by the site. Keep every public playback file.
+    if re.fullmatch(r'src/音频/100个句子记完2000个中考单词-配套音频/(?:0[1-9]|[1-9][0-9]|100|所有句子 01-100)\.mp3', name):
+        return True
     parts = name.split('/')
     return any(p.startswith(('.env', '.next')) or p in ('.data', 'node_modules') or p.endswith('.log') for p in parts) or any(
         name == prefix or name.startswith(prefix + '/')
