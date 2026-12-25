@@ -1,4 +1,14 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+
+const digest = bytes => createHash("sha256").update(bytes).digest("hex");
+
+export function verifyEditedStems(article, expected) {
+  const stems = [...article.matchAll(/<div class="exam-stem">([\s\S]*?)<\/div>/g)].map(match => match[1]);
+  assert.equal(stems.length, 50);
+  assert.equal(digest(JSON.stringify(stems)), expected.stems, "Stale exam text on paper " + expected.number);
+}
 
 // Inspect the displayed stem and the area BEFORE the controls only. Neither
 // marked answers nor the student's own drawing count as a supplied diagram.
@@ -48,6 +58,7 @@ export async function verifyMathFinalExams(base, headers) {
   assert.equal(cover.status, 206);
   assert.equal(cover.headers.get("content-type"), "image/webp");
   assert.equal(Buffer.from(await cover.arrayBuffer()).toString("ascii", 8, 12), "WEBP");
+  const edition = JSON.parse(await readFile(new URL("../content/math-final-revision/edition.json", import.meta.url), "utf8"));
   let finished = 0;
   for (let number = 1; number <= 10; number++) {
     const path = directory + "/" + number;
@@ -61,6 +72,13 @@ export async function verifyMathFinalExams(base, headers) {
     assert.ok(article.includes("<mfrac>") && article.includes("<svg") && article.includes('class="draw-layer"'));
     assert.ok((article.match(/type="radio"/g) ?? []).length >= 60 && article.includes('name="field-50.'));
     auditExamFigures(article, number);
+    if (number >= 2) {
+      const expected = edition.papers[number - 2];
+      verifyEditedStems(article, expected);
+      const printable = await get(files + "student-" + number);
+      assert.equal(printable.status, 200);
+      assert.equal(digest(new Uint8Array(await printable.arrayBuffer())), expected.student);
+    }
     const submitted = html.includes('aria-label="考试成绩"');
     assert.ok(html.includes('<dialog') && html.includes('aria-labelledby="sheet-title"') && html.includes('aria-label="第 50 题，'));
     assert.equal(html.includes('aria-label="逐题作答"'), !submitted);

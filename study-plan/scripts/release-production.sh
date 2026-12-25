@@ -33,6 +33,7 @@ if [[ ${1:-} == --worker ]]; then
       build_check english-vocab-feedback node scripts/test-interactive-vocab-feedback.mjs
       build_check version npm run test:version
       build_check architecture npm run test:architecture
+      build_check final-exam-grading node scripts/prepare-math-final-edition.mjs
       build_check final-exam-grading node scripts/test-math-final-grading.mjs
       build_check mathematics npm run test:grade6-bank
       build_check final-results node scripts/test-grade6-bank-result-release.mjs
