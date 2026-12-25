@@ -7,13 +7,13 @@ import { pathToFileURL } from 'node:url';
 import { randomBytes, createCipheriv, publicEncrypt, constants } from 'node:crypto';
 
 const app = '/www/study-plan';
-const recipientPublicKey = "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAlkP10q4GaWqTex4qb3eR\nHhndOQ32ZTFY4It/eBVXPXyt3EAmCsvYpBx+wOQsAC86hRKpni2He0KtQeU/9S7J\nRjzEaRs/dItThBxCle3UZtoyH2N2jffAjg7pAQVIIDbiHGUOx9ax/NEyY3WS+kcZ\nyLWG1BfrIQJRM8ZgsKCQ5XQc+0+TYbMmfDN96014RtxDjDkFZkWBpt/6XP/o4bAG\nE0lSkUHC5Am8wrXXBhmbc11vuTxJE6BrZSHLsOkNv96Iwk/w7KUG7WzEpCKmr4r3\n7RL7VrFxOLyFKE1I3KW9cVAlxDEBUARAZsX/tAlOGvADCE/NaUfNkrWpnaUmyr3P\nkAKzOM3JnAcZtLhj5Aq5bqv7KaW4vTqGj4/KwPny+a68Rt0feQ2vdsvcdA17hD3t\nFoaqyLSuLCjXHB3uc6lQtK8vNJQXhAaHoa+HDRaTMFmZ+N29mUit5+W6y0eMlcJi\nqri/mGeFR7vuzEk3WezJ2EqcBIE/eQIFnHjnGpDohhRrAgMBAAE=\n-----END PUBLIC KEY-----\n";
+const recipientPublicKey = "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAs8Lhke/VYfhDQ5Ffrgxj\nmk5qi/SNZIZYV1k5dbxNRI8mvRbZfeVpKmvtuN+brxouUfEkpGZZvJW6+zczyt5i\noo4/HI2+oacQSS9/d682hxzhxJE3wSCnVIcEm8ZrpsebMeWfIFXMQavUwWn3cwN2\n33cZ3WE7vFVB8eqEUWtgTBklYF8tFmP6+CCml+FKSNsfH7KqCpz5Uahk7C6B6Vxi\nqvimgm75jM3hpWmlio+SyolX8S5HeCi1O5pD9Z2TIB/uYum/X7g6qFAHLo9LKGIm\nVYoxvsgUt87LOb3ioY7y5/5DIN0zb/EBNsKu1dUaaDnjOxduQk0GR3d1/6LG2NYf\ngvpQfpknYfp9Sa/9JRrFaFHXWm71/BRzBOPAA1GvLZfvBr9YVrFmjHHi8xansa98\n2BJP226PlHdVd7rC/N81PNsRarxqz14cXPLledLWAKdLwiKXxhadI5kNfrd2Hjoi\n78sqtr3r0Lm6upFpoLgjGBy+6EOrmkaIVYDyR3Ts7xXXAgMBAAE=\n-----END PUBLIC KEY-----\n";
 const require = createRequire(path.join(app, 'package.json'));
-let stage = 'runtime-env', pool;
+let stage = 'runtime-env';
 function emitEncrypted(report) {
   const key = randomBytes(32), iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', key, iv);
-  cipher.setAAD(Buffer.from('math-final-one-20261226'));
+  cipher.setAAD(Buffer.from('math-student-2-10-review-20261226'));
   const ciphertext = Buffer.concat([cipher.update(JSON.stringify(report), 'utf8'), cipher.final()]);
   const wrapped = publicEncrypt({ key: recipientPublicKey, padding: constants.RSA_PKCS1_OAEP_PADDING,
     oaepHash: 'sha256' }, key);
@@ -22,56 +22,39 @@ function emitEncrypted(report) {
     algorithm: 'RSA-OAEP-SHA256+A256GCM', iv: iv.toString('base64'), tag: cipher.getAuthTag().toString('base64'),
     wrappedKey: chunks(wrapped), ciphertext: chunks(ciphertext) }));
 }
-function plain(html) {
-  return String(html ?? '').replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/ig, '（图）')
-    .replace(/<mfrac\b[^>]*>\s*<mn>([^<]*)<\/mn>\s*<mn>([^<]*)<\/mn>\s*<\/mfrac>/g, '($1/$2)')
-    .replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g,' ').trim().slice(0,500);
-}
-function summary(row, at) {
-  if (!row) return {status:'no-submission',at};
-  assert.equal(row.paper,1);
-  const {score,correct} = row.grade;
-  assert.equal(correct.length,50);
-  assert.ok(correct.every(v => typeof v==='boolean'));
-  assert.equal(score,2*correct.filter(Boolean).length);
-  const wrong=correct.flatMap((v,i)=>v ? [] : [i+1]);
-  const sections = [[1,12],[13,26],[27,32],[33,38],[39,43],[44,50]].map(([lo,hi])=>({
-    lo,hi,correct:correct.slice(lo-1,hi).filter(Boolean).length
-  }));
-  return {status:'submitted',at,submittedAt:new Date(row.submitted_at).toISOString(),score,wrong,sections};
-}
-function diagnostic(paper, answers, wrong) {
-  return wrong.map(n => {
-    const q=paper.questions[n-1], k=paper.keys[n-1];
-    const parts=q.fields.map((field,i)=>{
-      const display=v=>String(v).split(',').map(a=>plain(field.options?.find(x=>x.value===a)?.html)).filter(Boolean).join(' | ');
-      const given=answers[field.id],expected=k.values[i];
-      return {label:plain(field.label),given,expected,unit:field.unit,
-        picked:field.options ? display(given) : undefined, target:field.options ? display(expected) : undefined};
+
+
+// Editorial review of published mathematics exams 2-10, explicitly authorized
+// by the site owner. The service handles its own key. No DB or user records.
+// Select student prompts and the required grading values to verify uniqueness.
+// Do not export teacher solutions, explanations, paper 1, or any private key.
+function selectReview(books) {
+  assert.equal(books.length,10);
+  return books.slice(1,10).map(({questions,keys},index)=>{
+    assert.equal(questions.length,50);
+    assert.equal(keys.length,50);
+    const items=questions.map(({stem,fields,grid,figure},i)=>{
+      assert.equal(fields.length,keys[i].values.length);
+      return {stem,fields,grid,figure,expected:keys[i].values,rule:keys[i].rule};
     });
-    return {n,stem:plain(q.stem),parts,solution:plain(k.explanation),work:answers['work.'+n]?.slice(0,400)};
+    return {number:index+2,items};
   });
 }
 function selftest() {
-  const row={paper:1,submitted_at:'2026-01-01T00:00:00Z',grade:{score:96,correct:Array.from({length:50},(_,i)=>i!==0&&i!==49)}};
-  const sample=summary(row,'test');
-  assert.deepEqual(sample.wrong,[1,50]);
-  assert.deepEqual(sample.sections.map(x=>x.correct),[11,14,6,6,5,6]);
-  assert.equal(summary(null,'test').status,'no-submission');
-  assert.throws(()=>summary({...row,paper:2},'test'));
-  assert.throws(()=>summary({...row,grade:{...row.grade,score:98}},'test'));
-  const result=diagnostic({questions:[{stem:'<b>5+6</b>',fields:[{label:'结果',id:'1.1'}]}],keys:[{values:['11'],explanation:'5+6=11'}]}, {'1.1':'12','2.1':'OMIT','work.2':'OMIT'}, [1]);
-  assert.equal(result[0].stem,'5+6');
-  assert.equal(result[0].parts[0].given,'12');
-  assert.ok(!JSON.stringify(result).includes('OMIT'));
-  console.log('Synthetic checks passed');
+  const books=Array.from({length:10},(_,i)=>({
+    questions:Array.from({length:50},()=>({stem:i?'example':'omitted',fields:[{kind:'number'}]})),
+    keys:Array.from({length:50},()=>({values:['5'],explanation:'omitted'}))}));
+  const review=selectReview(books);
+  assert.equal(review.length,9);
+  assert.equal(review[8].number,10);
+  assert.equal(review.flatMap(p=>p.items).length,450);
+  assert.ok(!JSON.stringify(review).includes('omitted'));
+  console.log('Verified editorial scope and exclusions');
 }
-
 async function run() {
   stage = 'runtime-cwd';
   assert.equal(fs.realpathSync(process.cwd()), fs.realpathSync(app));
   process.env.NODE_ENV = 'production';
-  process.env.PGOPTIONS = `${process.env.PGOPTIONS || ''} -c default_transaction_read_only=on -c statement_timeout=15000 -c idle_in_transaction_session_timeout=20000`;
   // Load the existing service environment through the app's normal env SDK.
   // Credentials stay in this remote process and are never logged or exported.
   stage = 'runtime-service-env';
@@ -87,64 +70,25 @@ async function run() {
     envLoader.updateInitialEnv(serviceEnv || {});
   } finally { fs.closeSync(envFile); }
   envLoader.loadEnvConfig(app, false, silent);
-  const { Pool } = require('pg');
-  pool = new Pool({ connectionString: process.env.DATABASE_URL,
-    host: process.env.PGHOST || '127.0.0.1', port: Number(process.env.PGPORT || 5432),
-    database: process.env.PGDATABASE || 'study_plan', user: process.env.PGUSER || 'study_plan',
-    password: process.env.PGPASSWORD, max: 1, connectionTimeoutMillis: 10000,
-    options: process.env.PGOPTIONS });
-  stage = 'database-connect';
-  const client = await pool.connect();
-  let record, at;
-  try {
-    stage='read-only';
-    await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
-    const guard=await client.query("SELECT current_setting('transaction_read_only') AS readonly, transaction_timestamp() AS captured_at");
-    assert.equal(guard.rows[0].readonly,'on');
-    at=guard.rows[0].captured_at.toISOString();
-    stage='paper-one';
-    const {rows}=await client.query(
-      'SELECT paper,grade,submitted_at,answers FROM math_final_papers WHERE student_id=$1 AND paper=1 AND submitted_at IS NOT NULL AND grade IS NOT NULL LIMIT 1',
-      ['congcong']);
-    record=rows[0];
-  } finally {
-    try { await client.query('ROLLBACK'); } finally { client.release(); await pool.end(); }
-  }
-  stage='validate';
-  const report=summary(record,at);
-  if (record) {
-    try {
-      // Same release reader and grading functions as the app's examination tests.
-      stage='edition';
-      const { loadHolidayTestModule }=await import(pathToFileURL(path.join(app,'scripts/holiday-math-test-utils.mjs')));
-      const { decryptEnglishSixKnowledge }=await loadHolidayTestModule('src/server/english-six-knowledge-envelope.ts');
-      const metadata=JSON.parse(fs.readFileSync('src/data/math-final-assessment.json','utf8'));
-      const sealed=JSON.parse(fs.readFileSync('content/grade-six-reviews/math-final-assessment.encrypted.json','utf8'));
-      const buffer=Buffer.from(decryptEnglishSixKnowledge(sealed,process.env.HOLIDAY_MATH_700_KEY.trim()),'base64');
-      const { createHash } = await import('node:crypto');
-      assert.equal(createHash('sha256').update(buffer).digest('hex'),metadata.sha256);
-      const { brotliDecompressSync }=await import('node:zlib');
-      const paper=JSON.parse(brotliDecompressSync(buffer,{maxOutputLength:2000000}).toString('utf8'))[0];
-      assert.equal(paper.questions.length,50);
-      stage='recheck';
-      const {gradeExam,cleanExamValues}=await loadHolidayTestModule('src/server/math-final-grading.ts');
-      const values=cleanExamValues(paper.questions,record.answers,true);
-      const now=gradeExam(paper,values);
-      report.discrepancies=now.correct.flatMap((c,i)=>c===record.grade.correct[i]?[]:[i+1]);
-      report.verifiedPoints=now.score;
-      stage='feedback';
-      report.missed=diagnostic(paper,values,report.wrong);
-    } catch { report.feedbackUnavailableAt=stage; }
-  }
-  emitEncrypted(report);
+
+  stage='edition';
+  const {loadHolidayTestModule}=await import(pathToFileURL(path.join(app,'scripts/holiday-math-test-utils.mjs')));
+  const {decryptEnglishSixKnowledge,englishSixKnowledgePublicKey}=await loadHolidayTestModule('src/server/english-six-knowledge-envelope.ts');
+  const metadata=JSON.parse(fs.readFileSync('src/data/math-final-assessment.json','utf8'));
+  const sealed=JSON.parse(fs.readFileSync('content/grade-six-reviews/math-final-assessment.encrypted.json','utf8'));
+  const buffer=Buffer.from(decryptEnglishSixKnowledge(sealed,process.env.HOLIDAY_MATH_700_KEY.trim()),'base64');
+  const {createHash}=await import('node:crypto');
+  assert.equal(createHash('sha256').update(buffer).digest('hex'),metadata.sha256);
+  const {brotliDecompressSync,brotliCompressSync}=await import('node:zlib');
+  const books=JSON.parse(brotliDecompressSync(buffer,{maxOutputLength:2000000}).toString('utf8'));
+  stage='review';
+  const subset=selectReview(books);
+  assert.equal(metadata.sha256,'412652a732f3fbce039fa06703db68c255ce63fafc09799c2756458a1501d1f6');
+  const publishTo=englishSixKnowledgePublicKey(process.env.HOLIDAY_MATH_700_KEY.trim());
+  emitEncrypted({edition:metadata.sha256,publishTo,review:brotliCompressSync(Buffer.from(JSON.stringify(subset))).toString('base64')});
 }
 
 if (process.argv[2] === '--selftest') selftest();
-else try { await run(); }
-catch (error) {
-  if (pool && !pool.ending) await pool.end().catch(() => {});
-  const allowedCodes = new Set(['28P01', '28000', 'ECONNREFUSED', 'ENOTFOUND', '42P01',
-    '42703', '57014', 'ERR_MODULE_NOT_FOUND', 'MODULE_NOT_FOUND', 'ERR_UNSUPPORTED_RESOLVE_REQUEST', 'ERR_ASSERTION']);
-  emitEncrypted({ status: 'readonly-learning-progress-failed', stage,
-    code: allowedCodes.has(error?.code) ? error.code : 'unclassified' });
+else try { await run(); } catch {
+  emitEncrypted({status:'review-unavailable',stage});
 }
