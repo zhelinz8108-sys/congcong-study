@@ -37,8 +37,12 @@ if playback['digest'](full) == helper.MEDIA_PLAN:
     practice = {k for k in full if k.startswith('content/toefl-temp/audio/')}
     sealed = {k for k in full if k.startswith('content/chinese-six/sealed/pages/')}
     assert len(practice) == 38 and len(sealed) == 276
-    historical = {k: v for k, v in full.items() if k not in playback['FINAL_AUDIO'] and k not in practice}
-    assert len(full) == 7801 and len(historical) == 7753
+    reviews = set(playback['REVIEW_FILES'])
+    assert len(reviews) == 41 and reviews <= full.keys()
+    assert all('math-final' not in name and 'pep-six-grammar-reader' not in name for name in reviews)
+    assert set(playback['matching_tracks'](app, set(full) - reviews, full)) == set(helper.PLAYBACK_NAMES)
+    historical = {k: v for k, v in full.items() if k not in playback['FINAL_AUDIO'] and k not in practice and k not in reviews}
+    assert len(full) == 7842 and len(historical) == 7753
     assert playback['digest'](historical) == helper.ARCHIVE_MEDIA_PLAN
     assert sum(v[0] for v in historical.values()) == fast['MEDIA_BYTES']
     assert playback['matching_tracks'](app, set(full), full) == full
@@ -48,6 +52,15 @@ if playback['digest'](full) == helper.MEDIA_PLAN:
     old = {k: [0o644, 0, 0, size, sha, None] for k, (size, sha) in historical.items()}
     old['src/new.ts'] = [0o644, 0, 0, 999, 'sample', None]
     assert helper.code_bytes(old, helper.MEDIA_PLAN) == 999
+    copies = {f'src/音频/1. 完整版：朗读句子和单词/{i:03d}.mp3': old[f'public/audio/{i:03d}.mp3'].copy()
+              for i in range(1, 101) if i != 20}
+    assert sum(row[3] for row in copies.values()) == fast['AUTHORING_BYTES']
+    assert helper.code_bytes({**old, **copies}, helper.MEDIA_PLAN) == 999
+    different = next(iter(copies.values()))
+    different[4] = '0' * 64
+    assert helper.code_bytes({**old, **copies}, helper.MEDIA_PLAN) == 999 + different[3]
+    assert helper.code_bytes({**old, **copies}, 'wrong') == fast['MEDIA_BYTES'] + fast['AUTHORING_BYTES'] + 999
+    checks.append('runtime-downloads-bound-and-historical-upload-omits-only-verified-duplicate-recordings')
     incomplete = {k: v for k, v in old.items() if k != min(sealed)}
     assert helper.code_bytes(incomplete, helper.MEDIA_PLAN) == helper.code_bytes(incomplete)
     worker = (app / 'scripts/release-production.sh').read_text().split('    serve)')[0]

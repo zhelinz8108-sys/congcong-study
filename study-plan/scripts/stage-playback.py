@@ -28,11 +28,24 @@ MEDIA_FOLDERS = (
     'content/chinese-six/sealed/pages/sentences', 'content/chinese-six/sealed/pages/writing',
     'content/toefl-temp/audio',
 )
-MEDIA_PLAN = '32c6c82b133831c67efdde4f93c2e2b8b6ec324ee95d99c03db1ecdd143ff5dd'
+MEDIA_PLAN = '086a0b7d7d41a4d3bd242201294e8510bfb5f256622637cfe086f715a5683dc4'
 MEDIA_NAMES = 'e8cab7f088af0113bafc2e84d67afae304cbaacde74c4df97f74a8267bd0f002'
 
 
 FINAL_AUDIO = tuple(f'content/english-finals/audio/{n}.mp3' for n in range(1, 11))
+
+
+# Static downloads and covers used only at runtime. In particular, never stage
+# the math-final files (rebuilt in place) or the prebuild PEP reader this way.
+REVIEW_FILES = tuple('content/grade-six-reviews/' + name + '.encrypted.json' for name in (
+    'english', 'english-listening', 'english-atlas', 'math', 'math-2', 'math-reader',
+    'pep-six-grammar', 'pep-six-grammar-2', 'pep-six-grammar-3', 'pep-six-grammar-4',
+    'school-grammar', 'school-grammar-reader',
+)) + tuple(f'public/{folder}/{name}.webp' for folder, names in (
+    ('english-term', ('autumn', 'cover', 'tense', 'winter')),
+    ('chinese-term', ('cover', 'first', 'second')),
+    ('english-knowledge', ('cover', *range(1, 13), *(f'word-{n}' for n in range(1, 9)))),
+) for name in names) + ('public/national-day-english/grammar-expanded.pdf',)
 
 
 def digest(value):
@@ -79,7 +92,8 @@ def inventory(root):
     tracks = {name: fingerprint(root / name) for name in TRACKS if os.path.lexists(root / name)}
     media = {name: fingerprint(root / name) for name in media_names(root)}
     finals = {name: fingerprint(root / name) for name in FINAL_AUDIO if os.path.lexists(root / name)}
-    combined = {**tracks, **media, **finals}
+    reviews = {name: fingerprint(root / name) for name in REVIEW_FILES if os.path.lexists(root / name)}
+    combined = {**tracks, **media, **finals, **reviews}
     return combined if digest(combined) == MEDIA_PLAN else tracks
 
 

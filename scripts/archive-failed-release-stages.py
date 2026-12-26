@@ -128,7 +128,7 @@ MEDIA_FOLDERS = (
     'content/chinese-six/sealed/pages/sentences', 'content/chinese-six/sealed/pages/writing',
     'content/toefl-temp/audio',
 )
-MEDIA_PLAN = '32c6c82b133831c67efdde4f93c2e2b8b6ec324ee95d99c03db1ecdd143ff5dd'
+MEDIA_PLAN = '086a0b7d7d41a4d3bd242201294e8510bfb5f256622637cfe086f715a5683dc4'
 
 
 # These archives predate the final exam and TOEFL practice MP3s. Verify the
@@ -149,7 +149,19 @@ def code_bytes(manifest, playback_sha=None):
                     tracks[name] = manifest[name][3:5]
         expected = ARCHIVE_MEDIA_PLAN if playback_sha == MEDIA_PLAN else PLAYBACK_PLAN
         if hashlib.sha256(json.dumps(tracks).encode()).hexdigest() == expected:
-            return total - sum(item[0] for item in tracks.values())
+            # Match release_payload: a historical authoring copy already
+            # represented by a verified public track is not another upload.
+            # Leave changed or missing pairs and the distinct 020 recording alone.
+            redundant = 0
+            if playback_sha == MEDIA_PLAN:
+                for i in range(1, 101):
+                    if i == 20:
+                        continue
+                    original = f'src/音频/1. 完整版：朗读句子和单词/{i:03d}.mp3'
+                    public = tracks[f'public/audio/{i:03d}.mp3']
+                    if original in manifest and manifest[original][3:5] == public:
+                        redundant += public[0]
+            return total - sum(item[0] for item in tracks.values()) - redundant
     return total
 
 
