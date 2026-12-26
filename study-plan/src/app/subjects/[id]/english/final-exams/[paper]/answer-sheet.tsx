@@ -43,13 +43,32 @@ function Topic({ point, base, label }: { point: string; base: string; label: str
     Unit {unit} · {label} →</Link>;
 }
 
-function Item({ question: q, response, set, mark, base, disabled, matching, showLetter }: {
+function Gap({ id, value, disabled, set }: {
+  id: number; value: string; disabled: boolean; set: (value: string) => void;
+}) {
+  return <span className={s.gap}>
+    <input type="text" lang="en" aria-label={`第 ${id} 空`} autoCorrect="off" autoComplete="off"
+      autoCapitalize="off" spellCheck={false} maxLength={64} value={value} disabled={disabled}
+      onChange={e => set(e.target.value)} enterKeyHint="next"
+      onKeyDown={e => {
+        if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+          document.querySelector<HTMLInputElement>(`#q-${id + 1} input`)?.focus();
+        }
+      }} />
+  </span>;
+}
+
+function Item({ question: q, response, set, mark, base, disabled, matching, written }: {
   question: Prompt; response: string; set: (text: string) => void; mark?: Explanation;
-  base: string; disabled: boolean; matching: boolean; showLetter: boolean;
+  base: string; disabled: boolean; matching: boolean; written: boolean;
 }) {
   const group = "question-" + q.id;
+  const inline = written && !q.options.length && q.stem.includes("___");
+  const [before, after] = q.stem.split("___");
   return <div className={s.item} id={"q-" + q.id} data-question={q.id}>
-    <div className={s.stem} id={group}><b>{q.id}.</b><span>{q.stem}</span></div>
+    <div className={s.stem} id={group}><b>{q.id}.</b><span>{inline
+      ? <>{before}<Gap id={q.id} value={response} disabled={disabled} set={set} />{after}</>
+      : q.stem}</span></div>
     {q.options.length
       ? <div role="radiogroup" aria-labelledby={group} className={matching ? s.match : q.pictures ? s.options + " " + s.pictures : s.options}>
         {q.options.map((option, i) => <label key={option} data-checked={option === response}
@@ -61,12 +80,12 @@ function Item({ question: q, response, set, mark, base, disabled, matching, show
             width={100} height={60} unoptimized loading="eager" alt={option} /> : option}
         </label>)}
       </div>
-      : <input type="text" className={s.fill} aria-labelledby={group} placeholder={q.id >= 41 && q.id <= 45 ? "写完整单词，含首字母" : "在此填入答案"} autoCorrect="off"
+      : !inline && <input type="text" className={s.fill} aria-labelledby={group} placeholder={q.id >= 41 && q.id <= 45 ? "写完整单词，含首字母" : "在此填入答案"} autoCorrect="off"
         autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={180}
         value={response} disabled={disabled} onChange={e => set(e.target.value)} />}
     {mark && <div className={s.explain} data-wrong={!mark.correct}>
       <strong>{mark.correct ? "答对了" : response.trim() ? "再想一想" : "未作答"} · {mark.correct ? q.points : 0}/{q.points} 分</strong>
-      <p>参考答案　{showLetter && q.options.length > 0 ? letter(q.options.indexOf(mark.answers[0])) + ". " : ""}{mark.answers.join(" / ")}</p>
+      <p>参考答案　{written && q.options.length > 0 ? letter(q.options.indexOf(mark.answers[0])) + ". " : ""}{mark.answers.join(" / ")}</p>
       {mark.script && <p className={s.text} lang="en">{mark.script}</p>}
       <p>{mark.why}</p>
       <Topic point={mark.point} base={base} label={mark.lesson} />
@@ -96,6 +115,13 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
     .flatMap(section => section.questions)
     .reduce((sum, q) => sum + (report?.marks[q.id - 1].correct ? q.points : 0), 0));
 
+  function answer(id: number, value: string) {
+    const next = answers.slice();
+    next[id - 1] = value;
+    save({ ...attempt, answers: next });
+    setConfirm(false);
+  }
+
   async function submit() {
     if (blocked) return;
     setBusy(true);
@@ -123,7 +149,9 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
         : <a href={writtenPdf(paper.number)} download>下载学生卷 · A4 四页 ↓</a>}
     </nav>
     <header className={s.paperHead}>
-      <p className={s.kicker}>译林六上英语　/　{listening ? "修订版" : "无听力 · 语法强化"} · 期末模拟卷 {String(paper.number).padStart(2, "0")}</p>
+      <p className={s.kicker}>{listening
+        ? "译林六上英语　/　修订版 · 期末模拟卷 " + String(paper.number).padStart(2, "0")
+        : "译林六上 · 第 " + paper.number + " 卷　/　无听力 · 语法强化"}</p>
       <h1>{paper.title}</h1>
       <p>建议 60 分钟　·　满分 100 分　·　中等偏难</p>
       <div className={s.print}>班级 __________　姓名 __________　得分 ________</div>
@@ -167,17 +195,22 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
         : <section key={index} id={"sec-" + index} className={s.section}>
           <h3>{numerals[index]}、{section.title}<small>每题 {section.questions[0].points} 分，共 {section.questions.length * section.questions[0].points} 分</small></h3>
           <p className={s.instruction}>{section.instruction}</p>
-          {section.passage && <div className={s.passage} lang="en">{section.passage}</div>}
+          {section.passage && <div className={s.passage} lang="en">
+            {!listening && index === 3 && !report
+              ? section.passage.split(/\((\d+)\) ___/).map((part, i) => i % 2 === 0 ? part :
+                <span key={part} className={s.numberedGap} id={"q-" + part} data-question={part}>
+                  <b>({part})</b>
+                  <Gap id={Number(part)} value={answers[Number(part) - 1]} disabled={blocked}
+                    set={value => answer(Number(part), value)} />
+                </span>)
+              : section.passage}
+          </div>}
           {section.bank.length > 0 && <div className={s.bank}>{section.bank.map((entry, i) =>
             <p key={entry}><b>{letter(i)}.</b> {entry}</p>)}</div>}
           {report?.scripts[index] && <div className={s.transcript}><strong>听力原文</strong><p lang="en">{report.scripts[index]}</p></div>}
-          {section.questions.map(q => <Item key={q.id} question={q} response={answers[q.id - 1]}
-            set={value => {
-              const next = answers.slice();
-              next[q.id - 1] = value;
-              save({ ...attempt, answers: next });
-              setConfirm(false);
-            }} mark={report?.marks[q.id - 1]} base={base} disabled={blocked} matching={section.bank.length > 0} showLetter={!listening} />)}
+          {(listening || index !== 3 || report) && section.questions.map(q =>
+            <Item key={q.id} question={q} response={answers[q.id - 1]} set={value => answer(q.id, value)}
+              mark={report?.marks[q.id - 1]} base={base} disabled={blocked} matching={section.bank.length > 0} written={!listening} />)}
         </section>)}
     </div>)}
     {listening && <div className={s.area} id="q-71">
