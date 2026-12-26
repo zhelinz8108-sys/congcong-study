@@ -79,6 +79,9 @@ for invalid in ((-1,), (0,), (None, 1), (100, -1), (100, 0), (100, 101)):
     else:
         raise AssertionError('Invalid upload size was accepted')
 checks.append('measured-upload-keeps-full-build-headroom-and-transfer-margin')
+assert helper.target_for_upload(445 * 1024**2, 9 * 1024**2) == (4819 + 16) * 1024**2
+assert helper.target_for_upload(445 * 1024**2) == (4096 + 445 + 256) * 1024**2
+checks.append('measured-deferred-playback-upload-also-prepares-the-existing-archive-preflight-budget')
 
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory); live, releases, backups, protected, older, receipts = fixture(root)
@@ -314,6 +317,45 @@ with tempfile.TemporaryDirectory() as directory:
     assert not any(plan['paths'][0] == older / relative for plan in plans)
     assert snapshot(root) == before
     checks.append('symlinked-canonical-listening-storage-cannot-qualify-an-obsolete-copy-for-removal')
+
+checkout = Path(__file__).resolve().parents[1] / 'study-plan'
+assert len(helper.AUTHORING_COPIES) == 99 and '020.mp3' not in helper.AUTHORING_COPIES
+for name in helper.AUTHORING_COPIES:
+    assert (checkout / helper.AUTHORING_DIR / name).read_bytes() == (checkout / 'public/audio' / name).read_bytes()
+checks.append('only-99-reviewed-authoring-copies-with-identical-checked-in-playback-files')
+
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory); live, releases, backups, protected, older, _ = fixture(root)
+    names = ('001.mp3', '002.mp3', '003.mp3', '004.mp3', '020.mp3', '101.mp3')
+    for folder in (live, protected):
+        for name in names:
+            write(folder / 'public/audio' / name, 'playback ' + name)
+    write(protected / 'public/audio/002.mp3', 'modified 002.mp3')
+    (protected / 'public/audio/003.mp3').unlink()
+    (protected / 'public/audio/003.mp3').symlink_to(live / 'public/audio/003.mp3')
+    os.link(live / 'public/audio/004.mp3', root / 'alias')
+    for release in (*helper.AUTHORING_RELEASES, helper.OLDER, helper.INTERRUPTED_SEED):
+        source = releases / release
+        for name in names:
+            write(source / helper.AUTHORING_DIR / name, 'playback ' + name)
+        write(source / 'src/音频/other/001.mp3', 'playback 001.mp3')
+        plans, _ = helper.duplicate_plan(live, releases, live.stat().st_dev, release)
+        mapped = [row for row in plans if row['paths'][0].is_relative_to(source / 'src/音频')]
+        if release not in helper.AUTHORING_RELEASES:
+            assert not mapped
+            continue
+        original = source / helper.AUTHORING_DIR / '001.mp3'
+        paths = (original, live / 'public/audio/001.mp3', protected / 'public/audio/001.mp3')
+        assert len(mapped) == 1 and mapped[0]['paths'] == paths
+        write(paths[2], 'changed! 001.mp3')
+        expect_rejected(lambda: helper.inspect_duplicate(paths, live.stat().st_dev, mapped[0], remove=True), root)
+        write(paths[2], 'playback 001.mp3')
+        retained = snapshot(live), snapshot(protected)
+        fresh = helper.inspect_duplicate(paths, live.stat().st_dev)
+        helper.inspect_duplicate(paths, live.stat().st_dev, fresh, remove=True)
+        assert not original.exists() and retained == (snapshot(live), snapshot(protected))
+        assert all((source / helper.AUTHORING_DIR / name).exists() for name in names[1:])
+    checks.append('only-reviewed-historical-source-mapped-and-rechecked-against-two-real-public-copies')
 
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory); live, releases, backups, protected, older, _ = fixture(root)

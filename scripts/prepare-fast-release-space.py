@@ -31,10 +31,17 @@ FAILED_BASELINE = 'previous-82e5397eaa810e7f0801959b63620a01f1613b9d-48925277652
 INTERRUPTED_SEED = '13673194050036093ecc68b578223a553ddc097e-48915898908-1'
 SEED_PACKAGE_SHA256 = '79299b9d0f500bae4c11da6c38e252038aa29486fa710f1ad14e62f16645a4b7'
 EARLIER_DUPLICATES = 'previous-0add12fc94fdb6c2e0337dfd3b5eaadd4fe51a6d-44058067878-1'
-DUPLICATE_RELEASES = (
-    'previous-9a0beac07fc741f55675d4e1b7a310ed84b4affa-50580252926-1',
+# These older releases predate seed-release-upload.py's omission of identical
+# authoring copies. Never map the distinct 020 recording or another collection.
+AUTHORING_RELEASES = (
     'previous-01b3467c5a90bd6e44b5c7bea6dec3d6c49528f5-50573636933-1',
     'previous-06cd7b98df8d87d59e6dbc374255db305a1720e5-50545897864-1',
+)
+AUTHORING_DIR = Path('src/音频/1. 完整版：朗读句子和单词')
+AUTHORING_COPIES = frozenset(f'{n:03d}.mp3' for n in range(1, 101) if n != 20)
+DUPLICATE_RELEASES = (
+    'previous-9a0beac07fc741f55675d4e1b7a310ed84b4affa-50580252926-1',
+    *AUTHORING_RELEASES,
     'previous-72b9d2c2ad5f180afa0e191b97e1b7acf6d45a48-50541828824-1',
     'previous-c946824eb61ff258140a17f7821c321644a42137-49109952066-1',
     'previous-ecafa55165e2cc99f625cb02320724a56d6f9c10-49028951967-1',
@@ -77,6 +84,10 @@ TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
 UNMEASURED_UPLOAD_MARGIN = 256 * 1024**2
 TRANSFER_HEADROOM = 64 * 1024**2
+# Post-build playback staging shrinks the measured upload. The independent
+# archive preflight still budgets 4819 MiB for the largest retained stage.
+# Leave 16 MiB between the two checks for concurrent filesystem activity.
+ARCHIVE_PREFLIGHT_FLOOR = (4819 + 16) * 1024**2
 DIRECTORY_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
 DUPLICATE_ROOTS = ('src', 'content', 'public', 'scripts')
@@ -355,7 +366,13 @@ def duplicate_plan(live, releases, device, older_release=OLDER):
                 if not duplicate_allowed(relative):
                     skipped += 1; continue
                 try:
-                    candidate = inspect_duplicate((path, live / relative, protected / relative), device)
+                    retained = relative
+                    if (older_release in AUTHORING_RELEASES and relative.parent == AUTHORING_DIR and
+                            name in AUTHORING_COPIES):
+                        # Both retained paths must independently pass the same
+                        # no-link, single-inode and SHA-256 checks before unlink.
+                        retained = Path('public/audio') / name
+                    candidate = inspect_duplicate((path, live / retained, protected / retained), device)
                     if candidate['allocated'] > 0:
                         plans.append(candidate)
                 except (OSError, SpaceError):
@@ -575,7 +592,8 @@ def target_for_upload(upload_bytes, largest_file_bytes=None):
         return BUILD_HEADROOM + upload_bytes + UNMEASURED_UPLOAD_MARGIN
     require(0 < largest_file_bytes <= upload_bytes, 'Invalid largest checkout file size')
     # rsync writes one temporary replacement at a time beside the seeded files.
-    return BUILD_HEADROOM + upload_bytes + largest_file_bytes + TRANSFER_HEADROOM
+    measured = BUILD_HEADROOM + upload_bytes + largest_file_bytes + TRANSFER_HEADROOM
+    return max(measured, ARCHIVE_PREFLIGHT_FLOOR)
 
 
 def main():
