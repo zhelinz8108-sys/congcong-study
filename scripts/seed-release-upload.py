@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import stat
 import subprocess
@@ -102,7 +103,7 @@ def make_manifest(repository, project='study-plan'):
     return raw
 
 
-def release_payload(checkout, manifest, destination):
+def release_payload(checkout, manifest, destination, deferred=()):
     """Omit only identical authoring copies already served under public/audio.
 
     Both files must be regular, tracked paths from this checkout. Measure and
@@ -122,6 +123,12 @@ def release_payload(checkout, manifest, destination):
         if authoring.read_bytes() == served.read_bytes():
             keep.remove(original)
             omitted += 1
+    # Only matching public playback files can be materialized after the build.
+    # Compare the authoring copies first, while both Git paths are present.
+    for name in deferred:
+        require(name in keep and re.fullmatch(r'public/audio[23]?/[0-9]{2,3}\.mp3', name),
+                'Unexpected deferred file')
+        keep.remove(name)
     raw = b''.join(name.encode('utf-8') + b'\0' for name in sorted(keep))
     no_link(destination)
     destination.mkdir(mode=0o700, exist_ok=False)
@@ -181,13 +188,25 @@ def main():
     manifest = sub.add_parser('manifest')
     manifest.add_argument('--output', required=True)
     manifest.add_argument('--payload', type=Path)
+    manifest.add_argument('--playback-inventory', type=Path)
     remote = sub.add_parser('seed')
     remote.add_argument('--release', required=True)
     args = parser.parse_args()
     if args.command == 'manifest':
         raw = make_manifest(Path.cwd())
         if args.payload:
-            raw, omitted = release_payload(Path.cwd() / 'study-plan', raw, args.payload)
+            checkout = Path.cwd() / 'study-plan'
+            deferred = {}
+            if args.playback_inventory:
+                playback = runpy.run_path(str(checkout / 'scripts/stage-playback.py'))
+                names = set(decode_manifest(raw))
+                require(playback['PLAN'] not in names, 'Playback plan must be created for this release')
+                deferred = playback['matching_tracks'](checkout, names, json.loads(args.playback_inventory.read_bytes()))
+            raw, omitted = release_payload(checkout, raw, args.payload, deferred)
+            if args.playback_inventory:
+                with (args.payload / playback['PLAN']).open('x') as plan:
+                    json.dump(deferred, plan)
+                print(json.dumps({'verifiedPostBuildTracks': len(deferred)}))
             print(json.dumps({'omittedDuplicateAuthoringTracks': omitted}))
         output = Path(args.output)
         no_link(output)

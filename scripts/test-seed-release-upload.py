@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import stat
 import subprocess
@@ -118,6 +119,39 @@ try:
     expect_reject('release-payload-cannot-reuse-an-existing-directory', lambda: helper.release_payload(samples, initial, output))
     assert all((samples / name).read_text() == value for name, value in tracks.items())
     results.append('only-identical-tracked-authoring-track-omitted-and-all-public-tracks-retained')
+    playback = runpy.run_path(str(helper_path.parent.parent / 'study-plan/scripts/stage-playback.py'))
+    live = empty('live-public-audio')
+    first = 'public/audio/001.mp3'
+    changed = 'public/audio/020.mp3'
+    write(live, first, 'same')
+    write(live, changed, 'previous!')
+    write(live, 'public/audio/021.mp3', 'unique')
+    write(live, 'public/audio/999.mp3', 'unrelated')
+    inventory = playback['inventory'](live)
+    matches = playback['matching_tracks'](samples, set(tracks), inventory)
+    assert set(matches) == {first}
+    partial = root / 'partial'
+    early, skipped = helper.release_payload(samples, initial, partial, matches)
+    assert skipped == 1 and set(helper.decode_manifest(early)) == kept - {first}
+    assert (partial / changed).read_text() == 'published'
+    assert not (partial / first).exists()
+    restore = playback['restore']
+    enough = lambda: 4 * 1024**3
+    expect_reject('postbuild-space-checked-before-any-copy', lambda: restore(partial, live, matches, lambda: 1))
+    expect_reject('postbuild-cannot-touch-other-paths', lambda: restore(partial, live, {'../unsafe': matches[first]}, enough))
+    write(live, first, 'diff')
+    expect_reject('postbuild-rechecks-source-hash', lambda: restore(partial, live, matches, enough))
+    write(live, first, 'same')
+    assert not (partial / first).exists()
+    assert restore(partial, live, matches, enough) == 1
+    assert not (partial / first).samefile(live / first)
+    assert all((partial / name).read_bytes() == (samples / name).read_bytes() for name in kept)
+    expect_reject('postbuild-no-overwrite', lambda: restore(partial, live, matches, enough))
+    symlinked = empty('symlinked-playback')
+    make_link(live / 'public', symlinked / 'public')
+    expect_reject('postbuild-no-live-link', lambda: playback['inventory'](symlinked))
+    expect_reject('postbuild-no-stage-link', lambda: restore(symlinked, live, matches, enough))
+    results.append('all-public-tracks-independent-after-build-and-different-tracks-uploaded')
     old = empty('active')
     for name, text in expected.items():
         if name != 'brand-new.txt':

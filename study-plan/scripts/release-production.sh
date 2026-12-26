@@ -50,6 +50,7 @@ if [[ ${1:-} == --worker ]]; then
       build_check english-short-choices node scripts/test-english-extension-short-choices.mjs
       build_check dated-listening node scripts/test-dated-listening-api.mjs
       build_check next-build npm run build -- --webpack
+      build_check public-playback python3 -I scripts/stage-playback.py --restore
       ;;
     serve)
       [[ $argument == 3002 ]] || fail 'Invalid preflight port.'
