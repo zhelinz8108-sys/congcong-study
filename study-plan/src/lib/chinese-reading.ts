@@ -1,4 +1,6 @@
 import "server-only";
+import { storyPassages } from "./chinese-methods/story-passages";
+import { infoPassages } from "./chinese-methods/info-passages";
 
 export type ChineseReadingTopicKey =
   | "summary"
@@ -937,7 +939,7 @@ function buildQuestions(blueprint: PassageBlueprint): ChineseReadingQuestion[] {
   ];
 }
 
-export const CHINESE_READING_PASSAGES: ChineseReadingPassage[] = BLUEPRINTS.map((blueprint) => ({
+const originalPassages: ChineseReadingPassage[] = BLUEPRINTS.map((blueprint) => ({
   id: blueprint.id,
   topicKey: blueprint.topicKey,
   title: blueprint.title,
@@ -948,6 +950,9 @@ export const CHINESE_READING_PASSAGES: ChineseReadingPassage[] = BLUEPRINTS.map(
   body: makeBody(blueprint),
   questions: buildQuestions(blueprint),
 }));
+
+export const featuredReadings = [...storyPassages, ...infoPassages];
+export const CHINESE_READING_PASSAGES = [...originalPassages, ...featuredReadings];
 
 export function getChineseReadingTopic(key: ChineseReadingTopicKey) {
   return topicByKey[key];

@@ -134,7 +134,10 @@ test("English shows vocabulary first, followed by the illustrated unit and three
   assert.equal((english.match(/aria-pressed="true"/g) ?? []).length, 1);
   assert.doesNotMatch(english, /150 题|知识点图解|语法大全/);
   links(MathLinks, ["math/atlas", "math/problem-bank", "math/extension-bank", "math/final-exams"]);
-  const chinese = links(ChineseLinks, ["chinese/term-review", "chinese", "chinese/annual-knowledge", "chinese/six"]);
+  const chinese = links(ChineseLinks, [
+    "chinese/term-review", "chinese/methods", "chinese/methods?group=story", "chinese/reading",
+    "chinese/methods?group=writing", "chinese", "chinese/annual-knowledge", "chinese/six",
+  ]);
   assert.match(chinese, /chinese-term\/cover\.webp/);
 });
 

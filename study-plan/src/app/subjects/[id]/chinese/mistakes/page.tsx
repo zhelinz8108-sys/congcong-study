@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { reviewMethod } from "@/lib/chinese-methods/review";
+import type { ChineseReadingTopicKey } from "@/lib/chinese-reading";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 
 type MistakeRecord = {
   id: string;
-  topicKey: string;
+  topicKey: ChineseReadingTopicKey;
   topicName: string;
   passageId: string;
   passageTitle: string;
@@ -54,11 +56,11 @@ export default function ChineseMistakesPage() {
   }, [mistakes]);
 
   return (
-    <main className="min-h-screen bg-[#fff9f2] px-5 py-8 text-slate-950">
-      <div className="mx-auto max-w-5xl space-y-6">
+    <main className="min-h-screen bg-[#fff9f2] px-5 pb-8 pt-20 text-slate-950">
+      <div className="mx-auto max-w-3xl space-y-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            href={`/subjects/${subjectId}/chinese`}
+            href={`/subjects/${subjectId}`}
             className="text-sm font-bold text-rose-700 transition hover:text-rose-900"
           >
             ← 返回语文首页
@@ -75,7 +77,7 @@ export default function ChineseMistakesPage() {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.22em] text-rose-600">
-                Reading Mistakes
+                阅读理解
               </p>
               <h1 className="mt-3 text-4xl font-black tracking-tight">语文错题与薄弱点</h1>
               <p className="mt-4 max-w-2xl text-base leading-8 text-stone-600">
@@ -94,7 +96,7 @@ export default function ChineseMistakesPage() {
           <section className="rounded-[32px] border border-dashed border-stone-300 bg-white p-10 text-center">
             <h2 className="text-2xl font-black">暂时没有语文阅读错题</h2>
             <p className="mt-3 text-sm leading-6 text-stone-500">
-              做一篇阅读小练后，错误、部分正确和不会的题会自动出现在这里。
+              阅读练习中的客观错题和待复核的简答题会出现在这里。
             </p>
             <Link
               href={`/subjects/${subjectId}/chinese/reading`}
@@ -112,6 +114,7 @@ export default function ChineseMistakesPage() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 px-5 py-4">
                   <h2 className="text-xl font-black">{topicName}</h2>
+                  <Link className="text-sm font-bold text-rose-700" href={`/subjects/${subjectId}/chinese/methods?topic=${records[0].topicKey}`}>复习答题方法 →</Link>
                   <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-black text-rose-700">
                     {records.length} 题
                   </span>
@@ -119,7 +122,7 @@ export default function ChineseMistakesPage() {
 
                 <div className="divide-y divide-stone-100">
                   {records.map((record) => (
-                    <div key={record.id} className="grid gap-4 px-5 py-5 md:grid-cols-[1fr_240px]">
+                    <div key={record.id} className="grid gap-4 px-5 py-5">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-bold text-stone-500">
@@ -132,7 +135,7 @@ export default function ChineseMistakesPage() {
                         <h3 className="mt-3 text-base font-black leading-7">
                           {record.questionPrompt}
                         </h3>
-                        <div className="mt-3 grid gap-3 md:grid-cols-2">
+                        <div className="mt-3 grid gap-3">
                           <div className="rounded-2xl bg-rose-50 p-4">
                             <p className="text-xs font-black text-rose-600">你的答案</p>
                             <p className="mt-2 whitespace-pre-wrap text-sm font-bold leading-6 text-rose-800">
@@ -170,6 +173,12 @@ export default function ChineseMistakesPage() {
                           className="mt-4 inline-flex rounded-xl bg-slate-950 px-4 py-2 text-xs font-black text-white"
                         >
                           回到原文
+                        </Link>
+                        <Link
+                          href={`/subjects/${subjectId}/chinese/methods/${reviewMethod(record.passageId, record.questionId, record.topicKey)}`}
+                          className="ml-3 inline-flex text-sm font-bold text-rose-700"
+                        >
+                          练一道同类题 →
                         </Link>
                       </div>
                     </div>

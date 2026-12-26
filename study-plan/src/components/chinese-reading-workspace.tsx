@@ -2,6 +2,8 @@
 import { finishPracticeRound, submitInPracticeRound } from "@/lib/practice-round";
 
 import Link from "next/link";
+import { reviewMethod } from "@/lib/chinese-methods/review";
+import { ChinesePassage } from "./chinese-passage";
 import { useEffect, useRef, useState } from "react";
 import type { ReadingPublicPassage, ReadingPublicTopic, ReadingSubmission } from "@/lib/chinese-reading-model";
 import styles from "./chinese-six.module.css";
@@ -69,7 +71,7 @@ function PassageWorkspace({ subjectId, passage, topic }: WorkspaceProps) {
       <div className={styles.stats}><div><strong>{answered}/{passage.questions.length}</strong><span>已提交</span></div><div><strong>{graded.length ? `${Math.round(correct / graded.length * 100)}%` : "—"}</strong><span>客观题正确率</span></div><div><strong>{answered - graded.length}</strong><span>待复核</span></div></div>
     </header>
     {error && <div role="alert" className={styles.error}>{error}{!ready && <button className={styles.secondary} onClick={() => window.location.reload()}>重新读取</button>}</div>}
-    <section className={styles.band}><h2>阅读材料</h2><p className={styles.prose}>{passage.body}</p></section>
+    <section className={styles.band}><h2>阅读材料</h2><div className={styles.prose}><ChinesePassage text={passage.body} /></div></section>
     <div className={styles.numberGrid} aria-label="选择题号">{passage.questions.map((q, i) => <button key={q.id} disabled={busy} aria-current={current === i}
       data-result={!records[q.id] ? "pending" : records[q.id].feedback.isCorrect === null ? "partial" : records[q.id].feedback.isCorrect ? "full" : "none"}
       onClick={() => setCurrent(i)}>{i + 1}</button>)}</div>
@@ -85,7 +87,9 @@ function PassageWorkspace({ subjectId, passage, topic }: WorkspaceProps) {
       {response && <section className={styles.feedback} data-answer-locked>
         <p className={styles.eyebrow}>答案已永久锁定 · {response.feedback.isCorrect === null ? "待复核" : response.feedback.isCorrect ? "回答正确" : "回答有误"}</p>
         <h2>你的答案</h2><p className={styles.prose}>{response.answer}</p><h2>参考答案</h2><p>{response.feedback.answer}</p>
-        <h3>解题思路</h3><p>{response.feedback.explanation}</p><h3>核对要点</h3><ul className={styles.checks}>{response.feedback.scoringPoints.map((point, i) => <li key={i}>{point}</li>)}</ul>
+        <h3>解题思路</h3><p>{response.feedback.explanation}</p><h3>答题方法</h3><p>{response.feedback.template}</p>
+        <Link className={styles.back} href={base + "/methods/" + reviewMethod(passage.id, question.id, topic.key)}>看这道题的同类示范 →</Link>
+        <h3>核对要点</h3><ul className={styles.checks}>{response.feedback.scoringPoints.map((point, i) => <li key={i}>{point}</li>)}</ul>
       </section>}
     </section>
     <nav className={styles.row}><button className={styles.secondary} disabled={current === 0 || busy} onClick={() => setCurrent(i => i - 1)}>← 上一题</button>

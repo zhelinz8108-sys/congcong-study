@@ -1,138 +1,67 @@
 import Link from "next/link";
+import { getFamilySession } from "@/server/family-session";
 import {
   CHINESE_READING_PASSAGES,
   CHINESE_READING_TOPICS,
+  featuredReadings,
   getChineseReadingPassagesByTopic,
+  type ChineseReadingPassage,
 } from "@/lib/chinese-reading";
+import s from "../methods/methods.module.css";
 
-const levelStyle = {
-  基础: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  提高: "border-amber-200 bg-amber-50 text-amber-700",
-  挑战: "border-rose-200 bg-rose-50 text-rose-700",
-} as const;
+export const metadata = { title: "整篇阅读训练 · 聪聪学习计划" };
+
+function ReadingList({ passages, base }: { passages: ChineseReadingPassage[]; base: string }) {
+  return (
+    <ul className={s.list}>
+      {passages.map(p => (
+        <li key={p.id}>
+          <Link prefetch={false} href={base + "/reading/session/" + p.id}>
+            <span>
+              <strong>{p.title}</strong>
+              <small>{p.genre} · {p.difficulty} · {p.questions.length} 题 · 约 {p.estimatedMinutes} 分钟</small>
+              {featuredReadings.includes(p) && <small>{p.focus}</small>}
+            </span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default async function ChineseReadingPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id: subjectId } = await params;
-  const totalQuestions = CHINESE_READING_PASSAGES.reduce(
-    (sum, passage) => sum + passage.questions.length,
-    0
-  );
-
+  if (!(await getFamilySession()).access.allowed) return null;
+  const home = "/subjects/" + encodeURIComponent((await params).id);
+  const base = home + "/chinese";
+  const total = CHINESE_READING_PASSAGES.reduce((sum, passage) => sum + passage.questions.length, 0);
   return (
-    <main className="min-h-screen bg-[#fff9f2] px-5 py-8 text-slate-950">
-      <div className="mx-auto max-w-6xl space-y-7">
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href={`/subjects/${subjectId}/chinese`}
-            className="text-sm font-bold text-rose-700 transition hover:text-rose-900"
-          >
-            ← 返回语文首页
-          </Link>
-          <Link
-            href={`/subjects/${subjectId}/chinese/mistakes`}
-            className="rounded-full border border-rose-100 bg-white px-4 py-2 text-sm font-bold text-rose-700 shadow-sm transition hover:bg-rose-50"
-          >
-            查看错题与薄弱点
-          </Link>
-        </header>
-
-        <section className="grid gap-4 md:grid-cols-[1fr_360px] md:items-stretch">
-          <div className="rounded-[32px] border border-stone-200 bg-white p-7 shadow-sm">
-            <p className="text-xs font-black uppercase tracking-[0.22em] text-rose-600">
-              Grade 5 Reading Training
-            </p>
-            <h1 className="mt-3 text-4xl font-black tracking-tight">五年级阅读理解</h1>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-stone-600">
-              按能力专题练阅读。每次一篇原创短文，6 道题，选择题即时判分，填空和简答提交后锁定答案，再看标准答案、踩分点和答题模板。
-            </p>
-          </div>
-
-          <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-[28px] border border-stone-200 bg-white p-5 shadow-sm">
-              <p className="text-xs font-bold text-stone-400">专题</p>
-              <p className="mt-3 text-3xl font-black text-rose-600">
-                {CHINESE_READING_TOPICS.length}
-              </p>
-            </div>
-            <div className="rounded-[28px] border border-stone-200 bg-white p-5 shadow-sm">
-              <p className="text-xs font-bold text-stone-400">文章</p>
-              <p className="mt-3 text-3xl font-black text-sky-600">
-                {CHINESE_READING_PASSAGES.length}
-              </p>
-            </div>
-            <div className="rounded-[28px] border border-stone-200 bg-white p-5 shadow-sm">
-              <p className="text-xs font-bold text-stone-400">题目</p>
-              <p className="mt-3 text-3xl font-black text-emerald-600">{totalQuestions}</p>
-            </div>
-          </div>
+    <main className={s.reader}>
+      <nav className={s.top}>
+        <Link href={home}>← 语文首页</Link>
+        <Link href={base + "/mistakes"}>错题与复核 →</Link>
+      </nav>
+      <header className={s.hero}>
+        <div className={s.label}>五六年级 · {CHINESE_READING_PASSAGES.length} 篇 · {total} 题</div>
+        <h1>整篇阅读训练</h1>
+        <p>每题首次提交后保留原答。选择、填空自动核对，简答对照参考和要点复核。</p>
+        <Link href={base + "/methods"}>先看答题示范 →</Link>
+      </header>
+      <nav className={s.chips} aria-label="按阅读专题跳转">
+        {CHINESE_READING_TOPICS.map(t => <a key={t.key} href={"#" + t.key}>{t.name}</a>)}
+      </nav>
+      <h2>新篇选读</h2>
+      <p className={s.count}>从故事、科普和展览通知里任选一篇，也可以按上面的专题选题。</p>
+      <ReadingList base={base} passages={featuredReadings} />
+      {CHINESE_READING_TOPICS.map(topic => (
+        <section className={s.topic} key={topic.key} id={topic.key}>
+          <h2>{topic.name}</h2>
+          <p>{topic.method}</p>
+          <Link href={base + "/methods?topic=" + topic.key}>看例题和易错答案 →</Link>
+          <ReadingList base={base} passages={getChineseReadingPassagesByTopic(topic.key)} />
         </section>
-
-        <section className="space-y-4">
-          {CHINESE_READING_TOPICS.map((topic, topicIndex) => {
-            const passages = getChineseReadingPassagesByTopic(topic.key);
-            return (
-              <article
-                key={topic.key}
-                className="overflow-hidden rounded-[30px] border border-stone-200 bg-white shadow-sm"
-              >
-                <div className="grid gap-4 border-b border-stone-100 px-5 py-5 md:grid-cols-[1fr_240px] md:items-center md:px-6">
-                  <div className="flex min-w-0 items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-50 text-base font-black text-rose-700">
-                      {topicIndex + 1}
-                    </div>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-2xl font-black">{topic.name}</h2>
-                        <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-bold text-stone-500">
-                          {passages.length} 篇 · 每篇 20 分钟
-                        </span>
-                      </div>
-                      <p className="mt-2 text-sm leading-6 text-stone-500">{topic.goal}</p>
-                      <p className="mt-2 text-sm font-semibold text-slate-700">{topic.method}</p>
-                    </div>
-                  </div>
-                  <Link
-                    href={`/subjects/${subjectId}/chinese/reading/session/${passages[0]?.id}`}
-                    className="inline-flex justify-center rounded-2xl bg-slate-950 px-5 py-3 text-sm font-black text-white transition hover:bg-slate-800"
-                  >
-                    开始本专题
-                  </Link>
-                </div>
-
-                <div className="grid gap-3 bg-stone-50/60 p-4 md:grid-cols-3 md:p-5">
-                  {passages.map((passage) => (
-                    <Link
-                      key={passage.id}
-                      href={`/subjects/${subjectId}/chinese/reading/session/${passage.id}`}
-                      className="rounded-[24px] border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-rose-200 hover:shadow-md"
-                    >
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`rounded-full border px-3 py-1 text-xs font-black ${
-                            levelStyle[passage.difficulty]
-                          }`}
-                        >
-                          {passage.difficulty}
-                        </span>
-                        <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-bold text-stone-500">
-                          {passage.genre}
-                        </span>
-                      </div>
-                      <h3 className="mt-4 text-lg font-black">{passage.title}</h3>
-                      <p className="mt-2 line-clamp-2 text-sm leading-6 text-stone-500">
-                        {passage.focus}
-                      </p>
-                      <p className="mt-4 text-sm font-bold text-rose-700">
-                        {passage.questions.length} 题 · 查看标准答案和踩分点 →
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
-        </section>
-      </div>
+      ))}
+      <div className={s.links}><Link href={base}>五年语文课 →</Link></div>
     </main>
   );
 }

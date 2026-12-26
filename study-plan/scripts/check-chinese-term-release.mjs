@@ -14,6 +14,16 @@ export async function checkChineseTerm(base, home, headers) {
     assert.match(await get(path, headers), /data-chinese-path="v1"/);
     assert.doesNotMatch(await get(path, {}), /data-chinese-path|五年语文课/);
   }
+  const methods = home + "/methods";
+  assert.ok((await get("/chinese/methods", headers)).includes('href="' + methods + '/story-character"'));
+  assert.match(await get(methods + "/info-table", headers), /校广播站午间节目点播记录/);
+  assert.match(await get(methods + "?group=writing", headers), /围绕中心选材，安排详略/);
+  const reading = await get(home + "/reading/session/read-lab-rain", headers);
+  assert.match(reading, /一场雨有多厚/);
+  assert.doesNotMatch(reading, /scoringPoints|mistakeTags|还原倍数时乘除颠倒/);
+  for (const anonymous of [{}, { RSC: "1" }]) {
+    assert.doesNotMatch(await get(methods + "/info-table", anonymous), /校广播站午间节目点播记录/);
+  }
   const page = await get(route, headers);
   assert.match(page, /data-chinese-term/);
   assert.equal((page.match(/data-term-material="/g) ?? []).length, ids.length);
@@ -30,5 +40,5 @@ export async function checkChineseTerm(base, home, headers) {
     assert.equal(response.status, 200);
     assert.equal(Buffer.from(await response.arrayBuffer()).toString("ascii", 8, 12), "WEBP");
   }
-  console.log("Chinese term review verified: 191 links, short URL, 3 illustration files and private access.");
+  console.log("Chinese methods, reading answer privacy, term review, 191 links, short URLs and illustrations verified.");
 }

@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { loadCloudState, saveCloudState } from "@/lib/cloud-progress";
 import {
@@ -146,7 +147,8 @@ function Workspace({
 }: Props & { initialData: { prefs: Bookmark; log: Log } }) {
   const [log, setLog] = useState(initialData.log);
   const [prefs, setPrefs] = useState(initialData.prefs);
-  const [tab, setTab] = useState(0);
+  const params = useSearchParams();
+  const [tab, setTab] = useState(params.get("tab") === "writing" ? 5 : 0);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const interval = setInterval(() => setNow(Date.now()), 60000);
@@ -651,6 +653,7 @@ function Workspace({
       {tab === 4 && (
         <section className={css.paper}>
           <h2>阅读与整本书</h2>
+          <Link href={base + "/methods"}>按题型学阅读答题技巧 →</Link>
           <h3>
             《{w.context.book}》 ·{" "}
             {prefs.weekend
@@ -713,6 +716,7 @@ function Workspace({
       {tab === 5 && (
         <section className={css.paper}>
           <h2>写作档案</h2>
+          <Link href={base + "/methods?group=writing"}>从选材到修改，看写作示范 →</Link>
           <p>
             每次挑一个角度细读，保留自己的声音。选一份习作可以继续修改，也能对照三版和修改理由。
           </p>

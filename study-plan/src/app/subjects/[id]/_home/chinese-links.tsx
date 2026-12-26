@@ -20,6 +20,24 @@ export default function ChineseLinks({ id }: { id: string }) {
           <span className="inline-block rounded-xl bg-[#af4017] px-4 py-2 text-sm font-bold text-white">看图复习 →</span>
         </div>
       </Link>
+      <section
+        aria-label="阅读答题与写作技巧"
+        className="rounded-2xl border border-rose-200 bg-white p-5 shadow-sm"
+        style={{ borderLeftWidth: 4, borderLeftColor: "var(--subject-accent)" }}
+      >
+        <Link href={`/subjects/${id}/chinese/methods`} className="block hover:text-rose-700">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-2xl font-bold">阅读答题与写作技巧</h2>
+            <span aria-hidden="true" className="text-rose-700">→</span>
+          </div>
+          <p className="mt-1 text-sm leading-6 text-stone-500">找原文依据 · 对照易错答案 · 换题自己练</p>
+        </Link>
+        <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold">
+          <Link href={`/subjects/${id}/chinese/methods?group=story`} className="rounded-xl bg-rose-700 px-3 py-2 text-white hover:bg-rose-800">阅读技巧</Link>
+          <Link href={`/subjects/${id}/chinese/reading`} className="rounded-xl bg-rose-50 px-3 py-2 text-rose-700 hover:bg-rose-100">整篇训练</Link>
+          <Link href={`/subjects/${id}/chinese/methods?group=writing`} className="rounded-xl bg-rose-50 px-3 py-2 text-rose-700 hover:bg-rose-100">写作示范</Link>
+        </div>
+      </section>
       <Link
         href={`/subjects/${id}/chinese`}
         className="block rounded-2xl border border-rose-200 bg-white p-5 shadow-sm transition-colors hover:border-rose-300 hover:bg-rose-50"

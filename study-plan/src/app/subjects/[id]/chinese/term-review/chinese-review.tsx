@@ -41,6 +41,7 @@ function Focus({ base, methods, sentences }: Pick<Props, "methods" | "sentences"
         </div>
       </details>)}
     </div>
+    <Link className={s.textLink} href={base + "/methods"}>更多阅读答题与写作示范 →</Link>
     <Heading n={2}>句子专项 · {sentences.length} 类</Heading>
     <div className={s.paper}>
       {sentences.map((item, i) => <details className={s.rule} key={item.id}>

@@ -68,6 +68,26 @@ try {
   await check("/api/progress/bookmarks", 400, { method: "PUT", headers, body: "[]" });
   await check("/api/progress/bookmarks", 413, { method: "PUT", headers, body: "测".repeat(710000) });
   await checkSubjectNavigation(base, headers);
+  const chinese = "/subjects/" + id + "/chinese";
+  const cases = [
+    ["/methods", "一句话概括主要内容"],
+    ["/methods?group=writing", "围绕中心选材，安排详略"],
+    ["/methods?topic=character", "用细节证明人物特点"],
+    ["/methods/info-table", "读懂图表里的变化和差距"],
+    ["/reading", "谁来舞龙尾"],
+    ["/reading/session/read-lab-rain", "一场雨有多厚"],
+  ];
+  for (const [suffix, marker] of cases) {
+    const path = chinese + suffix;
+    const html = await (await check(path, 200, { headers })).text();
+    assert.ok(html.includes(marker), path);
+    if (suffix.includes("session/")) assert.doesNotMatch(html, /scoringPoints|mistakeTags|还原倍数时乘除颠倒/);
+    for (const anonymous of [{}, { RSC: "1" }]) {
+      assert.ok(!(await (await check(path, 200, { headers: anonymous })).text()).includes(marker), path);
+    }
+  }
+  await check(chinese + "/methods/no-such-method", 404, { headers });
+  console.log("Verified Chinese methods, topic filters, private practice and protected reading answers.");
   const hub = "/subjects/" + id + "/english/six-knowledge";
   for (let unit = 1; unit <= 8; unit++) {
     for (const rsc of [false, true]) {
