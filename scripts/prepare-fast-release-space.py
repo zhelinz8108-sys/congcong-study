@@ -99,6 +99,8 @@ ARCHIVE_PREFLIGHT_FLOOR = (4819 + 16) * 1024**2
 # content digests. A partial, changed or missing plan keeps the original floor.
 PLAYBACK_PLAN = "d963c15042a7c5fcfc75b60f4d5b9c4b0ef0027efb0d8bb4a4dcf373e3f1ae4f"
 PLAYBACK_BYTES = 205886974
+MEDIA_PLAN = '076d23f08a564d4313e7279325398a8c64fc2a32f2defeb33a8a37d7c0a77b65'
+MEDIA_BYTES = 355185236
 DIRECTORY_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
 DUPLICATE_ROOTS = ('src', 'content', 'public', 'scripts')
@@ -833,10 +835,11 @@ def target_for_upload(upload_bytes, largest_file_bytes=None, playback_sha=None):
     require(0 < largest_file_bytes <= upload_bytes, 'Invalid largest checkout file size')
     # rsync writes one temporary replacement at a time beside the seeded files.
     measured = BUILD_HEADROOM + upload_bytes + largest_file_bytes + TRANSFER_HEADROOM
-    if playback_sha == PLAYBACK_PLAN:
+    if playback_sha in (PLAYBACK_PLAN, MEDIA_PLAN):
         # Only the historic estimate includes the staged tracks. Never subtract
         # from measured bytes. Keep the 16 MiB gap before the second check.
-        return max(measured + 16 * 1024**2, ARCHIVE_PREFLIGHT_FLOOR - PLAYBACK_BYTES)
+        verified = MEDIA_BYTES if playback_sha == MEDIA_PLAN else PLAYBACK_BYTES
+        return max(measured + 16 * 1024**2, ARCHIVE_PREFLIGHT_FLOOR - verified)
     return max(measured, ARCHIVE_PREFLIGHT_FLOOR)
 
 

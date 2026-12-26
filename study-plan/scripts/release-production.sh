@@ -32,10 +32,8 @@ if [[ ${1:-} == --worker ]]; then
       build_check english-vocab-rounds node scripts/test-english-vocab-sessions.mjs
       build_check english-vocab-feedback node scripts/test-interactive-vocab-feedback.mjs
       build_check version npm run test:version
-      build_check architecture npm run test:architecture
       build_check final-exam-grading node scripts/prepare-math-final-edition.mjs
       build_check final-exam-grading node scripts/test-math-final-grading.mjs
-      build_check mathematics npm run test:grade6-bank
       build_check final-results node scripts/test-grade6-bank-result-release.mjs
       build_check chinese-seal npm run test:chinese-six:sealed
       build_check chinese npm run test:chinese-six
@@ -51,6 +49,10 @@ if [[ ${1:-} == --worker ]]; then
       build_check dated-listening node scripts/test-dated-listening-api.mjs
       build_check next-build npm run build -- --webpack
       build_check public-playback python3 -I scripts/stage-playback.py --restore
+      # These checks read the restored images and recordings. Complete both
+      # inside the isolated build worker before preflight or activation.
+      build_check architecture npm run test:architecture
+      build_check mathematics npm run test:grade6-bank
       ;;
     serve)
       [[ $argument == 3002 ]] || fail 'Invalid preflight port.'

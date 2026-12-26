@@ -30,7 +30,27 @@ playback = runpy.run_path(str(app / 'scripts/stage-playback.py'))
 fast = runpy.run_path(str(Path(__file__).with_name('prepare-fast-release-space.py')))
 assert playback['TRACKS'] == helper.PLAYBACK_NAMES
 assert helper.PLAYBACK_PLAN == fast['PLAYBACK_PLAN']
-tracks = playback['inventory'](app)
+assert playback['MEDIA_FOLDERS'] == helper.MEDIA_FOLDERS
+assert playback['MEDIA_PLAN'] == helper.MEDIA_PLAN == fast['MEDIA_PLAN']
+full = playback['inventory'](app)
+if playback['digest'](full) == helper.MEDIA_PLAN:
+    assert len(full) == 4558 and sum(v[0] for v in full.values()) == fast['MEDIA_BYTES']
+    assert playback['matching_tracks'](app, set(full), full) == full
+    folder = helper.MEDIA_FOLDERS[0] + '/'
+    example = next(n for n in full if n.startswith(folder))
+    old = {k: [0o644, 0, 0, size, sha, None] for k, (size, sha) in full.items()}
+    old['src/new.ts'] = [0o644, 0, 0, 999, 'sample', None]
+    assert helper.code_bytes(old, helper.MEDIA_PLAN) == 999
+    assert helper.code_bytes(old, 'wrong') == fast['MEDIA_BYTES'] + 999
+    assert set(playback['matching_tracks'](app, set(full) - {example}, full)) == set(helper.PLAYBACK_NAMES)
+    old[example][4] = '0' * 64
+    assert helper.code_bytes(old, helper.MEDIA_PLAN) == fast['MEDIA_BYTES'] + 999
+    assert not playback['valid_plan']({**full, 'public/uploads/not-allowed.mp3': full[example]})
+    assert not playback['valid_plan']({**full, example: [0, 'fake']})
+    del old[example]
+    assert helper.code_bytes(old, helper.MEDIA_PLAN) == helper.code_bytes(old)
+    checks.append('tracked-media-verified-completely-before-discount-or-independent-copy')
+tracks = {name: full[name] for name in helper.PLAYBACK_NAMES if name in full}
 fixture = {name: [0o644, 0, 0, size, sha, None] for name, (size, sha) in tracks.items()}
 fixture['src/sample.ts'] = [0o644, 0, 0, 999, 'sample', None]
 if helper.hashlib.sha256(json.dumps(tracks).encode()).hexdigest() == helper.PLAYBACK_PLAN:

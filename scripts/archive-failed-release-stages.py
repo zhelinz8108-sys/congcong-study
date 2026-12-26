@@ -114,14 +114,29 @@ PLAYBACK_NAMES = tuple(f'public/{folder}/{number:0{width}d}.mp3'
                        for number in range(1, 101))
 
 
+# These six directories are immutable illustrations and recordings from Git.
+# Accept this group only in full, with its exact paths, byte sizes and hashes.
+# Independently maintained materials and student uploads are never included.
+MEDIA_FOLDERS = (
+    'public/generated-audio/grammar', 'public/generated-audio/math', 'public/math-review',
+    'content/grade6-bank/public/sync/question-images', 'content/grade6-bank/public/tests/images',
+    'content/grade6-bank/public/enrichment/questions',
+)
+MEDIA_PLAN = '076d23f08a564d4313e7279325398a8c64fc2a32f2defeb33a8a37d7c0a77b65'
+
+
 def code_bytes(manifest, playback_sha=None):
     excluded = ('content/english-six', 'content/toefl-listening', 'public/uploads', 'public/listening', 'content/chinese-six/pages', 'content/grade6-bank/private')
     total = sum(metadata[3] for name, metadata in manifest.items()
                if not any(part.startswith(('.env', '.next')) or part in ('.data', 'node_modules') for part in name.split('/'))
                and not name.endswith('.private.json') and not any(name == prefix or name.startswith(prefix + '/') for prefix in excluded))
-    if playback_sha == PLAYBACK_PLAN:
+    if playback_sha in (PLAYBACK_PLAN, MEDIA_PLAN):
         tracks = {name: manifest[name][3:5] for name in PLAYBACK_NAMES if name in manifest}
-        if hashlib.sha256(json.dumps(tracks).encode()).hexdigest() == PLAYBACK_PLAN:
+        if playback_sha == MEDIA_PLAN:
+            for name in sorted(manifest):
+                if name.rpartition('/')[0] in MEDIA_FOLDERS:
+                    tracks[name] = manifest[name][3:5]
+        if hashlib.sha256(json.dumps(tracks).encode()).hexdigest() == playback_sha:
             return total - sum(item[0] for item in tracks.values())
     return total
 

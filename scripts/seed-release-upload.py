@@ -123,11 +123,13 @@ def release_payload(checkout, manifest, destination, deferred=()):
         if authoring.read_bytes() == served.read_bytes():
             keep.remove(original)
             omitted += 1
-    # Only matching public playback files can be materialized after the build.
+    # Only the pinned, unchanged media set can extend the post-build copy.
     # Compare the authoring copies first, while both Git paths are present.
+    if deferred:
+        playback = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'study-plan/scripts/stage-playback.py'))
+        require(playback['valid_plan'](deferred), 'Unexpected deferred set')
     for name in deferred:
-        require(name in keep and re.fullmatch(r'public/audio[23]?/[0-9]{2,3}\.mp3', name),
-                'Unexpected deferred file')
+        require(name in keep, 'Unexpected deferred file')
         keep.remove(name)
     raw = b''.join(name.encode('utf-8') + b'\0' for name in sorted(keep))
     no_link(destination)

@@ -1,4 +1,4 @@
-"""Stage identical public playback tracks after compilation, before Next starts."""
+"""Stage identical tracked media after compilation, before Next starts."""
 import hashlib
 import json
 import os
@@ -14,6 +14,36 @@ TRACKS = tuple(f'public/{folder}/{number:0{width}d}.mp3'
                for folder, width in (('audio', 3), ('audio2', 2), ('audio3', 3))
                for number in range(1, 101))
 MAX_SIZE = 16 * 1024**2
+# These six directories are immutable illustrations and recordings from Git.
+# Accept this group only in full, with its exact paths, byte sizes and hashes.
+# Independently maintained materials and student uploads are never included.
+MEDIA_FOLDERS = (
+    'public/generated-audio/grammar', 'public/generated-audio/math', 'public/math-review',
+    'content/grade6-bank/public/sync/question-images', 'content/grade6-bank/public/tests/images',
+    'content/grade6-bank/public/enrichment/questions',
+)
+MEDIA_PLAN = '076d23f08a564d4313e7279325398a8c64fc2a32f2defeb33a8a37d7c0a77b65'
+MEDIA_NAMES = '9056d593d83cf67c61395e3abcfa57c59df706541a5d43071c9f308b2f8865c3'
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value).encode()).hexdigest()
+
+
+def media_names(root):
+    names = []
+    for folder in MEDIA_FOLDERS:
+        base = root / folder
+        require(not any(p.is_symlink() for p in (base, *base.parents)))
+        if not base.is_dir():
+            return []
+        names.extend(folder + '/' + path.name for path in base.iterdir())
+    names.sort()
+    return names if digest(names) == MEDIA_NAMES else []
+
+
+def valid_plan(plan):
+    return isinstance(plan, dict) and (set(plan).issubset(TRACKS) or digest(plan) == MEDIA_PLAN)
 
 
 def require(condition):
@@ -37,11 +67,18 @@ def fingerprint(path):
 
 
 def inventory(root):
-    return {name: fingerprint(root / name) for name in TRACKS if os.path.lexists(root / name)}
+    tracks = {name: fingerprint(root / name) for name in TRACKS if os.path.lexists(root / name)}
+    media = {name: fingerprint(root / name) for name in media_names(root)}
+    combined = {**tracks, **media}
+    return combined if digest(combined) == MEDIA_PLAN else tracks
 
 
 def matching_tracks(checkout, paths, live):
-    require(isinstance(live, dict) and set(live).issubset(TRACKS))
+    require(valid_plan(live))
+    if digest(live) == MEDIA_PLAN and set(live).issubset(paths):
+        if all(fingerprint(checkout / name) == record for name, record in live.items()):
+            return live
+    # Any change keeps the entire additional group in the measured upload.
     matches = {}
     for name in TRACKS:
         if name in paths and name in live:
@@ -52,7 +89,7 @@ def matching_tracks(checkout, paths, live):
 
 
 def restore(stage, live, plan, available):
-    require(isinstance(plan, dict) and set(plan).issubset(TRACKS))
+    require(valid_plan(plan))
     for name, record in plan.items():
         require(isinstance(record, list) and len(record) == 2 and type(record[0]) is int
                 and 0 < record[0] <= MAX_SIZE and isinstance(record[1], str)
@@ -87,6 +124,6 @@ if __name__ == '__main__':
         root = Path.cwd()
         regular(root / PLAN)
         count = restore(root, LIVE, json.loads((root / PLAN).read_bytes()), lambda: shutil.disk_usage(root).free)
-        print(f'Verified {count} independent post-build playback copies.')
+        print(f'Verified {count} independent post-build media copies.')
     else:
         raise SystemExit('Expected --inventory or --restore')
