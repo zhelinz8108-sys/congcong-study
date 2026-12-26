@@ -120,7 +120,7 @@ export async function verifyMathFinalExams(base, headers) {
   // its answers into the revised exam, or receive another edition's marks.
   for (const [edition, expected] of [[undefined, 409], [2, 400], [1, 400]]) {
     const attempt = await get("/api/math/final-exams/11", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { ...headers, "Content-Type": "application/json" },
       body: JSON.stringify({ revision: 0, values: {}, edition }),
     });
     assert.equal(attempt.status, expected);

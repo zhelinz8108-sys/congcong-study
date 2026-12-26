@@ -25,8 +25,8 @@ PROTECTED = 'previous-' + COMMIT + '-51876640413-1'
 OLDER = 'previous-be827814c83395fa971e69a279eb4c28d14de010-51874221072-1'
 # This preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
-FAILED_STAGE = '5e2cad2db88f85c6c387ae4c2133b8236cbaf481-48934109502-1'
-FAILED_BASELINE = 'previous-82e5397eaa810e7f0801959b63620a01f1613b9d-48925277652-1'
+FAILED_STAGE = 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1'
+FAILED_BASELINE = 'previous-ea6d7cca663b42f31494c8567e93bc96fc5f092a-51876640413-1'
 # The PEP upload lost its connection after seeding but before build or activation.
 INTERRUPTED_SEED = '13673194050036093ecc68b578223a553ddc097e-48915898908-1'
 SEED_PACKAGE_SHA256 = '79299b9d0f500bae4c11da6c38e252038aa29486fa710f1ad14e62f16645a4b7'

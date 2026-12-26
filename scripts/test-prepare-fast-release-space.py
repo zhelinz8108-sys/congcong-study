@@ -505,12 +505,12 @@ with tempfile.TemporaryDirectory() as directory:
     (stage / 'src/link').symlink_to(root / 'outside/learning.txt')
     (stage / 'node_modules/pkg/link').symlink_to(root / 'outside', target_is_directory=True)
     run = lambda: helper.recover_space(live, releases, backups, lambda: 0, apply=True)
-    assert not helper.failed_stage_present(releases)
-    with patch.object(helper, 'assert_inactive'):
+    with patch.object(helper, 'assert_inactive'), patch.object(helper, 'FAILED_BASELINE', 'unrelated'):
+        assert not helper.failed_stage_present(releases)
         plan = helper.recover_space(live, releases, backups, lambda: 0)
         assert not any(key.startswith('failed-stage') for key in plan['generatedCandidates'])
         checks.append('new-release-keeps-unrelated-failed-stage-out-of-scope')
-    # Exercise the original retry rules only in this historical fixture.
+    # Exercise the receipt-bound retry rules independently of future baseline changes.
     with patch.object(helper, 'assert_inactive'), patch.object(helper, 'FAILED_BASELINE', helper.PROTECTED):
         for path, key, wrong in ((receipt, 'status', 'deployed'), (receipt, 'release', 'other'),
                                  (receipt, 'commit', helper.COMMIT), (receipt, 'previousDirectory', str(stage)),
