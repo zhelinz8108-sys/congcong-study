@@ -1,0 +1,55 @@
+name: Verify math publishing recipient and capacity
+
+on:
+  push:
+    branches: [ops/math-print-public-20261226]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ops-read-final-math
+  cancel-in-progress: false
+
+jobs:
+  progress:
+    if: github.repository == 'zhelinz8108-sys/congcong-study' && github.ref == 'refs/heads/ops/math-print-public-20261226'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Restrict to the one-off operations window
+        run: test "$(date -u +%s)" -lt 1798416000
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          lfs: false
+      - name: Verify only the public publishing recipient and plan capacity read-only
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT || '22' }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$SERVER_HOST" = 124.223.31.175
+          test "$SERVER_USER" = ubuntu
+          test "$SERVER_PORT" = 22
+          test -n "$SERVER_SSH_KEY"
+          test ! -f "$RUNNER_TEMP/math-review.sealed"
+          work_dir="$(mktemp -d "$RUNNER_TEMP/learning-progress.XXXXXXXX")"
+          trap 'rm -f -- "$work_dir/key"; rmdir -- "$work_dir"' EXIT
+          printf '%s\n' "$SERVER_SSH_KEY" > "$work_dir/key"
+          remote() {
+            ssh -i "$work_dir/key" -p "$SERVER_PORT" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o PasswordAuthentication=no \
+            -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 \
+            -o UserKnownHostsFile=study-plan/scripts/cloud-recovery/known_hosts \
+            -o GlobalKnownHostsFile=/dev/null -o LogLevel=ERROR \
+            -o ServerAliveInterval=15 -o ServerAliveCountMax=6 -o ConnectTimeout=30 \
+            "$SERVER_USER@$SERVER_HOST" \
+              "$@"
+          }
+          remote 'sudo -n systemd-run --quiet --collect --wait --pipe --uid=ubuntu --gid=ubuntu --working-directory=/www/study-plan --property=EnvironmentFile=-/etc/study-plan.env --setenv=NODE_ENV=production /usr/bin/node --input-type=module -' < scripts/math-print-public-key.mjs | grep -E '^MCowBQYDK2VuAyEA[A-Za-z0-9+/]{43}=$'
+          remote 'sudo -n python3 -' < scripts/prepare-fast-release-space.py
