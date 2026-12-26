@@ -177,10 +177,96 @@ def preserve_interrupted_upload(releases, data):
 # An inactive preflight which failed before the activation rename. Never
 # select a stage by age, size, name pattern or user input.
 FAILED_PREFLIGHT = '5e2cad2db88f85c6c387ae4c2133b8236cbaf481-48934109502-1'
+MATH_PREFLIGHT = 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1'
+MATH_BASELINE = 'ea6d7cca663b42f31494c8567e93bc96fc5f092a-51876640413-1'
+PREFLIGHT_LIMIT = 128 * 1024**2
+
+
+def verify_math_baseline(releases, data, state):
+    """The exact prior app and its intact rollback must still be present."""
+    live = releases.parent / 'study-plan'
+    rollback = releases / ('previous-' + MATH_BASELINE)
+    record = data / 'backups' / ('before-main-' + MATH_BASELINE) / 'receipt.json'
+    meta = live / 'release-metadata.json'
+    build = live / '.next/BUILD_ID'
+    old = rollback / '.next/BUILD_ID'
+    for path in (record, meta, build, old):
+        no_links(path)
+        require(path.is_file() and path.stat().st_nlink == 1 and path.stat().st_size <= 65536,
+                'Missing or unsafe release baseline')
+    require(record.stat().st_uid == os.geteuid() and not record.stat().st_mode & 0o077,
+            'Private baseline receipt required')
+    deployed = json.loads(record.read_text())
+    active = json.loads(meta.read_text())
+    require(deployed.get('status') == 'deployed' and deployed.get('release') == MATH_BASELINE and
+            deployed.get('commit') == active.get('commit') == MATH_BASELINE.split('-')[0] and
+            deployed.get('previousDirectory') == str(rollback) and
+            deployed.get('oldBuildId') == old.read_text().strip() and deployed.get('oldBuildId') and
+            deployed.get('newBuildId') == active.get('buildId') == build.read_text().strip() == state['oldBuildId'],
+            'Preflight baseline changed; keep the complete stage')
+
+
+def archive_budget(manifest):
+    return sum((v[3] + 4095) // 4096 * 4096 + 4096 for v in manifest.values())
+
+
+def split_math_residual(source, archives, releases):
+    """If needed, move one bounded subtree first and preserve its absolute link."""
+    identity = MATH_PREFLIGHT
+    remaining = archive_budget(tree(source))
+    roots = ('content', 'public', 'src')
+    def paths(name):
+        tag = identity + '-' + name
+        return source / name, archives / tag, releases / ('.archiving-' + tag), tag
+    # Never start a second subtree on retry. Resume or verify the first one,
+    # including the interval between renaming its source and placing its link.
+    started = [n for n in roots if any(os.path.lexists(p) for p in paths(n)[1:3])]
+    require(len(started) <= 1, 'Ambiguous preflight archive; retain all copies')
+    if not started and remaining <= PREFLIGHT_LIMIT:
+        return
+    for name in started or roots:
+        part, target, pending, tag = paths(name)
+        if not started and (part.is_symlink() or not part.is_dir()):
+            continue
+        no_links(target); no_links(pending)
+        if part.is_symlink():
+            require(part.readlink() == target and target.is_dir(), 'Unexpected private subtree link')
+        original = target if part.is_symlink() else part if part.exists() else pending
+        no_links(original)
+        require(original.is_dir(), 'Missing private subtree source')
+        size = archive_budget(tree(original))
+        rest = remaining if part.is_symlink() else remaining - (size if part.exists() else 0) + 4096
+        if size > PREFLIGHT_LIMIT or rest > PREFLIGHT_LIMIT:
+            continue
+        needed = rest + (0 if target.exists() else size)
+        require(shutil.disk_usage(archives).free >= 10 * 1024**3 + needed + 2 * 1024**2,
+                'Insufficient space for both verified preflight copies')
+        ensure_inactive(source, identity)
+        ensure_inactive(original, identity)
+        move_verified(part, target, pending, archives / (tag + '.json'), tag)
+        return
+    raise ValueError('Preflight exceeds bounded verified archive capacity')
+
+
+def verify_math_parts(candidate, archives):
+    for name in ('content', 'public', 'src'):
+        tag = MATH_PREFLIGHT + '-' + name
+        target, receipt = archives / tag, archives / (tag + '.json')
+        part = candidate / name
+        if not (os.path.lexists(target) or os.path.lexists(receipt) or part.is_symlink()):
+            continue
+        no_links(target); no_links(receipt)
+        require(part.is_symlink() and part.readlink() == target and target.is_dir() and
+                receipt.is_file() and receipt.stat().st_uid == os.geteuid() and
+                not receipt.stat().st_mode & 0o077, 'Unexpected split preflight archive')
+        contents = tree(target)
+        require(json.loads(receipt.read_text()) == {'release': tag, 'sha256': digest(contents),
+                'files': len(contents)}, 'Split preflight archive changed; keep both copies')
 
 
 def preserve_failed_preflight(releases, data):
-    identity = FAILED_PREFLIGHT
+    identity = (MATH_PREFLIGHT if any(os.path.lexists(releases / (prefix + MATH_PREFLIGHT))
+                                      for prefix in ('', '.archiving-')) else FAILED_PREFLIGHT)
     archives = data / 'failed-release-archives'
     no_links(archives)
     require(archives.is_dir() and archives.stat().st_uid == os.geteuid()
@@ -215,10 +301,23 @@ def preserve_failed_preflight(releases, data):
             state.get('newBuildId') == release.get('buildId') == build_id and
             state.get('oldBuildId') and state.get('oldBuildId') != build_id,
             'Expected the reviewed preflight failure')
+    if identity == MATH_PREFLIGHT:
+        verify_math_baseline(releases, data, state)
+        no_links(target); no_links(pending)
+        require(not os.path.lexists(candidate / 'node_modules') and
+                {p.name for p in (candidate / '.next').iterdir()} == {'BUILD_ID'},
+                'The failed build still requires verified preparation')
+        if candidate == source and not target.exists():
+            split_math_residual(source, archives, releases)
+        verify_math_parts(candidate, archives)
+        verify_math_baseline(releases, data, state)
+        require(not os.path.lexists(previous), 'Activation history detected during preservation')
+        ensure_inactive(candidate, identity)
     if not target.exists():
         manifest = tree(candidate)
-        size = sum((v[3] + 4095) // 4096 * 4096 + 4096 for v in manifest.values())
-        require(size <= 128 * 1024**2 and shutil.disk_usage(data).free >= 10 * 1024**3 + size,
+        size = archive_budget(manifest)
+        margin = 2 * 1024**2 if identity == MATH_PREFLIGHT else 0
+        require(size <= PREFLIGHT_LIMIT and shutil.disk_usage(data).free >= 10 * 1024**3 + size + margin,
                 'Insufficient space to retain the preflight in full')
     return move_verified(source, target, pending, archives / (identity + '.json'), identity)
 

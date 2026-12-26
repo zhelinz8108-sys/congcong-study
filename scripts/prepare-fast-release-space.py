@@ -211,15 +211,29 @@ def scan_generated(path, device):
     return result
 
 
-def failed_stage_present(releases):
-    return PROTECTED == FAILED_BASELINE and os.path.lexists(releases / FAILED_STAGE)
+def failed_stage_present(releases, backups=BACKUPS):
+    # A completed move retains an archive pointer at the previous path. It is
+    # never a failed checkout eligible for further cleanup.
+    stage = releases / FAILED_STAGE
+    if PROTECTED != FAILED_BASELINE or not os.path.lexists(stage):
+        return False
+    if stage.is_symlink():
+        archive = backups.parent / 'failed-release-archives' / FAILED_STAGE
+        no_links(archive)
+        require(stage.readlink() == archive and archive.is_dir(), 'Unexpected failed archive link')
+        receipt = json.loads(read_regular(archive.with_suffix('.json'), private=True))
+        require(isinstance(receipt, dict) and receipt.get('release') == FAILED_STAGE and
+                re.fullmatch('[0-9a-f]{64}', str(receipt.get('sha256', ''))),
+                'Expected the verified failed archive receipt')
+        return False
+    return True
 
 
 def verify_failed_stage(live, releases, backups, device):
     stage = releases / FAILED_STAGE
     previous = releases / ('previous-' + FAILED_STAGE)
     no_links(stage)
-    require(failed_stage_present(releases) and stage.is_dir() and stage.stat().st_dev == device and
+    require(failed_stage_present(releases, backups) and stage.is_dir() and stage.stat().st_dev == device and
             not os.path.lexists(previous), 'Unexpected failed release layout')
     roots = (stage, live, releases / PROTECTED, releases / OLDER)
     require(len({identity(root.stat())[:2] for root in roots}) == len(roots), 'Failed stage aliases a retained release')
@@ -278,12 +292,38 @@ def deletion_plan(live, releases, device, include_failed=False):
     return [(label, path, scan_generated(path, device)) for label, path in candidates]
 
 
+# Offline curriculum authoring tools and their guides. As for the verification scripts,
+# both retained copies must be independent and byte-identical to the older
+# copy. Never include deployment, migration, configuration or backup tools.
+AUTHORING_TOOLS = frozenset({
+    'build-grade6-bank-native.mjs', 'draft-grade6-bank-native.py',
+    'grade6-bank-detailed-authoring.mjs', 'grade6-bank-native-authoring.mjs',
+    'inspect-grade6-bank-detailed.mjs', 'review-grade6-bank-detailed.mjs',
+    'import-grade6-bank.mjs', 'import-math-question-bank.mjs',
+    'import-national-day-math.py', 'import-national-day-english.py',
+    'import-national-day-english-practice.mjs', 'import-yiben-grade6-listening.py',
+    'import-chinese-six.py', 'import-grammar-500.mjs', 'import-grammar-tense-500.py',
+    'prepare-grade6-native-ui-preview.mjs', 'build-english-six-reader-layouts.py',
+    'complete-english-six-pdfs.py', 'audit-english-six-content.py',
+    'english_six_quality_review.py', 'inspect-english-six-dictation-images.py',
+    'CHINESE-SIX.md', 'ENGLISH-SIX.md', 'ENGLISH-SIX-QUALITY.md', 'GRADE6-NATIVE.md',
+    'download_atlantic_library_pdfs.mjs', 'audit_atlantic_library_pdfs.mjs',
+    'extract_the_week_articles.py', 'download_links_from_pages.mjs', 'download_allowed_files.py',
+    'print_urls_to_pdf.mjs', 'finish-english-six.py', 'prepare-english-six-knowledge.py',
+    'fix_english_audio.py', 'generate_review_audio.mjs', 'synthesize_audio_jobs.py',
+    'english-practice-browser-utils.mjs', 'english-six-reader-practice-fixture.mjs',
+    'english-six-organization-browser-checks.mjs', 'grade6-bank-test-utils.mjs',
+})
+
+
 def duplicate_allowed(relative):
     parts = relative.parts
     if not parts or parts[0] not in DUPLICATE_ROOTS:
         return False
-    if parts[0] == 'scripts' and (len(parts) != 2 or not re.fullmatch(r'(?:test|check|audit|verify)-[a-z0-9-]+\.mjs', parts[1])):
-        return False
+    if parts[0] == 'scripts':
+        if len(parts) != 2 or not (parts[1] in AUTHORING_TOOLS or
+                                   re.fullmatch(r'(?:test|check|audit|verify)-[a-z0-9-]+\.mjs', parts[1])):
+            return False
     if any(part.startswith('.env') or part in ('.data', 'uploads', 'media') for part in parts):
         return False
     # Only a third obsolete listening copy may be pruned. The same nofollow,
@@ -445,6 +485,39 @@ def verify_interrupted_seed(releases, backups, device):
     assert_inactive(stage)
 
 
+def math_archive_savings(failed, backups, device, duplicates):
+    """Count only the verified residual that the private archive can absorb."""
+    archives = backups.parent / 'failed-release-archives'
+    no_links(archives)
+    info = archives.stat()
+    require(stat.S_ISDIR(info.st_mode) and info.st_uid == os.geteuid() and
+            stat.S_IMODE(info.st_mode) == 0o700 and info.st_dev != device,
+            'Expected an independent private preflight archive')
+    allocated = incoming = 0
+    groups = {name: 0 for name in ('content', 'public', 'src')}
+    for entry in [failed, *failed.rglob('*')]:
+        meta = entry.lstat()
+        require(meta.st_dev == device and (stat.S_ISDIR(meta.st_mode) or
+                stat.S_ISLNK(meta.st_mode) or (stat.S_ISREG(meta.st_mode) and meta.st_nlink == 1)),
+                'Unexpected preflight archive entry')
+        if entry in duplicates:
+            continue
+        allocated += meta.st_blocks * 512
+        size = meta.st_size if stat.S_ISREG(meta.st_mode) else 0
+        budget = (size + 4095) // 4096 * 4096 + 4096
+        incoming += budget
+        parts = entry.relative_to(failed).parts
+        if parts and parts[0] in groups:
+            groups[parts[0]] += budget
+    limit = 128 * 1024**2
+    require(incoming <= limit or any(0 < n <= limit and incoming - n + 4096 <= limit
+                                     for n in groups.values()), 'Residual exceeds reviewed archive bounds',
+            residualMiB=(incoming + 1024**2 - 1) // 1024**2)
+    require(shutil.disk_usage(archives).free >= 10 * 1024**3 + incoming + 2 * 1024**2,
+            'Insufficient independent space for the verified residual')
+    return allocated
+
+
 def prune_duplicates(live, releases, backups, device, available, target, apply=True):
     validate_layout(live, releases, backups)
     roots = [releases / OLDER, live, releases / PROTECTED]
@@ -461,7 +534,7 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         skipped += extra_skipped
         roots.append(stage)
     failed = releases / FAILED_STAGE
-    if capacity < target - available() and failed_stage_present(releases):
+    if capacity < target - available() and failed_stage_present(releases, backups):
         verify_failed_stage(live, releases, backups, device)
         extra, extra_skipped = duplicate_plan(live, releases, device, FAILED_STAGE)
         plans.extend(extra)
@@ -493,7 +566,23 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
                'emptySourceMiB': directory_bytes // 1024**2}
     if not apply:
         return metrics
-    if capacity + directory_bytes < max(0, target - available()):
+    archive_next = False
+    if (capacity + directory_bytes < max(0, target - available()) and failed in roots and
+            FAILED_STAGE == 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1' and
+            (backups.parent / 'failed-release-archives').is_dir()):
+        # Only the failed stage may be prepared ahead of its verified move.
+        # The workflow must retry after that move and measure actual free
+        # space again before touching any other copies or starting an upload.
+        local = [row for row in plans if failed in row['paths'][0].parents]
+        if local:
+            residual = math_archive_savings(failed, backups, device, {row['paths'][0] for row in local})
+            metrics['residualMiB'] = residual // 1024**2
+            if capacity + directory_bytes + residual >= target - available():
+                archive_next = True
+                plans = local
+                directories = []
+                roots = [failed, live, releases / PROTECTED]
+    if not archive_next and capacity + directory_bytes < max(0, target - available()):
         raise InsufficientCapacity('Verified duplicate capacity is insufficient; no duplicate files were removed', **metrics)
     if stage in roots:
         verify_interrupted_seed(releases, backups, device)
@@ -508,6 +597,9 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
             require(identity(path.stat())[:5] == root_ids[path], 'Retained release root changed; remaining copies retained')
         inspect_duplicate(plan['paths'], device, expected=plan, remove=True)
         removed += 1
+    if archive_next:
+        raise InsufficientCapacity('Preflight residual needs verified archival before a fresh capacity check',
+                                   duplicateFilesRemoved=removed, **metrics)
     removed_dirs = 0
     for directory, signature, _ in directories:
         if available() >= target:
@@ -543,7 +635,7 @@ def recover_space(live, releases, backups, available, apply=False, target=TARGET
         return {'changed': False, 'rootFreeMiB': initial // 1024**2, 'spacePreparationNeeded': False}
     require(getattr(shutil.rmtree, 'avoids_symlink_attacks', False), 'A descriptor-safe rmtree implementation is required')
     device = validate_layout(live, releases, backups)
-    include_failed = failed_stage_present(releases)
+    include_failed = failed_stage_present(releases, backups)
     if include_failed:
         verify_failed_stage(live, releases, backups, device)
     plan = deletion_plan(live, releases, device, include_failed)

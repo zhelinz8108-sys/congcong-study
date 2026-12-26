@@ -257,6 +257,21 @@ with tempfile.TemporaryDirectory() as directory:
     checks.append('only-third-byte-identical-verification-script-is-reclaimed')
 
 with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory); live, releases, backups, protected, older, _ = fixture(root)
+    matched = Path('scripts/draft-grade6-bank-native.py')
+    changed = Path('scripts/import-math-question-bank.mjs')
+    for folder in (live, protected, older):
+        write(folder / matched, 'identical offline authoring code')
+        write(folder / changed, 'draft' if folder == older else 'revised')
+        write(folder / 'scripts/import-unreviewed.py', 'unreviewed tool')
+        write(folder / 'scripts/nested' / matched.name, 'nested copy')
+    plans, _ = helper.duplicate_plan(live, releases, live.stat().st_dev)
+    assert [p['paths'][0] for p in plans if 'scripts' in p['paths'][0].parts] == [older / matched]
+    assert not helper.duplicate_allowed(Path('scripts/backup-postgres.mjs'))
+    assert not helper.duplicate_allowed(Path('scripts/migrate-postgres.mjs'))
+    checks.append('only-named-byte-identical-offline-authoring-tools-are-eligible')
+
+with tempfile.TemporaryDirectory() as directory:
     root = Path(directory); live, releases, backups, protected, older, receipts = fixture(root)
     for directory in (live, protected, older):
         write(directory / 'content/grade6-bank/sealed/private/000-matched.png.enc', 'identical encrypted static lesson bytes\n' * 1000)

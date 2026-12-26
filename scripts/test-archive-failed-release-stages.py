@@ -262,4 +262,119 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'ensure_inact
     assert preserve() == 'already-archived'
     checks.append('failed-preflight-fully-verified-and-retry-safe')
 
+spec = importlib.util.spec_from_file_location('preflight_space', Path(__file__).with_name('prepare-fast-release-space.py'))
+space = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(space)
+# Keep this isolated fixture usable as the protected release advances.
+helper.MATH_BASELINE = space.PROTECTED.removeprefix('previous-')
+space.FAILED_BASELINE = space.PROTECTED
+space.FAILED_STAGE = helper.MATH_PREFLIGHT
+
+
+def stage_fixture(root):
+    data, releases, live = root / 'data', root / 'releases', root / 'study-plan'
+    archives, backups = data / 'failed-release-archives', data / 'backups'
+    archives.mkdir(mode=0o700, parents=True)
+    failed, protected = releases / helper.MATH_PREFLIGHT, releases / space.PROTECTED
+    older = releases / space.OLDER
+    for directory, build in ((live, 'now'), (failed, 'unused'), (protected, 'prior'), (older, 'earlier')):
+        (directory / '.next').mkdir(parents=True)
+        (directory / '.next/BUILD_ID').write_text(build)
+        (directory / 'src').mkdir()
+    for release, old, new, status in ((helper.MATH_BASELINE, 'prior', 'now', 'deployed'),
+            (space.OLDER.removeprefix('previous-'), 'earlier', 'prior', 'deployed'),
+            (helper.MATH_PREFLIGHT, 'now', 'unused', 'preparation-failed')):
+        receipt = backups / ('before-main-' + release) / 'receipt.json'
+        receipt.parent.mkdir(parents=True)
+        receipt.write_text(json.dumps(dict(status=status, release=release, commit=release.split('-')[0],
+                oldBuildId=old, newBuildId=new, previousDirectory=str(releases / ('previous-' + release)))))
+        receipt.chmod(0o600)
+    for directory, build, commit in ((live, 'now', space.COMMIT), (failed, 'unused', helper.MATH_PREFLIGHT.split('-')[0])):
+        (directory / 'release-metadata.json').write_text(json.dumps(dict(commit=commit, buildId=build)))
+    (failed / 'content').mkdir()
+    (failed / 'content/new-edition.bin').write_bytes(b'n' * 65536)
+    (failed / '.env.fixture').write_text('private fixture')
+    (failed / '.env.fixture').chmod(0o600)
+    (failed / 'src/changed.ts').write_text('updated source')
+    return data, releases, live, protected, failed, archives
+
+
+with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'ensure_inactive'), patch.object(space, 'assert_inactive'):
+    data, releases, live, protected, failed, archives = stage_fixture(Path(folder))
+    for directory in (failed, live, protected):
+        (directory / 'src/matched.ts').write_bytes(b'a' * 65536)
+    before = helper.tree(failed)
+    preserve = lambda: helper.preserve_failed_preflight(releases, data)
+    device = releases.stat().st_dev
+    def prune(limit):
+        return space.prune_duplicates(live, releases, data / 'backups', device, lambda: 0, limit)
+    reject('math-same-device-cannot-fund-archive', lambda: prune(70000))
+    real_stat = Path.stat
+    def separate_disk(path, *args, **kwargs):
+        info = real_stat(path, *args, **kwargs)
+        if path == archives:
+            return SimpleNamespace(st_mode=info.st_mode, st_uid=info.st_uid, st_dev=device+1)
+        return info
+    with patch.object(Path, 'stat', separate_disk):
+        with patch.object(space.shutil, 'disk_usage', return_value=SimpleNamespace(free=10*1024**3)):
+            reject('math-low-data-headroom-retains-every-copy', lambda: prune(70000))
+        with patch.object(space.shutil, 'disk_usage', return_value=SimpleNamespace(free=11*1024**3)):
+            reject('math-insufficient-combined-budget', lambda: prune(10*1024**2))
+            assert helper.tree(failed) == before
+            try:
+                prune(70000)
+            except space.InsufficientCapacity as error:
+                assert error.metrics['duplicateFilesRemoved'] == 1
+            else:
+                raise AssertionError('Upload allowed before archive and real free-space check')
+    del before['src/matched.ts']
+    assert helper.tree(failed) == before
+    assert all((path / 'src/matched.ts').read_bytes() == b'a' * 65536 for path in (live, protected))
+    checks.append('math-only-failed-triple-verified-bytes-and-recheck-required')
+    (failed / 'node_modules').mkdir()
+    reject('math-pending-generated-output-refused', preserve)
+    (failed / 'node_modules').rmdir()
+    (live / '.next/BUILD_ID').write_text('another-build')
+    reject('math-active-build-change-retains-all', preserve)
+    (live / '.next/BUILD_ID').write_text('now')
+    assert helper.tree(failed) == before
+    with patch.object(helper.shutil, 'disk_usage', return_value=SimpleNamespace(free=11*1024**3)):
+        assert preserve() == 'archived-and-verified'
+    assert preserve() == 'already-archived'
+    assert failed.is_symlink() and helper.tree(failed.resolve()) == before
+    assert not space.failed_stage_present(releases, data / 'backups')
+    pointer = failed.readlink()
+    failed.unlink(); failed.symlink_to(live)
+    reject('wrong-failed-archive-pointer-rejected', lambda: space.failed_stage_present(releases, data / 'backups'))
+    failed.unlink(); failed.symlink_to(pointer)
+    with patch.object(space, 'verify_failed_stage', side_effect=AssertionError('Archive must not be scanned')):
+        assert space.recover_space(live, releases, data / 'backups', lambda: 0)['dryRun']
+    checks.append('math-complete-residual-verified-and-archive-pointer-excluded-on-retry')
+
+with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'ensure_inactive'), \
+        patch.object(helper, 'PREFLIGHT_LIMIT', 80 * 1024):
+    data, releases, live, protected, failed, archives = stage_fixture(Path(folder))
+    before = helper.tree(failed / 'content')
+    preserve = lambda: helper.preserve_failed_preflight(releases, data)
+    with patch.object(helper.shutil, 'disk_usage', return_value=SimpleNamespace(free=10*1024**3)):
+        reject('math-split-requires-capacity-for-both-parts', preserve)
+    assert not (failed / 'content').is_symlink()
+    with patch.object(helper.shutil, 'disk_usage', return_value=SimpleNamespace(free=11*1024**3)):
+        original_move = helper.move_verified
+        def interrupted(*args, **kwargs):
+            if args[0] == failed:
+                raise OSError('simulated interruption between transfers')
+            return original_move(*args, **kwargs)
+        with patch.object(helper, 'move_verified', side_effect=interrupted):
+            reject('math-split-interruption-keeps-both-verified-parts', preserve)
+        assert failed.is_dir() and (failed / 'content').is_symlink()
+        assert helper.tree((failed / 'content').resolve()) == before
+        assert preserve() == 'archived-and-verified'
+        assert preserve() == 'already-archived'
+        assert helper.tree((failed / 'content').resolve()) == before
+        assert (failed / 'src/changed.ts').read_text() == 'updated source'
+        (failed / 'content/new-edition.bin').write_bytes(b'changed later')
+        reject('math-archive-retry-detects-subtree-change', preserve)
+    checks.append('math-verified-split-resumes-without-changing-either-storage-floor')
+
 print(json.dumps({'status': 'pass', 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))
