@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 export async function checkSubjectNavigation(base, headers) {
   for (const [subject, id, visible, removed] of [
     ['English', '8bd6f79b-99f5-4e68-a961-872d60d260b1',
-      ['/english/term-review', '/english/six', '/english/six-grammar', '/english/extension-practice/unit-', '/vocab', '/english/six-knowledge/'],
+      ['/english/final-exams', '/english/term-review', '/english/six', '/english/six-grammar', '/english/extension-practice/unit-', '/vocab', '/english/six-knowledge/'],
       ['/english/atlas', '/english/grammar', '/reading', '/listening/2026-11-09', '/phrases', '/grammar', '/sentences', '/sentence-structure', '/grammar-guide']],
     ['Math', '4ea6b4fe-bfd3-440f-b780-6d71c2011609',
       ['/math/atlas', '/math/problem-bank', '/math/extension-bank', '/math/final-exams'], ['/national-day-math', '/national-day-math-practice']],

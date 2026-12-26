@@ -1,0 +1,219 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { bands, criteria, letter, skillFor, skills, writingGuide,
+  type Assessment, type EnglishPaper, type Explanation, type Prompt } from "@/lib/english-finals";
+import { blank, score, useAttempt } from "../progress";
+import s from "../exams.module.css";
+
+const numerals = "一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四".split(" ");
+const target = (id: string) => document.getElementById(id)?.scrollIntoView({ block: "start" });
+const words = (text: string) => text.match(/[a-zA-Z0-9]+(?:['’-][a-zA-Z]+)*/g)?.length ?? 0;
+const media = (n: number) => "/api/english/final-exams/media/" + n + ".mp3";
+
+function AudioPlayer({ paper }: { paper: EnglishPaper }) {
+  const player = useRef<HTMLAudioElement>(null);
+  const [error, setError] = useState(false);
+  async function play(index: number) {
+    const audio = player.current;
+    if (!audio) return;
+    try {
+      audio.currentTime = paper.times[index];
+      await audio.play();
+      setError(false);
+    } catch { setError(true); }
+  }
+  return <div className={s.audio}>
+    <div className={s.row}><strong>听力 · 每段读两遍</strong>
+      <a href={media(paper.number) + "?download=1"} download>下载 MP3 ↓</a></div>
+    <audio controls preload="metadata" aria-label="本卷听力" src={media(paper.number)}
+      ref={player} onError={() => setError(true)} onPlaying={() => setError(false)} />
+    <div className={s.controls}>{["问答", "对话", "判断", "听写"].map((label, i) =>
+      <button key={label} onClick={() => { void play(i); target("sec-" + i); }}>▷ {label}</button>)}</div>
+    {error && <p role="alert">暂时无法播放。请尝试下载 MP3，或重新登录后再试。</p>}
+  </div>;
+}
+
+function Topic({ point, base, label }: { point: string; base: string; label: string }) {
+  const [unit, n] = point.split(".").map(Number);
+  return <Link prefetch={false} href={base + "/term-review/" + unit + "?point=" + n}>
+    Unit {unit} · {label} →</Link>;
+}
+
+function Item({ question: q, response, set, mark, base, disabled, matching }: {
+  question: Prompt; response: string; set: (text: string) => void; mark?: Explanation;
+  base: string; disabled: boolean; matching: boolean;
+}) {
+  const group = "question-" + q.id;
+  return <div className={s.item} id={"q-" + q.id} data-question={q.id}>
+    <div className={s.stem} id={group}><b>{q.id}.</b><span>{q.stem}</span></div>
+    {q.options.length
+      ? <div role="radiogroup" aria-labelledby={group} className={matching ? s.match : s.options}>
+        {q.options.map((option, i) => <label key={option} data-checked={option === response}
+          data-right={mark?.answers.includes(option)}>
+          <input type="radio" name={group} value={option} checked={option === response} disabled={disabled}
+            onChange={() => set(option)} />
+          {!matching && <b>{letter(i)}.</b>}{option}
+        </label>)}
+      </div>
+      : <input type="text" className={s.fill} aria-labelledby={group} placeholder="在此填入答案" autoCorrect="off"
+        autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={180}
+        value={response} disabled={disabled} onChange={e => set(e.target.value)} />}
+    {mark && <div className={s.explain} data-wrong={!mark.correct}>
+      <strong>{mark.correct ? "答对了" : response.trim() ? "再想一想" : "未作答"} · {mark.correct ? q.points : 0}/{q.points} 分</strong>
+      <p>参考答案　{mark.answers.join(" / ")}</p>
+      {mark.script && <p className={s.text} lang="en">{mark.script}</p>}
+      <p>{mark.why}</p>
+      <Topic point={mark.point} base={base} label={mark.lesson} />
+    </div>}
+  </div>;
+}
+
+export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; profile: string; subject: string }) {
+  const base = "/subjects/" + subject + "/english";
+  const { attempt, save, ready, temporary } = useAttempt(profile, paper.number);
+  const { answers, essay, report, rubric } = attempt;
+  const total = score(attempt);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [confirm, setConfirm] = useState(false);
+  const unanswered = [...answers, essay].flatMap((entry, i) => entry.trim() ? [] : [i + 1]);
+  const mistakes = report?.marks.flatMap((mark, index) => mark.correct ? [] : [index + 1]) ?? [];
+  const blocked = busy || !ready || !!report;
+  const subtotals = skills.slice(0, 3).map((_, area) => paper.sections
+    .filter((_, i) => skillFor(i) === area)
+    .flatMap(section => section.questions)
+    .reduce((sum, q) => sum + (report?.marks[q.id - 1].correct ? q.points : 0), 0));
+
+  async function submit() {
+    if (blocked) return;
+    setBusy(true);
+    setError("");
+    try {
+      // Only objective responses leave the device. The composition stays in the browser.
+      const result = await fetch("/api/english/final-exams/" + paper.number, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ profile, answers }), signal: AbortSignal.timeout(25000),
+      });
+      const data = await result.json();
+      if (!result.ok || !data.marks) throw new Error(data.error ?? "交卷失败，请稍后再试。");
+      save({ ...attempt, report: data as Assessment, rubric: essay.trim() ? rubric : ["0", "0", "0", "0"] });
+      setConfirm(false);
+      requestAnimationFrame(() => target("result"));
+    } catch (reason) {
+      setError(reason instanceof Error && reason.message.includes("请") ? reason.message : "未能交卷，答卷仍在本页，请稍后再试。");
+    } finally { setBusy(false); }
+  }
+
+  return <main className={s.page} data-english-paper={paper.number}>
+    <nav className={s.back}>
+      <Link href={base + "/final-exams"}>← 全部试卷</Link>
+      <button onClick={() => window.print()}>打印空白卷</button>
+    </nav>
+    <header className={s.paperHead}>
+      <p className={s.kicker}>译林六上英语　/　期末模拟卷 {String(paper.number).padStart(2, "0")}</p>
+      <h1>{paper.title}</h1>
+      <p>建议 60 分钟　·　满分 100 分　·　中等偏难</p>
+      <div className={s.print}>班级 __________　姓名 __________　得分 ________</div>
+    </header>
+    {!report && <p className={s.note}>填空只写空缺部分。听力可分段播放，每题读两遍。答卷自动保存在当前浏览器，切换设备不会同步。</p>}
+    {temporary && <p role="alert" className={s.warning}>浏览器禁止保存，关闭本页会丢失本次作答。</p>}
+    <div className={s.jump}>
+      <select aria-label="跳到大题" value="" onChange={e => target(e.target.value)}>
+        <option value="" disabled>跳到大题</option>
+        {paper.sections.map((section, i) => <option key={i} value={"sec-" + i}>{numerals[i]}、{section.title}</option>)}
+        <option value="q-66">十四、书面表达</option>
+      </select>
+      <span>{report ? "错题 " + mistakes.length : "已答 " + (66 - unanswered.length) + "/66"}</span>
+      <button onClick={() => target(report ? "result" : "submit")}>{report ? "成绩" : "交卷"}</button>
+    </div>
+    {report && <section className={s.result} id="result" aria-live="polite">
+      <p className={s.kicker}>模拟卷 {paper.number} · 本次成绩</p>
+      <h2>{total === null ? "客观题 " + report.score + " / 90" : "总分 " + total + " / 100"}</h2>
+      <div className={s.distribution}>
+        {subtotals.map((n, i) => <span key={i}>{skills[i]} {n}/{bands[i]}</span>)}
+        <button onClick={() => target("q-66")}>{total === null ? "作文待评" : "写作 " + (total - report.score) + "/10"} →</button>
+      </div>
+      <p>{mistakes.length ? "点题号看错题或漏答题的解析。" : "客观题全部答对了！"}</p>
+      <div className={s.grid}>{mistakes.map(n => <button key={n} onClick={() => target("q-" + n)}>{n}</button>)}</div>
+      <div className={s.row}>
+        <button onClick={() => target("q-66")}>范文与评分表 →</button>
+        <button onClick={() => {
+          if (window.confirm("重新作答会清空本卷在本机的答案、作文和成绩。确定重做吗？")) {
+            save(blank()); window.scrollTo(0, 0);
+          }
+        }}>重新作答</button>
+      </div>
+    </section>}
+    {skills.slice(0, 3).map((label, area) => <div key={label} className={s.area}>
+      <h2><span>0{area + 1}</span>{label} · {bands[area]} 分</h2>
+      {area === 0 && <AudioPlayer paper={paper} />}
+      {paper.sections.map((section, index) => skillFor(index) !== area ? null
+        : <section key={index} id={"sec-" + index} className={s.section}>
+          <h3>{numerals[index]}、{section.title}<small>每题 {section.questions[0].points} 分，共 {section.questions.length * section.questions[0].points} 分</small></h3>
+          <p className={s.instruction}>{section.instruction}</p>
+          {section.passage && <div className={s.passage} lang="en">{section.passage}</div>}
+          {section.bank.length > 0 && <div className={s.bank}>{section.bank.map((entry, i) =>
+            <p key={entry}><b>{letter(i)}.</b> {entry}</p>)}</div>}
+          {report?.scripts[index] && <div className={s.transcript}><strong>听力原文</strong><p lang="en">{report.scripts[index]}</p></div>}
+          {section.questions.map(q => <Item key={q.id} question={q} response={answers[q.id - 1]}
+            set={value => {
+              const next = answers.slice();
+              next[q.id - 1] = value;
+              save({ ...attempt, answers: next });
+              setConfirm(false);
+            }} mark={report?.marks[q.id - 1]} base={base} disabled={blocked} matching={section.bank.length > 0} />)}
+        </section>)}
+    </div>)}
+    <div className={s.area} id="q-66">
+      <h2><span>04</span>书面表达 · 10 分</h2>
+      <section className={s.section}>
+        <h3>十四、英语写作</h3><p className={s.instruction}>{writingGuide}</p>
+        <label className={s.task} htmlFor="essay">66. {paper.task}</label>
+        <textarea rows={9} id="essay" value={essay} maxLength={3000} disabled={blocked} autoCorrect="off" spellCheck={false}
+          placeholder="Write here..." onChange={e => { save({ ...attempt, essay: e.target.value }); setConfirm(false); }} />
+        <div className={s.print}>{Array.from({ length: 10 }, (_, n) => <hr key={n} />)}</div>
+        <p className={s.note}>共 {words(essay)} 词（含标题和称呼） · 作文只保存在本机</p>
+        {report && <div className={s.review}>
+          <h3>作文评分表</h3>
+          <p>请对照要点由自己或家长评分。四项评完后计入总分。</p>
+          <p>本卷要点　{paper.targets.join("、")}</p>
+          {criteria.map(([name, max, guide], i) =>
+            <label key={name} className={s.criterion}>
+              <span><b>{name} · {max} 分</b><br />{guide}</span>
+              <select aria-label={name + "得分"} value={rubric[i]} disabled={!essay.trim()} onChange={e => {
+                const next = rubric.slice(); next[i] = e.target.value;
+                save({ ...attempt, rubric: next });
+              }}>
+                <option value="">待评</option>
+                {Array.from({ length: max + 1 }, (_, j) => <option key={j} value={j}>{j} 分</option>)}
+              </select>
+            </label>)}
+          <button className={s.primary} onClick={() => target("result")}>{total === null ? "返回成绩" : "查看总分 " + total + " / 100"} ↑</button>
+          <h3>参考范文</h3>
+          <p className={s.passage} lang="en">{report.model}</p>
+          <p>{report.tip}</p>
+          <Topic point={report.point} base={base} label="回看写作方法" />
+        </div>}
+      </section>
+    </div>
+    {!report ? <section className={s.submit} id="submit">
+      <h2>检查答卷</h2>
+      {unanswered.length ? <>
+        <p>还有 {unanswered.length} 题未答，点题号可以回到原题。</p>
+        <div className={s.grid}>{unanswered.map(n => <button key={n} onClick={() => target("q-" + n)}>{n}</button>)}</div>
+      </> : <p>全部题目已填写。交卷后可查看逐题解析和作文评分表。</p>}
+      {error && <p role="alert" className={s.warning}>{error}</p>}
+      {confirm && <p>交卷后本次答案将锁定，未答题按 0 分计。确认交卷吗？</p>}
+      <div className={s.row}>
+        <button disabled={blocked} className={s.primary}
+          onClick={() => confirm ? void submit() : setConfirm(true)}>{busy ? "正在批改…" : confirm ? "确认交卷" : "提交答卷"}</button>
+        {confirm && <button disabled={busy} onClick={() => setConfirm(false)}>继续检查</button>}
+      </div>
+    </section> : <nav className={s.back}>
+      <Link href={base + "/final-exams"}>← 全部试卷</Link>
+      {paper.number < 10 && <Link href={base + "/final-exams/" + (paper.number + 1)} prefetch={false}>下一套 →</Link>}
+    </nav>}
+  </main>;
+}

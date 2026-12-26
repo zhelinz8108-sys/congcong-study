@@ -114,3 +114,25 @@ for (const id of ["0", "9", "01", "1.0"]) assert.equal((await get(`${hub}/${id}`
 assert.equal(nativeTables, 139);
 console.log(JSON.stringify({ passed: true, compiledUnitPages: 8, compiledSections: 64,
   nativeTables, englishPlayButtons, anonymousHtmlAndRscProtected: true, learnerWrites: 0 }));
+
+const examPath = `/subjects/${subject}/english/final-exams`;
+const directory = await get(examPath);
+assert.equal(directory.response.status, 200);
+for (let n = 1; n <= 10; n++) {
+  assert.ok(directory.text.includes(`href="${examPath}/${n}"`));
+  const exam = await get(examPath + "/" + n);
+  assert.equal(exam.response.status, 200);
+  assert.equal((exam.text.match(/data-question="/g) || []).length, 65);
+  assert.doesNotMatch(exam.text, /"marks":\[|参考范文|听力原文/);
+  const track = await fetch(base + "/api/english/final-exams/media/" + n + ".mp3", {
+    headers: { ...headers, Range: "bytes=0-15" }, signal: AbortSignal.timeout(8000),
+  });
+  assert.equal(track.status, 206);
+  assert.equal((await track.arrayBuffer()).byteLength, 16);
+}
+const blankPaper = await fetch(base + "/api/english/final-exams/media/student.pdf", { method: "HEAD", headers });
+assert.equal(blankPaper.status, 200);
+assert.equal(blankPaper.headers.get("content-type"), "application/pdf");
+const privateExam = await get(examPath + "/1", false);
+assert.doesNotMatch(privateExam.text, /data-english-paper=|data-question=/);
+console.log("English final exams verified: 10 papers, 650 items, private audio ranges and student PDF.");

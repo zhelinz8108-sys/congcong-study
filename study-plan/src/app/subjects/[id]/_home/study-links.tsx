@@ -65,6 +65,16 @@ function UnitPicker({ id }: { id: string }) {
 
 function StudyTools({ id }: { id: string }) {
   return <nav className={s.tools} aria-label="英语学习工具">
+    <Link href={`/subjects/${id}/english/final-exams`} prefetch={false}>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="6" y="5" width="26" height="31" rx="4" fill="#ffcf78" />
+        <rect x="12" y="2" width="14" height="7" rx="2" fill="#fff6e8" />
+        <path d="M12 16h14M12 22h8M12 28h5" />
+        <circle cx="30" cy="28" r="9" fill="#fbf5e6" />
+        <path d="m26 28 3 3 5-6" strokeWidth="2.4" stroke="#b44719" />
+      </svg>
+      <span>期末模拟卷</span><small>译林六上 · 10 套</small>
+    </Link>
     <Link href={`/subjects/${id}/english/six-knowledge`} prefetch={false}>
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <path d="M7 8h19a3 3 0 0 1 3 3v22H10a5 5 0 0 1-5-5V10a2 2 0 0 1 2-2Z" fill="#f8996c" />

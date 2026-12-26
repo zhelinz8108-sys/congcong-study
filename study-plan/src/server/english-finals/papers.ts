@@ -1,0 +1,96 @@
+import "server-only";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { catalogue } from "@/lib/english-term/detail/catalogue";
+import { letter, type Assessment, type EnglishPaper, type ExamSection, type Explanation } from "@/lib/english-finals";
+import { writing } from "./writing";
+import times from "./times.json";
+
+const lengths = [5, 5, 5, 5, 3, 7, 5, 5, 5, 5, 5, 5, 5];
+const points =  [1, 2, 2, 1, 1, 1, 1, 2, 1, 1, 1, 2, 2];
+// Fixed variants balance the 30 three-way questions on each paper (10 A, 10 B, 10 C).
+const variants = [780, 2045, 227, 868, 243, 306, 522, 384, 293, 172];
+// Question order is fixed across the printed edition, browser and grading API.
+function arrange(seed: string, values: string[]) {
+  if (values.length === 2 && values.includes("True") && values.includes("False")) return ["True", "False"];
+  const output = [...values];
+  const random = createHash("sha256").update(seed).digest();
+  for (let i = output.length - 1; i > 0; i--) {
+    const j = random[i] % (i + 1);
+    [output[i], output[j]] = [output[j], output[i]];
+  }
+  return output;
+}
+function unpack(line: string, expected: number) {
+  const fields = line.split("|").map(field => field.trim().replaceAll("\\n", "\n"));
+  if (fields.length !== expected || fields.some(f => !f)) throw new Error("Malformed English exam field");
+  return fields.map(field => field === "-" ? "" : field);
+}
+
+function source(filename: string) {
+  const text = readFileSync(path.join(process.cwd(), "src/server/english-finals", filename + ".txt"), "utf8");
+  const blocks = text.trim().split(/^#/m).slice(1);
+  if (blocks.length !== writing.length) throw new Error("Missing papers in " + filename);
+  return blocks.map((block, i) => {
+    const [number, ...parts] = block.trim().split(/^@/m);
+    if (Number(number) !== i + 1) throw new Error("Out of order paper in " + filename);
+    return parts.map(part => part.trim().split(/\r?\n/).filter(line => line.trim()));
+  });
+}
+const collections = ["listening", "language", "dialogue", "reading"].map(source);
+export const summaries = writing.map(({ title, focus }, index) => ({ number: index + 1, title, focus }));
+
+function parse(number: number) {
+  const i = number - 1;
+  const { task, targets, model, tip, point } = writing[i];
+  const scripts: string[] = [];
+  const key: Omit<Explanation, "correct">[] = [];
+  const sections = collections.flatMap(group => group[i]).map(([header, ...rows], section): ExamSection => {
+    if (lengths[section] !== rows.length) throw new Error("Wrong section length: " + number + "/" + section);
+    const matching = section === 8;
+    const [title, second, third, script] = unpack(header, matching ? 3 : 4);
+    const passage = matching ? second : third;
+    const instruction = matching ? "从六个选项中选出五个补全对话，每项限用一次。" : second;
+    const bank = matching ? arrange(number + "/dialogue", [...rows.map(row => unpack(row, 3)[1]), third]) : [];
+    scripts.push(matching ? "" : script);
+    const questions = rows.map((row, index) => {
+      const id = key.length + 1;
+      const parts = unpack(row, matching ? 3 : 5);
+      const [ref, stem, raw, why, audio] = matching
+        ? [parts[0], "第 " + (index + 1) + " 空", parts[1], parts[2], ""] : parts;
+      const [unit, lesson] = ref.split(".").map(Number);
+      const topic = catalogue[unit - 1]?.points[lesson - 1];
+      if (!topic || !/^[1-8]\.\d\d$/.test(ref)) throw new Error("Unknown English topic " + ref);
+      const fill = raw.startsWith("=");
+      const values = (fill ? raw.slice(1) : raw).split("~").map(v => v.trim());
+      const options = matching ? bank.map((_, n) => letter(n)) : fill ? [] : arrange(number + "/" + variants[i] + "/" + id, values);
+      const answers = matching ? [letter(bank.indexOf(raw))] : fill ? values : [values[0]];
+      key.push({ answers, why, point: ref, lesson: topic.title, script: audio });
+      return { id, stem, options, points: points[section] };
+    });
+    return { title, instruction, passage, bank, questions };
+  });
+  const paper: EnglishPaper = { ...summaries[i], task, targets, times: times[i], sections };
+  return { paper, key, solution: { model, tip, point, scripts } };
+}
+const papers = summaries.map(s => parse(s.number));
+export function getPaper(number: number) {
+  return papers[number - 1].paper;
+}
+const normal = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[‘’]/g, "'")
+  .replace(/\s+/g, " ").trim().replace(/[.!?。]+$/, "").trim();
+
+export function assess(number: number, responses: string[]): Assessment {
+  const { paper, key, solution } = papers[number - 1];
+  const questions = paper.sections.flatMap(section => section.questions);
+  let score = 0;
+  const marks = key.map((entry, index) => {
+    const given = responses[index];
+    const correct = entry.answers.some(answer => questions[index].options.length
+      ? given === answer : normal(given) === normal(answer));
+    if (correct) score += questions[index].points;
+    return { ...entry, correct };
+  });
+  return { marks, score, ...solution };
+}

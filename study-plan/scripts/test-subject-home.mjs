@@ -102,7 +102,7 @@ test("persist only confirmed uploads and never infer successful deletion", async
   await deletion.removeItem("units", "u");
 });
 
-test("English shows vocabulary first, followed by the illustrated unit and three tools", () => {
+test("English shows vocabulary first, followed by the illustrated unit and four tools", () => {
   const link = ({ href, children }) => createElement("a", { href }, children);
   const dependencies = {
     "next/link": link,
@@ -126,7 +126,7 @@ test("English shows vocabulary first, followed by the illustrated unit and three
   }
   const english = links(EnglishLinks, [
     "vocab", "english/term-review", "english/six-knowledge/1", "english/extension-practice/unit-1",
-    "english/term-review/1", "english/six-knowledge", "english/six-grammar", "english/six",
+    "english/term-review/1", "english/final-exams", "english/six-knowledge", "english/six-grammar", "english/six",
   ]);
   assert.match(english, /<a href="\/subjects\/x\/vocab">[^]*?reading-bird\.svg[^]*?<strong>单词学习<\/strong>/);
   assert.match(english, /english-knowledge\/1\.webp/);

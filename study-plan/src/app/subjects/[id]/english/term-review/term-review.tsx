@@ -74,6 +74,7 @@ export function TermReview({ subject, profile, units, exam }: {
         <Link href={base + "/term-review/1"} prefetch={false}>逐点精练</Link>
         <a href="#focus">考点串讲</a>
         <a href="#exam">期末自测</a>
+        <Link href={base + "/final-exams"} prefetch={false}>10 套模拟卷</Link>
         <a href="#index">全书索引</a>
         <small>{temporary ? "本次" : "本机"}已复习 {done.length} / {units.length}</small>
       </nav>

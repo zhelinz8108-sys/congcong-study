@@ -1,0 +1,27 @@
+export type Prompt = { id: number; stem: string; options: string[]; points: number };
+export type ExamSection = {
+  title: string; instruction: string; passage: string; bank: string[]; questions: Prompt[];
+};
+export type ExamSummary = { number: number; title: string; focus: string };
+export type EnglishPaper = ExamSummary & {
+  sections: ExamSection[]; times: number[]; task: string; targets: string[];
+};
+export type Explanation = { correct: boolean; answers: string[]; why: string; point: string; lesson: string; script: string };
+export type Assessment = { marks: Explanation[]; score: number; model: string; tip: string; point: string; scripts: string[] };
+
+export const skills = ["听力", "语言与交际", "完形与阅读", "书面表达"];
+export const bands = [30, 30, 30, 10];
+export const criteria = [
+  ["内容", 4, "三个任务要点各 1 分，细节准确、切合情境再得 1 分。"],
+  ["语言", 3, "时态和人称、句子结构、词语搭配各 1 分。"],
+  ["组织", 2, "顺序清楚、句子衔接自然各 1 分。"],
+  ["规范", 1, "达到 50 词，注意拼写、标点、大小写和格式。"],
+] as const;
+export const writingGuide = "根据要求用英语写一篇不少于 50 词的短文。标题、称呼和署名不计入词数，不出现真实学校或姓名。";
+export function skillFor(index: number) {
+  return index < 4 ? 0 : index < 9 ? 1 : index < 13 ? 2 : 3;
+}
+export const letter = (index: number) => String.fromCharCode(65 + index);
+export function validPaper(value: string) {
+  return /^(?:[1-9]|10)$/.test(value);
+}

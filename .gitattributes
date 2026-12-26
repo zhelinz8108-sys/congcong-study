@@ -7,3 +7,5 @@ study-plan/public/national-day-english/*.pdf binary
 # on Windows and Linux so question/answer pairs remain usable across devices.
 study-plan/content/grade6-bank/*.json text eol=lf
 study-plan/content/grade6-bank/sealed/*.json text eol=lf
+
+study-plan/content/english-finals/student.pdf binary
