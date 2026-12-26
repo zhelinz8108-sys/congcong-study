@@ -2,6 +2,7 @@ import { getFamilySession } from "@/server/family-session";
 import { getEnglishSixKnowledgeBook } from "@/server/english-six-knowledge";
 import { firstHalf } from "@/lib/english-term/units-1-4";
 import { secondHalf } from "@/lib/english-term/units-5-8";
+import { catalogue } from "@/lib/english-term/detail/catalogue";
 import { exam } from "@/lib/english-term/exam";
 import { TermReview } from "./term-review";
 
@@ -18,6 +19,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   // and headings are needed here alongside the new revision material.
   const units = [...firstHalf, ...secondHalf].map(unit => ({
     ...unit,
+    index: catalogue[unit.id - 1].index,
     sections: book.units[unit.id - 1].sections.map(({ id, title }) => ({ id, title })),
   }));
   return <TermReview subject={id} profile={session.profile.id} units={units} exam={exam} />;

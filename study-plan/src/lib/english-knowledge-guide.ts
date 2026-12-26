@@ -1,7 +1,10 @@
 import type { AnnualSection, AnnualSectionSummary } from "./annual-knowledge";
 import type { EnglishSixKnowledgeUnitSummary } from "./english-six-knowledge";
 
-export type GuideUnit = EnglishSixKnowledgeUnitSummary & { sections: { id: string; title: string }[] };
+export type GuideUnit = EnglishSixKnowledgeUnitSummary & {
+  sections: { id: string; title: string }[];
+  practice: { point: number; title: string; terms: string }[];
+};
 
 type Scene = {
   name: string;

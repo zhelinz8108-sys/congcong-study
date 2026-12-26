@@ -13,6 +13,8 @@ const { firstHalf } = await load("src/lib/english-term/units-1-4.ts");
 const { secondHalf } = await load("src/lib/english-term/units-5-8.ts");
 const { exam } = await load("src/lib/english-term/exam.ts");
 const units = [...firstHalf, ...secondHalf];
+const { catalogue, attachPractice } = await load("src/lib/english-term/detail/catalogue.ts");
+const { extensionCollection } = await load("src/server/extension-practice/bank.ts");
 
 function checkText(values, label) {
   assert.ok(Array.isArray(values) && values.length, label);
@@ -102,8 +104,68 @@ function component(file) {
   return exports;
 }
 const { TermReview } = component(resolve(appRoot, "src/app/subjects/[id]/english/term-review/term-review.tsx"));
-const chapters = units.map(unit => ({ ...unit, sections: Array.from({ length: 8 }, (_, i) =>
+const chapters = units.map(unit => ({ ...unit, index: catalogue[unit.id - 1].index, sections: Array.from({ length: 8 }, (_, i) =>
   ({ id: "unit-" + unit.id + "-section-" + i, title: "教材章节 " + i })) }));
 const html = renderToStaticMarkup(createElement(TermReview, { subject: "english", profile: "fixture", units: chapters, exam }));
 checkEnglishTerm(html, units);
 console.log("Continuous English review verified in initial HTML across all 8 units and 56 explanations.");
+
+const { PointReader } = component(resolve(appRoot, "src/app/subjects/[id]/english/term-review/[unit]/point-reader.tsx"));
+const range = count => Array.from({ length: count }, (_, i) => i + 1);
+let total = 0, terms = 0, linked = 0;
+const prompts = new Set();
+for (const unit of units) {
+  const label = "Unit " + unit.id;
+  const detail = catalogue[unit.id - 1];
+  const bank = await extensionCollection("english", "unit-" + unit.id);
+  const points = attachPractice(detail, bank.questions);
+  const { index } = detail;
+  assert.equal(detail.title, unit.title);
+  assert.deepEqual(new Set(points.map(p => p.category)), new Set(["词汇", "语法", "交际", "搭配", "语音", "读写"]));
+  assert.deepEqual(detail.points.flatMap(p => p.steps).sort((a, b) => a - b), range(unit.steps.length), label);
+  assert.deepEqual(points.flatMap(p => p.practice.map(q => q.id)).sort(), bank.questions.map(q => q.id).sort());
+  assert.equal(bank.questions.length, 150);
+  const words = [...unit.words, ...unit.chunks];
+  assert.equal(index.vocabulary.length, words.length);
+  for (const [i, [word]] of words.entries()) {
+    const point = points[index.vocabulary[i] - 1];
+    assert.ok(point.terms.some(pair => pair[0] === word), label + " " + word);
+    assert.ok([point.title, point.rule, point.example, point.prompt, ...point.options, point.why].join(" ")
+      .toLowerCase().includes(word.toLowerCase()), label + " missing " + word);
+  }
+  for (const [key, category] of [["dialogue", "交际"], ["sound", "语音"], ["writing", "读写"]]) {
+    assert.equal(points[index[key] - 1].category, category, label + key);
+  }
+  for (const n of [...index.steps, ...index.vocabulary, index.sound, index.writing, index.dialogue]) {
+    assert.ok(html.includes('href="/subjects/english/english/term-review/' + unit.id + '?point=' + n + '"'));
+  }
+  checkQuestions(points, detail.points.length, label);
+  for (const p of points) {
+    const item = label + " " + p.title;
+    assert.ok(p.rule.length >= 50 && p.why.length >= 12, item);
+    assert.match(p.example, /[A-Za-z]+ [A-Za-z]/, item);
+    assert.doesNotMatch(p.example, /\p{Script=Han}/u);
+    for (const value of [p.meaning, p.rule, p.why]) assert.match(value, /\p{Script=Han}/u, item);
+    assert.ok(p.practice.length, item);
+    assert.ok(!prompts.has(p.prompt), item);
+    prompts.add(p.prompt);
+    const content = renderToStaticMarkup(createElement(PointReader, {
+      profile: "fixture", subject: "english", unit: unit.id, title: unit.title,
+      theme: unit.theme, points, initial: p.number,
+    })).replaceAll("&#x27;", "'").replaceAll("&amp;", "&").replaceAll("&quot;", '"');
+    for (const text of [p.rule, p.example, p.meaning, p.prompt, ...p.options]) assert.ok(content.includes(text), item);
+    assert.ok(!content.includes(p.why), item + " revealed explanation too early");
+    for (const q of p.practice) {
+      const ref = bank.questions.find(row => row.number === q.number);
+      assert.equal(q.id, ref.id, item);
+      assert.ok(content.includes("/extension-practice/unit-" + unit.id + "?q=" + q.id), item);
+    }
+  }
+  total += points.length;
+  linked += bank.questions.length;
+  terms += words.length;
+}
+assert.ok(total >= 388);
+assert.equal(terms, 206);
+assert.equal(linked, 1200);
+console.log("Verified " + total + " detailed lessons with examples and exercises, " + terms + " vocabulary entries and " + linked + " live question links.");

@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
     "/api/english/locked": ["./content/grade-six-reviews/pep-six-grammar-reader.encrypted.json"],
     "/subjects/*/english/grammar/*": ["./content/grade-six-reviews/school-grammar-reader.encrypted.json"],
     "/subjects/*/english/term-review": ["./content/english-six-knowledge/manifest.public.json", "./content/english-six-knowledge/sealed/book.encrypted.json"],
+    "/subjects/*/english/term-review/*": ["./content/english-extension/questions.public.json", "./content/english-extension/short-choices.public.json"],
     "/subjects/*/english/atlas": ["./content/grade-six-reviews/english-atlas-reader.encrypted.json"],
     "/api/extension-practice/**": ["./content/math-extension/questions.public.json", "./content/math-extension/answers.encrypted.json", "./content/english-extension/questions.public.json", "./content/english-extension/answers.encrypted.json", "./content/english-extension/short-choices.public.json"],
     "/subjects/*/math/extension-bank*": ["./content/math-extension/questions.public.json"],

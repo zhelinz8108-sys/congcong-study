@@ -57,6 +57,9 @@ function UnitPicker({ id }: { id: string }) {
         })}
       </div>
     </div>
+    <Link className={s.points} href={`/subjects/${id}/english/term-review/${unit}`} prefetch={false}>
+      <strong>Unit {unit} · 逐点精讲与练习</strong><span>看例句，做练习 →</span>
+    </Link>
   </section>;
 }
 

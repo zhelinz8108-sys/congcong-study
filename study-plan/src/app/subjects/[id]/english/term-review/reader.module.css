@@ -110,3 +110,20 @@ main.reader {
   .reader h4 { font-size: 1rem; }
   .vocabulary button:not([aria-pressed]) { font-size: .82rem; }
 }
+
+.allPoints, .link { color: var(--accent); font-weight: 650; }
+.allPoints {
+  background: var(--warm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: .85rem 0 1.2rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+}
+.allPoints span, .link { font-size: .89rem; }
+.link { display: inline-flex; min-height: 44px; align-items: center; }
+.vocabulary .link { flex-shrink: 0; }

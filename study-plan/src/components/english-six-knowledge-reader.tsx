@@ -193,6 +193,9 @@ function UnitReader(props: ReaderProps) {
       <h1 tabIndex={-1} ref={heading} lang="en"><span>Unit {unit.number}</span>{unit.title}</h1>
       <Link href={`/subjects/${subjectId}/english/six-knowledge`}>全部单元</Link>
     </header>
+    <Link className={s.pointLink} prefetch={false} href={`/subjects/${subjectId}/english/term-review/${unit.number}`}>
+      Unit {unit.number} · 逐点精讲与练习 →
+    </Link>
     <div className={s.mode}>
       {reference ? <strong>单元原文</strong> :
         <select aria-label="选择本单元章节" value={current?.id ?? "picture"} onChange={event => { location.hash = event.target.value; }}>

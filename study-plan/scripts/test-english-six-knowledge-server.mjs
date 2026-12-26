@@ -92,6 +92,7 @@ assert.ok(guide.matchesGuide(" ＵＮＩＴ ３", chapters[0].title));
 const routeDependencies = {
   "@/lib/english-six-knowledge": contract,
   "@/lib/english-knowledge-guide": guide,
+  "@/lib/english-term/detail/catalogue": await loadHolidayTestModule("src/lib/english-term/detail/catalogue.ts"),
   "@/server/annual-knowledge": { getEnglishChapters: async () => { contentReads++; return chapters; } },
   "@/server/english-six-knowledge-access": { canReadEnglishSixKnowledge: async () => allowed },
   "@/server/english-six-knowledge": {
@@ -121,6 +122,9 @@ const home = await hub.default({ params: Promise.resolve({ id: "synthetic" }) })
 assert.equal(home.props.units.length, 8);
 assert.equal(home.props.units.flatMap(unit => unit.sections).length, 64);
 assert.equal(home.props.chapters.length, 4);
+assert.ok(home.props.units.every(u => u.practice.length && u.practice.every(p => p.title && p.terms && p.point)));
+assert.ok(home.props.units[0].practice.some(p => p.terms.includes("in the front of")));
+assert.ok(!JSON.stringify(home.props.units).includes('"options":'));
 assert.equal(page.props.related.length, 1);
 assert.equal(page.props.related[0].slug, "upper-03");
 assert.doesNotMatch(JSON.stringify(home.props), /SYNTHETIC_PRIVATE_LESSON/);

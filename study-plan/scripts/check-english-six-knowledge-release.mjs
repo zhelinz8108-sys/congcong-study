@@ -36,6 +36,19 @@ assert.equal(review.response.status, 200);
 const { firstHalf } = await loadHolidayTestModule("src/lib/english-term/units-1-4.ts");
 const { secondHalf } = await loadHolidayTestModule("src/lib/english-term/units-5-8.ts");
 checkEnglishTerm(review.text, [...firstHalf, ...secondHalf]);
+for (const { number } of book.units) {
+  const path = reviewPath + "/" + number;
+  assert.ok(review.text.includes(`href="${path}"`));
+  const detail = await get(path + "?point=2");
+  assert.equal(detail.response.status, 200);
+  assert.ok(detail.text.includes('data-lesson="2"'));
+  assert.ok(detail.text.includes(`/extension-practice/unit-${number}?q=EX-${number - 1}-`));
+  for (const rsc of [false, true]) {
+    const guest = await get(path, false, rsc);
+    assert.equal(guest.response.status, 200);
+    assert.doesNotMatch(guest.text, /data-lesson=|"practice":\[|"terms":\[/);
+  }
+}
 for (const unit of book.units) for (const section of unit.sections) {
   assert.ok(review.text.includes(`href="${hub}/${unit.number}#${section.id}"`), section.id);
 }

@@ -50,7 +50,8 @@ export default function EnglishSixKnowledgeHub({ subjectId, units, chapters }: {
     const hit = matchesGuide(search, "Unit " + unit.number, unit.title, scenes[unit.number].name);
     const related = (hit ? indexed : matches).filter(chapter => chapter.unit === unit.number);
     const sections = unit.sections.filter(section => hit || matchesGuide(search, section.title));
-    return !hit && !related.length && !sections.length ? [] : [{ ...unit, sections, related }];
+    const practice = search ? unit.practice.filter(p => matchesGuide(search, p.terms)) : [];
+    return !hit && !related.length && !sections.length && !practice.length ? [] : [{ ...unit, sections, related, practice }];
   });
   const label = (title: string) => /六下|下册|下学期/.test(title) && !/拓展/.test(title) ? title + " · 拓展" : title;
   const groupId = (group: string) => "group-" + chapters.find(item => item.group === group)!.slug;
@@ -79,7 +80,7 @@ export default function EnglishSixKnowledgeHub({ subjectId, units, chapters }: {
         </div>}
       {visible.length > 0 && <nav aria-label="六上知识点单元目录" className={s.units} id="units" hidden={!search && byTopic}>
         <ol>
-          {visible.map(({ number, title, sections, related }) => <li key={number} id={"unit-" + number}>
+          {visible.map(({ number, title, sections, related, practice }) => <li key={number} id={"unit-" + number}>
             <Link className={s.unit} href={base + "/" + number} prefetch={false} data-unit={number}>
               <KnowledgePicture scene={number} eager={number === 1} />
               <div>
@@ -90,6 +91,16 @@ export default function EnglishSixKnowledgeHub({ subjectId, units, chapters }: {
             </Link>
             <details className={s.outline} key={search} open={!!search && (visible.length === 1 || sections.length <= 2)}>
               <summary>{search ? "相关内容" : "查看章节"}</summary>
+              <ul>
+                <li><Link prefetch={false} href={`/subjects/${subjectId}/english/term-review/${number}`}>
+                  逐点精讲与练习<span aria-hidden="true">→</span>
+                </Link></li>
+                {practice.map(p => <li key={p.point}>
+                  <Link prefetch={false} href={`/subjects/${subjectId}/english/term-review/${number}?point=${p.point}`}>
+                    {p.title}<span aria-hidden="true">→</span>
+                  </Link>
+                </li>)}
+              </ul>
               {!!sections.length && <ul>{sections.map(item => <li key={item.id}>
                 <Link prefetch={false} href={base + "/" + number + "#" + item.id}>{item.title}<span aria-hidden="true">→</span></Link>
               </li>)}</ul>}

@@ -287,3 +287,17 @@
   .termReview strong { max-width: 6em; }
   .termReview small { display: none; }
 }
+
+.points {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem .8rem;
+  padding: .9rem 5%;
+  background: #fff8ed;
+  border-top: 1px solid var(--study-line);
+  color: var(--study-accent);
+}
+.points span { font-size: .9rem; color: #794427; }
+.points:hover strong { text-decoration: underline; text-underline-offset: .2em; }

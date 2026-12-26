@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import { createContext, useContext } from "react";
-import type { ReviewUnit } from "@/lib/english-term/types";
+import type { ReviewUnit, PointIndex } from "@/lib/english-term/types";
 import type { EnglishKnowledgeSpeechApi } from "@/components/use-english-knowledge-speech";
 import s from "@/components/term-review/review.module.css";
 import r from "./reader.module.css";
 
-export type Chapter = ReviewUnit & { sections: { id: string; title: string }[] };
+export type Chapter = ReviewUnit & { index: PointIndex; sections: { id: string; title: string }[] };
 export const ReadAloud = createContext<EnglishKnowledgeSpeechApi | null>(null);
 
 export function Listen({ text, label }: { text: string; label?: string }) {

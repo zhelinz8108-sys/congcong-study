@@ -7,7 +7,9 @@ import { Quiz } from "./quiz";
 import s from "@/components/term-review/review.module.css";
 import r from "./reader.module.css";
 
-function Vocabulary({ title, entries }: { title: string; entries: Chapter["words"] }) {
+function Vocabulary({ title, entries, href, numbers }: {
+  title: string; entries: Chapter["words"]; href: string; numbers: number[];
+}) {
   const [hidden, setHidden] = useState(false);
   const [revealed, setRevealed] = useState<string[]>([]);
   return <section className={r.vocabulary}>
@@ -17,7 +19,7 @@ function Vocabulary({ title, entries }: { title: string; entries: Chapter["words
         {hidden ? "显示全部中文" : "遮住中文自测"}
       </button>
     </header>
-    <ul>{entries.map(([word, meaning]) => <li key={word}>
+    <ul>{entries.map(([word, meaning], i) => <li key={word}>
       <Listen text={word} />
       <div><b lang="en">{word}</b>{" "}
         {hidden && !revealed.includes(word)
@@ -25,6 +27,8 @@ function Vocabulary({ title, entries }: { title: string; entries: Chapter["words
               onClick={() => setRevealed(old => [...old, word])}>看词义</button>
           : <span>{meaning}</span>}
       </div>
+      <Link className={r.link} href={href + "?point=" + numbers[i]} prefetch={false}
+        aria-label={"精讲与练习 " + word}>讲练 →</Link>
     </li>)}</ul>
   </section>;
 }
@@ -34,6 +38,9 @@ export function Unit({ unit, base, done, toggle }: {
 }) {
   const { id, steps, goal, mistake, writing, dialogue } = unit;
   const model = writing.model.join(" ");
+  const href = base + "/term-review/" + id;
+  const link = (n: number, text: string) => <Link className={r.link} prefetch={false}
+    href={href + "?point=" + n}>{text} →</Link>;
   return <article className={r.chapter} id={"unit-" + id} data-review-unit={id}>
     <header className={r.lead}>
       <Picture unit={id} />
@@ -41,8 +48,12 @@ export function Unit({ unit, base, done, toggle }: {
       <h2 lang="en">{unit.title}</h2>
       <p>{goal}</p>
     </header>
+    <Link className={r.allPoints} href={href} prefetch={false}>
+      <strong>逐点精讲与练习</strong><span>本单元 {unit.index.titles.length} 项 →</span>
+    </Link>
     {dialogue.map((line, i) => <Example key={line} text={line} meaning={unit.dialogueMeaning[i]} />)}
     <p>{unit.dialogueNote}</p>
+    {link(unit.index.dialogue, "练情景对话")}
 
     {steps.map((step, i) => <section key={step.cue} className={r.point} data-review-point={i + 1}>
       <h3><span>{i + 1}</span>{step.cue}</h3>
@@ -50,6 +61,7 @@ export function Unit({ unit, base, done, toggle }: {
       <Example text={step.example} meaning={step.meaning} />
       <p>{step.tip}</p>
       <Example text={step.another} meaning={step.note} />
+      {link(unit.index.steps[i], "练一练 · " + unit.index.titles[unit.index.steps[i] - 1])}
     </section>)}
 
     <section className={r.correction}>
@@ -60,9 +72,10 @@ export function Unit({ unit, base, done, toggle }: {
     </section>
 
     <h3>词汇与发音</h3>
-    <Vocabulary title="重点单词" entries={unit.words} />
-    <Vocabulary title="常用短语和句子" entries={unit.chunks} />
+    <Vocabulary title="重点单词" entries={unit.words} href={href} numbers={unit.index.vocabulary} />
+    <Vocabulary title="常用短语和句子" entries={unit.chunks} href={href} numbers={unit.index.vocabulary.slice(unit.words.length)} />
     <Sound unit={id} sound={unit.sound} />
+    {link(unit.index.sound, "练语音")}
 
     <section className={r.compose}>
       <h3>写一写</h3>
@@ -74,6 +87,7 @@ export function Unit({ unit, base, done, toggle }: {
       <p>{writing.meaning}</p>
       <h4>这篇范文是怎样写的？</h4>
       <p>{writing.coaching}</p>
+      {link(unit.index.writing, "练写作思路")}
     </section>
 
     <details className={r.practice}>

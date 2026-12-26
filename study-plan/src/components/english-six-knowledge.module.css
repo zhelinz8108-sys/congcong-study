@@ -224,3 +224,12 @@ figure.studyCard { padding:.8rem; background:#fffdf7; border-color:#ebe1cb; }
   .studyCard h2 { padding:.8rem .9rem; }
   .cue { font-size:1.12em; }
 }
+
+.pointLink {
+  color: #984019;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 650;
+}
+.pointLink:hover { text-decoration: underline; }

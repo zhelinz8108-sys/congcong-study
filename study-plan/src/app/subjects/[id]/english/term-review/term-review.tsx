@@ -17,7 +17,7 @@ function Directory({ units, base }: { units: Chapter[]; base: string }) {
   const [query, setQuery] = useState("");
   const search = query.toLowerCase().trim();
   const matches = units.filter(u => [
-    u.title, u.theme, "unit " + u.id, u.goal, u.sound.label, u.sound.hint, ...u.sound.examples,
+    ...u.index.keywords, u.title, u.theme, "unit " + u.id, u.goal, u.sound.label, u.sound.hint, ...u.sound.examples,
     ...u.words.flat(), ...u.chunks.flat(), ...u.steps.flatMap(step => Object.values(step)),
     ...u.sections.map(section => section.title), ...Object.values(u.mistake),
     u.writing.task, ...u.writing.plan, ...u.writing.model, u.writing.meaning, u.writing.coaching,
@@ -33,6 +33,13 @@ function Directory({ units, base }: { units: Chapter[]; base: string }) {
     {search && <p role="status">{matches.length ? "找到 " + matches.length + " 个相关单元" : "没有找到，试试更短的词。"}</p>}
     {matches.map(unit => <section key={unit.id} className={r.references}>
       <h3><a href={"#unit-" + unit.id}>Unit {unit.id} · {unit.theme}　<span lang="en">{unit.title}</span> ↑</a></h3>
+      <Link href={base + "/term-review/" + unit.id} prefetch={false}>
+        逐点精讲与练习 · {unit.index.titles.length} 项<span aria-hidden="true">→</span>
+      </Link>
+      {search && unit.index.titles.map((title, i) => unit.index.keywords[i].toLowerCase().includes(search) &&
+        <Link key={i} prefetch={false} href={base + "/term-review/" + unit.id + "?point=" + (i + 1)}>
+          {title}<span aria-hidden="true">→</span>
+        </Link>)}
       {unit.sections.map(section => <Link key={section.id} prefetch={false} data-reference={section.id}
         href={base + "/six-knowledge/" + unit.id + "#" + section.id}>
         {section.title}<span aria-hidden="true">→</span>
@@ -60,10 +67,11 @@ export function TermReview({ subject, profile, units, exam }: {
         <div>
           <p>英语 <span> / </span> 六年级上册</p>
           <h1>期末总复习</h1>
-          <small>全册连读 · {units.reduce((n, u) => n + u.steps.length, 0)} 个考点<span> · {exam.length} 道自测题</span></small>
+          <small>译林六上 · {units.reduce((n, u) => n + u.index.titles.length, 0)} 项精讲练习<span> · {exam.length} 道自测题</span></small>
         </div>
       </header>
       <nav className={r.shortcuts} aria-label="总复习页内导航">
+        <Link href={base + "/term-review/1"} prefetch={false}>逐点精练</Link>
         <a href="#focus">考点串讲</a>
         <a href="#exam">期末自测</a>
         <a href="#index">全书索引</a>

@@ -42,3 +42,24 @@ export type ReviewUnit = {
   };
   quiz: CheckQuestion[];
 };
+
+export type PointIndex = {
+  titles: string[];
+  keywords: string[];
+  steps: number[];
+  vocabulary: number[];
+  sound: number;
+  writing: number;
+  dialogue: number;
+};
+
+export type LessonPoint = CheckQuestion & {
+  number: number;
+  category: string;
+  title: string;
+  rule: string;
+  example: string;
+  meaning: string;
+  terms: ReviewUnit["words"];
+  practice: { id: string; number: number; kind: string }[];
+};
