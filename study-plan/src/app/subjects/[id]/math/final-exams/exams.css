@@ -109,11 +109,14 @@ body:has(.final-exams) .family-profile-bar > span:first-child { background: #b44
 @media(hover:hover){.exam-option:has(input:enabled):hover {border-color:#ab8e70;background:#fbf6ed;}}
 .exam-option:has(input:disabled) {cursor:default;}
 .exam-field.written>div {display:flex; align-items:baseline; gap:.6rem;}
+.exam-field.written>div>span {white-space:nowrap;}
 .exam-field.written input,.exam-work textarea { width:min(100%,22rem); min-width:0; background:#fffcf6; border:1px solid #bcaa91; border-radius:.4rem; padding:.56rem .7rem; color:var(--ink);}
 .exam-field.written input:disabled {opacity:1;-webkit-text-fill-color:#49392a;}.exam-work textarea {display:block; width:100%; margin-top:.45rem;}
 .exam-work {margin-top:1rem; color:var(--muted);font-size:.9rem;}.exam-work p {white-space:pre-wrap;}
 .exam-sheet figure:not([data-position-diagram]):not([data-math-diagram]) { margin:.8rem 0 1rem; padding:.5rem; background:#faf6ee; max-width:100%; overflow-x:auto; }
 .exam-sheet svg {display:block; width:100%; max-width:29rem; height:auto; margin:auto;}.exam-sheet .grid {max-width:16rem;}
+.exam-illustration {display:block;}
+.exam-sheet .exam-illustration svg {max-width:none;}
 .exam-sheet .data {border-collapse:collapse; margin:.4rem auto; max-width:100%; font-size:.91em; line-height:1.5; text-align:center;}
 .exam-sheet .data td,.exam-sheet .data th {border:1px solid #b8a895; padding:.28rem .5rem;}.exam-sheet .data th {background:#f2e7d9;}
 .draw-controls {flex-wrap:wrap; margin:.5rem 0; font-size:.9rem;}.draw-controls button {min-height:2.4rem; border-radius:.4rem;}.draw-controls button[aria-pressed=true] {background:#b44719;color:white;}

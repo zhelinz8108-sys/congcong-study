@@ -74,7 +74,20 @@ export async function verifyMathFinalExams(base, headers) {
     assert.ok(article.includes("<mfrac>") && article.includes("<svg") && article.includes('class="draw-layer"'));
     assert.ok((article.match(/type="radio"/g) ?? []).length >= 60 && article.includes('name="field-50.'));
     const coverage = auditExamFigures(article, number);
-    if (number > 10) assert.equal(coverage.missing + coverage.pending, 0);
+    if (number > 10) {
+      assert.equal(coverage.missing + coverage.pending, 0);
+      assert.ok(coverage.added > 0, "Missing supplemental diagrams on " + path);
+      const prompts = [...article.matchAll(/<li id="q(\d+)"[^>]*>([\s\S]*?)<div class="exam-inputs">/g)];
+      for (const [, id, prompt] of prompts) {
+        if (Number(id) >= 39 && Number(id) <= 43) {
+          assert.match(prompt, /<svg\b/, "Missing reading or drawing diagram on " + path + "#" + id);
+          assert.doesNotMatch(prompt, /data-math-diagram="exam"/);
+        } else if (prompt.includes("<svg")) {
+          assert.match(prompt, /data-math-diagram="exam"/);
+          assert.ok(prompt.includes('aria-label="放大示意图"') && prompt.includes("<dialog"));
+        }
+      }
+    }
     if (number >= 2) {
       const expected = reviewed[number - 2];
       assert.equal(expected.number, number);

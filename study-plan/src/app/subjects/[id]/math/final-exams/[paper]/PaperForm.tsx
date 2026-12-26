@@ -5,8 +5,17 @@ import { useRouter } from "next/navigation";
 import { finalExamGroups, finalExamPdf, finalExamQuestionPoints, finalExamSections, questionAnswered, type ExamField, type ExamQuestion, type ExamState } from "@/lib/math-final-exams";
 import AnswerSheet from "./AnswerSheet";
 import ExamDrawing from "./ExamDrawing";
+import { ZoomableFigure } from "@/components/position-figure";
 import { QuestionFigure } from "@/components/question-figure";
 import { useExamDraft } from "./useExamDraft";
+
+function ExamFigure({ html, zoom, caption }: { html: string; zoom: boolean; caption?: string }) {
+  if (!zoom) return <figure dangerouslySetInnerHTML={{ __html: html }} />;
+  const title = caption ?? /aria-label="([^"]+)"/.exec(html)?.[1] ?? "题目示意图";
+  return <ZoomableFigure kind="exam" caption={title}>
+    <span className="exam-illustration" dangerouslySetInnerHTML={{ __html: html }} />
+  </ZoomableFigure>;
+}
 
 function Field({ field, value, locked, change }: { field: ExamField; value: string; locked: boolean; change: (v: string) => void }) {
   const id = "field-" + field.id;
@@ -117,6 +126,8 @@ export default function PaperForm({ number, student, initial, questions, directo
       <article className="exam-sheet" aria-label="在线试卷">
         {finalExamGroups.map(([a,b],k) => {
           if (onlyWrong && result?.marks?.slice(a,b).every(m => m.correct)) return null;
+          // Keep the full-width reading and drawing prompts used by the original papers.
+          const zoomFigures = number > 10 && finalExamSections[k] !== "读图与作图";
           return <section id={"part-"+(k+1)} key={k} hidden={!result && k !== group}>
             {result && <header className="review-section"><h2>{finalExamSections[k]}</h2><span>{b-a} 题 · {(b-a)*finalExamQuestionPoints} 分</span></header>}
             <ol start={a+1}>{questions.slice(a,b).map((question,j) => {
@@ -126,7 +137,7 @@ export default function PaperForm({ number, student, initial, questions, directo
                 <div className="question-line"><span>第 <b>{String(n).padStart(2,"0")}</b> 题</span><i/> {finalExamSections[k]}<small>2 分</small></div>
                 <div className="exam-stem" dangerouslySetInnerHTML={{ __html: question.stem }} />
                 {question.grid ? <ExamDrawing question={question} values={values} locked={locked} change={draft.change} />
-                  : question.figure ? <figure dangerouslySetInnerHTML={{ __html: question.figure }} />
+                  : question.figure ? <ExamFigure html={question.figure} zoom={zoomFigures} />
                   : number <= 10 ? <QuestionFigure stem={question.stem} /> : null}
                 <div className="exam-inputs">{question.fields.map(field => <Field key={field.id} field={field} value={values[field.id] ?? ""} locked={locked} change={v => draft.change(field.id,v)}/>)}</div>
                 {n >= 27 && (!result || values[workId]) && <details className="exam-work" open={result ? true : undefined}><summary>我的解题过程{!result && "（选填）"}</summary>
@@ -137,7 +148,7 @@ export default function PaperForm({ number, student, initial, questions, directo
                   {question.fields.length > 1 && <dl className="exam-field-key">{question.fields.map((f,fi) => <div key={f.id}><dt>{f.label}</dt>
                     <dd>{f.kind === "path" ? "见参考作图" : number === 7 && n === 40 && fi === 0 ? "第 6 行的任一格点" : <ReferenceValue value={mark.fieldAnswers[fi]} />}{f.unit && " "+f.unit}</dd></div>)}</dl>}
                   <p><b>解析　</b><span dangerouslySetInnerHTML={{ __html: mark.explanation }} /></p>
-                  {mark.figure && <figure dangerouslySetInnerHTML={{ __html: mark.figure }} />}
+                  {mark.figure && <ExamFigure html={mark.figure} zoom={number > 10} caption="参考作图" />}
                 </section>}
               </li>;
             })}</ol>

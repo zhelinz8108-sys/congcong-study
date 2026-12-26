@@ -226,13 +226,20 @@ function Figure({ diagram }: { diagram: PositionDiagram }) {
 export type DiagramPlot = { kind: string; width: number; height: number; title: string; caption: string; plot: ReactNode };
 
 export function FigureFrame({ kind, position, width, height, title, caption, plot }: DiagramPlot & { position?: boolean }) {
+  return <ZoomableFigure kind={kind} position={position} caption={caption}>
+    <svg role="img" aria-label={title} viewBox={`0 0 ${width} ${height}`} fill={ink} textAnchor="middle" fontSize={15}>
+      <title>{title}</title>{plot}
+    </svg>
+  </ZoomableFigure>;
+}
+
+export function ZoomableFigure({ kind, position, caption, children }: {
+  kind: string; position?: boolean; caption: string; children: ReactNode;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [enlarged, setEnlarged] = useState(false);
-  const svg = <svg role="img" aria-label={title} viewBox={`0 0 ${width} ${height}`} fill={ink} textAnchor="middle" fontSize={15}>
-    <title>{title}</title>{plot}
-  </svg>;
   return <figure className={styles.figure} data-position-diagram={position ? kind : undefined} data-math-diagram={position ? undefined : kind}>
-    {svg}
+    {children}
     <figcaption>
       <span>{caption}</span>
       <button type="button" onClick={() => { setEnlarged(true); dialog.current?.showModal(); }} aria-label="放大示意图">放大</button>
@@ -240,7 +247,7 @@ export function FigureFrame({ kind, position, width, height, title, caption, plo
     <dialog ref={dialog} className={styles.zoom} aria-label="放大示意图" onClose={() => setEnlarged(false)}
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <header><button type="button" onClick={() => dialog.current?.close()}>关闭 ×</button></header>
-      {enlarged && <div>{svg}</div>}
+      {enlarged && <div>{children}</div>}
     </dialog>
   </figure>;
 }
