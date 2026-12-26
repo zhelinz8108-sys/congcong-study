@@ -34,11 +34,14 @@ assert playback['MEDIA_FOLDERS'] == helper.MEDIA_FOLDERS
 assert playback['MEDIA_PLAN'] == helper.MEDIA_PLAN == fast['MEDIA_PLAN']
 full = playback['inventory'](app)
 if playback['digest'](full) == helper.MEDIA_PLAN:
-    assert len(full) == 4558 and sum(v[0] for v in full.values()) == fast['MEDIA_BYTES']
+    historical = {k: v for k, v in full.items() if k not in playback['FINAL_AUDIO']}
+    assert len(full) == 7487 and len(historical) == 7477
+    assert playback['digest'](historical) == helper.ARCHIVE_MEDIA_PLAN
+    assert sum(v[0] for v in historical.values()) == fast['MEDIA_BYTES']
     assert playback['matching_tracks'](app, set(full), full) == full
     folder = helper.MEDIA_FOLDERS[0] + '/'
     example = next(n for n in full if n.startswith(folder))
-    old = {k: [0o644, 0, 0, size, sha, None] for k, (size, sha) in full.items()}
+    old = {k: [0o644, 0, 0, size, sha, None] for k, (size, sha) in historical.items()}
     old['src/new.ts'] = [0o644, 0, 0, 999, 'sample', None]
     assert helper.code_bytes(old, helper.MEDIA_PLAN) == 999
     assert helper.code_bytes(old, 'wrong') == fast['MEDIA_BYTES'] + 999

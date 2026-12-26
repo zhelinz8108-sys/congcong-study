@@ -114,15 +114,23 @@ PLAYBACK_NAMES = tuple(f'public/{folder}/{number:0{width}d}.mp3'
                        for number in range(1, 101))
 
 
-# These six directories are immutable illustrations and recordings from Git.
+# Fixed, Git-tracked illustrations and recordings, including sealed illustrations.
 # Accept this group only in full, with its exact paths, byte sizes and hashes.
 # Independently maintained materials and student uploads are never included.
 MEDIA_FOLDERS = (
     'public/generated-audio/grammar', 'public/generated-audio/math', 'public/math-review',
     'content/grade6-bank/public/sync/question-images', 'content/grade6-bank/public/tests/images',
     'content/grade6-bank/public/enrichment/questions',
+    'content/grade6-bank/sealed/private/enrichment/answers',
+    'content/grade6-bank/sealed/private/sync/answer-images',
+    'content/grade6-bank/sealed/private/tests/images',
 )
-MEDIA_PLAN = '076d23f08a564d4313e7279325398a8c64fc2a32f2defeb33a8a37d7c0a77b65'
+MEDIA_PLAN = '6322dc2b29b9eeada032d7d358e8d39c1a77ea8effe1ce1a5de880fc14ae7b4a'
+
+
+# These archives predate the ten final exam MP3s. Verify the exact older
+# inventory before adjusting its estimate. Never reduce actual transfer bytes.
+ARCHIVE_MEDIA_PLAN = '132973101f6c3bae0ce987c8abe2be2d1d926dc5c34b73c689746aac29004c41'
 
 
 def code_bytes(manifest, playback_sha=None):
@@ -136,7 +144,8 @@ def code_bytes(manifest, playback_sha=None):
             for name in sorted(manifest):
                 if name.rpartition('/')[0] in MEDIA_FOLDERS:
                     tracks[name] = manifest[name][3:5]
-        if hashlib.sha256(json.dumps(tracks).encode()).hexdigest() == playback_sha:
+        expected = ARCHIVE_MEDIA_PLAN if playback_sha == MEDIA_PLAN else PLAYBACK_PLAN
+        if hashlib.sha256(json.dumps(tracks).encode()).hexdigest() == expected:
             return total - sum(item[0] for item in tracks.values())
     return total
 

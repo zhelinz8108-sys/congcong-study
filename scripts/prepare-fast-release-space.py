@@ -23,9 +23,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = 'c9213b31a5a12190a571513ab879f3c20a8d9c6f'
-PROTECTED = 'previous-' + COMMIT + '-51893292035-1'
-OLDER = 'previous-9f722b5f027ee919a803406adbbf667e2417209a-51886983754-1'
+COMMIT = 'cfa85399cbbaa403e5f9a25fb6fd0b614c7b6efc'
+PROTECTED = 'previous-' + COMMIT + '-51896165335-1'
+OLDER = 'previous-c9213b31a5a12190a571513ab879f3c20a8d9c6f-51893292035-1'
 # This preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
 FAILED_STAGE = 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1'
@@ -43,6 +43,7 @@ AUTHORING_RELEASES = (
 AUTHORING_DIR = Path('src/音频/1. 完整版：朗读句子和单词')
 AUTHORING_COPIES = frozenset(f'{n:03d}.mp3' for n in range(1, 101) if n != 20)
 DUPLICATE_RELEASES = (
+    'previous-9f722b5f027ee919a803406adbbf667e2417209a-51886983754-1',
     'previous-ea6d7cca663b42f31494c8567e93bc96fc5f092a-51876640413-1',
     'previous-be827814c83395fa971e69a279eb4c28d14de010-51874221072-1',
     'previous-a73773775837fef3546fa4da714055f4c5944685-51870980391-1',
@@ -99,8 +100,9 @@ ARCHIVE_PREFLIGHT_FLOOR = (4819 + 16) * 1024**2
 # content digests. A partial, changed or missing plan keeps the original floor.
 PLAYBACK_PLAN = "d963c15042a7c5fcfc75b60f4d5b9c4b0ef0027efb0d8bb4a4dcf373e3f1ae4f"
 PLAYBACK_BYTES = 205886974
-MEDIA_PLAN = '076d23f08a564d4313e7279325398a8c64fc2a32f2defeb33a8a37d7c0a77b65'
-MEDIA_BYTES = 355185236
+MEDIA_PLAN = '6322dc2b29b9eeada032d7d358e8d39c1a77ea8effe1ce1a5de880fc14ae7b4a'
+# Only the files present in the old archives. Never deduct the new MP3s.
+MEDIA_BYTES = 479802155
 DIRECTORY_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
 DUPLICATE_ROOTS = ('src', 'content', 'public', 'scripts')

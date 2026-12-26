@@ -14,16 +14,22 @@ TRACKS = tuple(f'public/{folder}/{number:0{width}d}.mp3'
                for folder, width in (('audio', 3), ('audio2', 2), ('audio3', 3))
                for number in range(1, 101))
 MAX_SIZE = 16 * 1024**2
-# These six directories are immutable illustrations and recordings from Git.
+# Fixed, Git-tracked illustrations and recordings, including sealed illustrations.
 # Accept this group only in full, with its exact paths, byte sizes and hashes.
 # Independently maintained materials and student uploads are never included.
 MEDIA_FOLDERS = (
     'public/generated-audio/grammar', 'public/generated-audio/math', 'public/math-review',
     'content/grade6-bank/public/sync/question-images', 'content/grade6-bank/public/tests/images',
     'content/grade6-bank/public/enrichment/questions',
+    'content/grade6-bank/sealed/private/enrichment/answers',
+    'content/grade6-bank/sealed/private/sync/answer-images',
+    'content/grade6-bank/sealed/private/tests/images',
 )
-MEDIA_PLAN = '076d23f08a564d4313e7279325398a8c64fc2a32f2defeb33a8a37d7c0a77b65'
-MEDIA_NAMES = '9056d593d83cf67c61395e3abcfa57c59df706541a5d43071c9f308b2f8865c3'
+MEDIA_PLAN = '6322dc2b29b9eeada032d7d358e8d39c1a77ea8effe1ce1a5de880fc14ae7b4a'
+MEDIA_NAMES = '4f3a33723f8bd8837cf57555b6a1f86e996b6d86beb326aa8b95120935ca83c4'
+
+
+FINAL_AUDIO = tuple(f'content/english-finals/audio/{n}.mp3' for n in range(1, 11))
 
 
 def digest(value):
@@ -69,7 +75,8 @@ def fingerprint(path):
 def inventory(root):
     tracks = {name: fingerprint(root / name) for name in TRACKS if os.path.lexists(root / name)}
     media = {name: fingerprint(root / name) for name in media_names(root)}
-    combined = {**tracks, **media}
+    finals = {name: fingerprint(root / name) for name in FINAL_AUDIO if os.path.lexists(root / name)}
+    combined = {**tracks, **media, **finals}
     return combined if digest(combined) == MEDIA_PLAN else tracks
 
 
@@ -109,9 +116,10 @@ def restore(stage, live, plan, available):
         info = regular(source)
         with os.fdopen(os.open(source, os.O_RDONLY | os.O_NOFOLLOW), 'rb') as incoming:
             require(os.path.samestat(info, os.fstat(incoming.fileno())))
-            with target.open('xb') as outgoing:
+            mode = 0o600 if name.startswith('content/') else 0o644
+            with os.fdopen(os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode), 'wb') as outgoing:
                 outgoing.write(incoming.read(record[0] + 1))
-                os.fchmod(outgoing.fileno(), 0o644)
+                os.fchmod(outgoing.fileno(), mode)
         require(fingerprint(target) == record and not source.samefile(target))
     require(available() >= floor)
     return len(plan)
