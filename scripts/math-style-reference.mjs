@@ -44,4 +44,4 @@ const pack=new AdmZip(asset(read('src/data/grade-six-reviews.json').find(a=>a.id
 const original=JSON.parse(brotliDecompressSync(asset(read('src/data/math-final-assessment.json')),{maxOutputLength:5000000}));
 const sample=original.slice(0,10).map(({questions})=>questions.map(({figure})=>figure).filter(Boolean));
 const pdf=(num,name)=>pack.readFile(name+'/第0'+num+'卷-'+name+'.pdf').toString('base64');
-emitEncrypted({sample,student1:pdf(1,'学生卷'),student2:pdf(2,'学生卷'),student9:pdf(9,'学生卷'),answers1:pdf(1,'答案解析')});
+emitEncrypted({answers2:pdf(2,'答案解析')});

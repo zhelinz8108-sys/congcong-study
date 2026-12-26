@@ -88,6 +88,5 @@ jobs:
             "$SERVER_USER@$SERVER_HOST" \
               "$@"
           }
-          remote 'sudo -n python3 -' < scripts/diagnose-release-storage.py
-          remote 'sudo -n python3 -' < scripts/checkspace.py
+          remote 'sudo -n python3 -' < scripts/footprint.py
           remote 'sudo -n python3 -' < scripts/prepare-fast-release-space.py
