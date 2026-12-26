@@ -238,4 +238,34 @@ with tempfile.TemporaryDirectory() as folder:
     assert not first.exists() and second.exists()
     f.retained()
 
+with tempfile.TemporaryDirectory() as folder:
+    import runpy
+    archive = runpy.run_path(str(Path(__file__).with_name('archive-failed-release-stages.py')))
+    assert helper.ARCHIVED_STAGES == archive['FAILED_RELEASES']
+    assert helper.NO_TRANSFER_FREE == 10 * 1024**3 + archive['PREFLIGHT_LIMIT'] + 64 * 1024**2
+    data = Path(folder)
+    releases, archives = data / 'releases', data / 'failed-release-archives'
+    releases.mkdir()
+    archives.mkdir()
+    for name in helper.ARCHIVED_STAGES:
+        (archives / name).mkdir()
+        (archives / (name + '.json')).write_text('{}')
+        (releases / name).symlink_to(archives / name)
+    def check(free):
+        return helper.prepare_cache(releases, data, data.stat().st_dev, lambda: free)
+    with patch.object(helper, 'recover_cache', return_value='normal') as normal:
+        assert check(helper.NO_TRANSFER_FREE)['cacheObjectsReleased'] == 0
+        normal.assert_not_called()
+        assert check(helper.NO_TRANSFER_FREE - 1) == 'normal'
+        pending = releases / ('.archiving-' + name)
+        pending.mkdir()
+        assert check(helper.NO_TRANSFER_FREE) == 'normal'
+        pending.rmdir()
+        (releases / name).unlink()
+        (releases / name).symlink_to(data)
+        assert check(helper.NO_TRANSFER_FREE) == 'normal'
+        (releases / name).unlink()
+        assert check(helper.NO_TRANSFER_FREE) == 'normal'
+    checks.append('no-transfer-saves-cache-only-above-full-fallback-margin-and-for-exact-archived-stages')
+
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))

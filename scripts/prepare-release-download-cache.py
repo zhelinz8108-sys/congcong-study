@@ -278,6 +278,42 @@ def recover_cache(cache, package_lock, available, owner=OWNER, target=TARGET_FRE
         os.close(descriptor)
 
 
+# All four fixed archives were completed before the English revision.
+# If nothing needs moving, retain the entire cache whenever the data disk
+# already covers 10 GiB plus a full 128 MiB fallback and 64 MiB margin.
+# The archive and build gates independently remeasure actual free space.
+ARCHIVED_STAGES = (
+    '0b904ef68fb8ba4eb3a4bc0d8e1c09525e0dc1c3-39028619168-1',
+    '5ea125771d897dc04da0cb87b67f2240364f2068-39028897397-1',
+    '20cf84affaf384a0e46830642dbe5459021389dc-39029146667-1',
+    '65fea257f62a880737c78add19283958b88d7dee-39034886777-1',
+)
+NO_TRANSFER_FREE = 10 * 1024**3 + (128 + 64) * 1024**2
+
+
+def archive_transfer_complete(releases, data, device):
+    archives = data / 'failed-release-archives'
+    if archives.is_symlink() or archives.stat().st_dev != device:
+        return False
+    for name in ARCHIVED_STAGES:
+        entry, target = releases / name, archives / name
+        receipt = archives / (name + '.json')
+        if (not entry.is_symlink() or entry.readlink() != target or
+                os.path.lexists(releases / ('.archiving-' + name)) or
+                not stat.S_ISDIR(target.lstat().st_mode) or target.lstat().st_dev != device or
+                not stat.S_ISREG(receipt.lstat().st_mode) or receipt.lstat().st_dev != device):
+            return False
+    return True
+
+
+def prepare_cache(releases, data, device, available):
+    free = available()
+    if NO_TRANSFER_FREE <= free < TARGET_FREE and archive_transfer_complete(releases, data, device):
+        return {'cacheObjectsReleased': 0, 'reclaimedMiB': 0, 'dataFreeMiB': free // 1024**2,
+                'cacheRecoveryNeeded': False, 'allStagesAlreadyArchived': True}
+    return recover_cache(CACHE, PACKAGE_LOCK, available, device=device)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--apply', action='store_true', required=True)
@@ -303,7 +339,7 @@ def main():
                     'The known data disk must be mounted separately')
         finally:
             os.close(data_descriptor)
-        result = recover_cache(CACHE, PACKAGE_LOCK, lambda: shutil.disk_usage(DATA).free, device=data_device)
+        result = prepare_cache(Path('/www/study-plan-releases'), DATA, data_device, lambda: shutil.disk_usage(DATA).free)
         print(json.dumps(result), flush=True)
 
 
