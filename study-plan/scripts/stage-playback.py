@@ -24,9 +24,12 @@ MEDIA_FOLDERS = (
     'content/grade6-bank/sealed/private/enrichment/answers',
     'content/grade6-bank/sealed/private/sync/answer-images',
     'content/grade6-bank/sealed/private/tests/images',
+    'content/chinese-six/sealed/pages/lessons', 'content/chinese-six/sealed/pages/reading',
+    'content/chinese-six/sealed/pages/sentences', 'content/chinese-six/sealed/pages/writing',
+    'content/toefl-temp/audio',
 )
-MEDIA_PLAN = '6322dc2b29b9eeada032d7d358e8d39c1a77ea8effe1ce1a5de880fc14ae7b4a'
-MEDIA_NAMES = '4f3a33723f8bd8837cf57555b6a1f86e996b6d86beb326aa8b95120935ca83c4'
+MEDIA_PLAN = '32c6c82b133831c67efdde4f93c2e2b8b6ec324ee95d99c03db1ecdd143ff5dd'
+MEDIA_NAMES = 'e8cab7f088af0113bafc2e84d67afae304cbaacde74c4df97f74a8267bd0f002'
 
 
 FINAL_AUDIO = tuple(f'content/english-finals/audio/{n}.mp3' for n in range(1, 11))

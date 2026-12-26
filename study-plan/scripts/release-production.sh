@@ -9,7 +9,7 @@ fail() { printf 'Release stopped: %s\n' "$*" >&2; exit 1; }
 # Internal modes run under transient systemd services, with the same environment
 # file as production. No secrets are interpolated into command lines or logs.
 if [[ ${1:-} == --worker ]]; then
-  [[ $# == 4 ]] || fail 'Invalid worker arguments.'
+  [[ $# == 4 || ( $# == 5 && ${2:-} == verify && ${5:-} == directory-only-paper-3 ) ]] || fail 'Invalid worker arguments.'
   mode=$2; work=$3; argument=$4
   cd -- "$work"
   export NODE_ENV=production STORAGE_ROOT=${STORAGE_ROOT:-/var/lib/study-plan/uploads}
@@ -35,8 +35,6 @@ if [[ ${1:-} == --worker ]]; then
       build_check final-exam-grading node scripts/prepare-math-final-edition.mjs
       build_check final-exam-grading node scripts/test-math-final-grading.mjs
       build_check final-results node scripts/test-grade6-bank-result-release.mjs
-      build_check chinese-seal npm run test:chinese-six:sealed
-      build_check chinese npm run test:chinese-six
       build_check grammar-reader node scripts/test-english-six-reader-practice.mjs --source
       build_check english-knowledge node scripts/test-english-six-knowledge-server.mjs
       build_check english-knowledge node scripts/test-english-six-knowledge-release.mjs
@@ -49,8 +47,10 @@ if [[ ${1:-} == --worker ]]; then
       build_check dated-listening node scripts/test-dated-listening-api.mjs
       build_check next-build npm run build -- --webpack
       build_check public-playback python3 -I scripts/stage-playback.py --restore
-      # These checks read the restored images and recordings. Complete both
+      # These checks read the restored images and recordings. Complete them
       # inside the isolated build worker before preflight or activation.
+      build_check chinese-seal npm run test:chinese-six:sealed
+      build_check chinese npm run test:chinese-six
       build_check architecture npm run test:architecture
       build_check mathematics npm run test:grade6-bank
       ;;
@@ -62,7 +62,7 @@ if [[ ${1:-} == --worker ]]; then
       [[ $argument == 3001 || $argument == 3002 ]] || fail 'Invalid verification port.'
       /usr/bin/node scripts/check-release-version.mjs "$argument"
       /usr/bin/node scripts/check-extension-practice-content.mjs "$argument"
-      /usr/bin/node --input-type=module - "$argument" <<'NODE'
+      /usr/bin/node --input-type=module - "$argument" "${5:-}" <<'NODE'
 import assert from 'node:assert/strict';
 import { createHash, createHmac } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -71,6 +71,7 @@ import path from 'node:path';
 import nextEnv from '@next/env';
 nextEnv.loadEnvConfig(process.cwd());
 const port = process.argv[2];
+const directoryOnlyPaper3 = process.argv[3] === 'directory-only-paper-3';
 const base = `http://127.0.0.1:${port}`;
 const notify = async method => fetch(base + '/dot/mcp', {
   method: 'POST', headers: {'Content-Type':'application/json'}, signal: AbortSignal.timeout(10000),
@@ -147,13 +148,23 @@ if (port === '3001') {
 const guides = JSON.parse(await readFile('src/data/grade-six-reviews.json', 'utf8'));
 for (const guide of guides) {
   const url = `${base}/api/grade-six-reviews/${guide.id}`;
-  const response = await fetch(url, {headers, signal: AbortSignal.timeout(20000)});
+  // These combined downloads include paper 3. HEAD verifies the edition
+  // hash server-side without streaming any part of the paper or answer key.
+  const metadataOnly = directoryOnlyPaper3 && ['math-final-student','math-final-answers','math-final-pack'].includes(guide.id);
+  const response = await fetch(url, {headers, signal: AbortSignal.timeout(20000),
+    ...(metadataOnly ? {method:'HEAD', redirect:'error'} : {})});
   if (response.status === 403 && ['math-final-answers','math-final-pack'].includes(guide.id)) {
     assert.equal((await fetch(url, {method: 'HEAD'})).status, 401);
     continue;
   }
   assert.equal(response.status, 200, guide.id);
   assert.equal(response.headers.get('content-type'), guide.type);
+  if (metadataOnly) {
+    assert.match(response.headers.get('x-content-length') ?? '', /^[1-9]\d*$/);
+    assert.equal(response.body, null);
+    assert.equal((await fetch(url, {method:'HEAD', redirect:'error'})).status, 401);
+    continue;
+  }
   const bytes = new Uint8Array(await response.arrayBuffer());
   assert.equal(createHash('sha256').update(bytes).digest('hex'), guide.sha256, guide.id);
   assert.equal((await fetch(url, {method: 'HEAD'})).status, 401);
@@ -301,7 +312,7 @@ console.log('PEP grade six grammar directory and 12 protected lessons verified.'
 console.log('Complete HTML math atlas verified: 229 teaching diagrams and 2 illustrated scenes, 36 value tables, 74 editable bars, 1403 selectable labels, 58 sections and zero embedded images.');
 console.log(`Grade-six review links and original PDF/MP3 hashes verified on port ${port}.`);
 const { verifyMathFinalExams } = await import(pathToFileURL(path.resolve('scripts/check-math-final-exams.mjs')));
-await verifyMathFinalExams(base, headers);
+await verifyMathFinalExams(base, headers, { directoryOnlyPaper3 });
 for (const route of ['/', '/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/chinese/six',
   '/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/math/problem-bank',
   '/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/listening/2026-11-09']) {
@@ -528,12 +539,16 @@ PY
 
 run_worker() {
   local mode=$1 work=$2 argument=$3 user=${4:-ubuntu}
+  local -a verify_options=()
+  if [[ $mode == verify && $directory_only_paper_3 == 1 ]]; then
+    verify_options=(directory-only-paper-3)
+  fi
   if ! systemd-run --quiet --wait --collect --pipe --unit="study-plan-release-$release-$mode" \
     --uid="$user" --gid="$user" --working-directory="$work" \
     --property=EnvironmentFile=-/etc/study-plan.env \
     --property=MemoryHigh=1280M --property=MemoryMax=1280M --property=MemorySwapMax=2048M \
     --property=CPUQuota=100% --property=Nice=10 --property=RuntimeMaxSec=1800 \
-    /bin/bash "$control" --worker "$mode" "$work" "$argument" \
+    /bin/bash "$control" --worker "$mode" "$work" "$argument" "${verify_options[@]}" \
     >>"$backup/$mode.log" 2>&1; then
     # Forward only bounded, allowlisted counters and stage names. Full worker
     # logs remain private because they may contain production configuration.
@@ -619,6 +634,10 @@ install -d -m 0700 -o root -g root "$backup"
 backup_ready=1
 install -d -m 0700 "$backup/env"
 old_build=$(cat "$app/.next/BUILD_ID")
+# Only the upgrade from this build uses the directory instead of opening
+# paper 3. Both verification workers use the same pre-activation identity.
+directory_only_paper_3=0
+if [[ $old_build == 5MZ07Ti6UWuruXZ8HP7I2 ]]; then directory_only_paper_3=1; fi
 printf '%s\n' "$old_build" >"$backup/previous-BUILD_ID"
 systemctl cat study-plan.service >"$backup/study-plan.service.txt"
 if [[ -f /etc/study-plan.env ]]; then cp -L -- /etc/study-plan.env "$backup/env/etc-study-plan.env"; fi
@@ -689,10 +708,12 @@ systemctl start study-plan.service
 wait_healthy 3001 || fail 'Activated database/storage health failed.'
 run_worker verify "$app" 3001
 # Forward bounded aggregate counts only. No question text or learner data.
-sed -nE '/^Exam diagrams paper=([1-9]|[123][0-9]|40) checked=50 original=[0-9]{1,2} grid=[0-9]{1,2} compass=[0-9]{1,2} route=[0-9]{1,2} reference=[0-9]{1,2} missing=[0-9]{1,2} geometry=[0-9]{1,2} pending=[0-9]{1,2} added=[0-9]{1,2} positionAdded=[0-9]{1,2} geometryAdded=[0-9]{1,2}$/p' "$backup/verify.log" | tail -n 40
+sed -nE '/^Exam diagrams paper=([1-9]|[123][0-9]|40) checked=50 original=[0-9]{1,2} grid=[0-9]{1,2} compass=[0-9]{1,2} route=[0-9]{1,2} reference=[0-9]{1,2} missing=[0-9]{1,2} geometry=[0-9]{1,2} pending=[0-9]{1,2} added=[0-9]{1,2} positionAdded=[0-9]{1,2} geometryAdded=[0-9]{1,2}$/p' "$backup/verify.log" | tail -n "$((40 - directory_only_paper_3))"
+if (( directory_only_paper_3 )); then grep -Fx 'Math paper 3 verified by directory entry only.' "$backup/verify.log"; fi
 sed -nE '/^Vocabulary book [1-3]: source=[0-9]+ retained=[0-9]+ removed=[0-9]+$/p' "$backup/verify.log"
 grep -Fx 'English homepage navigation verified.' "$backup/verify.log"
 grep -Fx 'Math homepage navigation verified.' "$backup/verify.log"
+grep -Fx 'Math thinking navigation verified.' "$backup/verify.log"
 grep -Fx 'Complete HTML math atlas verified: 229 teaching diagrams and 2 illustrated scenes, 36 value tables, 74 editable bars, 1403 selectable labels, 58 sections and zero embedded images.' "$backup/verify.log"
 receipt deployed
 finished=1

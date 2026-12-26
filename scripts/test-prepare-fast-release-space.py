@@ -86,7 +86,7 @@ assert helper.target_for_upload(445 * mib, 9 * mib, 'wrong') == helper.ARCHIVE_P
 assert helper.target_for_upload(445 * mib, 9 * mib, helper.PLAYBACK_PLAN) == helper.ARCHIVE_PREFLIGHT_FLOOR - helper.PLAYBACK_BYTES
 assert helper.target_for_upload(512 * mib, 20 * mib, helper.PLAYBACK_PLAN) == (4096 + 512 + 20 + 64 + 16) * mib
 assert helper.target_for_upload(900 * mib, 400 * mib, helper.PLAYBACK_PLAN) == (4096 + 900 + 400 + 64 + 16) * mib
-assert helper.target_for_upload(180 * mib, 9 * mib, helper.MEDIA_PLAN) == helper.ARCHIVE_PREFLIGHT_FLOOR - helper.MEDIA_BYTES
+assert helper.target_for_upload(125 * mib, 9 * mib, helper.MEDIA_PLAN) == helper.ARCHIVE_PREFLIGHT_FLOOR - helper.MEDIA_BYTES
 assert helper.target_for_upload(375 * mib, 10 * mib, helper.MEDIA_PLAN) == (4096 + 375 + 10 + 64 + 16) * mib
 checks.append('playback-changes-only-historical-estimate-never-measured-upload-or-build-reserve')
 assert helper.target_for_upload(445 * 1024**2, 9 * 1024**2) == (4819 + 16) * 1024**2

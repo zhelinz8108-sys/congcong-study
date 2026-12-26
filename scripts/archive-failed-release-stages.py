@@ -124,13 +124,16 @@ MEDIA_FOLDERS = (
     'content/grade6-bank/sealed/private/enrichment/answers',
     'content/grade6-bank/sealed/private/sync/answer-images',
     'content/grade6-bank/sealed/private/tests/images',
+    'content/chinese-six/sealed/pages/lessons', 'content/chinese-six/sealed/pages/reading',
+    'content/chinese-six/sealed/pages/sentences', 'content/chinese-six/sealed/pages/writing',
+    'content/toefl-temp/audio',
 )
-MEDIA_PLAN = '6322dc2b29b9eeada032d7d358e8d39c1a77ea8effe1ce1a5de880fc14ae7b4a'
+MEDIA_PLAN = '32c6c82b133831c67efdde4f93c2e2b8b6ec324ee95d99c03db1ecdd143ff5dd'
 
 
-# These archives predate the ten final exam MP3s. Verify the exact older
-# inventory before adjusting its estimate. Never reduce actual transfer bytes.
-ARCHIVE_MEDIA_PLAN = '132973101f6c3bae0ce987c8abe2be2d1d926dc5c34b73c689746aac29004c41'
+# These archives predate the final exam and TOEFL practice MP3s. Verify the
+# exact older inventory before adjusting its estimate. Never reduce actual transfer bytes.
+ARCHIVE_MEDIA_PLAN = '9f242ff8df3d85e469965b92e9f0fe6b71abca57c9cadbdc5905dfdf314077d7'
 
 
 def code_bytes(manifest, playback_sha=None):

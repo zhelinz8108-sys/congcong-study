@@ -45,10 +45,25 @@ export function auditExamFigures(article, paper) {
   return counts;
 }
 
-export async function verifyMathFinalExams(base, headers) {
+// The cover can link to the same paper. Only trust the status on the
+// numbered library row and never inspect the child's answers or progress.
+function thirdPaperSubmitted(listing, path) {
+  const rows = [...listing.matchAll(/<li\b[^>]*\sid="paper-3"[^>]*>([\s\S]*?)<\/li>/g)];
+  assert.equal(rows.length, 1, "Expected one third-paper directory entry");
+  const links = rows[0][1].match(/<a\b[^>]*>/g) ?? [];
+  assert.equal(links.length, 1, "Expected one link in the third-paper row");
+  assert.ok(links[0].includes(' class="exam-paper-link"') && links[0].includes(` href="${path}"`));
+  const status = /\sdata-status="(待开始|作答中|已交卷)"/.exec(links[0]);
+  assert.ok(status, "Missing or invalid third-paper directory status");
+  return status[1] === "已交卷";
+}
+
+export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 = false } = {}) {
   const directory = "/subjects/4ea6b4fe-bfd3-440f-b780-6d71c2011609/math/final-exams";
   const files = "/api/grade-six-reviews/math-final-";
-  const get = (path, init = {}) => fetch(base + path, { headers, signal: AbortSignal.timeout(20000), ...init });
+  const get = (path, init = {}) => fetch(base + path, {
+    headers, signal: AbortSignal.timeout(20000), redirect: directoryOnlyPaper3 ? "error" : "follow", ...init,
+  });
   const home = await get(directory);
   assert.equal(home.status, 200);
   const listing = await home.text();
@@ -67,6 +82,10 @@ export async function verifyMathFinalExams(base, headers) {
   for (let number = 1; number <= 40; number++) {
     const path = directory + "/" + number;
     assert.ok(listing.includes(`href="${path}"`), path);
+    if (directoryOnlyPaper3 && number === 3) {
+      if (thirdPaperSubmitted(listing, path)) finished++;
+      continue;
+    }
     const page = await get(path + "?view=answers");
     assert.equal(page.status, 200, path);
     const html = await page.text();
@@ -136,5 +155,7 @@ export async function verifyMathFinalExams(base, headers) {
   const signedOut = await get(directory+"/1",{headers:{}});
   assert.doesNotMatch(await signedOut.text(),/class="exam-sheet"|id="q50"/);
   assert.equal((await get(files+"student-41")).status,404);
-  console.log("Verified 40 interactive final exams, 2000 online questions, answer gates, PDF access and incomplete-submission protection on "+new URL(base).host);
+  const checked = directoryOnlyPaper3 ? 39 : 40;
+  console.log("Verified " + checked + " interactive final exams, " + checked * 50 + " online questions, answer gates, PDF access and incomplete-submission protection on "+new URL(base).host);
+  if (directoryOnlyPaper3) console.log("Math paper 3 verified by directory entry only.");
 }

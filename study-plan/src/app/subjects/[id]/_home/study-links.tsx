@@ -163,6 +163,15 @@ export function MathLinks({ id }: { id: string }) {
           <span aria-hidden="true" className="text-[#945a3d]">→</span>
         </div>
       </Link>
+      <Link href={`/subjects/${id}/math/thinking`} className="block rounded-2xl border border-[#d8d8bd] bg-[#fffdf6] p-5 shadow-sm transition-colors hover:bg-[#f6f4e6]" style={{ borderLeftWidth: 4, borderLeftColor: '#25655d' }} prefetch={false}>
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold text-stone-900">数学思维拔高与易错题专项</h2>
+            <p className="mt-1 text-sm leading-6 text-stone-600">六上 · 100 题 · 开放解法、说理、几何、知识迁移与易错辨析</p>
+          </div>
+          <span aria-hidden="true" className="text-[#25655d]">→</span>
+        </div>
+      </Link>
     </div>
   );
 }

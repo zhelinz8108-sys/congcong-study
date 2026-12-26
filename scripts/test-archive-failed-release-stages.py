@@ -34,16 +34,27 @@ assert playback['MEDIA_FOLDERS'] == helper.MEDIA_FOLDERS
 assert playback['MEDIA_PLAN'] == helper.MEDIA_PLAN == fast['MEDIA_PLAN']
 full = playback['inventory'](app)
 if playback['digest'](full) == helper.MEDIA_PLAN:
-    historical = {k: v for k, v in full.items() if k not in playback['FINAL_AUDIO']}
-    assert len(full) == 7487 and len(historical) == 7477
+    practice = {k for k in full if k.startswith('content/toefl-temp/audio/')}
+    sealed = {k for k in full if k.startswith('content/chinese-six/sealed/pages/')}
+    assert len(practice) == 38 and len(sealed) == 276
+    historical = {k: v for k, v in full.items() if k not in playback['FINAL_AUDIO'] and k not in practice}
+    assert len(full) == 7801 and len(historical) == 7753
     assert playback['digest'](historical) == helper.ARCHIVE_MEDIA_PLAN
     assert sum(v[0] for v in historical.values()) == fast['MEDIA_BYTES']
     assert playback['matching_tracks'](app, set(full), full) == full
     folder = helper.MEDIA_FOLDERS[0] + '/'
     example = next(n for n in full if n.startswith(folder))
+    assert not playback['valid_plan']({name: v for name, v in full.items() if name != min(practice)})
     old = {k: [0o644, 0, 0, size, sha, None] for k, (size, sha) in historical.items()}
     old['src/new.ts'] = [0o644, 0, 0, 999, 'sample', None]
     assert helper.code_bytes(old, helper.MEDIA_PLAN) == 999
+    incomplete = {k: v for k, v in old.items() if k != min(sealed)}
+    assert helper.code_bytes(incomplete, helper.MEDIA_PLAN) == helper.code_bytes(incomplete)
+    worker = (app / 'scripts/release-production.sh').read_text().split('    serve)')[0]
+    for check in ('chinese-seal npm run test:chinese-six:sealed', 'chinese npm run test:chinese-six'):
+        assert worker.count('build_check ' + check) == 1
+        assert worker.index('build_check next-build ') < worker.index('stage-playback.py --restore') < worker.index('build_check ' + check)
+    checks.append('sealed-page-and-practice-audio-inventories-bound-and-verified-after-restore')
     assert helper.code_bytes(old, 'wrong') == fast['MEDIA_BYTES'] + 999
     assert set(playback['matching_tracks'](app, set(full) - {example}, full)) == set(helper.PLAYBACK_NAMES)
     old[example][4] = '0' * 64
