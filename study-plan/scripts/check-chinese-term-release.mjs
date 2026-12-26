@@ -18,9 +18,10 @@ export async function checkChineseTerm(base, home, headers) {
   assert.ok((await get("/chinese/methods", headers)).includes('href="' + methods + '/story-character"'));
   assert.match(await get(methods + "/info-table", headers), /校广播站午间节目点播记录/);
   assert.match(await get(methods + "?group=writing", headers), /围绕中心选材，安排详略/);
+  assert.match(await get("/chinese/reading", headers), /简答题每题 3 分/);
   const reading = await get(home + "/reading/session/read-lab-rain", headers);
   assert.match(reading, /一场雨有多厚/);
-  assert.doesNotMatch(reading, /scoringPoints|mistakeTags|还原倍数时乘除颠倒/);
+  assert.doesNotMatch(reading, /scoringPoints|mistakeTags|shortGrade|比较水量和水深两组数据|还原倍数时乘除颠倒/);
   for (const anonymous of [{}, { RSC: "1" }]) {
     assert.doesNotMatch(await get(methods + "/info-table", anonymous), /校广播站午间节目点播记录/);
   }

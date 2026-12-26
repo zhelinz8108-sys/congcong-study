@@ -81,12 +81,17 @@ try {
     const path = chinese + suffix;
     const html = await (await check(path, 200, { headers })).text();
     assert.ok(html.includes(marker), path);
-    if (suffix.includes("session/")) assert.doesNotMatch(html, /scoringPoints|mistakeTags|还原倍数时乘除颠倒/);
+    if (suffix === "/reading") assert.match(html, /简答题每题 3 分/);
+    if (suffix.includes("session/")) assert.doesNotMatch(html, /scoringPoints|mistakeTags|shortGrade|比较水量和水深两组数据|还原倍数时乘除颠倒/);
     for (const anonymous of [{}, { RSC: "1" }]) {
       assert.ok(!(await (await check(path, 200, { headers: anonymous })).text()).includes(marker), path);
     }
   }
   await check(chinese + "/methods/no-such-method", 404, { headers });
+  const revision = { method: "POST", body: JSON.stringify({ action: "revise", passageId: "read-lab-rain", questionId: "read-lab-rain-q3", value: "试答" }) };
+  await check("/api/chinese/reading/progress", 401, revision);
+  await check("/api/chinese/reading/progress", 403, { ...revision, headers: { ...headers, "sec-fetch-site": "cross-site" } });
+  await check("/api/chinese/reading/progress", 400, { ...revision, headers, body: JSON.stringify({ action: "override" }) });
   console.log("Verified Chinese methods, topic filters, private practice and protected reading answers.");
   const hub = "/subjects/" + id + "/english/six-knowledge";
   for (let unit = 1; unit <= 8; unit++) {

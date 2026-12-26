@@ -1,4 +1,5 @@
 import "server-only";
+import { markReadingShort } from "./reading-rubrics/index";
 import { pool } from "@/lib/db";
 import { ensureCloudProgressSchema } from "@/lib/cloud-progress-schema";
 import { firstSubmissions, saveFirstSubmission } from "./first-submission";
@@ -15,12 +16,16 @@ export function readingPublicPassage(id: string): ReadingPublicPassage | undefin
 }
 
 export function gradeReadingSubmission(passageId: string, questionId: string, value: string): ReadingFeedback {
-  const question = getChineseReadingPassage(passageId)?.questions.find(q => q.id === questionId);
-  if (!question) throw new Error("没有找到这道题。");
+  const passage = getChineseReadingPassage(passageId);
+  const question = passage?.questions.find(q => q.id === questionId);
+  if (!passage || !question) throw new Error("没有找到这道题。");
   if (!value.trim() || value.length > 8000) throw new Error("请填写答案（最多 8000 字）。");
   if (question.type === "choice" && !question.options?.includes(value)) throw new Error("请选择有效选项。");
+  const shortGrade = question.type === "short" ? markReadingShort(question, passage.body, value) : undefined;
   return { answer: question.answer, scoringPoints: question.scoringPoints, template: question.template,
-    explanation: question.explanation, mistakeTags: question.mistakeTags, isCorrect: gradeChineseReadingQuestion(question, value) };
+    explanation: question.explanation, mistakeTags: question.mistakeTags,
+    ...(shortGrade ? { shortGrade } : {}),
+    isCorrect: shortGrade ? shortGrade.score === shortGrade.maxScore : gradeChineseReadingQuestion(question, value) };
 }
 
 // Old reading only saved mistakes, not every answer. Keep those retained answers
@@ -37,7 +42,8 @@ function legacySubmission(record: ReadingMistake): ReadingSubmission | undefined
   const question = current && (previousReadingQuestion(current.id) ?? current);
   if (!question || typeof record.response !== "string" || !record.response.trim()) return undefined;
   return { answer: record.response, submittedAt: record.updatedAt || new Date(0).toISOString(),
-    feedback: { answer: question.answer, scoringPoints: question.scoringPoints, template: question.template,
+    feedback: { answer: question.type === "short" && typeof record.answer === "string" ? record.answer : question.answer,
+      scoringPoints: question.scoringPoints, template: question.template,
       explanation: question.explanation, mistakeTags: question.mistakeTags,
       // These legacy entries are retained mistakes, not new submissions. Keep
       // their recorded wrong outcome even if today's answer rules differ.
@@ -61,6 +67,18 @@ export async function readingStudentResults(studentId: string, passageId?: strin
       records[key] = { ...record, previousQuestion: { id, type, prompt, options } };
     }
   }
+  // Only project a practice estimate onto previously ungraded answers from the
+  // same edition. Never replace a stored grade or a prior edition's feedback.
+  for (const passage of CHINESE_READING_PASSAGES) {
+    if (passageId && passage.id !== passageId) continue;
+    for (const q of passage.questions) {
+      const record = records[q.id];
+      if (q.type !== "short" || !record || record.feedback.isCorrect !== null ||
+          record.feedback.shortGrade || record.feedback.answer !== q.answer) continue;
+      const shortGrade = { ...markReadingShort(q, passage.body, record.answer), historical: true };
+      records[q.id] = { ...record, feedback: { ...record.feedback, shortGrade } };
+    }
+  }
   if (passageId) {
     const passage = getChineseReadingPassage(passageId);
     if (!passage) throw new Error("没有找到阅读材料。");
@@ -70,20 +88,33 @@ export async function readingStudentResults(studentId: string, passageId?: strin
   const mistakes: ReadingMistake[] = [];
   for (const passage of CHINESE_READING_PASSAGES) for (const question of passage.questions) {
     const record = records[question.id];
-    if (!record || record.feedback.isCorrect === true) continue;
+    const grade = record?.feedback.shortGrade;
+    if (!record || record.feedback.isCorrect === true || (grade && grade.score === grade.maxScore)) continue;
     mistakes.push({ id: question.id, passageId: passage.id, passageTitle: passage.title, topicKey: passage.topicKey,
       topicName: getChineseReadingTopic(passage.topicKey).name, questionId: question.id, questionPrompt: record.previousQuestion?.prompt ?? question.prompt,
       response: record.answer, answer: record.feedback.answer, mistakeTags: record.feedback.mistakeTags,
-      scoringPoints: record.feedback.scoringPoints, updatedAt: record.submittedAt });
+      shortGrade: grade, scoringPoints: record.feedback.scoringPoints, updatedAt: record.submittedAt });
   }
   return { records, mistakes };
 }
 
 export async function submitReadingResponse(studentId: string, passageId: string, questionId: string, value: string, round?: string | null) {
-  gradeReadingSubmission(passageId, questionId, value); // Validate before any persistence.
+  const feedback = gradeReadingSubmission(passageId, questionId, value);
   const legacy = (await retainedLegacyMistakes(studentId)).filter(r => r.passageId === passageId && r.questionId === questionId)
     .sort((a, b) => (a.updatedAt ?? "").localeCompare(b.updatedAt ?? ""))[0];
   const result = await saveFirstSubmission<string, ReadingFeedback>(studentId, CHINESE_READING_SCOPE, questionId, value.trim(),
-    answer => gradeReadingSubmission(passageId, questionId, answer), legacy ? legacySubmission(legacy) : undefined, round);
-  return { ...result, ...(await readingStudentResults(studentId, passageId)) };
+    () => feedback, legacy ? legacySubmission(legacy) : undefined, round);
+  const current = await readingStudentResults(studentId, passageId);
+  return { ...result, ...current.records[questionId], ...current };
+}
+
+// Revisions are transient practice. Neither saveFirstSubmission nor the activity
+// counter is touched, and a revision cannot reveal an unanswered question.
+export async function checkReadingRevision(studentId: string, passageId: string, questionId: string, value: string) {
+  if (!passageId || !questionId) throw new Error("没有找到这道题。");
+  const { records } = await readingStudentResults(studentId, passageId);
+  if (!Object.hasOwn(records, questionId)) throw new Error("请先提交本题的首次答案。");
+  const feedback = gradeReadingSubmission(passageId, questionId, value);
+  if (!feedback.shortGrade || !records[questionId].feedback.shortGrade) throw new Error("本题暂不支持改写评分。");
+  return { shortGrade: feedback.shortGrade };
 }

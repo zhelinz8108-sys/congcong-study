@@ -2,24 +2,10 @@
 
 import Link from "next/link";
 import { reviewMethod } from "@/lib/chinese-methods/review";
-import type { ChineseReadingTopicKey } from "@/lib/chinese-reading";
+import type { ReadingMistake as MistakeRecord } from "@/lib/chinese-reading-model";
+import { ReadingMarks } from "@/components/reading-marks";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
-
-type MistakeRecord = {
-  id: string;
-  topicKey: ChineseReadingTopicKey;
-  topicName: string;
-  passageId: string;
-  passageTitle: string;
-  questionId: string;
-  questionPrompt: string;
-  response: string;
-  answer: string;
-  mistakeTags: string[];
-  scoringPoints: string[];
-  updatedAt: string;
-};
 
 function formatDate(value: string) {
   const date = new Date(value);
@@ -81,7 +67,7 @@ export default function ChineseMistakesPage() {
               </p>
               <h1 className="mt-3 text-4xl font-black tracking-tight">语文错题与薄弱点</h1>
               <p className="mt-4 max-w-2xl text-base leading-8 text-stone-600">
-                首次答案永久保留，错题与待复核题可回看解析。
+                先看看哪一点没答到，再回原题补写。改写练习不会改变首次成绩。
               </p>
             </div>
             <div className="rounded-[24px] bg-stone-50 p-5 text-center">
@@ -96,7 +82,7 @@ export default function ChineseMistakesPage() {
           <section className="rounded-[32px] border border-dashed border-stone-300 bg-white p-10 text-center">
             <h2 className="text-2xl font-black">暂时没有语文阅读错题</h2>
             <p className="mt-3 text-sm leading-6 text-stone-500">
-              阅读练习中的客观错题和待复核的简答题会出现在这里。
+              客观错题、简答题漏答的要点和需要复核的旧题会出现在这里。
             </p>
             <Link
               href={`/subjects/${subjectId}/chinese/reading`}
@@ -138,12 +124,13 @@ export default function ChineseMistakesPage() {
                         <div className="mt-3 grid gap-3">
                           <div className="rounded-2xl bg-rose-50 p-4">
                             <p className="text-xs font-black text-rose-600">你的答案</p>
-                            <p className="mt-2 whitespace-pre-wrap text-sm font-bold leading-6 text-rose-800">
+                            <p className="mt-2 whitespace-pre-wrap wrap-anywhere text-sm font-bold leading-6 text-rose-800">
                               {record.response}
                             </p>
                           </div>
+                          {record.shortGrade && <ReadingMarks grade={record.shortGrade} />}
                           <div className="rounded-2xl bg-emerald-50 p-4">
-                            <p className="text-xs font-black text-emerald-600">参考答案</p>
+                            <p className="text-xs font-black text-emerald-600">{record.shortGrade ? "满分示范" : "参考答案"}</p>
                             <p className="mt-2 whitespace-pre-wrap text-sm font-bold leading-6 text-emerald-800">
                               {record.answer}
                             </p>
@@ -152,6 +139,7 @@ export default function ChineseMistakesPage() {
                       </div>
 
                       <div className="rounded-2xl bg-stone-50 p-4">
+                        {!record.shortGrade && <>
                         <p className="text-xs font-black text-stone-500">复习重点</p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {record.mistakeTags.map((tag) => (
@@ -168,11 +156,12 @@ export default function ChineseMistakesPage() {
                             <li key={point}>• {point}</li>
                           ))}
                         </ul>
+                        </>}
                         <Link
-                          href={`/subjects/${subjectId}/chinese/reading/session/${record.passageId}`}
+                          href={`/subjects/${subjectId}/chinese/reading/session/${record.passageId}?question=${encodeURIComponent(record.questionId)}#answer`}
                           className="mt-4 inline-flex rounded-xl bg-slate-950 px-4 py-2 text-xs font-black text-white"
                         >
-                          回到原文
+                          {record.shortGrade ? "回原题改写再评" : "回到原文"}
                         </Link>
                         <Link
                           href={`/subjects/${subjectId}/chinese/methods/${reviewMethod(record.passageId, record.questionId, record.topicKey)}`}

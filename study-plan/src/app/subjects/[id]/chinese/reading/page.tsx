@@ -44,7 +44,7 @@ export default async function ChineseReadingPage({ params }: { params: Promise<{
       <header className={s.hero}>
         <div className={s.label}>五六年级 · {CHINESE_READING_PASSAGES.length} 篇 · {total} 题</div>
         <h1>整篇阅读训练</h1>
-        <p>每题首次提交后保留原答。选择、填空自动核对，简答对照参考和要点复核。</p>
+        <p>简答题每题 3 分。提交后逐点看得分和补写提示，再对照满分示范改写。首次答案和成绩会保留。</p>
         <Link href={base + "/methods"}>先看答题示范 →</Link>
       </header>
       <nav className={s.chips} aria-label="按阅读专题跳转">

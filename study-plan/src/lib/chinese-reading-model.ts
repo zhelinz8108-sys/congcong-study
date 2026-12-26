@@ -3,10 +3,23 @@ import type { ChineseReadingPassage, ChineseReadingQuestion, ChineseReadingTopic
 export type ReadingPublicQuestion = Pick<ChineseReadingQuestion, "id" | "type" | "prompt" | "options">;
 export type ReadingPublicPassage = Omit<ChineseReadingPassage, "questions"> & { questions: ReadingPublicQuestion[] };
 export type ReadingPublicTopic = ChineseReadingTopic;
-export type ReadingFeedback = Pick<ChineseReadingQuestion, "answer" | "scoringPoints" | "template" | "explanation" | "mistakeTags"> & { isCorrect: boolean | null };
+export type ReadingMark = {
+  label: string;
+  earned: boolean;
+  tip?: string;
+  evidence?: string;
+};
+export type ShortGrade = {
+  score: number;
+  maxScore: number;
+  points: ReadingMark[];
+  note?: string;
+  historical?: boolean;
+};
+export type ReadingFeedback = Pick<ChineseReadingQuestion, "answer" | "scoringPoints" | "template" | "explanation" | "mistakeTags"> & { isCorrect: boolean | null; shortGrade?: ShortGrade };
 export type ReadingSubmission = { answer: string; feedback: ReadingFeedback; submittedAt: string; previousQuestion?: ReadingPublicQuestion };
 export type ReadingMistake = {
-  id: string; topicKey: string; topicName: string; passageId: string; passageTitle: string;
+  id: string; topicKey: ChineseReadingTopic["key"]; topicName: string; passageId: string; passageTitle: string;
   questionId: string; questionPrompt: string; response: string; answer: string;
-  mistakeTags: string[]; scoringPoints: string[]; updatedAt: string;
+  shortGrade?: ShortGrade; mistakeTags: string[]; scoringPoints: string[]; updatedAt: string;
 };

@@ -41,14 +41,42 @@ function load(file) {
   new Function("require", "module", "exports", code)(dependency, loaded, loaded.exports); return loaded.exports;
 }
 const reading = load("src/server/chinese-reading-progress.ts"), source = load("src/lib/chinese-reading.ts");
-let total = 0;
+const examples = JSON.parse(readFileSync(path.join(appRoot, "scripts/fixtures/reading-short-examples.json"), "utf8"));
+let total = 0, shortCount = 0;
 for (const passage of source.CHINESE_READING_PASSAGES) {
   const publicPassage = reading.readingPublicPassage(passage.id);
-  for (const q of publicPassage.questions) for (const privateKey of ["answer", "acceptedAnswers", "explanation", "scoringPoints", "template", "mistakeTags"]) assert.equal(q[privateKey], undefined);
+  for (const q of publicPassage.questions) for (const privateKey of ["answer", "acceptedAnswers", "explanation", "scoringPoints", "template", "mistakeTags", "shortGrade", "rubric", "points"]) assert.equal(q[privateKey], undefined);
   for (const q of passage.questions) {
-    total++; assert.equal(reading.gradeReadingSubmission(passage.id, q.id, q.answer).isCorrect, q.type === "short" ? null : true);
+    total++;
+    const grade = answer => reading.gradeReadingSubmission(passage.id, q.id, answer);
+    const model = grade(q.answer);
+    assert.equal(model.isCorrect, true, q.id);
+    if (q.type !== "short") {
+      assert.equal(model.shortGrade, undefined);
+      continue;
+    }
+    shortCount++;
+    const [paraphrase, weak] = examples[q.id];
+    for (const full of [model.shortGrade, grade(paraphrase).shortGrade]) {
+      assert.equal(full.score, 3, q.id);
+      assert.equal(full.maxScore, 3);
+      assert.equal(new Set(full.points.map(p => p.label)).size, 3);
+      for (const p of full.points) assert.ok(p.earned && p.evidence && !p.tip, q.id);
+    }
+    assert.ok(grade(weak).shortGrade.score <= 1, q.id);
+    for (const generic of ["他很认真。", "他聪明善良。", "他是个好孩子，他很努力。", "这体现了作者对人物的喜爱之情，表达了他的沉着聪明、善良体贴和认真负责。"]) {
+      assert.ok(grade(generic).shortGrade.score <= 1, q.id);
+    }
+    for (const answer of [q.prompt, passage.body, "我不知道，描写得生动形象，告诉我们要努力学习，做个有爱心的人。"]) {
+      const empty = grade(answer);
+      assert.equal(empty.isCorrect, false, q.id);
+      assert.equal(empty.shortGrade.score, 0, q.id);
+      for (const p of empty.shortGrade.points) assert.ok(!p.earned && p.tip && !p.evidence, q.id);
+    }
   }
 }
+assert.equal(shortCount, 93);
+assert.equal(shortCount, Object.keys(examples).length);
 const passage = source.CHINESE_READING_PASSAGES[0], q = passage.questions.find(q => q.type === "choice");
 assert.deepEqual((await reading.readingStudentResults("isolated", passage.id)).records, {});
 assert.throws(() => reading.gradeReadingSubmission(passage.id, q.id, "invalid choice"), /有效选项/);
@@ -99,7 +127,59 @@ const shortQuestion = passage.questions.find(value => value.type === "short");
 assert.ok(shortQuestion);
 legacy = [{ passageId: passage.id, questionId: shortQuestion.id, response: shortQuestion.answer, updatedAt: "2021-02-03T00:00:00Z" }];
 assert.equal((await reading.readingStudentResults("old-open-response", passage.id)).records[shortQuestion.id].feedback.isCorrect, null);
+const oldMark = (await reading.readingStudentResults("old-open-response", passage.id)).records[shortQuestion.id].feedback;
+assert.equal(oldMark.shortGrade.historical, true);
+assert.equal(oldMark.shortGrade.score, 3);
+legacy[0].answer = "另一版题目的答案";
+assert.equal((await reading.readingStudentResults("old-edition", passage.id)).records[shortQuestion.id].feedback.shortGrade, undefined);
 legacy = [];
+const photo = "read-lab-gallery", question = photo + "-q3";
+const estimate = value => reading.gradeReadingSubmission(photo, question, value).shortGrade;
+const fullAnswer = "可展照片中包含了可上网的，扣掉它们，57-31=26张。";
+assert.equal(estimate("26").score, 0);
+assert.equal(estimate("５７－３１＝２６ 张").score, 2);
+assert.equal(estimate("不是26张").score, 0);
+assert.equal(estimate("可展的并不包括上网的，57-31=29张。").score, 0);
+assert.throws(() => estimate("   "), /请填写/);
+assert.throws(() => estimate("答".repeat(8001)), /8000/);
+const allocation = answer => reading.gradeReadingSubmission(photo, photo + "-q6", answer).shortGrade;
+for (const plan of ["9、11、10", "9、12、9", "老店九张、石巷九张、河埠十二张"]) {
+  assert.equal(allocation("不行，石巷只有9张。可以选" + plan + "，各组至少9张，都没超过上限。").score, 3);
+}
+assert.equal(allocation("我选石巷9张，河埠11张，老店10张，合计30张。每组至少9张，不超过各组可上网的数量。").score, 2);
+assert.equal(allocation("石巷10张、河埠10张、老店10张，三组都至少9张且没有超过上限。").score, 1);
+assert.ok(allocation("不行，石巷只有9张。9、12、10，各组至少9张，都没超过上限。").score < 3);
+const revise = (student, value) => reading.checkReadingRevision(student, photo, question, value);
+await assert.rejects(revise("writer", "26张"), /请先提交/);
+const first = await reading.submitReadingResponse("writer", photo, question, "26张");
+assert.equal(first.feedback.isCorrect, false);
+assert.deepEqual(first.feedback.shortGrade.points.map(p => p.earned), [false, false, true]);
+assert.equal(first.feedback.shortGrade.points[2].evidence, "26张");
+const frozen = JSON.stringify([...saved]);
+const revised = await revise("writer", fullAnswer);
+assert.deepEqual(Object.keys(revised), ["shortGrade"]);
+assert.equal(revised.shortGrade.score, 3);
+await assert.rejects(revise("different-child", fullAnswer), /请先提交/);
+await assert.rejects(reading.checkReadingRevision("writer", passage.id, question, "26张"), /请先提交/);
+await assert.rejects(reading.checkReadingRevision("writer", photo, "constructor", "26张"), /请先提交/);
+await assert.rejects(reading.checkReadingRevision("isolated", passage.id, q.id, q.answer), /本题/);
+const replay = await reading.submitReadingResponse("writer", photo, question, fullAnswer);
+assert.equal(replay.replayed, true);
+assert.equal(replay.feedback.shortGrade.score, 1);
+assert.equal(JSON.stringify([...saved]), frozen);
+const review = (await reading.readingStudentResults("writer")).mistakes;
+assert.equal(review.length, 1);
+assert.equal(review[0].response, "26张");
+assert.equal(review[0].shortGrade.score, 1);
+await reading.submitReadingResponse("other-writer", photo, question, fullAnswer);
+assert.equal((await reading.readingStudentResults("other-writer")).mistakes.length, 0);
+const prior = { answer: fullAnswer, submittedAt: "2025-01-01", feedback: { ...first.feedback, shortGrade: undefined, isCorrect: null } };
+saved.set(key("prior", reading.CHINESE_READING_SCOPE, question), prior);
+const original = JSON.stringify(prior);
+const projected = (await reading.readingStudentResults("prior", photo)).records[question];
+assert.equal(projected.feedback.shortGrade.historical, true);
+assert.equal(projected.feedback.shortGrade.score, 3);
+assert.equal(JSON.stringify(prior), original);
 assert.equal((await reading.readingStudentResults("isolated")).mistakes.length, 1);
 // Database history failure must not unlock an old answer or seed a new score.
 legacyReadError = true;
