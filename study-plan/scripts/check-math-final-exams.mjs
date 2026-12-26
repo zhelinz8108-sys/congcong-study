@@ -60,9 +60,11 @@ export async function verifyMathFinalExams(base, headers) {
   assert.equal(Buffer.from(await cover.arrayBuffer()).toString("ascii", 8, 12), "WEBP");
   const edition = JSON.parse(await readFile(new URL("../content/math-final-revision/edition.json", import.meta.url), "utf8"));
   const extension = JSON.parse(await readFile(new URL("../content/math-final-extension/edition.json", import.meta.url), "utf8"));
-  const reviewed = [...edition.papers, ...extension.papers];
+  const sprint = JSON.parse(await readFile(new URL("../content/math-final-sprint/edition.json", import.meta.url), "utf8"));
+  const reviewed = [...edition.papers, ...extension.papers, ...sprint.papers];
+  assert.equal(sprint.papers.length, 10);
   let finished = 0;
-  for (let number = 1; number <= 30; number++) {
+  for (let number = 1; number <= 40; number++) {
     const path = directory + "/" + number;
     assert.ok(listing.includes(`href="${path}"`), path);
     const page = await get(path + "?view=answers");
@@ -109,8 +111,8 @@ export async function verifyMathFinalExams(base, headers) {
     assert.equal(await pdf.text(), "%PDF-");
   }
   for (const id of ["pack","answers"]) {
-    assert.equal(listing.includes(`href="${files}${id}?download=1"`), finished === 30);
-    assert.equal((await get(files + id, {method:"HEAD"})).status, finished === 30 ? 200 : 403);
+    assert.equal(listing.includes(`href="${files}${id}?download=1"`), finished === 40);
+    assert.equal((await get(files + id, {method:"HEAD"})).status, finished === 40 ? 200 : 403);
   }
   const incomplete = await get("/api/math/final-exams/1", {method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({revision:0,values:{}})});
   assert.equal(incomplete.status,400);
@@ -118,8 +120,11 @@ export async function verifyMathFinalExams(base, headers) {
   assert.deepEqual(Object.keys(error),["error"]);
   // A tab opened before the change has no edition. It must never save
   // its answers into the revised exam, or receive another edition's marks.
-  for (const [edition, expected] of [[undefined, 409], [2, 400], [1, 400]]) {
-    const attempt = await get("/api/math/final-exams/11", {
+  for (const [number, edition, expected] of [
+    [11, undefined, 409], [11, 2, 400], [11, 1, 400],
+    [31, 1, 409], [40, 2, 409], [31, 3, 400], [40, 3, 400],
+  ]) {
+    const attempt = await get("/api/math/final-exams/" + number, {
       method: "POST", headers: { ...headers, "Content-Type": "application/json" },
       body: JSON.stringify({ revision: 0, values: {}, edition }),
     });
@@ -130,6 +135,6 @@ export async function verifyMathFinalExams(base, headers) {
   for (const file of ["student-1","answers-10","pack"]) assert.equal((await get(files+file,{method:"HEAD",headers:{}})).status,401);
   const signedOut = await get(directory+"/1",{headers:{}});
   assert.doesNotMatch(await signedOut.text(),/class="exam-sheet"|id="q50"/);
-  assert.equal((await get(files+"student-31")).status,404);
-  console.log("Verified 30 interactive final exams, 1500 online questions, answer gates, PDF access and incomplete-submission protection on "+new URL(base).host);
+  assert.equal((await get(files+"student-41")).status,404);
+  console.log("Verified 40 interactive final exams, 2000 online questions, answer gates, PDF access and incomplete-submission protection on "+new URL(base).host);
 }

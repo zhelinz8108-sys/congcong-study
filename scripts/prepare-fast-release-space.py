@@ -3,26 +3,29 @@
 The user authorized removing unused server content. Generated trees are
 preferred; an older source/material file is eligible only when independent
 byte-identical live and latest-rollback copies both remain verified intact.
-Uploads, independent media, configuration, backups and archives are excluded.
+Uploads, independent media, configuration, backups and active restoration
+files are excluded. Only superseded index copies may be losslessly compressed.
 Default is a read-only plan. The runner supplies its measured checkout size.
 """
 import argparse
 import fcntl
 import hashlib
 import json
+import lzma
 import os
 from pathlib import Path
 import re
 import shutil
 import stat
+import tempfile
 
 LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = 'ea6d7cca663b42f31494c8567e93bc96fc5f092a'
-PROTECTED = 'previous-' + COMMIT + '-51876640413-1'
-OLDER = 'previous-be827814c83395fa971e69a279eb4c28d14de010-51874221072-1'
+COMMIT = '9f722b5f027ee919a803406adbbf667e2417209a'
+PROTECTED = 'previous-' + COMMIT + '-51886983754-1'
+OLDER = 'previous-ea6d7cca663b42f31494c8567e93bc96fc5f092a-51876640413-1'
 # This preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
 FAILED_STAGE = 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1'
@@ -40,6 +43,7 @@ AUTHORING_RELEASES = (
 AUTHORING_DIR = Path('src/音频/1. 完整版：朗读句子和单词')
 AUTHORING_COPIES = frozenset(f'{n:03d}.mp3' for n in range(1, 101) if n != 20)
 DUPLICATE_RELEASES = (
+    'previous-be827814c83395fa971e69a279eb4c28d14de010-51874221072-1',
     'previous-a73773775837fef3546fa4da714055f4c5944685-51870980391-1',
     'previous-5df675e3870a3dcccdd3e5108dedc1a6739e50e0-51863207270-1',
     'previous-9a0beac07fc741f55675d4e1b7a310ed84b4affa-50580252926-1',
@@ -518,6 +522,138 @@ def math_archive_savings(failed, backups, device, duplicates):
     return allocated
 
 
+# The only old index copies retained by compact-extension-rollback.py. They
+# are not used by the current restore.py. Never compress the active manifest.
+INDEX_ROOT = Path('/www/study-plan-retained-compressed')
+INDEX_BASELINE = '9f722b5f027ee919a803406adbbf667e2417209a'
+INDEX_COMMITS = (
+    '6b7d383b45b8d2bb72df4dca9b6325e8ec55acc3',
+    'ddddbe938feffb520bf3673edae51ba75872791e',
+    '4d65d765912e1f9baf4553c7df5bebe9b16274eb',
+    'bdc35f288531062f5abb029cd263bbd9b51d65b0',
+    'e00733cfa66583481e42f2acac0b4756c29e4383',
+    'f262dc6438e48d3992f1abe2d0e291ff3108b222',
+    '060b04a07bc3c1e9ef4dd2d51665d4b9623b039c',
+    '583e90daf9220c1f7b2859ccd3cec808659cb240',
+    '668e048befdfe29b9b7fd2d89cdb43f4145bfd3a',
+    'd8e3459dcb31ce3fcdd56a7e934831d7d982fb20',
+    'ebcd96e84e7cbd2fe1f5722b30b4ba398e21ce38',
+    '4965b74cab6699ed5cd84a9f1d22c7636a35ddb4',
+    '7540ccd7cee2d07796cce61318e79d1d1be9e923',
+)
+
+
+def compact_old_index(folder, device):
+    """Restore the old copy, including any extended attributes, with:
+    xz -dk manifest.json.before-vocab.xz
+    cp --attributes-only --preserve=all manifest.json.before-vocab.xz manifest.json.before-vocab
+
+    Keep the original private ownership, permissions and both timestamps on
+    the XZ file. Its decompressed bytes must still match the untouched legacy
+    receipt. Never replace or rename any part of the current restoration set.
+    """
+    source = folder / 'manifest.json.before-vocab'
+    packed = folder / (source.name + '.xz')
+    no_links(folder)
+    info = folder.stat()
+    require(info.st_dev == device and info.st_uid == os.geteuid() and stat.S_ISDIR(info.st_mode)
+            and stat.S_IMODE(info.st_mode) == 0o700, 'Unexpected private archive folder')
+    require(any(re.fullmatch(commit + r'-[A-Za-z0-9_-]{1,128}', folder.name) for commit in INDEX_COMMITS),
+            'Unreviewed retained archive')
+    if not os.path.lexists(source):
+        return 0
+    require(not any(os.path.lexists(folder / name) for name in ('archive.tar.gz', 'archive.tar.xz.pending', '.verify')),
+            'Archive still in transition; keep all historical metadata')
+
+    def private(path):
+        row = path.lstat()
+        require(stat.S_ISREG(row.st_mode) and row.st_nlink == 1 and row.st_uid == os.geteuid()
+                and row.st_dev == device and not row.st_mode & 0o077, 'Unexpected retained metadata')
+        return row
+
+    def read(path):
+        row = private(path)
+        require(0 < row.st_size <= 32 * 1024**2, 'Unexpected retained index size')
+        with os.fdopen(os.open(path, FILE_FLAGS | os.O_NOATIME), 'rb') as stream:
+            require(identity(os.fstat(stream.fileno())) == identity(row), 'Retained index changed while opening')
+            raw = stream.read(row.st_size + 1)
+            require(len(raw) == row.st_size and identity(os.fstat(stream.fileno())) == identity(row),
+                    'Retained index changed while reading')
+        return raw
+
+    def attributes(path):
+        return {name: os.getxattr(path, name, follow_symlinks=False)
+                for name in os.listxattr(path, follow_symlinks=False)}
+
+    required = {folder / name for name in ('archive.tar.xz', 'manifest.json', 'receipt.json', 'restore.py',
+                                          'RESTORE_REQUIRED.txt', 'receipt.json.before-vocab', source.name)}
+    before = {path: identity(private(path)) for path in required}
+    receipt = json.loads(read(folder / 'receipt.json'))
+    current = json.loads(read(folder / 'manifest.json'))
+    require(current.get('release') == receipt.get('release') == folder.name and
+            current.get('legacySchema') == 'entries-v1' and current.get('archiveFile') == 'archive.tar.xz'
+            and receipt.get('restorationVerified') is True and receipt.get('files') == len(current['files']) > 0
+            and current.get('archiveSha256') == receipt.get('archiveSha256')
+            and re.fullmatch('[0-9a-f]{64}', str(receipt.get('archiveSha256'))), 'Retained release differs')
+    del current
+    old = json.loads(read(folder / 'receipt.json.before-vocab'))
+    original = private(source)
+    raw = read(source)
+    attrs = attributes(source)
+    require(old.get('manifestSha256') == hashlib.sha256(raw).hexdigest() and
+            len(json.loads(raw)['entries']) == receipt['files'], 'Original index attributes or checksum differ')
+    if not os.path.lexists(packed):
+        with tempfile.NamedTemporaryFile(dir=folder, prefix='.legacy-index-', delete=False) as pending:
+            partial = Path(pending.name)
+            try:
+                pending.write(lzma.compress(raw, preset=1))
+                pending.flush()
+                os.fchown(pending.fileno(), original.st_uid, original.st_gid)
+                for name, value in attrs.items():
+                    os.setxattr(pending.fileno(), name, value)
+                os.fchmod(pending.fileno(), stat.S_IMODE(original.st_mode))
+                os.utime(pending.fileno(), ns=(original.st_atime_ns, original.st_mtime_ns))
+                os.fsync(pending.fileno())
+                require(not os.path.lexists(packed), 'Unexpected historical index destination')
+                partial.rename(packed)
+            finally:
+                partial.unlink(missing_ok=True)
+    directory = open_directory(folder)
+    try:
+        os.fsync(directory)
+        compressed = private(packed)
+        decoder = lzma.LZMADecompressor(format=lzma.FORMAT_XZ, memlimit=64 * 1024**2)
+        restored = decoder.decompress(read(packed), max_length=len(raw) + 1)
+        require(restored == raw and decoder.eof and not decoder.unused_data and
+                identity(compressed)[2:5] == identity(original)[2:5] and
+                (compressed.st_mtime_ns, compressed.st_atime_ns) == (original.st_mtime_ns, original.st_atime_ns)
+                and attributes(packed) == attrs and compressed.st_blocks < original.st_blocks,
+                'Historical index verification failed; keep both copies')
+        require(all(identity(private(path)) == expected for path, expected in before.items())
+                and identity(private(packed)) == identity(compressed) and identity(os.fstat(directory))[:2] == identity(info)[:2],
+                'Retained archive changed; keep both index copies')
+        os.unlink(source.name, dir_fd=directory)
+        os.fsync(directory)
+        return (original.st_blocks - compressed.st_blocks) * 512
+    finally:
+        os.close(directory)
+
+
+def compact_old_indexes(device, available, required):
+    if COMMIT != INDEX_BASELINE or not os.path.lexists(INDEX_ROOT):
+        return 0
+    no_links(INDEX_ROOT)
+    entries = list(INDEX_ROOT.iterdir())
+    saved = 0
+    for commit in INDEX_COMMITS:
+        if available() >= required:
+            break
+        matches = [p for p in entries if re.fullmatch(commit + r'-[A-Za-z0-9_-]{1,128}', p.name)]
+        require(len(matches) == 1, 'Missing or ambiguous retained release identity')
+        saved += compact_old_index(matches[0], device)
+    return saved
+
+
 def prune_duplicates(live, releases, backups, device, available, target, apply=True):
     validate_layout(live, releases, backups)
     roots = [releases / OLDER, live, releases / PROTECTED]
@@ -566,6 +702,11 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
                'emptySourceMiB': directory_bytes // 1024**2}
     if not apply:
         return metrics
+    if capacity + directory_bytes < target - available() and live == LIVE and releases == RELEASES and backups == BACKUPS:
+        validate_layout(live, releases, backups)
+        saved = compact_old_indexes(device, available, target - capacity - directory_bytes)
+        metrics['historicalIndexSavingsMiB'] = saved // 1024**2
+        validate_layout(live, releases, backups)
     archive_next = False
     if (capacity + directory_bytes < max(0, target - available()) and failed in roots and
             FAILED_STAGE == 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1' and
@@ -676,7 +817,7 @@ def recover_space(live, releases, backups, available, apply=False, target=TARGET
     final = available()
     require(final >= target, 'Reviewed generated content was insufficient; deployment remains blocked',
             removedTargets=removed, **{**metrics, 'rootFreeMiB': final // 1024**2})
-    return {'changed': bool(removed or duplicates.get('duplicateFilesRemoved') or duplicates.get('emptyDirectoriesRemoved')),
+    return {'changed': bool(removed or duplicates.get('historicalIndexSavingsMiB') or duplicates.get('duplicateFilesRemoved') or duplicates.get('emptyDirectoriesRemoved')),
             'removedTargets': removed, 'rootFreeMiB': final // 1024**2,
             'requiredRootMiB': metrics['requiredRootMiB'], 'generatedCandidates': metrics['generatedCandidates'], **duplicates}
 

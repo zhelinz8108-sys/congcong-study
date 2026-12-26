@@ -377,4 +377,84 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'ensure_inact
         reject('math-archive-retry-detects-subtree-change', preserve)
     checks.append('math-verified-split-resumes-without-changing-either-storage-floor')
 
+# Cross-check the allowlist against the entire actual tracked authoring tree
+# and the separate exclusion from the website deployment payload.
+authoring = app / helper.OFFLINE_PATH
+seeding = runpy.run_path(str(Path(__file__).with_name('seed-release-upload.py')))
+assert len(helper.offline_tree(authoring, authoring.stat().st_dev)) == 102
+assert all(seeding['excluded'](str(path.relative_to(app))) for path in authoring.iterdir())
+assert all('previous-' + name in space.DUPLICATE_RELEASES for name in helper.OFFLINE_RELEASES)
+assert helper.OFFLINE_BASELINE != helper.MATH_PREFLIGHT
+checks.append('exact-git-hash-of-all-101-offline-recordings-excluded-from-playback-and-build')
+
+# No real release paths or real recordings are moved. Simulate a second
+# filesystem, including copy interruption and retry after the symlink exists.
+with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'ensure_inactive'), patch.object(
+        helper, 'OFFLINE_BASELINE', space.PROTECTED.removeprefix('previous-')):
+    data, releases, live, protected, failed, archives = stage_fixture(Path(folder))
+    release = helper.OFFLINE_RELEASES[0]
+    retained = releases / ('previous-' + release)
+    (retained / '.next').mkdir(parents=True)
+    (retained / '.next/BUILD_ID').write_text('offline-old')
+    previous = data / 'backups' / ('before-main-' + release) / 'receipt.json'
+    previous.parent.mkdir()
+    previous.write_text(json.dumps(dict(status='deployed', release=release, oldBuildId='offline-old',
+            previousDirectory=str(retained), commit=release.split('-')[0])))
+    previous.chmod(0o600)
+    assert not helper.offline_fallback(releases, data)
+    failed.rename(archives / helper.MATH_PREFLIGHT)
+    failed.symlink_to(archives / helper.MATH_PREFLIGHT)
+    assert helper.offline_fallback(releases, data)
+    archive = archives / ('offline-' + release)
+    source = retained / helper.OFFLINE_PATH
+    source.mkdir(parents=True)
+    for number in range(101):
+        (source / ('%03d.mp3' % number)).write_text('synthetic %d' % number)
+    track = source / '001.mp3'
+    os.setxattr(track, 'user.legacy', b'keep me')
+    before = helper.tree(source)
+    expected = helper.digest({name: row[3:5] for name, row in before.items() if name != '.'})
+    guarded = {path: helper.tree(path) for path in (live, protected, data / 'backups', archives / helper.MATH_PREFLIGHT)}
+    preserve = lambda: helper.preserve_offline_copy(releases, data, release)
+    reject('offline-no-same-device-archive', preserve)
+    reject('offline-no-substituted-release', lambda: helper.preserve_offline_copy(releases, data, helper.OFFLINE_BASELINE))
+    real_stat = Path.stat
+    def data_device(path, *args, **kwargs):
+        info = real_stat(path, *args, **kwargs)
+        if path.is_relative_to(data):
+            return SimpleNamespace(**{key: getattr(info, key) for key in dir(info)
+                                      if key.startswith('st_') and key != 'st_dev'}, st_dev=info.st_dev + 1)
+        return info
+    free = SimpleNamespace(free=11 * 1024**3)
+    with patch.object(Path, 'stat', data_device), patch.object(helper.shutil, 'disk_usage', return_value=free):
+        reject('offline-git-hash-mismatch', preserve)
+        with patch.object(helper, 'OFFLINE_DIGEST', expected):
+            free.free = 10 * 1024**3
+            reject('offline-full-copy-headroom-mandatory', preserve)
+            free.free = 11 * 1024**3
+            (retained / 'node_modules').mkdir()
+            reject('offline-install-must-have-been-retired', preserve)
+            (retained / 'node_modules').rmdir()
+            (retained / '.next/BUILD_ID').write_text('other')
+            reject('offline-receipt-and-build-must-match', preserve)
+            (retained / '.next/BUILD_ID').write_text('offline-old')
+            (live / '.next/BUILD_ID').write_text('unexpected')
+            reject('offline-baseline-cannot-drift', preserve)
+            (live / '.next/BUILD_ID').write_text('now')
+            alias = retained / 'alias'
+            os.link(track, alias)
+            reject('offline-no-shared-inodes', preserve)
+            alias.unlink()
+            assert helper.tree(source) == before and not archive.exists()
+            with patch.object(helper.shutil, 'rmtree', side_effect=OSError('interrupted after verified copy')):
+                reject('offline-resume-verified-copy-after-rename', preserve)
+            assert source.is_symlink() and source.readlink() == archive
+            assert helper.tree(archive) == before and os.getxattr(track, 'user.legacy') == b'keep me'
+            assert preserve() == 'already-archived' and preserve() == 'already-archived'
+            assert not (releases / ('.archiving-offline-' + release)).exists()
+            track.write_text('unexpected edition')
+            reject('offline-altered-archive-not-accepted', preserve)
+            assert all(helper.tree(path) == original for path, original in guarded.items())
+            checks.append('offline-complete-copy-preserves-permissions-attributes-private-data-current-app-and-rollback')
+
 print(json.dumps({'status': 'pass', 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))

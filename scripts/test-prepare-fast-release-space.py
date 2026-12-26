@@ -3,6 +3,8 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import runpy
+import subprocess
 import tempfile
 from unittest.mock import patch
 
@@ -590,5 +592,80 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root)[str((stage / name).relative_to(root))] == before[str((stage / name).relative_to(root))]
         assert (releases / (stage.name + '-unreviewed') / 'node_modules/keep').is_file()
         checks.append('failed-stage-retry-uses-only-triple-verified-copies-retains-private-and-independent-data')
+
+# The restore helper, archive, current inventory, and older checksum receipt
+# stay at their original paths. Only the retired, redundant index is encoded.
+legacy = runpy.run_path(str(Path(__file__).with_name('compact-extension-rollback.py')))
+assert helper.INDEX_COMMITS == legacy['VOCAB_BASE_COMMITS']
+assert helper.INDEX_ROOT == legacy['BASE_ARCHIVE_ROOT']
+with tempfile.TemporaryDirectory() as folder:
+    root = Path(folder)
+    retained = root / (helper.INDEX_COMMITS[0] + '-test')
+    retained.mkdir(mode=0o700)
+    record = {'entries': {'file': 'synthetic' * 30000}, 'version': 1}
+    raw = json.dumps(record).encode()
+    archive_hash = helper.hashlib.sha256(b'fixture').hexdigest()
+    receipt = {'release': retained.name, 'archiveSha256': archive_hash, 'restorationVerified': True, 'files': 1}
+    manifest = dict(receipt, files=record['entries'], legacySchema='entries-v1', archiveFile='archive.tar.xz')
+    old = retained / 'manifest.json.before-vocab'
+    packed = retained / (old.name + '.xz')
+    originals = {'archive.tar.xz': b'fixture', 'manifest.json': json.dumps(manifest).encode(),
+                 'receipt.json': json.dumps(receipt).encode(), 'RESTORE_REQUIRED.txt': b'instructions',
+                 'restore.py': b'helper', 'receipt.json.before-vocab': json.dumps({
+                     'manifestSha256': helper.hashlib.sha256(raw).hexdigest()}).encode()}
+    for name, value in originals.items():
+        (retained / name).write_bytes(value)
+        (retained / name).chmod(0o600)
+    old.write_bytes(raw)
+    old.chmod(0o600)
+    os.setxattr(old, 'user.legacy', b'original')
+    device = root.stat().st_dev
+    def compact():
+        return helper.compact_old_index(retained, device)
+    def refuse():
+        try:
+            compact()
+        except (ValueError, OSError):
+            assert old.read_bytes() == raw
+        else:
+            raise AssertionError('unexpected historical index replacement')
+    os.link(old, retained / 'alias')
+    refuse()
+    (retained / 'alias').unlink()
+    old.chmod(0o644)
+    refuse()
+    old.chmod(0o600)
+    packed.symlink_to(old)
+    refuse()
+    packed.unlink()
+    packed.write_bytes(helper.lzma.compress(b'wrong copy'))
+    packed.chmod(0o600)
+    refuse()
+    packed.unlink()
+    (retained / 'receipt.json.before-vocab').write_text('{}')
+    refuse()
+    (retained / 'receipt.json.before-vocab').write_bytes(originals['receipt.json.before-vocab'])
+    with patch.object(helper, 'INDEX_ROOT', root), patch.object(helper, 'COMMIT', 'other'):
+        assert helper.compact_old_indexes(device, lambda: 0, 1) == 0 and old.exists()
+    checks.append('only-fixed-original-index-with-verified-metadata-can-be-compressed')
+    os.utime(old, ns=(1670000000123456789, 1670000000987654321))
+    original_stat = old.stat()
+    with patch.object(helper.os, 'unlink', side_effect=OSError('interrupted before retiring verified copy')):
+        try:
+            compact()
+        except OSError:
+            pass
+    assert packed.is_file() and old.exists()
+    assert compact() > 0 and not old.exists() and compact() == 0
+    result_stat = packed.stat()
+    for key in ('st_mode', 'st_uid', 'st_gid', 'st_atime_ns', 'st_mtime_ns'):
+        assert getattr(result_stat, key) == getattr(original_stat, key)
+    assert os.getxattr(packed, 'user.legacy') == b'original'
+    subprocess.run(['xz', '-dk', packed], check=True)
+    subprocess.run(['cp', '--attributes-only', '--preserve=all', packed, old], check=True)
+    assert old.read_bytes() == raw and os.getxattr(old, 'user.legacy') == b'original'
+    for name, value in originals.items():
+        assert (retained / name).read_bytes() == value
+    checks.append('original-index-resumes-with-restorable-bytes-mode-owner-times-xattrs-and-unchanged-restore-set')
 
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))

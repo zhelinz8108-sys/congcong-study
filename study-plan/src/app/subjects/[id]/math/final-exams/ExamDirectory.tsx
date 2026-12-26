@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { finalExamNames, type ExamSummary } from "@/lib/math-final-exams";
+import { finalExamNames, hasOriginalExam, isSprintExam, type ExamSummary } from "@/lib/math-final-exams";
 import { hasOriginalDraft } from "./[paper]/useExamDraft";
 
 const topics = [
@@ -36,6 +36,16 @@ const topics = [
   "半圆拼合 · 复合变换 · 积木队列",
   "等积转化 · 直角折线 · 约定运算",
   "围边比较 · 正方形对角线 · 取球策略",
+  ["三弧拱窗 · 连续平移", "雷达测向 · 徽章配袋限料"],
+  ["反推圆环 · 旋转再平移", "围棋合围 · 两次折返"],
+  ["扇形拼图 · 逆推放大比", "滨河路线 · 分印合印"],
+  ["双弧花瓣 · 比例尺定位", "水库调度 · 换液配比"],
+  ["弯道起跑线 · 对称再缩小", "航向转角 · 卡片组数"],
+  ["四圆镂花 · 定圆设计", "图纸换算 · 还原赛果"],
+  ["古今圆周率 · 格点寻路", "海上会合 · 满减凑单"],
+  ["等周围地 · 放大后补图", "反向观测 · 动态检票"],
+  ["圆弧徽章 · 斜轴对称", "棋盘星位 · 保证摸棋"],
+  ["扇环剪裁 · 定向越野", "雷达追踪 · 贴纸逆推"],
 ];
 const filters = ["全部", "待开始", "作答中", "已交卷"] as const;
 type Filter = typeof filters[number];
@@ -62,20 +72,26 @@ export default function ExamDirectory({ directory, student, records, originalRec
   const papers = finalExamNames.map((name, index) => {
     const paper = index + 1, record = records.find(r => r.paper === paper);
     const status = !record ? "待开始" : record.score === null ? "作答中" : "已交卷";
-    return { paper, name, record, status, href: directory + "/" + paper };
+    const title = (isSprintExam(paper) ? "冲刺" : "模拟") + name;
+    return { paper, title, record, status, href: directory + "/" + paper };
   });
   const originals = papers.flatMap(p => {
+    if (!hasOriginalExam(p.paper)) return [];
     const record = originalRecords.find(r => r.paper === p.paper);
     if (!record && !localDrafts.includes(p.paper)) return [];
     return [{ ...p, record, status: record?.score == null ? "作答中" : "已交卷", href: p.href + "?edition=original" }];
   });
-  function row({ paper, name, record, status, href }: typeof papers[number], original = false) {
+  function row({ paper, title, record, status, href }: typeof papers[number], original = false) {
+    const topic = topics[paper - 1];
     return <li key={paper} id={(original ? "original-" : "paper-")+paper}>
       <Link className="exam-paper-link" href={href} prefetch={false} data-status={status}>
         <span className={"paper-cover-mark cover-"+((paper-1)%10+1)} aria-hidden="true"><i/><b/></span>
-        <span className="paper-info"><strong>模拟{name}{original && "（原版）"}</strong><span className="paper-topics">{topics[paper-1]}</span></span>
+        <span className="paper-info">
+          <strong>{title}{original && "（原版）"}</strong>
+          <span className="paper-topics">{Array.isArray(topic) ? <>{topic[0]}<span>{topic[1]}</span></> : topic}</span>
+        </span>
         <span className="paper-action">
-          <span>{record ? record.score === null ? "继续作答" : record.score + " 分 · 查看解析" : original ? "继续本机草稿" : "开始答题"}</span>
+          <span>{record ? record.score === null ? "继续作答" : <>{record.score} 分<span className="paper-review">查看解析</span></> : original ? "继续本机草稿" : "开始答题"}</span>
           {record && record.score === null && <small>已答 {record.answered} / 50</small>}
         </span><span className="paper-arrow" aria-hidden="true">→</span>
       </Link>
@@ -93,7 +109,7 @@ export default function ExamDirectory({ directory, student, records, originalRec
         <h1>期末模拟</h1>
         <p className="exam-cover-spec">每卷 50 题<span>·</span>每题 2 分<span>·</span>满分 100 分</p>
         <div className="exam-cover-actions">
-          <Link className="exam-cover-go" href={selected.href} prefetch={false}>{primary}模拟{selected.name}<span aria-hidden="true">→</span></Link>
+          <Link className="exam-cover-go" href={selected.href} prefetch={false}>{primary}{selected.title}<span aria-hidden="true">→</span></Link>
           <span className="cover-completion">已交 <b>{finished}</b> / {papers.length} 卷</span>
         </div>
       </div>
@@ -107,6 +123,7 @@ export default function ExamDirectory({ directory, student, records, originalRec
       </div>
       {filter === "全部" && <nav className="exam-jumps" aria-label="按卷号定位">
         {[1, 11, 21].map(first => <a href={"#paper-"+first} key={first}>第 {first}–{first+9} 卷</a>)}
+        <a href="#paper-31"><strong>第 31–40 卷 · 冲刺提高</strong></a>
         {originals.length > 0 && <a href="#original-library">原版作答记录</a>}
       </nav>}
       {visible.length ? <ol className="exam-list" aria-label="模拟试卷">{visible.map(p => row(p))}</ol> : <div className="exam-empty" role="status"><p>{filter === "已交卷" ? "交卷后，可以在这里查看成绩和解析。" : filter === "作答中" ? "还没有作答中的试卷。" : "所有试卷都已开始。"}</p>

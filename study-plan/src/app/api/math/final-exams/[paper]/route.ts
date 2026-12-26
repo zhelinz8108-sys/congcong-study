@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { parseStudentProfileCookie, STUDENT_PROFILE_COOKIE } from "@/lib/family-access";
-import { finalExamNumber } from "@/lib/math-final-exams";
+import { finalExamNumber, hasOriginalExam, isSprintExam } from "@/lib/math-final-exams";
 import { holidayAccess, holidayHeaders } from "@/server/holiday-math-700/http";
 import { ExamRevisionConflict, getExamPaper, saveExam } from "@/server/math-final-exams";
 import { cleanExamValues, ExamInputError } from "@/server/math-final-grading";
@@ -20,10 +20,11 @@ async function write(request: NextRequest, context: Context) {
     if (!body || !Number.isSafeInteger(body.revision) || body.revision < 0 || body.revision >= 2147483647) throw new ExamInputError("作答版本无效，请刷新试卷。");
     // Tabs opened before the edition change cannot identify the 11–30 question set.
     const edition = number <= 10 && body.edition === undefined ? 1 : body.edition;
-    if (edition !== 1 && !(edition === 2 && number > 10)) {
+    const valid = isSprintExam(number) ? edition === 3 : edition === 1 || (hasOriginalExam(number) && edition === 2);
+    if (!valid) {
       return respond({ error: "试卷已更新，请刷新页面后从试卷目录继续作答。" }, 409);
     }
-    const legacy = number > 10 && edition === 1;
+    const legacy = hasOriginalExam(number) && edition === 1;
     const student = parseStudentProfileCookie(request.cookies.get(STUDENT_PROFILE_COOKIE)?.value).id;
     const paper = await getExamPaper(number, legacy), submit = request.method === "POST";
     const values = cleanExamValues(paper.questions, body.values, submit);

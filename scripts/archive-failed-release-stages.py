@@ -1,4 +1,4 @@
-"""Preserve only this task's explicitly listed failed stages on the data disk."""
+"""Preserve explicitly reviewed failed stages and inactive Git copies on the data disk."""
 import argparse
 from contextlib import contextmanager
 import fcntl
@@ -184,9 +184,14 @@ PREFLIGHT_LIMIT = 128 * 1024**2
 
 def verify_math_baseline(releases, data, state):
     """The exact prior app and its intact rollback must still be present."""
+    require(verify_baseline(releases, data, MATH_BASELINE) == state['oldBuildId'],
+            'Preflight baseline changed; keep the complete stage')
+
+
+def verify_baseline(releases, data, baseline):
     live = releases.parent / 'study-plan'
-    rollback = releases / ('previous-' + MATH_BASELINE)
-    record = data / 'backups' / ('before-main-' + MATH_BASELINE) / 'receipt.json'
+    rollback = releases / ('previous-' + baseline)
+    record = data / 'backups' / ('before-main-' + baseline) / 'receipt.json'
     meta = live / 'release-metadata.json'
     build = live / '.next/BUILD_ID'
     old = rollback / '.next/BUILD_ID'
@@ -198,12 +203,13 @@ def verify_math_baseline(releases, data, state):
             'Private baseline receipt required')
     deployed = json.loads(record.read_text())
     active = json.loads(meta.read_text())
-    require(deployed.get('status') == 'deployed' and deployed.get('release') == MATH_BASELINE and
-            deployed.get('commit') == active.get('commit') == MATH_BASELINE.split('-')[0] and
+    require(deployed.get('status') == 'deployed' and deployed.get('release') == baseline and
+            deployed.get('commit') == active.get('commit') == baseline.split('-')[0] and
             deployed.get('previousDirectory') == str(rollback) and
             deployed.get('oldBuildId') == old.read_text().strip() and deployed.get('oldBuildId') and
-            deployed.get('newBuildId') == active.get('buildId') == build.read_text().strip() == state['oldBuildId'],
+            deployed.get('newBuildId') == active.get('buildId') == build.read_text().strip() and active.get('buildId'),
             'Preflight baseline changed; keep the complete stage')
+    return active['buildId']
 
 
 def archive_budget(manifest):
@@ -322,7 +328,128 @@ def preserve_failed_preflight(releases, data):
     return move_verified(source, target, pending, archives / (identity + '.json'), identity)
 
 
-def move_verified(source, destination, pending, receipt, identity, mutable=False):
+# Only these two obsolete, already stripped source trees retain the same
+# offline recordings. seed-release-upload.py excludes this exact directory.
+# The digest covers every Git filename, byte length and file SHA-256.
+OFFLINE_BASELINE = '9f722b5f027ee919a803406adbbf667e2417209a-51886983754-1'
+OFFLINE_RELEASES = ('9a0beac07fc741f55675d4e1b7a310ed84b4affa-50580252926-1',
+                    '5df675e3870a3dcccdd3e5108dedc1a6739e50e0-51863207270-1')
+OFFLINE_PATH = Path('src/音频/100个句子记完2000个中考单词-配套音频')
+OFFLINE_DIGEST = '6983a52f41608ae40e996736edcc92f474e428605af09b236154d19948f5ff6f'
+
+
+def offline_tree(path, device):
+    no_links(path)
+    require(path.is_dir() and path.stat().st_dev == device, 'Unexpected offline source root')
+    entries = list(path.iterdir())
+    require(len(entries) == 101, 'Expected a complete Git authoring directory')
+    for entry in entries:
+        info = entry.lstat()
+        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_dev == device and
+                entry.suffix == '.mp3' and info.st_size <= 32 * 1024**2, 'Unexpected offline source entry')
+    rows = tree(path)
+    require(digest({name: row[3:5] for name, row in rows.items() if name != '.'}) == OFFLINE_DIGEST,
+            'Offline authoring bytes differ from Git; keep every copy')
+    return rows
+
+
+def check_offline_release(releases, data, release):
+    require(release in OFFLINE_RELEASES and release != OFFLINE_BASELINE, 'Unreviewed authoring source')
+    verify_baseline(releases, data, OFFLINE_BASELINE)
+    directory = releases / ('previous-' + release)
+    receipt = data / 'backups' / ('before-main-' + release) / 'receipt.json'
+    marker = directory / '.next/BUILD_ID'
+    for path in (receipt, marker):
+        no_links(path)
+        require(path.is_file() and path.stat().st_nlink == 1 and path.stat().st_size <= 65536,
+                'Missing or unsafe offline release identity')
+    require(receipt.stat().st_uid == os.geteuid() and not receipt.stat().st_mode & 0o077,
+            'Expected private previous release receipt')
+    deployed = json.loads(receipt.read_text())
+    require(deployed.get('status') == 'deployed' and deployed.get('release') == release
+            and deployed.get('commit') == release.split('-')[0] and deployed.get('previousDirectory') == str(directory)
+            and deployed.get('oldBuildId') == marker.read_text().strip() and deployed.get('oldBuildId')
+            and not os.path.lexists(directory / 'node_modules')
+            and {entry.name for entry in marker.parent.iterdir()} == {'BUILD_ID'},
+            'Expected the exact retired release with no runnable build')
+    ensure_inactive(directory, release, releases.parent / 'study-plan')
+    for process in Path('/proc').iterdir():
+        if process.name.isdigit() and int(process.name) != os.getpid():
+            try:
+                require(not (process / 'cwd').resolve(strict=True).is_relative_to(directory)
+                        and os.fsencode(directory) not in (process / 'cmdline').read_bytes(),
+                        'A process still references the retired release')
+            except (FileNotFoundError, PermissionError, ProcessLookupError):
+                continue
+    return directory
+
+
+def preserve_offline_copy(releases, data, release):
+    """Move one reviewed copy only after a measured capacity check failed."""
+    directory = check_offline_release(releases, data, release)
+    archives = data / 'failed-release-archives'
+    no_links(archives)
+    require(archives.is_dir() and archives.stat().st_uid == os.geteuid() and stat.S_IMODE(archives.stat().st_mode) == 0o700
+            and archives.stat().st_dev == data.stat().st_dev != releases.stat().st_dev,
+            'Separate private data archive required')
+    identity = 'offline-' + release
+    source = directory / OFFLINE_PATH
+    target = archives / identity
+    pending = releases / ('.archiving-' + identity)
+    receipt = archives / (identity + '.json')
+    for path in (source.parent, target, pending, receipt):
+        no_links(path)
+    if receipt.exists():
+        require(receipt.is_file() and receipt.stat().st_nlink == 1 and receipt.stat().st_size <= 65536
+                and receipt.stat().st_uid == os.geteuid() and not receipt.stat().st_mode & 0o077,
+                'Invalid private offline archive receipt')
+    if source.is_symlink():
+        require(source.readlink() == target and target.is_dir() and receipt.is_file(), 'Unexpected authoring link')
+    else:
+        copy = source if source.exists() else pending
+        rows = offline_tree(copy, releases.stat().st_dev)
+        size = archive_budget(rows)
+        require(size <= PREFLIGHT_LIMIT and shutil.disk_usage(data).free >=
+                10 * 1024**3 + 2 * 1024**2 + (0 if target.exists() else size),
+                'Insufficient space for a complete private offline copy')
+    if target.exists():
+        offline_tree(target, data.stat().st_dev)
+
+    def verify_preservation(original):
+        check_offline_release(releases, data, release)
+        offline_tree(target, data.stat().st_dev)
+        require(shutil.disk_usage(data).free >= 10 * 1024**3, 'Insufficient data reserve; keep both copies')
+        for path in [original, *original.iterdir()]:
+            destination = target / path.relative_to(original)
+            require((path.is_dir() if path == original else stat.S_ISREG(path.lstat().st_mode) and path.lstat().st_nlink == 1)
+                    and path.lstat().st_dev == releases.stat().st_dev, 'Offline copy identity changed')
+            def details(entry):
+                return (entry.lstat().st_mtime_ns, {attr: os.getxattr(entry, attr, follow_symlinks=False)
+                    for attr in os.listxattr(entry, follow_symlinks=False)})
+            require(details(path) == details(destination), 'Offline copy metadata changed; keep both copies')
+
+    return move_verified(source, target, pending, receipt, identity, verify_copies=verify_preservation)
+
+
+def offline_fallback(releases, data):
+    # These two workflow fallback slots run only on exit 75, with a new
+    # measured capacity check between them. The failed preflight was already
+    # preserved in full before this exact release became the live baseline.
+    prior = releases / MATH_PREFLIGHT
+    archived = data / 'failed-release-archives' / MATH_PREFLIGHT
+    if not prior.is_symlink() or prior.readlink() != archived:
+        return False
+    record = data / 'backups' / ('before-main-' + OFFLINE_BASELINE) / 'receipt.json'
+    if not record.exists():
+        return False
+    verify_baseline(releases, data, OFFLINE_BASELINE)
+    no_links(archived)
+    require(archived.is_dir() and not os.path.lexists(releases / ('.archiving-' + MATH_PREFLIGHT)),
+            'Prior preflight archive is incomplete')
+    return True
+
+
+def move_verified(source, destination, pending, receipt, identity, mutable=False, verify_copies=None):
     def verify_receipt(manifest):
         expected = {'release': identity, 'sha256': digest(manifest), 'files': len(manifest)}
         if receipt.exists():
@@ -342,6 +469,8 @@ def move_verified(source, destination, pending, receipt, identity, mutable=False
             remaining = tree(pending)
             require(all(name in manifest and metadata == manifest[name] for name, metadata in remaining.items()),
                     'Interrupted archive differs; retain both copies')
+            if verify_copies:
+                verify_copies(pending)
             PROGRESS['phase'] = 'releasing-verified-duplicate'
             shutil.rmtree(pending)
             sync_directory(pending.parent)
@@ -400,6 +529,8 @@ def move_verified(source, destination, pending, receipt, identity, mutable=False
             sync_directory(destination.parent)
         verify_receipt(before)
         require(tree(source) == before, 'Source changed before relocation; retain both copies')
+        if verify_copies:
+            verify_copies(source)
         source.rename(pending)
         sync_directory(source.parent)
         try:
@@ -528,6 +659,10 @@ def main():
         acquire_lock(lock)
         if args.prepare_indexes:
             print(json.dumps({'generatedAptPreparation': prepare_generated_apt_indexes()}), flush=True)
+            return
+        if (args.preserve_failed_preflight or args.preserve_interrupted_upload) and offline_fallback(RELEASES, DATA):
+            release = OFFLINE_RELEASES[0 if args.preserve_interrupted_upload else 1]
+            print(json.dumps({'preservedInactiveAuthoring': preserve_offline_copy(RELEASES, DATA, release)}), flush=True)
             return
         if args.preserve_failed_preflight:
             print(json.dumps({'preservedPreflight': preserve_failed_preflight(RELEASES, DATA)}), flush=True)

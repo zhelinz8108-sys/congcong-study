@@ -55,6 +55,7 @@ body:has(.final-exams) .family-profile-bar > span:first-child { background: #b44
 .exam-list .exam-paper-link:focus-visible { outline-offset: -4px; }
 .paper-info { min-width: 0; flex: 1; }.paper-info strong { font-size: clamp(1.12rem, 2.5vw, 1.35rem); font-weight: 720; display: block; }
 .paper-topics { display: block; color: var(--muted); font-size: .82rem; line-height: 1.55; margin-top: .12rem; }
+.paper-topics > span::before, .paper-review::before { content: " · "; }
 .paper-action { color: #765137; font-size: .87rem; text-align: right; font-weight: 600; flex-shrink: 0; }
 .paper-action small { display: block; margin-top: .1em; font-size: .78rem; color: var(--muted); font-weight: 450; }
 .paper-arrow { display: grid; place-items: center; border: 1px solid #dfd2c2; border-radius: 50%; color: #895230; height: 2.05rem; width: 2.05rem; }
@@ -166,12 +167,14 @@ body:has(.answer-sheet-dialog[open]) {overflow:hidden;}
   .exam-cover-go {font-size:.9rem;}.exam-library {margin-top:1.65rem;}
   .exam-filters {gap:.12rem;}.exam-filters button {padding:.3rem .62rem;min-height:2.55rem;font-size:.82rem;}
   .exam-paper-link {gap:.65rem;padding:.85rem .7rem;}.paper-cover-mark {flex-basis:2.18rem;height:2.85rem;}.paper-action {font-size:.79rem;}.paper-arrow {width:1.55rem;height:1.55rem;font-size:.9rem;}
+  .paper-topics > span {display:block;}.paper-topics > span::before {content:none;}
   .paper-topics {font-size:.75rem;}.exam-field input,.exam-work textarea {font-size:16px;}
   .exam-progress {padding:.85rem 1rem .75rem;}.exam-sheet .data td,.exam-sheet .data th {padding:.22rem .33rem;}
   .sheet-grid {grid-template-columns:repeat(6,minmax(0,1fr));gap:.32rem;}.sheet-grid button {min-height:2.65rem;}
   .sheet-foot {gap:.45rem;}.sheet-foot .exam-primary {font-size:.88rem;}
 }
 @media(max-width:420px){.paper-arrow {display:none;}.cover-completion {padding:.2rem .45rem;border-radius:.3rem;background:#4c2c1fcd;color:#fff4e2;}}
+@media(max-width:360px){.paper-review {display:block;}.paper-review::before {content:none;}}
 @media(prefers-reduced-motion:reduce){.final-exams *{transition:none!important;scroll-behavior:auto!important;}}
 @media print{
   .final-exams {width:100%;max-width:100%;padding:0;background:white;}

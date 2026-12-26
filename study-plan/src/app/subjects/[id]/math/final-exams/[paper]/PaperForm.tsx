@@ -168,7 +168,7 @@ export default function PaperForm({ number, legacy = false, student, initial, qu
           : <button type="button" className="exam-primary" disabled={locked} onClick={openSheet}>{count === 50 ? "检查并交卷" : "检查未答题"} →</button>}
       </nav>}
     </form>
-    {!result && <div className="exam-utilities"><details><summary>试卷说明</summary><p>每题 2 分。多项作答全部正确得分。圆周率取 3.14，要求用 π 表示时保留 π。</p></details>
+    {!result && <div className="exam-utilities"><details><summary>试卷说明</summary><p>每题 2 分。多项作答全部正确得分。除题目另有说明外，圆周率取 3.14，要求用 π 表示时保留 π。</p></details>
       {!legacy && <a href={finalExamPdf(number,"student")} download>打印本卷 ↓</a>}
       {count === 50 && current !== 49 && <button type="button" onClick={openSheet}>检查并交卷 →</button>}</div>}
     {draft.failure && <aside role="alert" className="exam-save-error">{draft.failure}

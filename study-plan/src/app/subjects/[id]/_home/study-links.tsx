@@ -158,7 +158,7 @@ export function MathLinks({ id }: { id: string }) {
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-stone-900">期末模拟</h2>
-            <p className="mt-1 text-sm leading-6 text-stone-600">六上数学 · 30 份试卷 · 每卷 50 题 · 整卷提交后看成绩和解析</p>
+            <p className="mt-1 text-sm leading-6 text-stone-600">六上数学 · 40 份试卷 · 第 31–40 卷为冲刺提高卷 · 每卷 50 题 · 交卷后看成绩和解析</p>
           </div>
           <span aria-hidden="true" className="text-[#945a3d]">→</span>
         </div>

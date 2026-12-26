@@ -90,41 +90,49 @@ export async function compileMathFinalEdition(root, secret) {
     assert.equal(digest(archive.readFile(name(update.number))), check.student);
   }
 
-  const extension = path.join(root, "content/math-final-extension");
-  const additional = await loadJSON(path.join(extension, "edition.json"));
-  const chunks = [];
-  for (let i = 1; i <= additional.parts; i++) chunks.push(await open(path.join(extension, "part-" + i + ".encrypted.json")));
-  const payload = Buffer.concat(chunks);
-  assert.equal(digest(payload), additional.sha256);
-  const { books, pdfs } = JSON.parse(brotliDecompressSync(payload, { maxOutputLength: 48_000_000 }));
-  assert.equal(books.length, 20);
-  assert.equal(pdfs.length, books.length);
-  assert.equal(additional.papers.length, books.length);
   await append(await readAsset(answers), combinedAnswers);
   const stems = new Set();
-  for (const [i, paper] of books.entries()) {
-    const number = 11 + i;
-    const expected = additional.papers[i];
-    assert.equal(expected.number, number);
-    assert.equal(paper.questions.length, 50);
-    assert.equal(paper.keys.length, 50);
-    assert.equal(digest(JSON.stringify(paper.questions.map(q => q.stem))), expected.stems);
-    assert.doesNotMatch(JSON.stringify(paper), /<(?:script|iframe|foreignObject|image|object|embed|a)\b|\bon\w+\s*=|javascript:/i);
-    for (const q of paper.questions) {
-      assert.ok(q.stem && !stems.has(q.stem), "Duplicated new question on paper " + number);
-      stems.add(q.stem);
-    }
-    book.push(paper);
-    for (const [type, label, output] of [["student", "学生卷", combined], ["answers", "答案解析", combinedAnswers]]) {
-      const file = label + "/第" + number + "卷-" + label + ".pdf";
-      const pdf = Buffer.from(pdfs[i][type], "base64");
-      assert.equal(digest(pdf), expected[type]);
-      await append(pdf, output);
-      assert.ok(!archive.getEntry(file));
-      archive.addFile(file, pdf);
-      assert.equal(digest(archive.readFile(file)), expected[type]);
+  // Keep prior question sets and PDFs byte-for-byte in their own source
+  // packages. Append each new range in paper order in isolated staging.
+  async function appendRange(folder, count) {
+    const first = book.length + 1;
+    const extension = path.join(root, "content", folder);
+    const additional = await loadJSON(path.join(extension, "edition.json"));
+    const chunks = [];
+    for (let i = 1; i <= additional.parts; i++) chunks.push(await open(path.join(extension, "part-" + i + ".encrypted.json")));
+    const payload = Buffer.concat(chunks);
+    assert.equal(digest(payload), additional.sha256);
+    const { books, pdfs } = JSON.parse(brotliDecompressSync(payload, { maxOutputLength: 48_000_000 }));
+    assert.equal(books.length, count);
+    assert.equal(pdfs.length, books.length);
+    assert.equal(additional.papers.length, books.length);
+    for (const [i, paper] of books.entries()) {
+      const number = first + i;
+      const expected = additional.papers[i];
+      assert.equal(expected.number, number);
+      assert.equal(paper.questions.length, 50);
+      assert.equal(paper.keys.length, 50);
+      assert.equal(digest(JSON.stringify(paper.questions.map(q => q.stem))), expected.stems);
+      assert.doesNotMatch(JSON.stringify(paper), /<(?:script|iframe|foreignObject|image|object|embed|a)\b|\bon\w+\s*=|javascript:/i);
+      for (const q of paper.questions) {
+        assert.ok(q.stem && !stems.has(q.stem), "Duplicated new question on paper " + number);
+        stems.add(q.stem);
+      }
+      book.push(paper);
+      for (const [type, label, output] of [["student", "学生卷", combined], ["answers", "答案解析", combinedAnswers]]) {
+        const file = label + "/第" + number + "卷-" + label + ".pdf";
+        const pdf = Buffer.from(pdfs[i][type], "base64");
+        assert.equal(digest(pdf), expected[type]);
+        await append(pdf, output);
+        assert.ok(!archive.getEntry(file));
+        archive.addFile(file, pdf);
+        assert.equal(digest(archive.readFile(file)), expected[type]);
+      }
     }
   }
+  await appendRange("math-final-extension", 20);
+  await appendRange("math-final-sprint", 10);
+  assert.equal(book.length, 40);
 
   // Use new inodes, even when the release was seeded from existing assets.
   async function replaceJSON(file, value) {

@@ -2,7 +2,16 @@ export const finalExamNames = [
   "卷一", "卷二", "卷三", "卷四", "卷五", "卷六", "卷七", "卷八", "卷九", "卷十",
   "卷十一", "卷十二", "卷十三", "卷十四", "卷十五", "卷十六", "卷十七", "卷十八", "卷十九", "卷二十",
   "卷二十一", "卷二十二", "卷二十三", "卷二十四", "卷二十五", "卷二十六", "卷二十七", "卷二十八", "卷二十九", "卷三十",
+  "卷三十一", "卷三十二", "卷三十三", "卷三十四", "卷三十五", "卷三十六", "卷三十七", "卷三十八", "卷三十九", "卷四十",
 ];
+
+export function hasOriginalExam(number: number) {
+  return number >= 11 && number <= 30;
+}
+
+export function isSprintExam(number: number) {
+  return number >= 31 && number <= 40;
+}
 export const finalExamSections = ["选择题", "填空题", "判断并说明理由", "计算与方程", "读图与作图", "解决问题"];
 export type FinalExamEdition = "student" | "answers";
 

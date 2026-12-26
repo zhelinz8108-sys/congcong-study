@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ExamState, ExamValues } from "@/lib/math-final-exams";
+import { hasOriginalExam, isSprintExam, type ExamState, type ExamValues } from "@/lib/math-final-exams";
 
 type Backup = { revision: number; base: ExamValues; values: ExamValues };
 function backupKey(student: string, number: number, edition: number) {
@@ -20,7 +20,7 @@ function hasAnswers(cached: Backup | null) {
   return !!cached && Object.values(cached.values).some(value => value.trim());
 }
 export function hasOriginalDraft(student: string, number: number) {
-  return number > 10 && hasAnswers(readBackup(backupKey(student, number, 1)));
+  return hasOriginalExam(number) && hasAnswers(readBackup(backupKey(student, number, 1)));
 }
 
 function mergeChanges(base: ExamValues, local: ExamValues, cloud: ExamValues) {
@@ -46,7 +46,7 @@ export function useExamDraft(number: number, student: string, initial: ExamState
   const closing = useRef(false), paused = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const queue = useRef(Promise.resolve());
-  const edition = number <= 10 || legacy ? 1 : 2;
+  const edition = isSprintExam(number) ? 3 : hasOriginalExam(number) && !legacy ? 2 : 1;
   const storageKey = backupKey(student, number, edition);
   const backup = useCallback(() => {
     try {
