@@ -3,13 +3,18 @@ export type ExamSection = {
   title: string; instruction: string; passage: string; bank: string[]; questions: Prompt[];
 };
 export type ExamSummary = { number: number; title: string; focus: string };
-export type EnglishPaper = ExamSummary & {
-  sections: ExamSection[]; times: number[]; task: string; targets: string[];
-};
+export type WrittenPaper = ExamSummary & { sections: ExamSection[] };
+export type ListeningPaper = WrittenPaper & { times: number[]; task: string; targets: string[] };
+export type EnglishPaper = WrittenPaper | ListeningPaper;
 export type Explanation = { correct: boolean; answers: string[]; why: string; point: string; lesson: string; script: string };
 export type Assessment = { marks: Explanation[]; score: number; model: string; tip: string; point: string; scripts: string[] };
 
 export const itemCount = 70;
+export const writtenCount = 40;
+export const writtenSkills = ["语法", "情境表达", "完形填空", "阅读理解"];
+export const writtenBands = [60, 10, 15, 15];
+export const writtenSkillFor = (index: number) => index < 4 ? 0 : index - 3;
+export const writtenPdf = (name: string | number) => "/api/english/final-exams/media/written-" + name + ".pdf?v=2";
 export const skills = ["听力", "语言与交际", "完形与阅读", "书面表达"];
 export const bands = [30, 30, 30, 10];
 export const criteria = [
@@ -24,5 +29,5 @@ export function skillFor(index: number) {
 }
 export const letter = (index: number) => String.fromCharCode(65 + index);
 export function validPaper(value: string) {
-  return /^(?:[1-9]|10)$/.test(value);
+  return /^(?:[1-9]|1[0-9]|20)$/.test(value);
 }

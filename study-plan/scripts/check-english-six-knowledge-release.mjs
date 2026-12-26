@@ -147,11 +147,13 @@ for (let n = 11; n <= 20; n++) {
   assert.ok(writtenIndex.text.includes('href="' + path + '"'));
   const blank = await get(path);
   assert.equal(blank.response.status, 200);
-  assert.equal((blank.text.match(/data-written-item="/g) || []).length, 35);
-  assert.doesNotMatch(blank.text, /data-written-key=|参考范文|<audio|type="radio"/);
+  assert.equal((blank.text.match(/data-question="/g) || []).length, 40);
+  assert.equal((blank.text.match(/type="radio"/g) || []).length, 75);
+  assert.equal((blank.text.match(/<input [^>]*type="text"/g) || []).length, 15);
+  assert.doesNotMatch(blank.text, /data-written-key=|参考范文|<audio|<textarea|"marks":\[|"why":/);
   const annotated = await get(path + "?review=1");
-  assert.equal((annotated.text.match(/data-written-key="/g) || []).length, 35);
-  assert.match(annotated.text, /参考范文/);
+  assert.equal((annotated.text.match(/data-written-key="/g) || []).length, 40);
+  assert.match(annotated.text, /参考答案与解析/);
 }
 for (const name of ["student", "answers", ...Array.from({length:10}, (_,i) => 11+i)]) {
   const res = await fetch(writtenMedia + name + ".pdf", {

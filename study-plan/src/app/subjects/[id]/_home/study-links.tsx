@@ -73,7 +73,7 @@ function StudyTools({ id }: { id: string }) {
         <circle cx="30" cy="28" r="9" fill="#fbf5e6" />
         <path d="m26 28 3 3 5-6" strokeWidth="2.4" stroke="#b44719" />
       </svg>
-      <span>期末模拟卷</span><small>20 套 · 含手写卷</small>
+      <span>期末模拟卷</span><small>含听力 / 无听力</small>
     </Link>
     <Link href={`/subjects/${id}/english/six-knowledge`} prefetch={false}>
       <svg viewBox="0 0 40 40" aria-hidden="true">

@@ -1,4 +1,4 @@
-"""Build the 11–20 handwritten exam booklets from the site's canonical bank.
+"""Build the 11–20 grammar exam booklets from the site's canonical bank.
 Run python3 scripts/build-written-english.py. Needs reportlab, fontTools,
 Noto Sans, Noto Sans CJK SC and Liberation Serif (Debian/Ubuntu font paths).
 """
@@ -114,7 +114,7 @@ def wrap(text,f,z,w,blank=0):
             if not line and t.isspace():continue
             width=blank if t=='___' else tw(t,f,z)
             # Keep a cloze number with its answer rule, including trailing punctuation.
-            reserve = (blank+tw(' p.', 'R',z)+2) if blank and re.fullmatch(r'\(1[1-5]\)',t) else 0
+            reserve = (blank+tw(' p.', 'R',z)+2) if blank and re.fullmatch(r'\([23][1-5]\)',t) else 0
             if line and used+width+reserve>w+.1 and not t.isspace():
                 carry=[]
                 while line and (line[-1][0].isspace() or line[-1][0][-1] in '（“《' or (not carry and t[0] in '，、！。？）”】》.,?!:')):
@@ -178,8 +178,8 @@ def titlebar(p, page, teacher=False):
     b=Block()
     n=p['number']
     accent=WARM if teacher else GREEN
-    label='教师解析' if teacher else '手写卷'
-    count=4 if teacher else 6
+    label='教师解析' if teacher else '无听力卷'
+    count=4
     b.rect(0,32,33,25,accent)
     b.text(16.5,50,str(n),'SB',14,'#ffffff','c')
     b.text(43,49,'译林版  /  六年级上册英语   ·   期末模拟卷','SB',10.2,INK)
@@ -188,7 +188,7 @@ def titlebar(p, page, teacher=False):
     b.line(0,790,WIDTH,790,GRAY,.65)
     b.text(0,807,f"第 {n} 卷    /    {label}",'S',9,GRAY)
     if teacher:
-        b.text(105,807,'按要点给分，意思相同的正确表达也可得分。','S',9,GRAY)
+        b.text(105,807,'选择题按选项计分，填空题按词形和拼写计分。','S',9,GRAY)
     else:
         b.text(90,807,'姓名','S',9,GRAY)
         b.text(216,807,'班级','S',9,GRAY)
@@ -199,25 +199,14 @@ def titlebar(p, page, teacher=False):
     return b
 
 def section(b,y,j,teacher=False):
-    value=[20,10,15,15,15,15,10][j]
+    points=D['points'][j]
+    value=points*len(D['papers'][0]['sections'][j]['items'])
     col=WARM if teacher else GREEN
     b.rect(0,y,3,18,col)
-    b.text(11,y+14,cn(j+1)+'、'+D['names'][j],'SB',13.4,INK)
-    note=f'{value} 分' if j==6 else f'每题 {2 if j<2 else 3} 分    /    共 {value} 分'
-    b.text(WIDTH,y+13,note,'SB',10.2,col,'r')
-    note=D['guides'][j] if teacher else D['instructions'][j]
-    return y+40+b.para(0,y+35,note,'S',10.3 if teacher else 11,15.6,WIDTH,GRAY)
-
-def question(b,q,y,size=13.5,blank=0):
-    b.text(0,y,str(q['id'])+'.','SB',11.4,GREEN)
-    stem=q['stem']
-    if 21<=q['id']<=25:
-        stem=stem.replace(' （','\n（',1)
-    return y+b.para(27,y,stem,'R',size,19.8,WIDTH-27,FONT,blank)
-
-def writing_lines(b,x,y,num,gap=27):
-    for i in range(num):
-        b.line(x,y+i*gap,WIDTH,y+i*gap,'#8D9FA5',.59)
+    b.text(11,y+14,cn(j+1)+'、'+D['names'][j],'SB',13.2,INK)
+    b.text(WIDTH,y+13,f'每题 {points} 分    /    共 {value} 分','SB',10.2,col,'r')
+    if teacher:return y+35
+    return y+43+b.para(0,y+34,D['instructions'][j],'S',10.6,14,WIDTH,GRAY)
 
 def write_page(cv,b,bookmark=None):
     if bookmark:
@@ -227,138 +216,110 @@ def write_page(cv,b,bookmark=None):
     b.render(cv,0)
     cv.showPage()
 
-def student(cv,p):
-    ss=p['sections']
-    b=titlebar(p,1)
-    b.text(0,103,p['title'],'SB',21,INK)
-    b.text(WIDTH,101,'语法强化    /    60 分钟    /    100 分','SB',11,GREEN,'r')
-    b.rect(0,119,WIDTH,31,PALE)
-    b.text(9,139,'词形与短文填空 30     整句改错 15     句型转换 15     汉译英 15     阅读 15     写作 10','SB',10.2,INK)
-    for x,word,end in [(0,'姓名',151),(169,'班级',304),(324,'日期',418),(433,'得分',WIDTH)]:
-        b.text(x,176,word,'S',10.5,INK)
-        b.line(x+26,179,end,179)
-    y=section(b,200,0)+7
-    for j,q in enumerate(ss[0]['items']):
-        top=y+j*52
-        height=question(b,q,top,13.4,101)-top
-        assert height<=40 and top+height<786,(p['number'],q['id'],height)
-    write_page(cv,b,p)
-
-    b=titlebar(p,2)
-    y=section(b,85,1)
-    text=ss[1]['passage']
-    lh=19
-    for z in (13.3,13,12.6,12.2):
-        height=len(wrap(text,'R',z,WIDTH-22,26))*lh
-        if height<=152:break
-    b.rect(0,y-4,WIDTH,height+12,GHOST)
-    b.para(11,y+12,text,'R',z,lh,WIDTH-22,FONT,26)
-    y+=height+44
-    for k in range(5):
-        x=k*(WIDTH+8)/5
-        b.text(x,y,f'{11+k}.','SB',9.8,GREEN)
-        b.line(x+17,y+3,x+(WIDTH+8)/5-9,y+3,GRAY,.65)
-    y=section(b,y+32,2)+6
-    spacing=(783-y)/5
-    for k,q in enumerate(ss[2]['items']):
-        top=y+k*spacing
-        end=question(b,q,top,13.5)
-        assert top+spacing-end>=27,(p['number'],q['id'],spacing,end-top)
-        if top+spacing-end>=42:
-            writing_lines(b,27,top+spacing-40,2,24)
+def choices(b,q,y,z):
+    """Keep a question intact. Stack longer reading choices in one column."""
+    b.text(0,y,str(q['id'])+'.','SB',10.8,GREEN)
+    stem=q['stem'].replace('→ ', '')
+    row=z*1.35
+    if not q['options']:
+        return y+b.para(26,y,stem,'R',z,row,WIDTH-26,FONT,91)
+    if not 31<=q['id']<=35:
+        y+=b.para(26,y,stem,'R',z,row,WIDTH-26,FONT,38)+1
+    widths=[tw(opt,'R',z)+18 for opt in q['options']]
+    stack=sum(widths)+32>WIDTH-26
+    x=26
+    step=(WIDTH-26)/3
+    for i,(opt,w) in enumerate(zip(q['options'],widths)):
+        b.text(x,y,letter(i)+'.','SB',10,GRAY)
+        size=b.para(x+17,y,opt,'R',z,row,WIDTH-x-17)
+        if stack:
+            y+=size
         else:
-            writing_lines(b,27,top+spacing-18,1)
-    write_page(cv,b)
+            x+=step if max(widths)<=step-5 else w+15
+    return y if stack else y+row
 
-    for j in [3,4]:
-        b=titlebar(p,j)
-        y=section(b,85,j)+12
-        for k,q in enumerate(ss[j]['items']):
-            top=y+k*124
-            end=question(b,q,top,13.6)
-            assert end-top<=60
-            writing_lines(b,27,top+65,2,29)
-        write_page(cv,b)
+def student_page(p,page,z,gap):
+    b=titlebar(p,page)
+    y=86
+    if page==1:
+        b.text(0,100,p['title'],'SB',18,INK)
+        b.text(WIDTH,98,'语法强化    /    60 分钟    /    100 分','SB',11,GREEN,'r')
+        b.rect(0,112,WIDTH,27,PALE)
+        b.text(8,130,'单选 25 题，圈出正确选项。填空 15 题，每空填 1-2 个单词。','SB',10.4,INK)
+        b.text(WIDTH-79,130,'得分','S',10.4,INK)
+        b.line(WIDTH-50,131,WIDTH-9,131,GRAY)
+        y=153
+    for j in ([0,1],[2,3],[4,5],[6])[page-1]:
+        s=p['sections'][j]
+        y=section(b,y,j)
+        if s['passage']:
+            width=WIDTH-22
+            line=z*1.43
+            height=len(wrap(s['passage'],'R',z,width,29))*line
+            b.rect(0,y-12,WIDTH,height+14,GHOST)
+            b.para(11,y+4,s['passage'],'R',z,line,width,FONT,29)
+            y+=height+28
+        if j==3:
+            for k,q in enumerate(s['items']):
+                x=k*(WIDTH+8)/5
+                b.text(x,y,str(q['id'])+'.','SB',9.8,GREEN)
+                b.line(x+17,y+3,x+(WIDTH+8)/5-9,y+3,GRAY,.65)
+            y+=12
+        else:
+            for q in s['items']:
+                y=choices(b,q,y,z)+gap
+            y+=4
+    return b,y
 
-    b=titlebar(p,5)
-    y=section(b,85,5)
-    reading=ss[5]['passage']
-    for z in [13.6,13.3,13,12.8,12.5]:
-        lh=z*1.42
-        height=len(wrap(reading,'R',z,WIDTH-22))*lh
-        if height<=228:break
-    b.rect(0,y-3,WIDTH,height+15,GHOST)
-    b.para(11,y+12,reading,'R',z,lh,WIDTH-22,FONT)
-    y+=height+39
-    questions=ss[5]['items']
-    heights=[len(wrap(q['stem'],'R',13.2,WIDTH-27))*19.8 for q in questions]
-    extra=(791-y-sum(heights))/5
-    assert extra>43, (p['number'],extra,heights)
-    for q,h in zip(questions,heights):
-        end=question(b,q,y,13.2)
-        writing_lines(b,27,end+8,2,min(23,extra-24))
-        y+=h+extra
-    write_page(cv,b)
-
-    b=titlebar(p,6)
-    y=section(b,85,6)
-    w=p['writing']
-    b.text(0,y+4,'36.','SB',11.4,GREEN)
-    y+=b.para(27,y+4,w['task'],'SB',12.1,18.6,WIDTH-27,INK)+15
-    for k,target in enumerate(w['targets']):
-        b.text(27,y,f'({k+1})','SB',10.6,GREEN)
-        y+=b.para(50,y,target,'S',11.4,17,WIDTH-50,FONT)+5
-    start=max(y+22,288)
-    assert (724-start)/15>25,(p['number'],start)
-    writing_lines(b,0,start,16,(724-start)/15)
-    b.rect(0,748,WIDTH,26,PALE)
-    b.text(11,765,'交卷前自查      三个要点写全了吗？      动词和时间一致吗？      检查大小写和标点。','S',10,INK)
-    write_page(cv,b)
+def student(cv,p):
+    for page in range(1,5):
+        for z in (13.5,13.2,13,12.7,12.4,12.1,11.9,11.6):
+            _,end=student_page(p,page,z,0)
+            slots=(10,10,10,5)[page-1]
+            gap=(781-end)/slots
+            if gap>=6:break
+        assert gap>=5,(p['number'],page,z,gap)
+        b,end=student_page(p,page,z,min(gap,25))
+        assert end<783,(p['number'],page,end)
+        write_page(cv,b,p if page==1 else None)
 
 def key_item(b,q,y,z):
     b.text(0,y,str(q['id'])+'.','SB',10.5,WARM)
-    y+=b.para(25,y,q['answer'],'RB',z,z*1.21,WIDTH-78,INK)
-    b.text(WIDTH,y-len(wrap(q['answer'],'RB',z,WIDTH-78))*z*1.21,
-           'U'+q['ref'],'SB',8.6,GRAY,'r')
+    b.text(WIDTH,y,'U'+q['ref'],'SB',8.6,GRAY,'r')
+    answer=q['answer']
+    if q['options']:
+        answer=letter(q['options'].index(answer))+'.  '+answer
+    y+=b.para(25,y,answer,'RB',z,z*1.21,WIDTH-78,INK)
     return y+b.para(25,y+1,q['why'],'S',z*.811,z*1.17,WIDTH-25,GRAY)+1
 
 def teacher(cv,p):
-    for page,ids in enumerate(([0],[1,2],[3,4],[5,6]),1):
-        for z in [12.4,12.2,12,11.7,11.5,11.2,11,10.8,10.6]:
+    for page,ids in enumerate(([0,1],[2],[3,4],[5,6]),1):
+        for z in [13.6,13.3,13,12.8,12.5,12.2,12,11.8,11.6,11.4]:
             b=titlebar(p,page,True)
-            y=85
+            y=86
             if page==1:
                 b.text(0,103,p['focus'],'SB',17,INK)
                 b.text(WIDTH,101,'右侧数字对应本站单元和知识点编号','S',9.7,WARM,'r')
                 y=128
-            for j in ids:
-                y=section(b,y,j,True)+5
-                if j==6:
-                    w=p['writing']
-                    b.text(0,y,'36.','SB',10.5,WARM)
-                    b.text(25,y,'参考范文','SB',11.6,INK)
-                    y+=20
-                    y+=b.para(25,y,w['model'],'R',z,z*1.30,WIDTH-25,FONT)+4
-                    y+=b.para(25,y,w['tip'],'S',z*.82,z*1.19,WIDTH-25,GRAY)
-                else:
-                    qs=p['sections'][j]['items']
-                    gap=11 if j==0 else 6 if page!=4 else 5
-                    if j==0:
-                        height=sum(key_item(Block(),q,0,z) for q in qs)
-                        gap=min(24,max(5,(777-y-height)/len(qs)))
-                    for k,q in enumerate(qs):
-                        y=key_item(b,q,y,z)
-                        if k+1<len(qs):b.line(25,y+gap*.25,WIDTH,y+gap*.25,'#C9D3D6',.35)
-                        y+=gap
-                if j!=ids[-1]:y+=7
-            if y<=785:break
+            height=sum(key_item(Block(),q,0,z) for j in ids for q in p['sections'][j]['items'])
+            gap=(779-y-height-45*len(ids))/10
+            if gap>=7:break
+        assert gap>=5,(p['number'],page,gap)
+        for j in ids:
+            y=section(b,y,j,True)
+            qs=p['sections'][j]['items']
+            for k,q in enumerate(qs):
+                y=key_item(b,q,y,z)
+                if k+1<len(qs):b.line(25,y+gap*.18,WIDTH,y+gap*.18,'#C9D3D6',.35)
+                y+=gap
+            y+=10
         assert y<=785,(p['number'],page,y)
         write_page(cv,b,p if page==1 else None)
 
 def generate(name,papers,teachers=False):
     cv=Canvas(str(OUT/name),pagesize=A4,pageCompression=1,invariant=1)
     span=f"第 {papers[0]['number']} 卷" if len(papers)==1 else '第 11-20 卷'
-    cv.setTitle('译林六上英语  /  '+span+('  教师解析' if teachers else '  语法强化手写卷'))
+    cv.setTitle('译林六上英语  /  '+span+('  教师解析' if teachers else '  语法强化无听力卷'))
     cv.setAuthor('聪聪学习')
     for p in papers:
         (teacher if teachers else student)(cv,p)

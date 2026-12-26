@@ -78,7 +78,7 @@ export default function EnglishSixHub({ subjectId }: { subjectId: string }) {
       <Link className={styles.secondary} href={`/subjects/${subjectId}/english/atlas`} prefetch={false}>期末复习图册 →</Link>
     </header>
     <Link className={styles.secondary} href={`/subjects/${subjectId}/english/final-exams`} prefetch={false}>
-      译林六上期末模拟卷 · 10 套含听力，10 套全手写 →
+      译林六上期末模拟卷 · 10 套含听力，10 套无听力 →
     </Link>
     {error && <p role="alert">{error}</p>}
     {!index && !error && <p role="status">正在载入资料…</p>}

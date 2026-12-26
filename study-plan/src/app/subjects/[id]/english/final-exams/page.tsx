@@ -25,14 +25,14 @@ export default async function Exams({ params, searchParams }: {
       <p>20 套原创试卷 · 每卷 60 分钟 · 满分 100 分</p>
       <nav className={s.editions} aria-label="选择试卷类型">
         <Link href={base + "/final-exams"} aria-current={!written ? "page" : undefined}>01–10 · 含听力</Link>
-        <Link href={base + "/final-exams?set=written"} aria-current={written ? "page" : undefined}>11–20 · 全手写</Link>
+        <Link href={base + "/final-exams?set=written"} aria-current={written ? "page" : undefined}>11–20 · 无听力</Link>
       </nav>
       <div className={s.distribution}>
-        {written ? <><span>语法 60</span><span>汉译英 15</span><span>阅读 15</span><span>写作 10</span></> :
+        {written ? <><span>语法 60</span><span>情境表达 10</span><span>完形填空 15</span><span>阅读理解 15</span></> :
           <><span>听力 30</span><span>语言与交际 30</span><span>完形与阅读 30</span><span>写作 10</span></>}
       </div>
     </header>
-    {written ? <WrittenDirectory base={base} /> : <>
+    {written ? <WrittenDirectory base={base} profile={profile.id} /> : <>
     <p className={s.note}>每卷覆盖八个单元，含听对话选图、短文首字母填空和任务型阅读。交卷后可看 70 道题的解析、听力原文和作文范文。作文按评分表自评。新旧答卷分开保存在本机浏览器。</p>
     <a className={s.download} href="/api/english/final-exams/media/student.pdf" download>下载 10 套空白学生卷 <span>A4 · 60 页　↓</span></a>
     <div className={s.library}>

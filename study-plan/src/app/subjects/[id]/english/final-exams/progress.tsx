@@ -1,12 +1,12 @@
 "use client";
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-import { itemCount, type Assessment } from "@/lib/english-finals";
+import { itemCount, writtenCount, type Assessment } from "@/lib/english-finals";
 
 export type Attempt = {
   answers: string[]; essay: string; report: Assessment | null; rubric: string[];
 };
-export function blank(): Attempt {
-  return { answers: Array(itemCount).fill(""), essay: "", report: null, rubric: ["", "", "", ""] };
+export function blank(count = itemCount): Attempt {
+  return { answers: Array(count).fill(""), essay: "", report: null, rubric: ["", "", "", ""] };
 }
 export function score(attempt: Attempt) {
   if (!attempt.report || attempt.rubric.includes("")) return null;
@@ -38,13 +38,13 @@ function useStoredAttempt(key: string, count: number) {
           && (!value.report || value.report.marks?.length === count)) return value;
       } catch { /* A damaged browser record must not block the paper. */ }
     }
-    return blank();
+    return blank(count);
   }, [data, count]);
   return { data, attempt };
 }
 export function useAttempt(profile: string, number: number) {
   const key = `english:finals:2026:v2:${profile}:${number}`;
-  const { data, attempt } = useStoredAttempt(key, itemCount);
+  const { data, attempt } = useStoredAttempt(key, number > 10 ? writtenCount : itemCount);
   function save(value: Attempt) {
     const encoded = JSON.stringify(value);
     try {
@@ -62,7 +62,7 @@ export function PaperStatus({ profile, number }: { profile: string; number: numb
   const total = score(attempt);
   const done = [...attempt.answers, attempt.essay].filter(x => x.trim()).length;
   return <strong>{total !== null ? `总分 ${total} / 100 · 看解析` : attempt.report
-    ? `客观题 ${attempt.report.score} / 90 · 作文待评` : done ? `继续答题 · 已答 ${done} / ${itemCount + 1}` : "开始答题"}</strong>;
+    ? `客观题 ${attempt.report.score} / 90 · 作文待评` : done ? `继续答题 · 已答 ${done} / ${attempt.answers.length + (number > 10 ? 0 : 1)}` : "开始答题"}</strong>;
 }
 
 // The original 65 items have different numbers and choices. Preserve the

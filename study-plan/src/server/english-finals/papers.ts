@@ -6,6 +6,7 @@ import { catalogue } from "@/lib/english-term/detail/catalogue";
 import { itemCount, letter, type Assessment, type EnglishPaper, type ExamSection, type Explanation } from "@/lib/english-finals";
 import { writing } from "./writing";
 import { listeningPictures } from "./pictures";
+import written from "./written.json";
 import times from "./times.json";
 
 const lengths = [5, 5, 5, 5, 3, 7, 5, 5, 5, 5, 5, 5, 5, 5];
@@ -77,7 +78,23 @@ function parse(number: number) {
   const paper: EnglishPaper = { ...summaries[i], task, targets, times: times[i], sections };
   return { paper, key, solution: { model, tip, point, scripts } };
 }
-const papers = summaries.map(s => parse(s.number));
+// Only send the prompts and options to the student. Keys, explanations and
+// lesson links stay on the server until submission or explicit answer review.
+function parseWritten({ number, title, focus, sections }: typeof written.papers[number]) {
+  const key: Omit<Explanation, "correct">[] = [];
+  const paper: EnglishPaper = { number, title, focus,
+    sections: sections.map(({ passage, items }, i) => ({
+      title: written.names[i], instruction: written.instructions[i], passage, bank: [],
+      questions: items.map(({ id, ref, stem, answer, why, options }) => {
+        const [unit, n] = ref.split(".").map(Number);
+        key.push({ answers: [answer], why, point: ref, lesson: catalogue[unit - 1].points[n - 1].title, script: "" });
+        return { id, stem, options, points: written.points[i] };
+      }),
+    })),
+  };
+  return { paper, key, solution: { scripts: [], model: "", tip: "", point: "" } };
+}
+const papers = [...summaries.map(s => parse(s.number)), ...written.papers.map(parseWritten)];
 export function getPaper(number: number) {
   return papers[number - 1].paper;
 }
