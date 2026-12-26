@@ -20,9 +20,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = 'a73773775837fef3546fa4da714055f4c5944685'
-PROTECTED = 'previous-' + COMMIT + '-51870980391-1'
-OLDER = 'previous-5df675e3870a3dcccdd3e5108dedc1a6739e50e0-51863207270-1'
+COMMIT = 'be827814c83395fa971e69a279eb4c28d14de010'
+PROTECTED = 'previous-' + COMMIT + '-51874221072-1'
+OLDER = 'previous-a73773775837fef3546fa4da714055f4c5944685-51870980391-1'
 # This preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
 FAILED_STAGE = '5e2cad2db88f85c6c387ae4c2133b8236cbaf481-48934109502-1'
@@ -40,6 +40,7 @@ AUTHORING_RELEASES = (
 AUTHORING_DIR = Path('src/音频/1. 完整版：朗读句子和单词')
 AUTHORING_COPIES = frozenset(f'{n:03d}.mp3' for n in range(1, 101) if n != 20)
 DUPLICATE_RELEASES = (
+    'previous-5df675e3870a3dcccdd3e5108dedc1a6739e50e0-51863207270-1',
     'previous-9a0beac07fc741f55675d4e1b7a310ed84b4affa-50580252926-1',
     *AUTHORING_RELEASES,
     'previous-72b9d2c2ad5f180afa0e191b97e1b7acf6d45a48-50541828824-1',
