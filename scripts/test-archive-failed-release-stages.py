@@ -418,15 +418,20 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'ensure_inact
     preserve = lambda: helper.preserve_offline_copy(releases, data, release)
     reject('offline-no-same-device-archive', preserve)
     reject('offline-no-substituted-release', lambda: helper.preserve_offline_copy(releases, data, helper.OFFLINE_BASELINE))
-    real_stat = Path.stat
-    def data_device(path, *args, **kwargs):
-        info = real_stat(path, *args, **kwargs)
+    # Model the second device consistently even when Path.lstat does not
+    # dispatch through Path.stat. Read the underlying OS stat only once.
+    def data_device(path, *, follow_symlinks=True):
+        info = os.stat(path, follow_symlinks=follow_symlinks)
         if path.is_relative_to(data):
             return SimpleNamespace(**{key: getattr(info, key) for key in dir(info)
                                       if key.startswith('st_') and key != 'st_dev'}, st_dev=info.st_dev + 1)
         return info
     free = SimpleNamespace(free=11 * 1024**3)
-    with patch.object(Path, 'stat', data_device), patch.object(helper.shutil, 'disk_usage', return_value=free):
+    def data_lstat(path):
+        return data_device(path, follow_symlinks=False)
+    with patch.object(Path, 'stat', data_device), patch.object(Path, 'lstat', data_lstat), \
+            patch.object(helper.shutil, 'disk_usage', return_value=free):
+        assert archive.parent.lstat().st_dev == data.stat().st_dev != source.lstat().st_dev
         reject('offline-git-hash-mismatch', preserve)
         with patch.object(helper, 'OFFLINE_DIGEST', expected):
             free.free = 10 * 1024**3
@@ -447,7 +452,13 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'ensure_inact
             alias.unlink()
             assert helper.tree(source) == before and not archive.exists()
             with patch.object(helper.shutil, 'rmtree', side_effect=OSError('interrupted after verified copy')):
-                reject('offline-resume-verified-copy-after-rename', preserve)
+                try:
+                    preserve()
+                except OSError as error:
+                    assert str(error) == 'interrupted after verified copy', error
+                    checks.append('offline-resume-verified-copy-after-rename')
+                else:
+                    raise AssertionError('Expected simulated interruption')
             assert source.is_symlink() and source.readlink() == archive
             assert helper.tree(archive) == before and os.getxattr(track, 'user.legacy') == b'keep me'
             assert preserve() == 'already-archived' and preserve() == 'already-archived'
