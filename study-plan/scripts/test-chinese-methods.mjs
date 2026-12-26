@@ -45,10 +45,26 @@ for (const passage of passages) {
 assert.equal(reviewMethod("read-story-snow", "read-story-snow-q3", "title"), "story-verb");
 assert.equal(reviewMethod("read-lab-rain", "read-lab-rain-q5", "information"), "info-qualifier");
 assert.ok(featuredReadings.length >= 4);
-for (const p of featuredReadings) {
+const positions = new Set();
+const revised = passages.filter(p => !featuredReadings.includes(p));
+assert.equal(revised.length, 27);
+for (const passage of revised) {
+  const [main, fill, , role] = passage.questions;
+  assert.match(fill.prompt, /原文|摘录|摘出|表中/);
+  assert.ok(Array.from(fill.answer).length <= 8);
+  const length = fill.prompt.match(/([一二三四五六七八])个字/);
+  if (length) assert.equal(Array.from(fill.answer).length, "零一二三四五六七八".indexOf(length[1]), fill.id);
+  for (const choice of [main, role]) positions.add(choice.options.indexOf(choice.answer));
+  assert.ok(passage.body.includes(role.prompt.match(/“(.+?)”/)[1]), passage.id);
+}
+assert.equal(positions.size, 4);
+unique(revised.map(p => p.questions[3].answer));
+unique(revised.map(p => p.questions[4].answer));
+unique(revised.map(p => p.questions[5].answer));
+for (const p of passages) {
   assert.ok(passages.includes(p) && topics.some(t => t.key === p.topicKey));
   assert.equal(p.questions.length, 6);
-  assert.ok(p.body.length > 350);
+  assert.ok(p.body.length > (featuredReadings.includes(p) ? 350 : 240), p.id);
   for (const [index, question] of p.questions.entries()) {
     const { id, type, answer, options, prompt, scoringPoints, explanation, template, mistakeTags } = question;
     assert.equal(id, p.id + "-q" + (index + 1));

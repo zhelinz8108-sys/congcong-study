@@ -2,7 +2,7 @@ import "server-only";
 import { pool } from "@/lib/db";
 import { ensureCloudProgressSchema } from "@/lib/cloud-progress-schema";
 import { firstSubmissions, saveFirstSubmission } from "./first-submission";
-import { CHINESE_READING_PASSAGES, getChineseReadingPassage, getChineseReadingTopic, gradeChineseReadingQuestion } from "@/lib/chinese-reading";
+import { CHINESE_READING_PASSAGES, getChineseReadingPassage, getChineseReadingTopic, previousReadingQuestion, gradeChineseReadingQuestion } from "@/lib/chinese-reading";
 import type { ReadingFeedback, ReadingMistake, ReadingPublicPassage, ReadingSubmission } from "@/lib/chinese-reading-model";
 
 export const CHINESE_READING_SCOPE = "chinese:reading:attempts:v1";
@@ -33,7 +33,8 @@ async function retainedLegacyMistakes(studentId: string): Promise<ReadingMistake
 }
 
 function legacySubmission(record: ReadingMistake): ReadingSubmission | undefined {
-  const question = getChineseReadingPassage(record.passageId)?.questions.find(q => q.id === record.questionId);
+  const current = getChineseReadingPassage(record.passageId)?.questions.find(q => q.id === record.questionId);
+  const question = current && (previousReadingQuestion(current.id) ?? current);
   if (!question || typeof record.response !== "string" || !record.response.trim()) return undefined;
   return { answer: record.response, submittedAt: record.updatedAt || new Date(0).toISOString(),
     feedback: { answer: question.answer, scoringPoints: question.scoringPoints, template: question.template,
@@ -52,6 +53,14 @@ export async function readingStudentResults(studentId: string, passageId?: strin
     if (submission && !records[record.questionId]) records[record.questionId] = submission;
   }
   Object.assign(records, saved);
+  // Display the original question alongside its locked answer, without rewriting storage.
+  for (const [key, record] of Object.entries(records)) {
+    const previous = previousReadingQuestion(key);
+    if (previous && previous.template === record.feedback.template) {
+      const { id, type, prompt, options } = previous;
+      records[key] = { ...record, previousQuestion: { id, type, prompt, options } };
+    }
+  }
   if (passageId) {
     const passage = getChineseReadingPassage(passageId);
     if (!passage) throw new Error("没有找到阅读材料。");
@@ -63,7 +72,7 @@ export async function readingStudentResults(studentId: string, passageId?: strin
     const record = records[question.id];
     if (!record || record.feedback.isCorrect === true) continue;
     mistakes.push({ id: question.id, passageId: passage.id, passageTitle: passage.title, topicKey: passage.topicKey,
-      topicName: getChineseReadingTopic(passage.topicKey).name, questionId: question.id, questionPrompt: question.prompt,
+      topicName: getChineseReadingTopic(passage.topicKey).name, questionId: question.id, questionPrompt: record.previousQuestion?.prompt ?? question.prompt,
       response: record.answer, answer: record.feedback.answer, mistakeTags: record.feedback.mistakeTags,
       scoringPoints: record.feedback.scoringPoints, updatedAt: record.submittedAt });
   }

@@ -24,8 +24,8 @@ function PassageWorkspace({ subjectId, passage, topic }: WorkspaceProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const busyRef = useRef(false);
-  const question = passage.questions[current];
-  const response = records[question.id];
+  const response = records[passage.questions[current].id];
+  const question = response?.previousQuestion ?? passage.questions[current];
   const answered = Object.values(records).length;
   const graded = Object.values(records).filter(r => r.feedback.isCorrect !== null);
   const correct = graded.filter(r => r.feedback.isCorrect).length;
@@ -77,6 +77,7 @@ function PassageWorkspace({ subjectId, passage, topic }: WorkspaceProps) {
       onClick={() => setCurrent(i)}>{i + 1}</button>)}</div>
     <section className={styles.question} data-question={question.id} aria-busy={busy}>
       <p className={styles.eyebrow}>第 {current + 1} / {passage.questions.length} 题 · {question.type === "choice" ? "选择题" : question.type === "fill" ? "填空题" : "简答题"}</p>
+      {response?.previousQuestion && <p className={styles.muted}>此题已更新，以下保留初次作答时的题目和结果。</p>}
       <p className={styles.prompt}>{question.prompt}</p>
       {question.type === "choice" ? <div className={styles.answers}>{question.options?.map((option, i) => <button key={option} className={styles.option}
         disabled={!ready || busy || !!response} data-selected={(response?.answer ?? drafts[question.id]) === option}
@@ -88,7 +89,7 @@ function PassageWorkspace({ subjectId, passage, topic }: WorkspaceProps) {
         <p className={styles.eyebrow}>答案已永久锁定 · {response.feedback.isCorrect === null ? "待复核" : response.feedback.isCorrect ? "回答正确" : "回答有误"}</p>
         <h2>你的答案</h2><p className={styles.prose}>{response.answer}</p><h2>参考答案</h2><p>{response.feedback.answer}</p>
         <h3>解题思路</h3><p>{response.feedback.explanation}</p><h3>答题方法</h3><p>{response.feedback.template}</p>
-        <Link className={styles.back} href={base + "/methods/" + reviewMethod(passage.id, question.id, topic.key)}>看这道题的同类示范 →</Link>
+        <Link className={styles.back} href={base + "/methods/" + reviewMethod(passage.id, question.id, topic.key)}>看相关方法示范 →</Link>
         <h3>核对要点</h3><ul className={styles.checks}>{response.feedback.scoringPoints.map((point, i) => <li key={i}>{point}</li>)}</ul>
       </section>}
     </section>
