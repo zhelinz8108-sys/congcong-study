@@ -3,6 +3,10 @@ import { mediaHandler } from "@/server/media-response";
 
 export const runtime = "nodejs";
 const serve = mediaHandler((asset, request) => {
+  if (/^written-(?:student|answers|1[1-9]|20)\.pdf$/.test(asset)) return {
+    file: path.join(process.cwd(), "content/english-finals", asset),
+    type: "application/pdf", downloadName: "english-finals-" + asset,
+  };
   if (asset === "student.pdf") return {
     file: path.join(process.cwd(), "content/english-finals/student.pdf"),
     type: "application/pdf", downloadName: "english-finals-student.pdf",

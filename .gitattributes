@@ -9,3 +9,4 @@ study-plan/content/grade6-bank/*.json text eol=lf
 study-plan/content/grade6-bank/sealed/*.json text eol=lf
 
 study-plan/content/english-finals/student.pdf binary
+study-plan/content/english-finals/written-*.pdf binary

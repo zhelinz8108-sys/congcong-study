@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
     "/subjects/*/english/final-exams": ["./src/server/english-finals/*.txt"],
     "/subjects/*/english/final-exams/*": ["./src/server/english-finals/*.txt"],
     "/api/english/final-exams/*": ["./src/server/english-finals/*.txt"],
-    "/api/english/final-exams/media/*": ["./content/english-finals/audio/*.mp3", "./content/english-finals/student.pdf"],
+    "/api/english/final-exams/media/*": ["./content/english-finals/audio/*.mp3", "./content/english-finals/student.pdf", "./content/english-finals/written-*.pdf"],
     "/subjects/*/chinese/annual-knowledge/**": ["./content/grade-six-reviews/wuxi-annual-chinese.encrypted.json"],
     "/api/grade-six-reviews/**": ["./content/grade-six-reviews/*.encrypted.json"],
     "/subjects/*/math/atlas": ["./content/grade-six-reviews/math-reader.encrypted.json"],

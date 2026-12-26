@@ -1,0 +1,851 @@
+{
+  "names": [
+    "词形与时态",
+    "短文语法填空",
+    "整句改错",
+    "句型转换",
+    "汉译英",
+    "阅读与回答",
+    "书面表达"
+  ],
+  "instructions": [
+    "用括号内所给词的正确形式填空。每空可以写一个或多个单词。",
+    "通读短文，用括号内所给词的正确形式填空。把答案写在对应题号旁。",
+    "每句有一处语法错误。保留原意和时间信息，写出改正后的完整句子。",
+    "按括号中的要求改写，写出完整的英语句子。注意语序和标点。",
+    "根据中文和提示写出完整的英语句子。注意时态和词语搭配。",
+    "读短文，用完整的英语句子回答问题。需要说明理由时，写出文中依据。",
+    "根据情境用英语写作，正文不少于 50 词、至少 6 句。不要写真实校名或姓名。"
+  ],
+  "guides": [
+    "每题 2 分。词形、拼写和所需的助动词都正确才得分。",
+    "每空 2 分。结合语境判断时间和主语，短语写完整。",
+    "每题 3 分。改对错误 2 分，保留原意且整句书写正确 1 分。",
+    "每题 3 分。目标句型正确 1 分，动词和语序正确 1 分，其余信息和书写正确 1 分。",
+    "每题 3 分。原意完整、目标结构正确、用词和书写准确各 1 分。",
+    "每题 3 分。内容准确完整 2 分，句子通顺且语法正确 1 分。意思相同的表达均可得分。",
+    "内容 4 分，三个要点各 1 分，具体细节 1 分。语言 3 分，时态、人称和句型、用词搭配各 1 分。组织 2 分，顺序清楚、衔接自然各 1 分。规范 1 分，达到词数和句数要求，拼写和标点正确。"
+  ],
+  "papers": [
+    {
+      "number": 11,
+      "title": "班级木偶剧",
+      "focus": "动名词与动词不定式",
+      "sections": [
+        {
+          "passage": "",
+          "items": [
+            {"id": 1, "ref": "1.12", "stem": "I know my lines, but I'm afraid of ___ (say) them too fast.", "answer": "saying", "why": "这里担心的是“说得太快”。of 是介词，后面用 saying，保留 say 末尾的 y。"},
+            {"id": 2, "ref": "7.03", "stem": "This pair of green trousers ___ (be) too short for me now.", "answer": "is", "why": "数的是一条裤子，主语的中心词是单数 pair。眼前的情况用 is，别被 trousers 的 s 带偏。"},
+            {"id": 3, "ref": "4.37", "stem": "For last night's show, we made a boat and ___ (draw) a blue sea.", "answer": "drew", "why": "made 和后面的“画”都是为昨晚演出做的事。draw 的过去式是 drew。"},
+            {"id": 4, "ref": "2.10", "stem": "The twins found a little dog on ___ (they) way to the theatre.", "answer": "their", "why": "赶路的是双胞胎。on one's way 里的物主代词要和赶路的人对应，they 换成 their。"},
+            {"id": 5, "ref": "8.24", "stem": "Listen! Someone ___ (sing) my song in the next room right now.", "answer": "is singing", "why": "Listen 和 right now 说明歌声正在传来。someone 看作单数，用 is singing。"},
+            {"id": 6, "ref": "3.10", "stem": "One long tail took three ___ (piece) of paper to make.", "answer": "pieces", "why": "one 数的是尾巴，three 数的是纸的张数。paper 不变，把 piece 变成复数 pieces。"},
+            {"id": 7, "ref": "5.20", "stem": "After the show, Leo will fold the cloth and ___ (carry) it home.", "answer": "carry", "why": "fold 和 carry 共用一个 will。即使主语是 Leo，第二个动作也要用原形 carry。"},
+            {"id": 8, "ref": "6.11", "stem": "The two lights are still on. Please turn ___ (they) off.", "answer": "them", "why": "代替两盏灯，动词 turn 后用宾格 them。代词要放在 turn 和 off 中间。"},
+            {"id": 9, "ref": "1.21", "stem": "The little boy asked his big sister ___ (speak) for the fox.", "answer": "to speak", "why": "小男孩请姐姐给狐狸配音。ask 后先写请谁，再用 to speak 说明请她做什么。"},
+            {"id": 10, "ref": "2.04", "stem": "The fox knew the bag was empty, but he ___ (lie) and said it was full.", "answer": "lied", "why": "狐狸明知袋子是空的还说是满的。这里 lie 表示说谎，和 knew 同在过去，写 lied。"}
+          ]
+        },
+        {
+          "passage": "Our puppet show was on Friday. Just before it began, one of the fox's ears (11) ___ (fall) off. There (12) ___ (be) no time to make a new one. I took a red hat from my bag and (13) ___ (give) it to the fox. The children kept (14) ___ (ask) about the hat. One little girl even made a paper hat for her toy fox at home. Now our fox (15) ___ (wear) the red hat in every show.",
+          "items": [
+            {"id": 11, "ref": "5.13", "stem": "第 11 空", "answer": "fell", "why": "演出开始前掉下了一只耳朵。began 提示故事发生在过去，fall off 改成 fell off。"},
+            {"id": 12, "ref": "1.29", "stem": "第 12 空", "answer": "was", "why": "time 在这里指可用的时间，不可数。说当时来不及了，用 There was no time。"},
+            {"id": 13, "ref": "1.34", "stem": "第 13 空", "answer": "gave", "why": "先从包里拿出帽子，接着给狐狸戴上。和 took 并列的 give 也用过去式 gave。"},
+            {"id": 14, "ref": "1.17", "stem": "第 14 空", "answer": "asking", "why": "孩子们一直追问帽子的事。kept 后接动作的 -ing 形式，所以填 asking。"},
+            {"id": 15, "ref": "8.23", "stem": "第 15 空", "answer": "wears", "why": "Now 和 every show 说的是现在每场演出的习惯。our fox 是一只狐狸，wear 加 s 写成 wears。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 16, "ref": "1.12", "stem": "Leo was afraid of say the wrong name on stage.", "answer": "Leo was afraid of saying the wrong name on stage.", "why": "afraid of 后面接动作时，要用动词的 -ing 形式。这里只把 say 改成 saying，前面的 was 已说明那是过去的感受。"},
+            {"id": 17, "ref": "2.25", "stem": "Each of the two puppets have a different voice.", "answer": "Each of the two puppets has a different voice.", "why": "主语的中心是 each，强调两个木偶中的每一个。of 后面的 puppets 虽然是复数，谓语仍要用单数 has。"},
+            {"id": 18, "ref": "6.12", "stem": "The music is too loud, so please turn down it.", "answer": "The music is too loud, so please turn it down.", "why": "音乐太响，要把音量调低。宾语是代词 it 时，必须把它放在 turn 和 down 之间。"},
+            {"id": 19, "ref": "4.37", "stem": "Nina drawed a little theatre on the poster yesterday.", "answer": "Nina drew a little theatre on the poster yesterday.", "why": "yesterday 表示昨天。draw 是不规则动词，过去式是 drew，不能直接加 -ed。海报上画的是一座小剧场。"},
+            {"id": 20, "ref": "7.24", "stem": "What a exciting ending the play has!", "answer": "What an exciting ending the play has!", "why": "ending 是单数可数名词，前面需要不定冠词。紧跟冠词的 exciting 以元音音素开头，所以用 an。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 21, "ref": "3.32", "stem": "May taught the children to move the puppets. （对主语 May 提问，用 Who，保留其余内容）", "answer": "Who taught the children to move the puppets?", "why": "不知道的是谁教了孩子们。Who 直接代替主语 May，后面保留 taught，不需要再加 did。"},
+            {"id": 22, "ref": "1.21", "stem": "“Please speak slowly,” Miss Li said to us. （用 Miss Li asked 开头转述，保留 us，不用 please）", "answer": "Miss Li asked us to speak slowly.", "why": "老师是在请求我们说慢一点。asked 后面用宾格 us 表示请求的对象，再用 to speak slowly 表示要做的事。"},
+            {"id": 23, "ref": "5.22", "stem": "Our class will put on a puppet show next week. （用 Our class is 开头，改用 going to，时间放句末）", "answer": "Our class is going to put on a puppet show next week.", "why": "把 will 换成 is going to。班级作为整体用 is，to 后接原形 put，put on a puppet show 表示上演木偶戏。"},
+            {"id": 24, "ref": "7.25", "stem": "These puppet dogs are very funny. （改成 What 开头的感叹句，去掉 very，句末用 they are）", "answer": "What funny puppet dogs they are!", "why": "感叹的是好几只滑稽的木偶狗。What 后直接接 funny puppet dogs，复数名词前不加 a 或 an，再接 they are。"},
+            {"id": 25, "ref": "8.24", "stem": "Joe is carrying the box now. （把 now 换成 every Friday，改写为习惯，时间放句末）", "answer": "Joe carries the box every Friday.", "why": "now 描述眼前动作，every Friday 表示每周的习惯。去掉 is，Joe 是第三人称单数，carry 要把 y 改为 i 再加 es。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 26, "ref": "1.12", "stem": "以前，我害怕在同学们面前犯错。（be afraid of）", "answer": "I was afraid of making mistakes in front of my classmates before.", "why": "时间是过去，主语 I 配 was。of 是介词，后接 making。泛指犯错可说 making mistakes，也可用 making a mistake。"},
+            {"id": 27, "ref": "3.21", "stem": "老师昨天叫我们不要碰那个木偶。（ask）", "answer": "The teacher asked us not to touch that puppet yesterday.", "why": "“叫某人不要做某事”用 ask sb not to do sth。昨天的动作在 asked 上标出，否定词放在 to 前。"},
+            {"id": 28, "ref": "4.38", "stem": "妈妈买了一块布，把它带到了学校。（buy, bring）", "answer": "Mum bought a piece of cloth and brought it to school.", "why": "两个动作都已经发生。买是 bought，带来是 brought。第二个动词的宾语 it 指前面的那块布。"},
+            {"id": 29, "ref": "7.25", "stem": "多么可爱的木偶啊！（用 What，指多个木偶）", "answer": "What lovely puppets!", "why": "感叹的中心是复数名词 puppets，前面用 What 加形容词，不能加 a。也可补上 they are。"},
+            {"id": 30, "ref": "5.20", "stem": "演出结束后，我们会扫地并把椅子排整齐。（will）", "answer": "After the show, we will sweep the floor and put the chairs in order.", "why": "will 同时管两个并列动作，sweep 与 put 都用原形。用 in order 表示排列整齐。"}
+          ]
+        },
+        {
+          "passage": "Monday, after school\nOur class puppet play is about a mouse looking for a friend. I move the mouse and Nan speaks for it. We stand behind a high green cloth. I can hear Nan, but she can't see my hands.\nWednesday, our first practice together\nThe mouse knocked on the rabbit's door. Before I could open it, Nan called out, “What a lovely room!” The children watching us laughed. We tried again, but this time the mouse waited inside for a long time without speaking. At last Nan said her line.\nFriday, show day\nI tied a bell to the door. Nan closed her eyes and listened. The bell rang as the door opened. “What a lovely room!” she said at just the right time.",
+          "items": [
+            {"id": 31, "ref": "1.02", "stem": "Who speaks for the mouse in the play?", "answer": "Nan speaks for the mouse.", "why": "分清动作和声音。作者操纵小老鼠，Nan 为它配音。"},
+            {"id": 32, "ref": "1.14", "stem": "Where do the two children stand during the play?", "answer": "They stand behind a high green cloth.", "why": "第一段用 We 指两人，behind a high green cloth 说明他们在高高的绿布后面。"},
+            {"id": 33, "ref": "1.46", "stem": "Why did the children laugh on Wednesday?", "answer": "The mouse spoke about the room before the door opened.", "why": "比较配音和开门的顺序。门还没有打开，老鼠就夸屋里漂亮，显得很滑稽。"},
+            {"id": 34, "ref": "1.48", "stem": "How was Nan's second try different from her first?", "answer": "She spoke too late the second time and too early the first time.", "why": "第一次抢在门开前说，第二次老鼠进屋却等了很久。也可先写第一次，再写第二次。"},
+            {"id": 35, "ref": "1.22", "stem": "How did the bell help Nan even with her eyes closed?", "answer": "It told her when the door opened, so she knew when to speak.", "why": "铃铛系在门上，门一开就响。把听见铃声和及时说台词这两步联系起来。"}
+          ]
+        }
+      ],
+      "writing": {
+        "task": "班级木偶剧招募新伙伴，写海报 Join Our Show!",
+        "targets": [
+          "写出剧名和故事梗概",
+          "介绍两种分工和需要的本领",
+          "用 will 说明排练时间与地点，并邀请报名"
+        ],
+        "model": "Join Our Show!\nOur new puppet play is called The Lost Star. A little girl helps a star find its way home. We need two more children. Can you sing a song for the star? Can you draw a night sky for us? We will practise in the music room at four on Friday afternoon. Come and join us!",
+        "tip": "海报先让人知道演什么，再用两个 Can you 问清本领。排练安排用 will practise，地点和时间要写具体。"
+      }
+    },
+    {
+      "number": 12,
+      "title": "诚信小店",
+      "focus": "过去时的提问和否定",
+      "sections": [
+        {
+          "passage": "",
+          "items": [
+            {"id": 1, "ref": "2.01", "stem": "The shopkeeper thanked the little girl for her ___ (honest).", "answer": "honesty", "why": "her 后面要说女孩的哪一种品质。honest 是“诚实的”，名词“诚实”是 honesty。"},
+            {"id": 2, "ref": "8.10", "stem": "I ordered two books but only ___ (pay) for one yesterday.", "answer": "paid", "why": "昨天订了两本，却只付了一本的钱。ordered 和 paid 并列，pay 的过去式是 paid。"},
+            {"id": 3, "ref": "4.23", "stem": "There were twenty people ahead of Jo. She was the ___ (twenty-one).", "answer": "twenty-first", "why": "前面有二十个人，乔排第二十一。只把个位 one 改成 first，连字符保留。"},
+            {"id": 4, "ref": "3.22", "stem": "“Thank you for ___ (carry) my bags,” said the old man.", "answer": "carrying", "why": "感谢别人帮忙提包，for 后接 carrying。注意加 ing 时不用把 y 改成 i。"},
+            {"id": 5, "ref": "6.15", "stem": "Please check both ___ (side) of the note before you pay.", "answer": "sides", "why": "纸条有正反两面。both 表示两者都，后面接复数 sides。"},
+            {"id": 6, "ref": "1.20", "stem": "The milk is still in the shop. I forgot ___ (collect) it.", "answer": "to collect", "why": "牛奶还在店里，说明忘了去取，动作没做。forget to do 在这里写成 forgot to collect。"},
+            {"id": 7, "ref": "7.28", "stem": "How ___ (careful) the new boy counts the coins!", "answer": "carefully", "why": "这里夸男孩数硬币数得仔细。修饰动作 counts 要用副词 carefully。"},
+            {"id": 8, "ref": "5.06", "stem": "When the last buyer left, Mum shut the door and ___ (sweep) the floor.", "answer": "swept", "why": "最后一位顾客离开后，妈妈关门又扫地。left 和 shut 都在讲过去，sweep 要变成 swept。"},
+            {"id": 9, "ref": "2.25", "stem": "These days each of the three sellers ___ (have) a box for coins.", "answer": "has", "why": "each of 后虽有 sellers，主语仍强调每一个人。These days 介绍如今的安排，have 用第三人称单数 has。"},
+            {"id": 10, "ref": "8.23", "stem": "On school days, my aunt's shop opens at eight and ___ (close) at six.", "answer": "closes", "why": "在上学的日子里经常如此，主语 my aunt's shop 是一家店。close 末尾已有 e，直接加 s。"}
+          ]
+        },
+        {
+          "passage": "At our school shop, we sell little plants. Last Monday a boy (11) ___ (buy) one for his mum. I gave him a bag, but he handed it back. “I can save a bag by (12) ___ (use) my hat,” he said. He turned the hat over and (13) ___ (make) a soft bed for the plant. His mum liked the idea. That night we got a photo from (14) ___ (she). We were (15) ___ (surprise) to see the plant still in the hat!",
+          "items": [
+            {"id": 11, "ref": "4.38", "stem": "第 11 空", "answer": "bought", "why": "Last Monday 说的是上周一买了一盆植物。buy 变成 bought，和“带来”的 brought 差一个 r。"},
+            {"id": 12, "ref": "6.33", "stem": "第 12 空", "answer": "using", "why": "男孩的办法是用自己的帽子。by 后面接动作的 -ing 形式，use 去掉末尾的 e 再加 ing。"},
+            {"id": 13, "ref": "1.34", "stem": "第 13 空", "answer": "made", "why": "先把帽子翻过来，再给植物做个软窝。两个动作先后发生，turned 后面并列用 made。"},
+            {"id": 14, "ref": "3.26", "stem": "第 14 空", "answer": "her", "why": "照片是男孩妈妈发来的。from 后接发照片的人，she 在介词后要换成宾格 her。"},
+            {"id": 15, "ref": "8.18", "stem": "第 15 空", "answer": "surprised", "why": "看到植物还在帽子里，我们很吃惊。写人的感受用 surprised，别写成形容事情的 surprising。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 16, "ref": "2.05", "stem": "The seller said me the price of each cake.", "answer": "The seller told me the price of each cake.", "why": "句中先写听话人 me，再写告诉我的内容 the price of each cake。用 tell somebody something，过去式是 told。"},
+            {"id": 17, "ref": "3.10", "stem": "I found two piece of paper under the money box.", "answer": "I found two pieces of paper under the money box.", "why": "paper 在这里指纸，按张数时让 piece 变化。two 后用复数 pieces，后面的 paper 保持不变。"},
+            {"id": 18, "ref": "4.38", "stem": "My cousins bringed fresh eggs to the shop last Friday.", "answer": "My cousins brought fresh eggs to the shop last Friday.", "why": "last Friday 表示上周五。把鸡蛋带到店里是 bring，过去式是不规则的 brought，别写成表示买东西的 bought。"},
+            {"id": 19, "ref": "6.22", "stem": "Every coin in this box is important to we.", "answer": "Every coin in this box is important to us.", "why": "important to somebody 表示对某人重要。这里的 to 是介词，后面要用 we 的宾格 us。主语 Every coin 仍配 is。"},
+            {"id": 20, "ref": "2.35", "stem": "Did the last customer paid for both apples?", "answer": "Did the last customer pay for both apples?", "why": "句首的 Did 已表示过去，后面的 paid 要还原成 pay。pay for both apples 意思是付了两个苹果的钱。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 21, "ref": "1.29", "stem": "There was a coin in the jar. （把 a coin 换成 three coins，保留过去时和地点）", "answer": "There were three coins in the jar.", "why": "There be 句型要看后面有多少东西。three coins 是复数，过去时的 was 要改为 were，地点仍放在句尾。"},
+            {"id": 22, "ref": "2.08", "stem": "The blue purse is Kate's. （对物主 Kate's 提问，用 Whose 开头，保留 the blue purse，写五个词）", "answer": "Whose is the blue purse?", "why": "问钱包归谁所有，Whose 代替 Kate's。保留完整的 the blue purse 作主语，把 is 放到主语前。"},
+            {"id": 23, "ref": "8.10", "stem": "Amy paid twelve yuan for the bread. （对金额 twelve yuan 提问，用 How much，保留 for the bread）", "answer": "How much did Amy pay for the bread?", "why": "问花了多少钱用 How much。paid 表示过去，提问时用 did Amy pay，买的东西仍放在 for 后面。"},
+            {"id": 24, "ref": "5.25", "stem": "I will hide the coins. I will keep the change. （两件事都承诺不做，用 I won't 和 or 合成一句，顺序不变）", "answer": "I won't hide the coins or keep the change.", "why": "won't 表示将来不做。两个动作都不做，用 or 连接 hide 和 keep，第二个动作前不用再写 I won't。"},
+            {"id": 25, "ref": "7.11", "stem": "The money box is made of wood. （对材料 wood 提问，用 What 开头，保留 the money box，of 放句末）", "answer": "What is the money box made of?", "why": "问钱箱是什么材料做的，把 wood 换成 What，再把 is 提到主语前。made of 仍然保留，介词 of 放在句末。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 26, "ref": "2.08", "stem": "昨天柜台上的那本故事书是谁的？（whose, counter）", "answer": "Whose storybook was on the counter yesterday?", "why": "whose 和 storybook 一起作主语。问的是物主，昨天用 was，不再加 did。也可说 Whose was the storybook on the counter yesterday?"},
+            {"id": 27, "ref": "8.10", "stem": "你上周为这些卡片付了多少钱？（pay）", "answer": "How much did you pay for these cards last week?", "why": "钱数用 How much 提问。过去时由 did 表示，后面用 pay for，不能写成 paid。"},
+            {"id": 28, "ref": "2.17", "stem": "店主把最后两支笔卖给了我们。（sell）", "answer": "The shopkeeper sold the last two pens to us.", "why": "sell 的过去式是 sold。可用 sell sth to sb，也可写 The shopkeeper sold us the last two pens."},
+            {"id": 29, "ref": "2.36", "stem": "昨天下午他没有把零钱放进书包。（put, change）", "answer": "He didn't put the change in his schoolbag yesterday afternoon.", "why": "实义动词的过去否定用 did not 加原形。put 原形和过去式拼写相同，change 表示零钱时不加 s。"},
+            {"id": 30, "ref": "6.28", "stem": "明天你会用现金还是用手机付款？（will, or）", "answer": "Will you pay in cash or with your phone tomorrow?", "why": "两种方式用 or 连接，in cash 和 with your phone 各保留自己的介词。Will 提到主语前，pay 用原形。"}
+          ]
+        },
+        {
+          "passage": "The little shop outside the Class Six classroom has no shopkeeper. A sign says, “Take what you need. Put the money in the box. Write what you bought in the red book.”\nOn Tuesday, ten pencils and six rulers were on the table at first. A pencil cost two yuan and a ruler cost three. At four, four pencils and two rulers were left. The book showed six pencils and only three rulers sold. We counted twenty-four yuan in the box. It was empty before the shop opened.\nAt five, Ben came back. “I paid for a pencil and a ruler together,” he said. “I wrote down the pencil and then the bell rang.” He opened the book and wrote one more word.",
+          "items": [
+            {"id": 31, "ref": "2.26", "stem": "Where should children put their money?", "answer": "They should put it in the box.", "why": "牌子第二句交代了付款地点。用 it 代替 money，也可以重复 the money。"},
+            {"id": 32, "ref": "5.46", "stem": "How many rulers were taken from the table by four?", "answer": "Four rulers were taken from the table.", "why": "原有六把，剩两把，所以实际拿走四把。登记的三把还少算了一把。"},
+            {"id": 33, "ref": "8.10", "stem": "How much did Ben pay for his two things?", "answer": "He paid five yuan for them.", "why": "一支铅笔两元，一把尺子三元，合计五元。"},
+            {"id": 34, "ref": "6.44", "stem": "Was any money missing at four, and how do you know?", "answer": "No money was missing. The six pencils and four rulers cost exactly twenty-four yuan, the amount in the box.", "why": "六支铅笔十二元，四把尺子也十二元。盒里有二十四元，不能因漏登记就判断少了钱。"},
+            {"id": 35, "ref": "2.43", "stem": "What word did Ben most likely add, and why?", "answer": "He added “ruler” because he paid for one but forgot to write it down.", "why": "Ben 买了两样东西，铃响前却只记了铅笔。少写的正好是记录里少掉的那把尺子。"}
+          ]
+        }
+      ],
+      "writing": {
+        "task": "你是小店值日生，写广播稿 Our Honest Shop。",
+        "targets": [
+          "介绍小店里能买到什么",
+          "举例说明发现多拿找零后怎么办",
+          "用 should 提两条购物建议并说明理由"
+        ],
+        "model": "Our Honest Shop\nGood morning, everyone! Our class shop sells notebooks and pens. Sometimes we get too much change. What should we do? Yesterday I got an extra coin. I gave it back to the boy at the desk. We should count our change before we leave. We should also tell the shopkeeper about mistakes so that nobody loses money.",
+        "tip": "广播稿要让听众听懂怎么做。用过去时举出退回多余硬币的小事，再用 should 加动词原形给出建议。"
+      }
+    },
+    {
+      "number": 13,
+      "title": "社区人物故事",
+      "focus": "疑问词和动词搭配",
+      "sections": [
+        {
+          "passage": "",
+          "items": [
+            {"id": 1, "ref": "3.27", "stem": "Where ___ (be) the two doctors born? In the village or in town?", "answer": "were", "why": "问出生地时，be 要移到主语前。两位医生是复数，出生是过去的事，所以用 were。"},
+            {"id": 2, "ref": "4.06", "stem": "Only one of the old ___ (photo) shows the bridge before 1950.", "answer": "photos", "why": "one of 表示其中一张，后面要有多张照片。photo 变复数只加 s。"},
+            {"id": 3, "ref": "1.18", "stem": "Please wait until I finish ___ (write) the last name on the list.", "answer": "writing", "why": "finish 后要接正在完成的动作。write 去掉末尾不发音的 e，再加 ing。"},
+            {"id": 4, "ref": "6.16", "stem": "The farm has two gates. Both of ___ (they) face the river.", "answer": "them", "why": "both of 指两个门都怎样。of 是介词，后面的 they 要换成宾格 them。"},
+            {"id": 5, "ref": "7.19", "stem": "What ___ (happen) to the first school bus in the storm last May?", "answer": "happened", "why": "what 本身问发生的事，不加 was。last May 指过去，happen 加 ed 变成 happened。"},
+            {"id": 6, "ref": "8.08", "stem": "Before we had phones, our coach ___ (write) us a letter every week.", "answer": "wrote", "why": "every week 描述的是过去那段时间的习惯。由 Before we had phones 可知要用 wrote。"},
+            {"id": 7, "ref": "2.20", "stem": "A farmer in the picture is walking behind two ___ (ox).", "answer": "oxen", "why": "two 要配复数。ox 的复数是 oxen，别照普通名词的办法在后面加 s。"},
+            {"id": 8, "ref": "5.30", "stem": "“Let's name the garden after Dr Li.” “That ___ (sound) great!”", "answer": "sounds", "why": "That 代替刚提出的一个主意，是单数。评价眼前的建议用 sounds great。"},
+            {"id": 9, "ref": "3.06", "stem": "The young scientist did several ___ (study) on rice in 2019.", "answer": "studies", "why": "did 是句子的动词，several 后面的 study 表示一项项研究。把 y 改成 i 加 es。"},
+            {"id": 10, "ref": "1.08", "stem": "“You and I must try ___ (we) best,” the young runner told me.", "answer": "our", "why": "引号里的说话人把自己和对方算在一起。尽我们最大的努力说 try our best。"}
+          ]
+        },
+        {
+          "passage": "Everyone knows the small clock above our library door. My grandfather (11) ___ (repair) it last winter. He was eighty then. I asked (12) ___ (he) to show me his tools. “Who showed you how (13) ___ (do) that?” He pointed to the woman in an old photo. “My mother,” he said. “She (14) ___ (teach) me when I was ten.” Now I spend an hour every Sunday (15) ___ (learn) from Grandpa. Perhaps I can fix the clock next time.",
+          "items": [
+            {"id": 11, "ref": "2.14", "stem": "第 11 空", "answer": "repaired", "why": "last winter 指去年冬天。这次修钟已经完成，repair 直接加 ed，写 repaired。"},
+            {"id": 12, "ref": "1.21", "stem": "第 12 空", "answer": "him", "why": "我请爷爷给我看看工具。asked 和 to show 之间要放被请求的人，用 he 的宾格 him。"},
+            {"id": 13, "ref": "2.27", "stem": "第 13 空", "answer": "to do", "why": "that 已指明修钟这件事，问题是怎样做。how 后用 to 加动词原形，写 to do。"},
+            {"id": 14, "ref": "3.44", "stem": "第 14 空", "answer": "taught", "why": "爷爷说的是自己十岁时妈妈教他的往事。teach 的过去式是 taught。"},
+            {"id": 15, "ref": "8.14", "stem": "第 15 空", "answer": "learning", "why": "每周日花一小时向爷爷学习。spend 加时间再接动作的 -ing 形式，中间的 every Sunday 交代频率。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 16, "ref": "3.27", "stem": "The two sisters was born in the same small village.", "answer": "The two sisters were born in the same small village.", "why": "be born 表示出生。主语是两姐妹，过去时要用复数 were。in the same small village 说明出生地点。"},
+            {"id": 17, "ref": "2.20", "stem": "The farmer once had six oxes and a horse.", "answer": "The farmer once had six oxen and a horse.", "why": "six 后面要用复数。ox 的复数是不规则的 oxen，不是直接加 -es。后面另有一匹马，a horse 不变。"},
+            {"id": 18, "ref": "5.30", "stem": "The stories about our first nurse sound amazingly.", "answer": "The stories about our first nurse sound amazing.", "why": "sound 在这里表示听起来，后面接形容词说明故事给人的感觉。把副词 amazingly 改为形容词 amazing，复数主语 stories 配 sound。"},
+            {"id": 19, "ref": "3.18", "stem": "Mr Gu never gave up try to build a safer boat.", "answer": "Mr Gu never gave up trying to build a safer boat.", "why": "give up 后面接动作时用 -ing 形式，所以是 gave up trying。try to build 表示努力建造，后面的 to build 保留。"},
+            {"id": 20, "ref": "8.23", "stem": "Today Dr Lin still study how children learn to read.", "answer": "Today Dr Lin still studies how children learn to read.", "why": "这里讲林医生今天仍在做的研究。主语是一个人，study 以辅音字母加 y 结尾，第三人称单数要改 y 为 i 再加 es。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 21, "ref": "3.42", "stem": "He worked on a farm before he became a teacher. （用 He became 开头和 after 改写，两个 he 都保留）", "answer": "He became a teacher after he worked on a farm.", "why": "先在农场工作，后来才当老师。把较晚的事放到前面说，要用 after 引出较早的事，两个动词仍用过去式。"},
+            {"id": 22, "ref": "4.32", "stem": "Lily chatted with Mr Wang about his first job. （对话题 his first job 提问，用 What 开头，about 放句末）", "answer": "What did Lily chat with Mr Wang about?", "why": "聊天对象是王先生，保留 with Mr Wang。所聊的内容变为 What，过去式 chatted 拆为 did 和 chat，句末留下 about。"},
+            {"id": 23, "ref": "8.38", "stem": "Mrs Lu says, “I teach my neighbours to read.” （用 Mrs Lu 作主语直接写她的习惯，删掉 says，改用 her，不加引号）", "answer": "Mrs Lu teaches her neighbours to read.", "why": "原话里的 I 指陆女士，换成 Mrs Lu 后 teach 要加 es。my 也要从旁观者的角度改为 her，仍然是她的邻居。"},
+            {"id": 24, "ref": "6.22", "stem": "Helping others is important. （用 It 开头和 to 改写同义句，保留 important 和 others）", "answer": "It is important to help others.", "why": "把要做的事放到句尾，用 It is important to do 的结构。原来的 Helping 改成 to help，帮助的对象 others 不变。"},
+            {"id": 25, "ref": "7.12", "stem": "A local artist made the statue in 1985. （用 The statue was 开头，写出制作者，用 by，年份放句末）", "answer": "The statue was made by a local artist in 1985.", "why": "雕像是被制作出来的，提到前面要用 was made。by 后面写制作者 a local artist，年份前仍用 in。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 26, "ref": "3.27", "stem": "这位医生于一九八〇年出生在苏州。（be born，年份用数字）", "answer": "The doctor was born in Suzhou in 1980.", "why": "出生用 be born。一个人、过去的事用 was。城市和年份都用 in，通常先地点后时间。"},
+            {"id": 27, "ref": "3.32", "stem": "去年谁教这些孩子游泳的？（who）", "answer": "Who taught these children to swim last year?", "why": "who 本身就是“教”的人，直接接 taught，不用 did。teach sb to do sth 表示教某人做某事。"},
+            {"id": 28, "ref": "1.17", "stem": "她退休后仍继续帮助邻居。（keep, retire，两个动作均用一般过去时）", "answer": "She kept helping her neighbours after she retired.", "why": "主句和 after 从句都叙述过去。keep 变为 kept，紧跟的动作写成 helping。美式拼写 neighbors 也可。"},
+            {"id": 29, "ref": "4.31", "stem": "我们为她的第六十个生日做了一张卡片。（make，序数词用英文）", "answer": "We made a card for her sixtieth birthday.", "why": "make 的过去式是 made。sixty 变序数词要把 y 变为 ie 再加 th，her 后不再加 the。"},
+            {"id": 30, "ref": "6.33", "stem": "她常常通过骑车上班来节约能源。（by）", "answer": "She often saves energy by riding a bike to work.", "why": "often 表示习惯，主语 she 要配 saves。by 后写 riding 表示方法，to work 表示目的地。"}
+          ]
+        },
+        {
+          "passage": "School Radio: A Seat for Everyone\nLin: Mrs Gu, why did you first put a chair outside your flower shop in Wuxi?\nMrs Gu: In 2016, an old man stopped at my door every morning. The market was a long walk from his home. He needed a rest on his way back with his heavy bags. I put the chair out that summer.\nLin: How did one chair become twelve?\nMrs Gu: The next summer two other shops each put out a chair. Later, nine more shops joined us. We all put a yellow flower above our doors.\nLin: Do people have to buy something first?\nMrs Gu: No. Look at the woman outside. She's waiting for a bus. Yesterday she brought me this little yellow flower. She made it herself.",
+          "items": [
+            {"id": 31, "ref": "3.34", "stem": "Where was Mrs Gu's shop?", "answer": "Her flower shop was in Wuxi.", "why": "问题里的 Where 问地点。看主持人的第一个问题，店在无锡。"},
+            {"id": 32, "ref": "3.36", "stem": "Why did the old man need a seat on his way home?", "answer": "He had a long walk home with heavy bags.", "why": "市场离家远，老人回去时还拎着重袋子。两件事一起解释了他需要歇脚的原因。"},
+            {"id": 33, "ref": "8.40", "stem": "In what year did the next two shops join Mrs Gu?", "answer": "They joined her in 2017.", "why": "第一把椅子出现在 2016 年。the next summer 是下一年的夏天，即 2017 年。"},
+            {"id": 34, "ref": "5.46", "stem": "How can a tired visitor find a place to sit without buying anything?", "answer": "A visitor can look for a yellow flower above a shop door.", "why": "十二家店门上都放有黄花，顾客也不必先买东西。把标记和免费使用的条件连起来。"},
+            {"id": 35, "ref": "3.56", "stem": "Who made the little flower Mrs Gu showed Lin, and who received it?", "answer": "The woman waiting for a bus made it and gave it to Mrs Gu.", "why": "She 指店外等公交车的女士，me 指说话的顾女士。手工花是那位女士做来送给顾女士的。"}
+          ]
+        }
+      ],
+      "writing": {
+        "task": "给社区报写短文 A Hero Near Me，介绍一位身边的好人。",
+        "targets": [
+          "交代人物身份及与自己的关系",
+          "用一件具体的事说明他或她帮助了谁",
+          "用过去时叙事，并写一项你将仿效的行动"
+        ],
+        "model": "A Hero Near Me\nMr Wu is my neighbour. He works in a bike shop. Last Saturday a boy fell off his bike near our building. Mr Wu helped him up and called his father. Then he fixed the bike for free. I want to be helpful too. This weekend I will carry heavy bags for the old people in our building.",
+        "tip": "展现人物品质要用行动作证。用 helped、called、fixed 写出帮助的过程，最后的 will 要跟一件自己做得到的事。"
+      }
+    },
+    {
+      "number": 14,
+      "title": "一次特别的家庭聚会",
+      "focus": "日期、物主和宾语代词",
+      "sections": [
+        {
+          "passage": "",
+          "items": [
+            {"id": 1, "ref": "4.33", "stem": "Both my grandparents live here. This is my ___ (grandparent) home.", "answer": "grandparents'", "why": "前一句说祖父母两人都住在这里。grandparents 已以 s 结尾，表示两人的家只在 s 后加撇号。"},
+            {"id": 2, "ref": "2.08", "stem": "Whose coat is on my chair? The red one is ___ (Lucy).", "answer": "Lucy's", "why": "回答“谁的”要写所有格。Lucy 后加 's，后面的 coat 已经出现过，可以省去。"},
+            {"id": 3, "ref": "6.14", "stem": "The baby showed us her first two ___ (tooth) when she smiled.", "answer": "teeth", "why": "first 说的是最先长出的，two 告诉我们有两颗。tooth 的复数是 teeth。"},
+            {"id": 4, "ref": "5.21", "stem": "Don't worry about the hall. It'll ___ (be) tidy before you arrive.", "answer": "be", "why": "It'll 是 It will。后面 tidy 表示整齐的状态，will 后还需要 be 动词原形。"},
+            {"id": 5, "ref": "8.18", "stem": "Grandpa scored five goals at eighty. His result was very ___ (surprise).", "answer": "surprising", "why": "八十岁踢进五个球，结果令人惊讶。形容让人意外的结果要用 surprising，surprised 说人的感受。"},
+            {"id": 6, "ref": "3.19", "stem": "The baby woke up, so we stopped ___ (sing) and sat in silence.", "answer": "singing", "why": "后面说大家安静地坐着，说明停下的是唱歌这件事。stop 后接 singing。"},
+            {"id": 7, "ref": "7.01", "stem": "Three of the six ___ (glass) on the table were full of juice.", "answer": "glasses", "why": "能装果汁的是玻璃杯，可以数。six 后用复数，glass 以 ss 结尾，加 es。"},
+            {"id": 8, "ref": "1.31", "stem": "Mum ___ (try) three times before she got a clear photo of us.", "answer": "tried", "why": "got 提示过去，three times 说试了三次。try 末尾是辅音字母加 y，改 y 为 i 再加 ed。"},
+            {"id": 9, "ref": "4.22", "stem": "Today is my uncle's ___ (forty) birthday. He was born forty years ago.", "answer": "fortieth", "why": "forty years ago 用基数词，说第四十个生日要用序数词。forty 去掉 y 再加 ieth。"},
+            {"id": 10, "ref": "8.29", "stem": "How often does your cousin ___ (fly) home to see his parents?", "answer": "fly", "why": "does 已经表示一般现在时和第三人称单数。主语后直接填 fly，不能再写 flies。"}
+          ]
+        },
+        {
+          "passage": "We usually take a family photo on the steps. Last year Grandma hurt her foot, so we (11) ___ (bring) six chairs into the garden. My little brother sat down (12) ___ (one), and I sat down second. The cat sat on his knees. Just then, two birds (13) ___ (come) down for some rice. Dad (14) ___ (hold) up his phone. We all looked at the birds, and nobody looked at Dad. Grandma laughs at our silly faces in the photo. “How (15) ___ (fun) we look!” she says.",
+          "items": [
+            {"id": 11, "ref": "4.38", "stem": "第 11 空", "answer": "brought", "why": "奶奶脚伤了，所以我们把椅子搬到花园里。Last year 提醒用过去式，bring 变成 brought，保留 r。"},
+            {"id": 12, "ref": "4.19", "stem": "第 12 空", "answer": "first", "why": "我第二个坐下，弟弟在我之前第一个坐下。这里说动作的先后顺序，one 要改成 first。"},
+            {"id": 13, "ref": "1.32", "stem": "第 13 空", "answer": "came", "why": "Just then 指拍照时的那一刻。两只鸟飞了下来，come 的过去式是 came。"},
+            {"id": 14, "ref": "4.39", "stem": "第 14 空", "answer": "held", "why": "爸爸举起手机拍照，用 hold up his phone。大家在讲去年聚会的事，hold 要变成 held。"},
+            {"id": 15, "ref": "7.27", "stem": "第 15 空", "answer": "funny", "why": "奶奶看到照片里的傻样就笑，感叹我们“看起来多滑稽”。这里用形容词 funny，后面照常写 we look。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 16, "ref": "4.23", "stem": "It was Grandpa's sixty-two birthday last Saturday.", "answer": "It was Grandpa's sixty-second birthday last Saturday.", "why": "说第六十二个生日，要把 sixty-two 中的个位变成序数词 second。整十部分 sixty 保持不变，中间仍用连字符。"},
+            {"id": 17, "ref": "6.35", "stem": "The surprise show lasted for a hour and a half.", "answer": "The surprise show lasted for an hour and a half.", "why": "hour 的 h 不发音，读音从元音开始，要用 an。一个半小时写作 an hour and a half，half 前面的 a 不变。"},
+            {"id": 18, "ref": "3.24", "stem": "All the children call he Uncle Joe.", "answer": "All the children call him Uncle Joe.", "why": "call 后先说被称呼的人，再说称呼。he 在这里作宾语，要换成 him。Uncle Joe 是孩子们对他的称呼。"},
+            {"id": 19, "ref": "1.20", "stem": "I forgot bring the candles, so they're still at home.", "answer": "I forgot to bring the candles, so they're still at home.", "why": "蜡烛还在家里，说明该带来却没带。忘了去做某事用 forget to do，过去式 forgot 后面应接 to bring。"},
+            {"id": 20, "ref": "7.03", "stem": "Two pairs of red trousers is on the sofa.", "answer": "Two pairs of red trousers are on the sofa.", "why": "数的是几条裤子。two pairs 表示两条，谓语用 are。判断单复数要看 pairs，不能只看 trousers。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 21, "ref": "4.30", "stem": "Dad gave a watch to Grandma. （把 Grandma 放在 gave 后，省去 to，礼物放句末）", "answer": "Dad gave Grandma a watch.", "why": "give 可以先写收礼人，再写礼物。把 Grandma 移到 gave 后，直接接 a watch，过去式 gave 不变。"},
+            {"id": 22, "ref": "1.41", "stem": "We booked the hall on Monday. （今天是同一周的周四，用 ago 替换 on Monday，天数写英文）", "answer": "We booked the hall three days ago.", "why": "从周一到周四经过三天，不把周一算成第一天。three days ago 表示三天前，原句的 booked 已经是过去式。"},
+            {"id": 23, "ref": "6.28", "stem": "Will Ann dance? Will Ann play the piano? （合成选择疑问句，Ann 只写一次，用 or，先问跳舞）", "answer": "Will Ann dance or play the piano?", "why": "两个选择共用 Will Ann，后面用 or 连接两个动作的原形。弹钢琴用 play the piano，别漏掉 the。"},
+            {"id": 24, "ref": "8.31", "stem": "Mum was six. She first met Aunt Sue then. （用 When Mum 开头合成一句，保留 she 和 first，去掉 then）", "answer": "When Mum was six, she first met Aunt Sue.", "why": "When Mum was six 交代初次见面的年龄，放在句首要加逗号。后半句保留过去式 met，时间已说清，不再重复 then。"},
+            {"id": 25, "ref": "2.32", "stem": "The youngest child had a red hat. （用 Did 开头改成一般疑问句，保留原来的主语和物品）", "answer": "Did the youngest child have a red hat?", "why": "had 表示当时有一顶红帽子。把 Did 放到主语前面表示过去，主语后面的 had 要还原为 have。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 26, "ref": "4.28", "stem": "我们在十月二日早上到达外公外婆家。（get to，日期用英文，过去时）", "answer": "We got to our grandparents' house on the morning of the second of October.", "why": "get 变 got。两位长辈共有的家用 grandparents' house。具体某天的早晨用 on，日期也可写 October the second。"},
+            {"id": 27, "ref": "2.10", "stem": "在回家的路上，表姐把她的伞给了我。（on one's way）", "answer": "On her way home, my cousin gave me her umbrella.", "why": "走在路上的是表姐，因此用 her way。home 前不加 to。give 的过去式为 gave，接收人用 me。"},
+            {"id": 28, "ref": "4.35", "stem": "桌上有九支蜡烛，妹妹把它们吹灭了。（there be, blow out，过去时）", "answer": "There were nine candles on the table, and my little sister blew them out.", "why": "复数 candles 配 were。blow 变 blew。代词 them 必须放在 blew 和 out 中间。"},
+            {"id": 29, "ref": "8.31", "stem": "爷爷小时候不会下中国象棋。（when, could）", "answer": "Grandpa couldn't play Chinese chess when he was little.", "why": "过去没有这项能力用 could not 加 play。棋类前不加 the，when 从句描述过去的状态用 was。"},
+            {"id": 30, "ref": "1.26", "stem": "为什么不和家人一起拍张照片呢？（Why not）", "answer": "Why not take a photo with your family?", "why": "Why not 直接接动词原形，不能在 take 前加 to。take a picture 同样表示拍照。"}
+          ]
+        },
+        {
+          "passage": "A Family Lunch in Yangzhou\nSaturday, 9.00 am — Aunt Li: Grandma is coming home after three months with Uncle Chen. Let's have lunch in her fifth-floor flat. She wants to see all eight of us together.\n9.15 am — Dad: The lift in her building won't work until four this afternoon. Uncle Chen hurt his foot last week. He can't climb stairs yet.\n9.30 am — Aunt Li: My home is on the ground floor next door. I'll move lunch here. Bring Grandma's favourite cups from her flat, please.\n1.00 pm — Dad: Look at this picture! Nine people round one table! Grandma's tea came with a card. It says, “Tea for Queen May.”\n1.05 pm — Grandma: I knew who made my tea before I tasted it. Only my grandson calls me Queen May!",
+          "items": [
+            {"id": 31, "ref": "4.52", "stem": "What was the family celebrating at lunch?", "answer": "They were celebrating Grandma's return home.", "why": "第一条说奶奶离开三个月后要回来了，家人想一起聚餐欢迎她。"},
+            {"id": 32, "ref": "4.34", "stem": "Why was Aunt Li's home a better place for lunch?", "answer": "Uncle Chen could get there without climbing stairs while the lift was out of order.", "why": "电梯要到下午四点才恢复，陈叔叔脚伤不能爬楼。李阿姨家在一楼，午饭时更方便。"},
+            {"id": 33, "ref": "4.36", "stem": "Why were nine people in the picture when Aunt Li said “eight of us”?", "answer": "The eight people were together with Grandma, so there were nine in all.", "why": "奶奶要见的是家里的另外八人。合影还要算上奶奶本人。"},
+            {"id": 34, "ref": "3.21", "stem": "Whose cups did Aunt Li ask the family to bring?", "answer": "She asked them to bring Grandma's favourite cups.", "why": "李阿姨更改地点后，请家人从奶奶的住处带来奶奶最喜欢的杯子。"},
+            {"id": 35, "ref": "4.49", "stem": "Who most likely made Grandma's tea, and how did she know?", "answer": "Her grandson made it. Only he called her Queen May, the name on the card.", "why": "随茶送来的卡片上写着 Queen May，只有奶奶的孙子这样称呼她，所以奶奶没喝就知道是谁泡的茶。"}
+          ]
+        }
+      ],
+      "writing": {
+        "task": "给家庭相册写英文图记 A Meal to Remember。",
+        "targets": [
+          "说明聚餐的时间、地点和缘由",
+          "写出两位家人怎样为聚餐做准备",
+          "用过去时写一件意外的小事及大家的反应"
+        ],
+        "model": "A Meal to Remember\nLast Sunday we had dinner at home for Dad's birthday. Mum cooked his favourite fish. My brother set the table. I put a birthday hat on Dad's chair. Just then our cat jumped onto the chair and sat on the hat! We all laughed. Luckily the hat was fine. Dad picked up the cat and said, “Here is our birthday king!”",
+        "tip": "图记先交代照片背后的场合。用 cooked 和 set 分别写准备工作，再用 Just then 引出意外，结尾写家人的真实反应。"
+      }
+    },
+    {
+      "number": 15,
+      "title": "河边调查",
+      "focus": "过去、现在和将来的对比",
+      "sections": [
+        {
+          "passage": "",
+          "items": [
+            {"id": 1, "ref": "5.13", "stem": "I stepped on a wet leaf and nearly ___ (fall) into the river.", "answer": "fell", "why": "踩到树叶和差点跌进河里是同一次经历。nearly 表示差点，后面仍要和 stepped 一样用过去式。"},
+            {"id": 2, "ref": "3.14", "stem": "The park keeper ___ (feed) the ducks at seven every morning.", "answer": "feeds", "why": "every morning 说明是日常工作，主语是一个管理员。后面的 ducks 不决定动词形式，feed 加 s。"},
+            {"id": 3, "ref": "7.20", "stem": "Yesterday there ___ (be) very little glass among the cans we found.", "answer": "was", "why": "在说昨天找到的玻璃这种材料，very little glass 不可数。后面虽有 cans，前面的 be 仍用 was。"},
+            {"id": 4, "ref": "8.22", "stem": "The map of paths and bridges always ___ (show) the way to the river.", "answer": "shows", "why": "主语的中心词是单数 map，of 后的 paths 和 bridges 只是说明地图内容。always 提示常态，用 shows。"},
+            {"id": 5, "ref": "2.05", "stem": "The fisherman turned to us and ___ (say), “Look under the bridge.”", "answer": "said", "why": "空格后直接跟渔夫说的原话。转向我们和开口说话先后发生，say 和 turned 一样用过去式。"},
+            {"id": 6, "ref": "1.23", "stem": "Which of you is good at ___ (take) photos of birds in the air?", "answer": "taking", "why": "be good at 后接擅长做的事。at 后用动词的 -ing 形式，take 去 e 加 ing。"},
+            {"id": 7, "ref": "4.01", "stem": "We counted from the gate. The ___ (nine) tree had a nest in it.", "answer": "ninth", "why": "从大门开始依次计数，指排在第九的那棵树。nine 要先去掉 e，再加 th。"},
+            {"id": 8, "ref": "6.33", "stem": "We used less paper by ___ (draw) two maps on each sheet.", "answer": "drawing", "why": "by 后说明节约纸张的办法。draw 加 ing，写 drawing。句首 used 是过去式，不影响这里。"},
+            {"id": 9, "ref": "5.08", "stem": "Who ___ (throw) this bag into the water a minute ago?", "answer": "threw", "why": "Who 直接问扔包的人，a minute ago 指刚才。throw 的过去式是 threw。"},
+            {"id": 10, "ref": "3.43", "stem": "Only two of our ten seeds ___ (grow) into plants last spring.", "answer": "grew", "why": "last spring 把生长这件事放在过去。grow 不能直接加 ed，过去式写 grew。"}
+          ]
+        },
+        {
+          "passage": "On Saturday, our group went to find out which birds lived by the river. I wanted (11) ___ (get) close, but the first bird flew away. Our teacher asked us (12) ___ (sit) behind a tree. At first I saw nothing. Then I heard a little song. Our list of birds (13) ___ (become) longer and longer. By lunchtime, it had twelve names. “Thanks for (14) ___ (wait),” our teacher said. “How (15) ___ (quiet) you all sat behind that tree!”",
+          "items": [
+            {"id": 11, "ref": "1.24", "stem": "第 11 空", "answer": "to get", "why": "我想靠近鸟儿。want 后要接 to 加动词原形，写 to get，后面的 close 表示靠近。"},
+            {"id": 12, "ref": "3.21", "stem": "第 12 空", "answer": "to sit", "why": "老师请我们坐到树后面。asked 后已经给出听话人 us，接下来用 to sit 表示请求的内容。"},
+            {"id": 13, "ref": "7.22", "stem": "第 13 空", "answer": "became", "why": "随着更多鸟儿出现，名单变得越来越长。前面的 heard 和后面的 had 都在讲那天的经历，用 became。"},
+            {"id": 14, "ref": "3.22", "stem": "第 14 空", "answer": "waiting", "why": "老师感谢大家耐心等候。Thanks for 后接动作要用 -ing 形式，wait 直接加 ing。"},
+            {"id": 15, "ref": "7.28", "stem": "第 15 空", "answer": "quietly", "why": "大家坐得多安静呀！这里说的是坐着这个动作，修饰 sat 要把 quiet 变成副词 quietly。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 16, "ref": "5.14", "stem": "We helped the girl up and walked her to home.", "answer": "We helped the girl up and walked her home.", "why": "先把女孩扶起来，再送她回家。home 在这里直接表示方向，walk somebody home 中间不用 to。"},
+            {"id": 17, "ref": "6.16", "stem": "Both of the river banks was covered with litter.", "answer": "Both of the river banks were covered with litter.", "why": "both of 指两边都如此，整个主语是复数。描述过去的状态要用 were，不能被后面的 litter 影响。"},
+            {"id": 18, "ref": "8.14", "stem": "We spent a whole hour count bottles by the river.", "answer": "We spent a whole hour counting bottles by the river.", "why": "人作主语，用 spend 加时间再接动词的 -ing 形式。spent 已是过去式，数瓶子这个动作要写成 counting bottles。"},
+            {"id": 19, "ref": "1.35", "stem": "Yesterday we seen a duck near the old bridge.", "answer": "Yesterday we saw a duck near the old bridge.", "why": "昨天在桥边看见鸭子，表示看见的 see 过去式是 saw。seen 不能单独在这里作过去式。"},
+            {"id": 20, "ref": "3.20", "stem": "The new fence made the path more safer.", "answer": "The new fence made the path safer.", "why": "made 后面用形容词说明小路有了什么变化。safe 加 r 已经是比较级 safer，前面不能再加 more。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 21, "ref": "5.16", "stem": "We jogged and picked up litter by the river. （用 went 和一个表示边跑边捡垃圾的词改写，保留地点）", "answer": "We went plogging by the river.", "why": "plogging 把慢跑和沿途捡垃圾两件事合在一起。go plogging 变成过去时是 went plogging，保留 by the river。"},
+            {"id": 22, "ref": "3.21", "stem": "“Please don't feed the ducks,” the guide said to us. （用 The guide asked us 开头转述，不用 please）", "answer": "The guide asked us not to feed the ducks.", "why": "导游请求我们别喂鸭子。转述时用 ask somebody not to do，把 don't 改为 not to，feed 用原形。"},
+            {"id": 23, "ref": "8.36", "stem": "The river walk took forty minutes. （对时长 forty minutes 提问，用 How long，动词用 take）", "answer": "How long did the river walk take?", "why": "问走了多长时间用 How long。took 是过去式，所以用 did 帮助提问，主语后用原形 take。"},
+            {"id": 24, "ref": "7.20", "stem": "There were some glass bottles under the bridge. （用 any 改为否定句，不缩写，保留地点）", "answer": "There were not any glass bottles under the bridge.", "why": "glass 在此说明瓶子的材料，中心词 bottles 是复数，保留 were。在 were 后面加 not，some 换成 any。"},
+            {"id": 25, "ref": "4.27", "stem": "We met at eight. It was 5 June. （把日期加到第一句的时刻后，用介词连接，日期写法不变）", "answer": "We met at eight on 5 June.", "why": "八点是时刻，使用 at。六月五日是具体日期，前面要加 on。按题意先写时刻，再写日期。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 26, "ref": "1.29", "stem": "两年前这条河附近没有垃圾桶。（there be）", "answer": "There weren't any bins near this river two years ago.", "why": "two years ago 表示过去，复数 bins 配 weren't any。也可用 There were no bins。"},
+            {"id": 27, "ref": "5.11", "stem": "昨天我们看见了一些瓶子，就把它们捡了起来。（see, pick up）", "answer": "We saw some bottles yesterday and picked them up.", "why": "两个动作都发生在过去，see 变 saw，pick 变 picked。bottles 要换成 them，放在 picked 和 up 中间。"},
+            {"id": 28, "ref": "6.32", "stem": "你们上周是怎样清理河岸的？（how, river bank）", "answer": "How did you clean the river bank last week?", "why": "询问方法用 How。last week 表明要借助 did，clean 用原形。“你们”和“你”都用 you。"},
+            {"id": 29, "ref": "5.29", "stem": "我们应该让河水保持清洁。（should, keep）", "answer": "We should keep the water in the river clean.", "why": "should 后用 keep 原形。keep 后先说需要保持的对象，再用形容词 clean 说明状态。"},
+            {"id": 30, "ref": "7.33", "stem": "你们打算怎么处理这些旧渔网？（be going to, do with, fishing nets）", "answer": "What are you going to do with these old fishing nets?", "why": "固定搭配是 What ... do with ...? 主语 you 配 are，提问时把 are 放到主语前，going to 后接 do。"}
+          ]
+        },
+        {
+          "passage": "River Club Field Notes\nSunday, 8.30 am. From the footbridge we saw five white ducks in the water below. One had a black mark on its head. We drew the five ducks in our little green notebook and wrote down the time.\n8.45 am. Three ducks swam towards the old tree. The duck with the black mark was in front. Two stayed under the bridge.\n9.00 am. Our friends by the old tree sent us a photo of three white ducks. The duck in front had a black mark on its head. “Eight ducks today!” wrote Wei.\n9.10 am. We sent our friends our picture and notes. They read them and changed the title of their photo from “Three More Ducks” to “A Short Swim”.",
+          "items": [
+            {"id": 31, "ref": "3.34", "stem": "Where did the first group watch the ducks from?", "answer": "They watched the ducks from the footbridge.", "why": "首条记录的 From the footbridge 表明观察者在步行桥上，鸭子在桥下的水里。"},
+            {"id": 32, "ref": "8.40", "stem": "How long after the first count did three ducks swim towards the tree?", "answer": "They swam towards it fifteen minutes later.", "why": "先在八点半数鸭子，八点四十五看到三只游走，两次记录相隔十五分钟。"},
+            {"id": 33, "ref": "3.35", "stem": "How could the children tell which duck was leading the three?", "answer": "The first duck had a black mark on its head.", "why": "队伍最前面的鸭子头上有黑斑。说清标记的颜色和位置。"},
+            {"id": 34, "ref": "8.41", "stem": "Why might Wei's count of eight be too high?", "answer": "The three ducks in the photo might be three of the first five.", "why": "游向树的数量与照片相同，领头鸭也有相同标记，直接相加可能重复计算。用 might 或 may 表示可能。"},
+            {"id": 35, "ref": "5.46", "stem": "What short swim does the new title most likely describe?", "answer": "It describes the ducks' swim from the bridge to the old tree.", "why": "联系两组观察地点和八点四十五分的游动方向，可推断新标题记录的是同一群鸭子的移动。"}
+          ]
+        }
+      ],
+      "writing": {
+        "task": "为学校自然角写观察日记 A Morning by the River。",
+        "targets": [
+          "写出日期、天气和安全的观察地点",
+          "记录两个时刻看到的同一种动物及其变化",
+          "用一般过去时写观察，结尾提出一个问题"
+        ],
+        "model": "A Morning by the River\nSunday, 10 May    Sunny\nI stood on a wide path near the river with Dad. At eight I saw a small bird on a branch. It had a long beak. At half past eight it flew down to the water. It came back with a fish. Then it flew into a tree. Did it take the fish to its babies?",
+        "tip": "两次观察要能看出同一只动物的变化。saw、flew 和 came 写亲眼所见，最后用 Did 加动词原形提出尚未证实的猜想。"
+      }
+    },
+    {
+      "number": 16,
+      "title": "校园节水",
+      "focus": "情态动词和方法表达",
+      "sections": [
+        {
+          "passage": "",
+          "items": [
+            {"id": 1, "ref": "6.22", "stem": "At our school it is important ___ (save) every drop of water.", "answer": "to save", "why": "it is important 后用 to 加动词原形，说明哪件事很重要，这里是节约每一滴水。"},
+            {"id": 2, "ref": "8.23", "stem": "Dan washes his cup while his sister ___ (wash) hers every day.", "answer": "washes", "why": "每天发生的事，妹妹只有一人。wash 以 sh 结尾，第三人称单数要加 es。"},
+            {"id": 3, "ref": "1.19", "stem": "I still remember ___ (see) a rainbow over this pool last June.", "answer": "seeing", "why": "去年六月看见过彩虹，现在还记得当时的情景。记得做过的事用 remember doing，see 直接加 ing。"},
+            {"id": 4, "ref": "2.14", "stem": "Yesterday the handle ___ (break) off as I opened the door.", "answer": "broke", "why": "昨天开门时把手掉了。break off 表示断掉，break 的过去式是 broke，off 保留。"},
+            {"id": 5, "ref": "3.03", "stem": "The ___ (invent) of this new tap is a girl in Class Six.", "answer": "inventor", "why": "空格后说这是一位六班的女孩，要填发明这种水龙头的人。invent 加 or 变成 inventor。"},
+            {"id": 6, "ref": "4.20", "stem": "April is the fourth month. August is the ___ (eight).", "answer": "eighth", "why": "按月份顺序说八月排第八，要用序数词。eight 末尾已有 t，只加 h。"},
+            {"id": 7, "ref": "7.16", "stem": "The bus stopped at our school, but only one boy ___ (get) off.", "answer": "got", "why": "公交车进站后只有一个男孩下车。stopped 提示过去，get off 变成 got off。"},
+            {"id": 8, "ref": "5.15", "stem": "We did some ___ (clean) after the last child left the pool.", "answer": "cleaning", "why": "did 已经是过去式。do some cleaning 表示做清洁工作，some 后写 cleaning。"},
+            {"id": 9, "ref": "1.28", "stem": "I was in the garden at noon yesterday. Where ___ (be) you then?", "answer": "were", "why": "then 指昨天中午。前句主语 I 配 was，问句把主语换成 you，过去用 were。"},
+            {"id": 10, "ref": "6.05", "stem": "Carrots and potatoes are the two ___ (vegetable) we grow at school.", "answer": "vegetables", "why": "胡萝卜和土豆是两种蔬菜。vegetable 是可数名词，two 后写复数 vegetables。"}
+          ]
+        },
+        {
+          "passage": "Our class looks after a little tree. On Monday, ten children each (11) ___ (give) it a cup of water. The ground was so wet that our teacher asked (12) ___ (we) to wait a day. On Wednesday, we made a sign with two (13) ___ (side). One says “I'm thirsty.” The other (14) ___ (say) “Thank you.” Now the child who waters the tree turns the sign round. We save water by (15) ___ (check) the sign first.",
+          "items": [
+            {"id": 11, "ref": "2.33", "stem": "第 11 空", "answer": "gave", "why": "周一每个孩子都给树浇了一杯水，后面说地面当时很湿。give 的过去式是 gave。"},
+            {"id": 12, "ref": "3.21", "stem": "第 12 空", "answer": "us", "why": "老师请我们等一天。asked 后面要用宾格 us 表示被请求的人，不能填主格 we。"},
+            {"id": 13, "ref": "6.15", "stem": "第 13 空", "answer": "sides", "why": "这块牌子有两面，two 后面的 side 要变成复数 sides。"},
+            {"id": 14, "ref": "8.22", "stem": "第 14 空", "answer": "says", "why": "The other 指牌子的另一面，仍然只有一面。和前句的 One says 一样，用第三人称单数 says。"},
+            {"id": 15, "ref": "6.33", "stem": "第 15 空", "answer": "checking", "why": "先看牌子是节水的办法。by 后接动作的 -ing 形式，check 直接加 ing。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 16, "ref": "6.14", "stem": "Kim uses a cup when she brushes her tooths.", "answer": "Kim uses a cup when she brushes her teeth.", "why": "刷牙通常说 brush one's teeth。tooth 的复数是 teeth，不能直接加 s。Kim 是女孩，这里保留 her。"},
+            {"id": 17, "ref": "5.20", "stem": "Our team will read the water meter and checks the taps.", "answer": "Our team will read the water meter and check the taps.", "why": "读水表和检查水龙头是并列的两项计划。read 和 check 共用 will，所以后面的 checks 也要变回原形。"},
+            {"id": 18, "ref": "8.24", "stem": "The workers are fix the broken tap right now.", "answer": "The workers are fixing the broken tap right now.", "why": "right now 说明动作正在进行。主语是复数 the workers，保留 are，再把 fix 改成 fixing，表示正在维修。"},
+            {"id": 19, "ref": "1.23", "stem": "Ben is good at find leaks in the school garden.", "answer": "Ben is good at finding leaks in the school garden.", "why": "good at 后接动作要用 -ing 形式。把 find 改成 finding，表示Ben 擅长找出花园里的漏水点。"},
+            {"id": 20, "ref": "2.26", "stem": "You should to tell a teacher about the broken tap.", "answer": "You should tell a teacher about the broken tap.", "why": "should 是提建议的情态动词，后面直接跟动词原形 tell，删去多余的 to。tell 后接要告知的人。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 21, "ref": "6.32", "stem": "Leo keeps the water because the plants need it. （对 because 引导的原因提问，用 Why，保留 the water）", "answer": "Why does Leo keep the water?", "why": "问留下这些水的原因，用 Why。keeps 是一般现在时，Leo 是一个人，提问要用 does，后面改用原形 keep。"},
+            {"id": 22, "ref": "6.33", "stem": "We use rainwater. We want to save tap water. （用 to 表示目的，合成 We use 开头的一句话，去掉 want）", "answer": "We use rainwater to save tap water.", "why": "用雨水是实际做法，节约自来水是目的。用 to save 引出目的，句子中只需要一个主语 We。"},
+            {"id": 23, "ref": "5.33", "stem": "Leave the tap on during lunch. （改成禁止这样做的祈使句，用 Don't 开头，保留其余内容）", "answer": "Don't leave the tap on during lunch.", "why": "祈使句表示禁止时以 Don't 开头，后接原形 leave。leave the tap on 表示让水龙头一直开着。"},
+            {"id": 24, "ref": "3.22", "stem": "You fixed the pipe for us. （用 Thank you for 开头改成感谢的话，保留 the pipe 和 for us）", "answer": "Thank you for fixing the pipe for us.", "why": "thank you for 后面接动作要用 -ing 形式。fix 直接加 ing，句末的 for us 说明是帮我们修的。"},
+            {"id": 25, "ref": "7.32", "stem": "They used a cup to catch the drops. （对所用工具 a cup 提问，用 What，保留句末的目的短语）", "answer": "What did they use to catch the drops?", "why": "问接水滴用了什么工具，把 a cup 换成 What 并提到句首。过去时提问用 did they use，目的短语 to catch the drops 不变。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 26, "ref": "6.14", "stem": "我弟弟每天刷两次牙。（brush, twice）", "answer": "My little brother brushes his teeth twice a day.", "why": "每天的习惯用一般现在时。主语是单数，brush 以 sh 结尾加 es。牙齿用复数 teeth，物主代词用 his。"},
+            {"id": 27, "ref": "1.20", "stem": "昨天放学后，我忘记关水龙头了。（结果水一直流着，用 forget）", "answer": "I forgot to turn off the tap after school yesterday.", "why": "forget 的过去式为 forgot。忘了要做的事用 to turn off，不能写成 forgetting 或 forgot turning off。"},
+            {"id": 28, "ref": "6.11", "stem": "这些灯还亮着，请把它们关掉。（turn off）", "answer": "These lights are still on. Please turn them off.", "why": "on 表示开着的状态，复数主语用 are。第二句为祈使句，代词 them 必须放在 turn 与 off 中间。"},
+            {"id": 29, "ref": "5.25", "stem": "从现在起，我们不会再浪费水了。（won't）", "answer": "We won't waste water any more from now on.", "why": "won't 是 will not，后接原形 waste。water 不可数。也可以把 From now on 放在句首。"},
+            {"id": 30, "ref": "3.35", "stem": "你们的班级上个月是怎样节水的？（how）", "answer": "How did your class save water last month?", "why": "last month 要求过去时。句子询问节水的方法，用 How did 加主语和动词原形 save。"}
+          ]
+        },
+        {
+          "passage": "A Letter to the School Garden Team\nDear gardeners,\nThank you for lending us two bowls for our water test.\nOn Monday we watched six children wash their paintbrushes. They left the taps on while they worked. They used twelve litres of water to wash six brushes.\nOn Tuesday the same children washed six brushes again. This time they used your bowls. They washed off most of the paint in the first bowl and finished in the second. Each bowl held two litres. They filled each bowl just once. All six brushes were clean.\nCan we keep the bowls in the art room? One more thing: the water left in them has paint in it. Please don't take it to the garden for our tomatoes!\nYours,\nClass Five",
+          "items": [
+            {"id": 31, "ref": "6.46", "stem": "What did the children do with the taps on Monday?", "answer": "They left the taps on while they washed the brushes.", "why": "周一洗画笔时，他们把水龙头一直开着。注意 left the taps on 表示让水一直流着。"},
+            {"id": 32, "ref": "6.33", "stem": "How did the children use the two bowls on Tuesday?", "answer": "They washed off most of the paint in the first bowl and finished washing in the second.", "why": "先去掉大部分颜料，再用另一碗水洗干净。答案要写出两个容器的不同用途。"},
+            {"id": 33, "ref": "6.44", "stem": "How much water did the group save on Tuesday compared with Monday?", "answer": "The group saved eight litres of water.", "why": "两只碗各装两升，且只装一次，共四升。星期一用了十二升，两次相差八升。"},
+            {"id": 34, "ref": "5.46", "stem": "What shows that the children did the same amount of work on both days?", "answer": "The same six children washed six brushes each day.", "why": "题目比较的是工作量。两天都是同一组人清洗六支画笔，不能只说两天用水不同。"},
+            {"id": 35, "ref": "6.09", "stem": "Why does Class Five ask the team not to water the tomatoes with this water?", "answer": "The water has paint in it.", "why": "末段 them 指两只碗，碗里的水含颜料。问的是这两碗水，不能说所有用过的水都不能浇花。"}
+          ]
+        }
+      ],
+      "writing": {
+        "task": "给校园节水周写行动计划 Every Drop Counts。",
+        "targets": [
+          "写一个校园里浪费水的具体场景",
+          "提出两项不同于洗画笔的节水做法",
+          "用 will 写明谁在何时检查效果"
+        ],
+        "model": "Every Drop Counts\nSome children fill their bottles before lunch. They often pour the water away after lunch. We can take just enough water to drink. We can also use clean water left in our bottles for the class plants. Our team will stand by the sink after lunch on Friday. We will count how many children pour clean water away. We will check again next Friday.",
+        "tip": "计划先找出水在哪里被浪费，再分别从少取和再利用两方面想办法。最后写清谁来数、数什么以及何时复查。"
+      }
+    },
+    {
+      "number": 17,
+      "title": "旧物巧改造",
+      "focus": "材料、用途与感叹句",
+      "sections": [
+        {
+          "passage": "",
+          "items": [
+            {"id": 1, "ref": "7.22", "stem": "Mia cut out two stars and ___ (stick) them on the box yesterday.", "answer": "stuck", "why": "昨天先剪出星星再贴上。cut 的过去式和原形相同，stick 的过去式要改成 stuck。"},
+            {"id": 2, "ref": "1.22", "stem": "We use a piece of glass ___ (cover) the hole in the roof.", "answer": "to cover", "why": "use 后先放工具或材料，再说明用途。这里用玻璃来盖住洞，写 to cover。"},
+            {"id": 3, "ref": "3.18", "stem": "Even after six mistakes, he didn't give up ___ (build) his boat.", "answer": "building", "why": "give up 后面接要放弃的活动，动词要加 ing。前面的 didn't 只让 give 用原形。"},
+            {"id": 4, "ref": "2.15", "stem": "Rose lost my scissors and ___ (feel) bad about it all day.", "answer": "felt", "why": "lost 表明剪刀已经丢了。接着说她那天的感受，feel 的过去式是 felt，后接 bad。"},
+            {"id": 5, "ref": "6.21", "stem": "Fresh air and exercise help keep us ___ (health).", "answer": "healthy", "why": "keep us 后写要保持的状态。health 是名词“健康”，形容人健康要加 y，写 healthy。"},
+            {"id": 6, "ref": "5.11", "stem": "Two buttons fell on the floor. Could you please pick ___ (they) up?", "answer": "them", "why": "空格指掉下来的两颗纽扣，是 pick up 的宾语。换成宾格 them，放在 pick 和 up 中间。"},
+            {"id": 7, "ref": "8.26", "stem": "We ___ (plan) a toy show last week and held it on Friday.", "answer": "planned", "why": "last week 和 held 说明这次安排已经完成。plan 末尾的 n 要双写，再加 ed。"},
+            {"id": 8, "ref": "4.38", "stem": "The children saved their pocket money and ___ (buy) a new football.", "answer": "bought", "why": "先攒零花钱，后来买了足球。buy 的过去式是 bought，别和带有 r 的 brought 混淆。"},
+            {"id": 9, "ref": "7.15", "stem": "The new pupil made ___ (friend) with just one boy at first.", "answer": "friends", "why": "哪怕只和一个男孩交朋友，make friends with 中的 friends 仍要用复数。"},
+            {"id": 10, "ref": "1.25", "stem": "I had my turn yesterday. Today it's ___ (she) turn to choose a tool.", "answer": "her", "why": "第一句 my turn 是轮到我。轮到她时，名词 turn 前要用形容词性物主代词 her。"}
+          ]
+        },
+        {
+          "passage": "Where do old socks go? In our house they (11) ___ (be) useful in every room. Last weekend, Dad took a clean sock and (12) ___ (turn) it into a small bag. He filled it with rice. “What will you do with it?” I asked. Dad went to the door and set the bag on the floor. The door stopped (13) ___ (move) in the wind. Now even my little sister can (14) ___ (carry) her toys through with both (15) ___ (hand) full.",
+          "items": [
+            {"id": 11, "ref": "8.22", "stem": "第 11 空", "answer": "are", "why": "they 指前面的 old socks，主语是复数。开头说家里的一贯做法，用 are。"},
+            {"id": 12, "ref": "7.13", "stem": "第 12 空", "answer": "turned", "why": "上周末爸爸把袜子改成小袋子。turn 和 took 共用主语 Dad，也要用过去式 turned。"},
+            {"id": 13, "ref": "3.19", "stem": "第 13 空", "answer": "moving", "why": "袋子挡住了门，门不再随风摆动。停止原来在做的动作，用 stop doing，move 去掉 e 再加 ing。"},
+            {"id": 14, "ref": "8.30", "stem": "第 14 空", "answer": "carry", "why": "can 表示有能力，后面要直接用动词原形 carry。不要因主语是妹妹就加 s。"},
+            {"id": 15, "ref": "6.16", "stem": "第 15 空", "answer": "hands", "why": "门不会再关上，妹妹两手都拿满玩具也能通过。both 表示两个都，后面用复数 hands。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 16, "ref": "7.12", "stem": "This little shelf was make by my sister.", "answer": "This little shelf was made by my sister.", "why": "架子是制作出来的成品，用 was made 表示由谁制作。by my sister 交代是谁动手做的，不能在 was 后直接用原形 make。"},
+            {"id": 17, "ref": "1.21", "stem": "Dad asked us cut the cloth into four squares.", "answer": "Dad asked us to cut the cloth into four squares.", "why": "请某人做某事用 ask somebody to do。us 是爸爸提出请求的对象，后面要用 to cut 说明任务。"},
+            {"id": 18, "ref": "4.31", "stem": "I made a birthday card from an old map for she.", "answer": "I made a birthday card from an old map for her.", "why": "for 表示卡片是为谁做的，后面接宾格 her。from an old map 交代材料，不能把这两个短语混起来。"},
+            {"id": 19, "ref": "2.14", "stem": "The handle of my old bag breaked last week.", "answer": "The handle of my old bag broke last week.", "why": "last week 提示事情发生在过去。break 表示断裂，过去式是不规则的 broke，不能直接加 ed。"},
+            {"id": 20, "ref": "6.15", "stem": "We painted both side of the old wooden door.", "answer": "We painted both sides of the old wooden door.", "why": "both 表示两面都画了，后面的 side 要用复数 sides。只有一扇门，所以 door 不用变成复数。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 21, "ref": "7.13", "stem": "We turned a shirt into a kite. （把 a shirt 改作主语，用 turned into，不加 was，去掉 We，保留成品）", "answer": "A shirt turned into a kite.", "why": "人作主语时用 turn A into B。现在从旧物本身的角度说，让 A 作主语，直接接 turned into 和成品 a kite。"},
+            {"id": 22, "ref": "5.10", "stem": "Please put the buttons in order. （用一个人称代词替代 the buttons，仍用 Please 开头）", "answer": "Please put them in order.", "why": "纽扣不止一颗，作 put 的宾语要用 them。把东西排好用 put something in order，in order 放在宾语之后。"},
+            {"id": 23, "ref": "8.19", "stem": "The screen is broken. （用 There is 开头和 something wrong 改写，保留 the screen）", "answer": "There is something wrong with the screen.", "why": "说明物品出了问题用 There is something wrong with 加物品。wrong 后要有 with，才能接具体出问题的部件。"},
+            {"id": 24, "ref": "3.37", "stem": "Eva made a basket with the old rope. （对成品 a basket 提问，用 What，保留材料短语）", "answer": "What did Eva make with the old rope?", "why": "问用旧绳做出了什么，把成品换成 What。过去式 made 变成 did 和 make，with the old rope 是材料，要保留。"},
+            {"id": 25, "ref": "7.29", "stem": "How clever the idea is! （用 What 改写感叹句，保留 clever 和 idea，句末用 it is）", "answer": "What a clever idea it is!", "why": "用 What 时，把 clever 和单数名词 idea 放在一起。clever 以辅音音素开头，加 a。句末按要求用 it is。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 26, "ref": "7.11", "stem": "这张桌子是木头制成的，那些椅子也是。（made of, too）", "answer": "This table is made of wood, and those chairs are too.", "why": "能看出木头这一材料，用 be made of。table 配 is，chairs 配 are，后半句可省略重复的 made of wood。"},
+            {"id": 27, "ref": "3.10", "stem": "昨天她用三张纸做了一朵花。（use，数量用英文）", "answer": "She used three pieces of paper to make a flower yesterday.", "why": "纸用 piece 计数，三张是 three pieces of paper。used 表示过去，to make 说明目的。"},
+            {"id": 28, "ref": "7.13", "stem": "爸爸上周把一条旧裤子改成了两个包。（turn ... into）", "answer": "Dad turned an old pair of trousers into two bags last week.", "why": "turn A into B 表示把原料变成成品。上周用 turned，一条裤子用 a pair of trousers。也可写 a pair of old trousers。"},
+            {"id": 29, "ref": "1.21", "stem": "你能请她教我做风筝吗？（can, ask）", "answer": "Can you ask her to teach me to make a kite?", "why": "Can 后用 ask 原形。ask her to teach 和 teach me to make 依次表示请她教、教我做，her 和 me 都用宾格。"},
+            {"id": 30, "ref": "7.28", "stem": "你妹妹画得多好啊！（用 How，表示平时的本领）", "answer": "How well your little sister draws!", "why": "修饰动作 draw 用副词 well。How well 后仍用主语在前的陈述语序，单数主语后用 draws。"}
+          ]
+        },
+        {
+          "passage": "From the School Makers' Club\nProblem of the month: We change the lunch menu every day. Do we need a new piece of paper each time?\nFang's idea: Find an old photo frame with a clear plastic front. Take out the photo. Put a piece of white paper inside and close the frame. Write today's menu on the plastic with a special pen. After lunch, clean the plastic with a wet cloth.\nOur test: On Monday the menu was easy to read, but the words stayed when we cleaned the board. Fang looked at our pen. “That's the one for writing names on schoolbags!” On Tuesday we used a clean frame and wrote the menu with a whiteboard pen. By two o'clock the board was white again, ready for Wednesday.",
+          "items": [
+            {"id": 31, "ref": "6.08", "stem": "What did the club want to save?", "answer": "The club wanted to save paper.", "why": "问题是菜单每天变，是否每天都要用一张新纸。想省下的是纸。"},
+            {"id": 32, "ref": "7.09", "stem": "What went into the frame instead of the photo?", "answer": "A piece of white paper went into the frame.", "why": "取出照片这一步之后，白纸放在相框里，塑料面板还留在外面。"},
+            {"id": 33, "ref": "7.37", "stem": "Where should the children write the menu, and why there?", "answer": "They should write on the plastic so they can clean it and use the board again.", "why": "要把书写位置和午饭后的擦拭连起来。写在塑料面上才能擦掉，里面的白纸可以保留。"},
+            {"id": 34, "ref": "3.55", "stem": "Why did the first test fail?", "answer": "They used the wrong pen, so the words stayed on the board.", "why": "给书包写名字的笔留下的字迹擦不掉。说明用错笔和造成的后果即可。"},
+            {"id": 35, "ref": "5.46", "stem": "What showed that Fang's change worked on Tuesday?", "answer": "The board was white again and ready for the next day's menu.", "why": "换白板笔后，下午两点板子已经恢复白色，可以再写。只说买了另一支笔没有说明效果。"}
+          ]
+        }
+      ],
+      "writing": {
+        "task": "给同桌写建议便条 A New Use for Your Old Shirt。",
+        "targets": [
+          "说明旧衬衫能做成什么和给谁用",
+          "写明两步具体做法及成品的好处",
+          "用 can 或 should 提醒怎样安全制作"
+        ],
+        "model": "A New Use for Your Old Shirt\nHi Dan,\nYour old shirt has a hole in one sleeve. The back is still good. You can make a little blanket for your sister's doll. First, wash the shirt and dry it in the sun. Then cut a square from the back. You should ask an adult to help with the scissors. Now your sister can put her doll to bed!\nLi",
+        "tip": "先指出旧衬衫哪一部分还能用，再用 First 和 Then 排列步骤。用 should 提醒使用剪刀时要找大人帮忙，结尾点明小毯子的用途。"
+      }
+    },
+    {
+      "number": 18,
+      "title": "老街的变化",
+      "focus": "今昔比较与时间花费",
+      "sections": [
+        {
+          "passage": "",
+          "items": [
+            {"id": 1, "ref": "8.31", "stem": "When my parents ___ (be) young, this road ended at a farm.", "answer": "were", "why": "when 引出父母年轻时的情况。ended 也提示是过去，my parents 是两个人，用 were。"},
+            {"id": 2, "ref": "5.23", "stem": "The postman usually walks here, but yesterday he ___ (ride) a bike.", "answer": "rode", "why": "but 让时间从平时转到昨天。骑车的 ride 是不规则动词，过去式写 rode。"},
+            {"id": 3, "ref": "3.46", "stem": "As a child, I ___ (know) the name of every shop in this street.", "answer": "knew", "why": "As a child 指我小时候，讲那时知道的事。know 的过去式是 knew，开头的 k 保留。"},
+            {"id": 4, "ref": "4.18", "stem": "“Time ___ (fly)! Our little boy is a father now!” said Grandpa.", "answer": "flies", "why": "引号里是爷爷感叹时光飞逝的原话。time 作单数，fly 改 y 为 i 再加 es。"},
+            {"id": 5, "ref": "2.31", "stem": "The baby ___ (cry) once and then went back to sleep last night.", "answer": "cried", "why": "昨晚先哭了一声，再睡着。cry 末尾是辅音字母加 y，写过去式要改 y 为 i 再加 ed。"},
+            {"id": 6, "ref": "7.25", "stem": "What fine ___ (watch) these are! Did your grandpa make all three?", "answer": "watches", "why": "these are 和 all three 都说明夸的是好几块表。watch 以 ch 结尾，复数加 es。"},
+            {"id": 7, "ref": "6.24", "stem": "The new bus will stop here and ___ (take) us to the old town.", "answer": "take", "why": "停车和送我们进老城是两个并列的将来动作。共同用前面的 will，第二个动词填原形 take。"},
+            {"id": 8, "ref": "1.16", "stem": "Grandpa still practises ___ (tell) stories in the old tea shop.", "answer": "telling", "why": "practises 说明爷爷练习的动作，后面说练什么要用 telling。不能只因主语是爷爷再加 s。"},
+            {"id": 9, "ref": "8.17", "stem": "My aunt played Chinese chess here in 1998 and ___ (win) a clock.", "answer": "won", "why": "1998 年下棋和赢得奖品是同一段往事。win 的过去式是 won，后面接赢来的钟。"},
+            {"id": 10, "ref": "3.05", "stem": "Her dream of opening a bookshop finally ___ (come) true in 2020.", "answer": "came", "why": "主语是她的梦想。说梦想在 2020 年实现，用 came true，came 前不用再加 was。"}
+          ]
+        },
+        {
+          "passage": "An old man showed me a picture of our street. “Where is the cinema?” I asked. “Right behind you!” he said. I turned round and (11) ___ (see) a fruit shop. He pointed to two red doors at the back. “People once (12) ___ (pay) one yuan to see a film here. My father (13) ___ (sell) the tickets.” Today each of the doors (14) ___ (have) a little window. Children enjoy (15) ___ (look) through them to watch the shop cat sleep.",
+          "items": [
+            {"id": 11, "ref": "1.35", "stem": "第 11 空", "answer": "saw", "why": "我转过身才看见水果店。turned 和 see 写两个先后发生的动作，后一个也用过去式 saw。"},
+            {"id": 12, "ref": "8.10", "stem": "第 12 空", "answer": "paid", "why": "once 表示从前。老人回忆过去看一场电影要付一元钱，pay 的过去式写 paid。"},
+            {"id": 13, "ref": "1.33", "stem": "第 13 空", "answer": "sold", "why": "这里接着讲当年在电影院卖票的人。父亲是卖票人，sell 变为过去式 sold。"},
+            {"id": 14, "ref": "2.25", "stem": "第 14 空", "answer": "has", "why": "Today 把视线拉回现在。each of the doors 强调每一扇门，用第三人称单数 has。"},
+            {"id": 15, "ref": "1.17", "stem": "第 15 空", "answer": "looking", "why": "孩子们喜欢从小窗往里看。enjoy 后面说喜欢做什么，要用 looking。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 16, "ref": "8.30", "stem": "In the past, we could bought milk at this gate.", "answer": "In the past, we could buy milk at this gate.", "why": "过去能做某事用 could 加动词原形。could 已带有过去的意思，后面的 bought 要还原为 buy。"},
+            {"id": 17, "ref": "7.15", "stem": "I made friends to a baker in the old street.", "answer": "I made friends with a baker in the old street.", "why": "与某人交朋友用 make friends with，介绍那位面包师的介词应是 with。即使只认识一人也保留 friends。"},
+            {"id": 18, "ref": "4.28", "stem": "The new shop opened in the morning of 8 May.", "answer": "The new shop opened on the morning of 8 May.", "why": "只说在上午可用 in the morning。这里限定到五月八日上午，是具体某一天的上午，要改为 on。"},
+            {"id": 19, "ref": "2.38", "stem": "Jake did the repairs but didn't did them alone.", "answer": "Jake did the repairs but didn't do them alone.", "why": "前面的 did 表示过去做了维修工作，应该保留。后面有 didn't，已经表示过去的否定，紧跟的动词要还原成 do。"},
+            {"id": 20, "ref": "1.29", "stem": "There wasn't any buses in our street ten years ago.", "answer": "There weren't any buses in our street ten years ago.", "why": "过去街上没有公共汽车。any buses 是复数，所以用 were 的否定缩写 weren't，不能用 wasn't。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 21, "ref": "8.15", "stem": "They went to town by high-speed train. （用 They took 开头改写，用不定冠词，to town 放句末）", "answer": "They took a high-speed train to town.", "why": "by high-speed train 表示乘坐方式。改用 took 时，交通工具作宾语，要在 high-speed train 前加 a。"},
+            {"id": 22, "ref": "3.41", "stem": "Uncle Li sold fruit here in the 1990s. （对整个动作 sold fruit 提问，用 What 和 do，保留地点和年代）", "answer": "What did Uncle Li do here in the 1990s?", "why": "问当时做什么，不只问卖了什么。用 did 引出过去时，再用原形 do 代替整个动作，最后保留地点和年代。"},
+            {"id": 23, "ref": "6.36", "stem": "The market opens at six and closes at nine. （用 is open、from 和 to 改写，保留英文钟点）", "answer": "The market is open from six to nine.", "why": "六点开市，九点收市。is open 描述营业状态，用 from 引出开始时间，用 to 引出结束时间。"},
+            {"id": 24, "ref": "5.23", "stem": "A cleaner swept this road yesterday. （把 yesterday 换成 tomorrow，用 will 写计划，时间放句末）", "answer": "A cleaner will sweep this road tomorrow.", "why": "时间改到明天，要换成 will 加动词原形。swept 是 sweep 的过去式，不能直接跟在 will 后。"},
+            {"id": 25, "ref": "8.21", "stem": "There was one bridge then. There are three bridges now. （用 but now 合并，省去重复的 bridges）", "answer": "There was one bridge then, but now there are three.", "why": "前半句保留过去的 was。后半句说现在有三座，改用 are，three 后可省略重复的 bridges，now 表示现在。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 26, "ref": "8.21", "stem": "十年前这家店是一家书店，现在它是一家花店。（be）", "answer": "This shop was a bookshop ten years ago, but now it is a flower shop.", "why": "ten years ago 和 now 分别要求 was 和 is。两个可数单数名词前分别用 a，but 点出变化。"},
+            {"id": 27, "ref": "8.08", "stem": "以前她写信给朋友们，现在她常在网上和他们聊天。（write, chat）", "answer": "She wrote letters to her friends before, but now she often chats with them online.", "why": "write 过去式为 wrote。现在的习惯用 chats，介词 with 后用宾格 them 指朋友们。"},
+            {"id": 28, "ref": "4.27", "stem": "这家店于去年五月一日上午八点开业。（open，日期和时间用英文）", "answer": "The shop opened at eight in the morning on the first of May last year.", "why": "开业是过去的动作，open 加 ed。时刻用 at，具体日期用 on，last year 前不用介词。in the morning 交代上午。"},
+            {"id": 29, "ref": "8.14", "stem": "昨天我花了半小时给老街拍照。（spend）", "answer": "I spent half an hour taking photos of the old street yesterday.", "why": "spend 的过去式是 spent。花时间做某事用 spend time doing，半小时用 half an hour。"},
+            {"id": 30, "ref": "5.28", "stem": "下周你们将在哪里举办摄影展？（will, photo show）", "answer": "Where will you hold the photo show next week?", "why": "提问地点用 Where。将来时把 will 提到主语前，hold 用原形。也可以用 have 表示举办。"}
+          ]
+        },
+        {
+          "passage": "Two Voices from East Street\nMrs Xu, aged seventy: My parents sold rice here. When I was ten, a man came every evening with a long stick. He used it to light the street lamps. As soon as the first lamp came on, I ran home for dinner. There was no clock in our shop.\nFei, aged twelve: My family lives above the old rice shop. Downstairs you can still see the word “Rice” above the door, but the shelves are full of books now. The lamps come on by themselves when it gets dark. Before dinner I often read downstairs. When a little round light on my watch turns green, I put the book back and run upstairs.",
+          "items": [
+            {"id": 31, "ref": "8.35", "stem": "What did Mrs Xu's parents sell when she was a child?", "answer": "They sold rice.", "why": "回忆开头 My parents sold rice here 说明她家当时经营什么。"},
+            {"id": 32, "ref": "1.47", "stem": "What does “it” mean in “He used it to light the street lamps”?", "answer": "It means the long stick.", "why": "He 指点灯人，it 指上句说的长棍。注意问题问的是工具。"},
+            {"id": 33, "ref": "8.01", "stem": "Why might the word above the door give visitors the wrong idea today?", "answer": "It says “Rice”, but the shop now has books on its shelves.", "why": "旧招牌会使人想到卖米，货架上的书却体现了变化。不要自行断定店里卖书还是借书。"},
+            {"id": 34, "ref": "8.43", "stem": "How is the way the lamps come on different now?", "answer": "A man lit them in the past, but now they come on by themselves.", "why": "过去要有人点灯，现在天黑会自动亮起。答案应同时交代过去和现在。"},
+            {"id": 35, "ref": "8.44", "stem": "How did each child know when to go home for dinner?", "answer": "Young Mrs Xu watched for the first street lamp. Fei looks for a green light on a watch.", "why": "徐奶奶小时候看街灯，Fei 看手表的绿灯。两人的共同点是看见灯亮就回家吃饭。"}
+          ]
+        }
+      ],
+      "writing": {
+        "task": "为街区小报写对比短文 Shopping Then and Now。",
+        "targets": [
+          "介绍家人过去在老街怎样购物",
+          "对比现在的选购方式和付款方式",
+          "正确搭配两种时态，并写出自己的偏好和理由"
+        ],
+        "model": "Shopping Then and Now\nMy aunt bought fruit in the old street ten years ago. She picked each apple herself. She paid in cash. Now she often buys fruit online. She looks at pictures and pays by phone. A driver brings the fruit to her door. I still like the old way better because I can smell the fruit before I buy it.",
+        "tip": "按选购和付款两方面比较。过去写 bought、picked、paid，现在写 looks、pays、brings，最后用 because 说明自己的理由。"
+      }
+    },
+    {
+      "number": 19,
+      "title": "校园义卖",
+      "focus": "数量、价格与双宾语",
+      "sections": [
+        {
+          "passage": "",
+          "items": [
+            {"id": 1, "ref": "2.18", "stem": "No one bought a kite until noon. Our first ___ (buy) was a teacher.", "answer": "buyer", "why": "空格指第一位买风筝的人，后面说明是一位老师。buy 表示买，买主是 buyer。"},
+            {"id": 2, "ref": "4.17", "stem": "We ___ (tidy) the empty hall before the doors opened at nine.", "answer": "tidied", "why": "大厅是在九点开门以前整理好的。tidy 变过去式时先改 y 为 i，再加 ed。"},
+            {"id": 3, "ref": "8.14", "stem": "How long did you spend ___ (choose) a name for your shop?", "answer": "choosing", "why": "did 后面已有原形 spend。How long 问花的时间，spend 后写所做的事用 choosing，先去 e。"},
+            {"id": 4, "ref": "3.01", "stem": "The two nurses on these cards are our ___ (hero).", "answer": "heroes", "why": "卡片上的两位护士都是英雄。hero 的复数要加 es，写 heroes。"},
+            {"id": 5, "ref": "7.10", "stem": "The wings of this bird are ___ (make) with paper fans.", "answer": "made", "why": "说明翅膀是用纸扇做成的，要用 be made with。主语 wings 是复数，are 已经给出，made 不随单复数变化。"},
+            {"id": 6, "ref": "1.37", "stem": "Did Nina sell all her toys yesterday? Yes, she ___ (do).", "answer": "did", "why": "问句用 Did 询问昨天卖玩具的事，简答也要用 did。主语是 she 也不能换成 does。"},
+            {"id": 7, "ref": "5.16", "stem": "Our team goes ___ (jog) before school and picks up litter on the way.", "answer": "jogging", "why": "go 后接表示活动的动词 -ing 形式。jog 结尾先双写 g，再加 ing。这里还提到了沿路捡垃圾。"},
+            {"id": 8, "ref": "6.04", "stem": "Only one of the four ___ (light) above our table is on.", "answer": "lights", "why": "灯可以一盏一盏数。four 后用 lights，句尾 is 说的是其中亮着的那一盏。"},
+            {"id": 9, "ref": "2.06", "stem": "Leo said sorry to me for ___ (lose) my shopping list.", "answer": "losing", "why": "向谁道歉用 to me，道歉的原因放在 for 后。lose 去 e 加 ing，表示弄丢清单这件事。"},
+            {"id": 10, "ref": "3.21", "stem": "“Stay here, girls.” The teacher asked ___ (they) to stay there.", "answer": "them", "why": "转述时，用代词指代老师说话的对象 girls。放在 asked 后作宾语，they 要换成 them。"}
+          ]
+        },
+        {
+          "passage": "We made little books for our school sale. Each book had two short (11) ___ (story). A girl picked up a book and (12) ___ (begin) to read. Soon she was back. “There's nothing on the last page!” she said. I gave her a pencil. “It's your turn (13) ___ (write) the ending.” She sat down and drew a boat. Then she (14) ___ (add) three words under it. “Home at last!” Her three words made my story much (15) ___ (good).",
+          "items": [
+            {"id": 11, "ref": "2.07", "stem": "第 11 空", "answer": "stories", "why": "每本书有两个小故事，two 后要用复数。story 的末尾是辅音字母加 y，改 y 为 i 再加 es。"},
+            {"id": 12, "ref": "1.18", "stem": "第 12 空", "answer": "began", "why": "女孩先拿起一本书，接着开始读。picked up 提示过去，begin 的过去式是 began。"},
+            {"id": 13, "ref": "1.25", "stem": "第 13 空", "answer": "to write", "why": "轮到你写结尾了。It's your turn 后接 to 和动词原形，写 to write。"},
+            {"id": 14, "ref": "1.31", "stem": "第 14 空", "answer": "added", "why": "先画小船，再添上三个词。前面的 drew 说明在讲发生过的事，add 本身已有两个 d，直接加 ed。"},
+            {"id": 15, "ref": "3.20", "stem": "第 15 空", "answer": "better", "why": "三个词让故事比原来更好。much 后用比较级来说明变化，good 的比较级是 better。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 16, "ref": "2.36", "stem": "The seller didn't tell lies or hid the broken parts.", "answer": "The seller didn't tell lies or hide the broken parts.", "why": "卖家既没有说谎，也没有藏起坏掉的零件。两个动作由 or 连接，共用前面的 didn't，所以 tell 和 hide 都要用原形。"},
+            {"id": 17, "ref": "1.22", "stem": "We used string to tied the books together.", "answer": "We used string to tie the books together.", "why": "过去的动作由 used 表示。to 后面写绳子的用途，动词用原形 tie，不能再写过去式 tied。"},
+            {"id": 18, "ref": "8.22", "stem": "The price of these cloth bags are lower than before. （保留单数 price）", "answer": "The price of these cloth bags is lower than before.", "why": "比较的是价格，主语的中心词 price 是单数。of these cloth bags 只说明是哪种商品的价格，不能按 bags 选择 are。"},
+            {"id": 19, "ref": "4.22", "stem": "Mr Xu was our thirty customer this morning.", "answer": "Mr Xu was our thirtieth customer this morning.", "why": "第几位顾客用序数词。整十数 thirty 要把末尾的 y 改成 ie，再加 th，写成 thirtieth。"},
+            {"id": 20, "ref": "8.29", "stem": "Does the sale starts at nine or ten?", "answer": "Does the sale start at nine or ten?", "why": "Does 已经与单数主语 the sale 配合，后面的 starts 要还原为 start。or 连接两个可能的开始时刻。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 21, "ref": "5.26", "stem": "Push to the front of the line. （改为劝大家不要这样做的建议，用 You 和 should 的否定缩写，保留原动作）", "answer": "You shouldn't push to the front of the line.", "why": "给对方提建议用 You should。表示不应该时把 should not 缩写为 shouldn't，后面仍接原形 push。"},
+            {"id": 22, "ref": "3.26", "stem": "Ella gave two books to Jim. （从收到书的人的角度，用 Jim、got 和 from 改写，保留书的数量）", "answer": "Jim got two books from Ella.", "why": "先找接收人 Jim，让他作主语。表示收到用 got，原来的赠送人 Ella 放到 from 后面，赠送方向才没有变。"},
+            {"id": 23, "ref": "7.28", "stem": "The boys packed the toys very neatly. （用 How 改为感叹句，删去 very，保留主语和宾语，用陈述语序）", "answer": "How neatly the boys packed the toys!", "why": "感叹的是打包动作做得整齐。把副词 neatly 放到 How 后面，其余部分仍按 the boys packed the toys 的顺序写。"},
+            {"id": 24, "ref": "6.16", "stem": "Both girls sold cakes. （用 Both of 开头和第三人称代词改写同义句，保留 sold cakes）", "answer": "Both of them sold cakes.", "why": "girls 是两个人，换成代词时用复数。of 是介词，后面接宾格 them，过去式 sold 不变。"},
+            {"id": 25, "ref": "8.11", "stem": "Dad paid for the lamp in cash. （对付款方式 in cash 提问，用 How，保留 Dad 和 for the lamp）", "answer": "How did Dad pay for the lamp?", "why": "问付款方式用 How，问金额才用 How much。paid 改成 did 和 pay，原来的付款方式不再写进问题。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 26, "ref": "4.30", "stem": "上周五我把两本故事书送给了她。（give）", "answer": "I gave her two storybooks last Friday.", "why": "give 过去式为 gave，接收人用宾格 her。另一种语序为 I gave two storybooks to her last Friday."},
+            {"id": 27, "ref": "2.25", "stem": "我们每个人都有一个布袋。（each of）", "answer": "Each of us has a cloth bag.", "why": "of 后是宾格 us，但真正决定谓语的是 each。表示现在拥有要用 has，不能只看 us 就写 have。"},
+            {"id": 28, "ref": "8.13", "stem": "昨天你们卖了多少张海报？（how many）", "answer": "How many posters did you sell yesterday?", "why": "数量用 How many 加可数名词复数 posters。sell 的过去时信息由 did 表示，sell 本身用原形。"},
+            {"id": 29, "ref": "6.29", "stem": "请你帮我把这些箱子搬到校门口好吗？（Will you, help）", "answer": "Will you help me carry these boxes to the school gate?", "why": "Will you 后接 help 原形，表示请求。help me 后可用 carry 或 to carry，目的地前用 to。"},
+            {"id": 30, "ref": "7.24", "stem": "这是多么有趣的一个主意啊！（用 What，保留主语和谓语）", "answer": "What an interesting idea this is!", "why": "idea 是可数名词单数，interesting 以元音音素开头，前面用 an。最后按 this is 的顺序收尾。"}
+          ]
+        },
+        {
+          "passage": "Saturday School Sale: Books for the Children's Centre\nBefore the sale: We made thirty cards and twenty paper flowers. Each card was three yuan and each flower was two. We planned to buy storybooks at ten yuan each with all the money we got.\nAt noon: We sold all thirty cards. Only five of our flowers were left on the table. There was no money in the box before the sale. Now there was one hundred and ten yuan. “Did we lose some money?” asked Jay.\nAt one: Our teacher showed us a message from the school office. A father bought five flowers early in the morning and paid by phone. His money went straight to the school. We forgot to count it!",
+          "items": [
+            {"id": 31, "ref": "4.30", "stem": "Who was the sale for?", "answer": "It was for the children at the children's centre.", "why": "先看标题，明确义卖是给儿童中心的孩子筹钱买书。"},
+            {"id": 32, "ref": "8.13", "stem": "How many flowers did the children sell by noon?", "answer": "They sold fifteen flowers.", "why": "开始备有二十朵，正午还剩五朵，卖出十五朵。"},
+            {"id": 33, "ref": "8.10", "stem": "How much did the class make from the cards and flowers by noon?", "answer": "The class made one hundred and twenty yuan.", "why": "三十张卡每张三元，共九十元。十五朵花每朵两元，共三十元。两笔相加是一百二十元。"},
+            {"id": 34, "ref": "8.11", "stem": "Why wasn't all the money in the box?", "answer": "A father paid ten yuan by phone, and the school got it directly.", "why": "五朵花共十元，这笔钱通过手机直接付给了学校，恰好解释盒子里少的十元。"},
+            {"id": 35, "ref": "8.13", "stem": "How many storybooks could the class buy with the money from the morning sale?", "answer": "The class could buy twelve storybooks.", "why": "把盒中的一百一十元和手机支付的十元都算进去。每本十元，一百二十元可买十二本。"}
+          ]
+        }
+      ],
+      "writing": {
+        "task": "为下周校园义卖写英文广告 Come to Our Sale!",
+        "targets": [
+          "说明时间、地点和义卖目的",
+          "介绍两样商品及各自价格",
+          "用 will 写明收入用途，并邀请大家参加"
+        ],
+        "model": "Come to Our Sale!\nDo you love sport? Our class will hold a sale in the school hall next Friday afternoon. We want to help our school football team. A small flag is five yuan. A team photo is eight yuan. We will use the money to buy new footballs. Bring your friends along! Every little flag will help our players.",
+        "tip": "广告要把两件商品和价格一一配对。把义卖目的写在前面，再用 will 说明买什么来实现这个目标。"
+      }
+    },
+    {
+      "number": 20,
+      "title": "给未来的礼物",
+      "focus": "时态切换与目的表达",
+      "sections": [
+        {
+          "passage": "",
+          "items": [
+            {"id": 1, "ref": "1.24", "stem": "Our box is full. Are you ready ___ (close) it for ten years?", "answer": "to close", "why": "ready 后接动作表示准备好做某事。close 是动词，表示把盒子关上，前面要加 to。"},
+            {"id": 2, "ref": "8.25", "stem": "The twins are here now. A minute ago they ___ (be) on the bus.", "answer": "were", "why": "now 只管第一句。第二句 a minute ago 表示一分钟前，主语 they 是复数，be 用 were。"},
+            {"id": 3, "ref": "7.22", "stem": "My first schoolbag ___ (become) a lunch bag when I was eight.", "answer": "became", "why": "when I was eight 说的是八岁那年书包变成午餐袋的经历。become 的过去式是 became。"},
+            {"id": 4, "ref": "4.39", "stem": "I first ___ (hold) my baby sister on the day Dad took this photo.", "answer": "held", "why": "爸爸拍下这张照片的那一天，我第一次抱了妹妹。took 提示过去，hold 要变成 held。"},
+            {"id": 5, "ref": "5.31", "stem": "The children want ___ (start) a club for young writers next term.", "answer": "to start", "why": "want 后说明想做的事时要接 to 加动词原形。next term 提示计划的时间，不在 want 后加 will。"},
+            {"id": 6, "ref": "2.03", "stem": "No one trusted the boy after he told three ___ (lie) in one day.", "answer": "lies", "why": "这里 tell 后面数的是说了几个谎。lie 作可数名词，three 后用复数 lies，末尾直接加 s。"},
+            {"id": 7, "ref": "6.13", "stem": "I took two small cakes and ate ___ (they) up before the walk.", "answer": "them", "why": "吃完的是前面的两个小蛋糕。eat up 的宾语是代词，要把宾格 them 放在 ate 和 up 中间。"},
+            {"id": 8, "ref": "3.19", "stem": "Halfway up the hill, we stopped ___ (rest) because we were tired.", "answer": "to rest", "why": "原来正在爬山，休息是停下后要做的新动作。用 stopped to rest，表示停下来休息。"},
+            {"id": 9, "ref": "8.26", "stem": "My two grandmas met online last night and ___ (chat) for an hour.", "answer": "chatted", "why": "met 和 last night 表明是昨晚发生的事。chat 末尾需双写 t，再加 ed。"},
+            {"id": 10, "ref": "1.17", "stem": "Even after the music ended, the little girl kept ___ (dance).", "answer": "dancing", "why": "音乐结束后女孩还在跳，kept 后接持续做的动作。dance 去 e 加 ing，写 dancing。"}
+          ]
+        },
+        {
+          "passage": "Dear Class Six of 2035, Ten years ago, a boy in our school left a bag of seeds for us. We (11) ___ (find) it last March. Only one seed grew, but it gave us thirty new (12) ___ (seed). We planted half and kept the rest for you. Please remember (13) ___ (water) them after you plant them. When the plants are tall, will you take a photo and (14) ___ (send) it to (15) ___ (we)? Class Six of 2025",
+          "items": [
+            {"id": 11, "ref": "1.33", "stem": "第 11 空", "answer": "found", "why": "last March 说明发现这袋种子是在去年三月。find 的过去式是不规则的 found。"},
+            {"id": 12, "ref": "3.43", "stem": "第 12 空", "answer": "seeds", "why": "只有一粒发了芽，却结出了三十粒新种子。thirty 后面数的是新种子，seed 加 s。"},
+            {"id": 13, "ref": "1.19", "stem": "第 13 空", "answer": "to water", "why": "写信人在提醒未来的同学种下以后记得浇水，动作还没发生。remember 后接 to water。"},
+            {"id": 14, "ref": "5.20", "stem": "第 14 空", "answer": "send", "why": "will 提到主语 you 前面，仍然管着 take 和 send 两个动作。and 后填原形 send。"},
+            {"id": 15, "ref": "3.26", "stem": "第 15 空", "answer": "us", "why": "寄照片给我们，to 后面表示接收者。主格 we 换成宾格 us，和 send it to us 连起来读。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 16, "ref": "1.19", "stem": "Remember to putting the date on your letter.", "answer": "Remember to put the date on your letter.", "why": "提醒对方别忘了写日期，是一件还要做的事。用 remember to do，把 putting 还原为 put。"},
+            {"id": 17, "ref": "7.27", "stem": "How brightly the little stars on the box are! （保留 are）", "answer": "How bright the little stars on the box are!", "why": "句末的 are 说明星星是什么样子，要用形容词 bright。brightly 是副词，可以修饰 shine 这类动作。"},
+            {"id": 18, "ref": "2.01", "stem": "I hope you will always be honestly with your friends.", "answer": "I hope you will always be honest with your friends.", "why": "be 后面要用形容词 honest 表示一个人诚实。honestly 是副词，不能在这里直接说明人的品质。"},
+            {"id": 19, "ref": "4.29", "stem": "This letter is for my sister twelfth birthday.", "answer": "This letter is for my sister's twelfth birthday.", "why": "这里表示“我姐妹的第十二个生日”。twelfth 已经表示第十二个，sister 后还要加 's，说明是谁的生日。"},
+            {"id": 20, "ref": "6.29", "stem": "Will you keeps this box for me, please?", "answer": "Will you keep this box for me, please?", "why": "用 Will you 提出请求，主语后面的动词要用原形 keep。will 已经放在句首，动词不能再加 s。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 21, "ref": "3.05", "stem": "I dream of visiting the moon. （假设去年梦想实现了，用 My dream of 开头和 come true 改写，句末用 last year）", "answer": "My dream of visiting the moon came true last year.", "why": "让梦想本身作主语，保留 of visiting the moon。梦想实现用 come true，去年已经实现，要把 come 改为 came。"},
+            {"id": 22, "ref": "2.27", "stem": "I know what I should write. （用 what 和不定式改写，保留 I know，不出现 should）", "answer": "I know what to write.", "why": "原句说明我知道写什么。知道和写这两件事都是我做的，可把 what I should write 换成 what to write。"},
+            {"id": 23, "ref": "6.34", "stem": "You will send a photo. （想追问对方还会寄什么，用 What else，保留 send，写完整问句）", "answer": "What else will you send?", "why": "照片已经说过，追问还有什么用 What else。随后写 will，接主语 you 和原形 send，不重复 a photo。"},
+            {"id": 24, "ref": "7.33", "stem": "Tina will make a lamp with this jar. （问 Tina 打算怎样处理这个罐子，用 What 和 do with，保留 will）", "answer": "What will Tina do with this jar?", "why": "用 What will somebody do with something 询问处理物品的计划。保留 Tina 和 this jar，不把做灯这个答案放进问句。"},
+            {"id": 25, "ref": "8.27", "stem": "I put a card inside. I closed the box. （按先后用 and 合成一句，保留过去时和原有动词，只写一次 I）", "answer": "I put a card inside and closed the box.", "why": "两件事由同一个人依次完成，第二处 I 可以省去。put 的过去式不变，close 的过去式是 closed。"}
+          ]
+        },
+        {
+          "passage": "",
+          "items": [
+            {"id": 26, "ref": "8.30", "stem": "我五岁时就会读故事书，但不会写信。（could, when）", "answer": "When I was five, I could read storybooks but couldn't write letters.", "why": "when 从句交代过去的年龄，用 was。两种能力分别用 could 和 couldn't，后面都接动词原形。"},
+            {"id": 27, "ref": "3.05", "stem": "她成为一名科学家的梦想去年实现了。（dream, come true）", "answer": "Her dream of becoming a scientist came true last year.", "why": "主语是“她的梦想”，of 后用 becoming。come true 里的 come 要变成 came，不能再加 was。"},
+            {"id": 28, "ref": "6.33", "stem": "为了节约纸张，我们会在纸的两面写字。（to, both）", "answer": "To save paper, we will write on both sides of the paper.", "why": "目的用 To save paper 表示。both 后接复数 sides，在表面书写用 on，will 后接原形。"},
+            {"id": 29, "ref": "2.26", "stem": "我们不应该对朋友撒谎。（should）", "answer": "We shouldn't tell lies to our friends.", "why": "should 的否定式是 should not，后接动词原形。也可用 We shouldn't lie to our friends."},
+            {"id": 30, "ref": "4.29", "stem": "你会在她的第二十一个生日那天送她什么？（will，序数词用英文）", "answer": "What will you give her on her twenty-first birthday?", "why": "礼物是提问对象，用 What。二十一变序数词只改个位，写成 twenty-first。具体生日那天用 on。"}
+          ]
+        },
+        {
+          "passage": "A Gift You Can Hear\nOur head teacher asked each class to leave a gift for the children who will start school here next autumn. We wanted to give them a walk round the school. But next autumn we'll be at middle school!\nOn Tuesday, Yu walked from the school gate to our classroom with a phone. She recorded the sounds on the way. On Wednesday we asked a new pupil to follow the sounds. He heard a piano and turned left. He ended up in the music room.\nWe went back to the piano. This time Yu added her voice. “Keep the music on your left and walk straight on.” On Friday another new pupil tried the walk. We were waiting at our desks when she came in, smiling.",
+          "items": [
+            {"id": 31, "ref": "4.30", "stem": "Who will get the class gift next autumn?", "answer": "The children starting school there next autumn will get it.", "why": "开头明确礼物是送给下个秋天来这里上学的孩子。不要把试走的同学当作唯一收礼人。"},
+            {"id": 32, "ref": "3.36", "stem": "Why won't the pupils be there to show the way next autumn?", "answer": "They will be at middle school next autumn.", "why": "把希望带路的想法与后面的 But 联系起来。那时这班孩子已读中学，不能亲自在原校带路。"},
+            {"id": 33, "ref": "8.03", "stem": "What did Yu use the phone for on Tuesday?", "answer": "She used it to record sounds on the way to the classroom.", "why": "周二手机用来录下从校门到教室沿途的声音，加入人声提示是在第一次试走以后。"},
+            {"id": 34, "ref": "1.46", "stem": "What did the first pupil do when he should have walked straight on?", "answer": "He turned left and went into the music room.", "why": "将第一次试走中听见琴声就左转的动作，与后来提示的直走进行比较。"},
+            {"id": 35, "ref": "3.55", "stem": "How do we know the new directions helped on Friday?", "answer": "The second pupil reached the classroom where the children were waiting.", "why": "预定终点是教室。周五同学们在课桌旁等，新同学走了进来，说明这次走对了。"}
+          ]
+        }
+      ],
+      "writing": {
+        "task": "给下一届同学写留言 A Gift for Your Class。",
+        "targets": [
+          "说明准备了什么礼物及选择理由",
+          "举例说明新同学可以怎样使用它",
+          "用一般将来时表达期待，结尾送上祝福"
+        ],
+        "model": "A Gift for Your Class\nDear new friends,\nWe made a box of games for you. It is hard to learn names on the first day. Try our name game in pairs. Pick a card and read the question on it. Ask your partner about a favourite animal or sport. Soon you will know each other better. Have a happy year at our school!\nClass Six",
+        "tip": "说明选择礼物的理由后，写出新同学拿到礼物就能照做的步骤。用 will 描述预期效果，最后别忘了祝福和署名。"
+      }
+    }
+  ]
+}

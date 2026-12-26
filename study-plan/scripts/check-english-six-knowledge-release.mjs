@@ -138,3 +138,29 @@ assert.equal(blankPaper.headers.get("content-type"), "application/pdf");
 const privateExam = await get(examPath + "/1", false);
 assert.doesNotMatch(privateExam.text, /data-english-paper=|data-question=/);
 console.log("English final exams verified: 10 papers, 700 items, private audio ranges and student PDF.");
+
+const writtenIndex = await get(examPath + "?set=written");
+assert.equal(writtenIndex.response.status, 200);
+const writtenMedia = base + "/api/english/final-exams/media/written-";
+for (let n = 11; n <= 20; n++) {
+  const path = examPath + "/" + n;
+  assert.ok(writtenIndex.text.includes('href="' + path + '"'));
+  const blank = await get(path);
+  assert.equal(blank.response.status, 200);
+  assert.equal((blank.text.match(/data-written-item="/g) || []).length, 35);
+  assert.doesNotMatch(blank.text, /data-written-key=|参考范文|<audio|type="radio"/);
+  const annotated = await get(path + "?review=1");
+  assert.equal((annotated.text.match(/data-written-key="/g) || []).length, 35);
+  assert.match(annotated.text, /参考范文/);
+}
+for (const name of ["student", "answers", ...Array.from({length:10}, (_,i) => 11+i)]) {
+  const res = await fetch(writtenMedia + name + ".pdf", {
+    headers: { ...headers, Range: "bytes=0-4" }, signal: AbortSignal.timeout(8000),
+  });
+  assert.equal(res.status, 206);
+  assert.equal(res.headers.get("content-type"), "application/pdf");
+  assert.equal(await res.text(), "%PDF-");
+}
+assert.equal((await fetch(writtenMedia + "answers.pdf", { method:"HEAD" })).status, 401);
+assert.doesNotMatch((await get(examPath + "/11?review=1", false)).text, /data-written-key=|参考范文/);
+console.log("Written exams verified: 10 papers, paired solutions and printable PDFs.");

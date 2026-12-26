@@ -2,27 +2,37 @@ import Image from "next/image";
 import Link from "next/link";
 import { getFamilySession } from "@/server/family-session";
 import { summaries } from "@/server/english-finals/papers";
+import { WrittenDirectory } from "./written";
 import { PaperStatus } from "./progress";
 import s from "./exams.module.css";
 
-export const metadata = { title: "译林六上英语 · 10 套期末模拟卷" };
+export const metadata = { title: "译林六上英语 · 20 套期末模拟卷" };
 
-export default async function Exams({ params }: { params: Promise<{ id: string }> }) {
+export default async function Exams({ params, searchParams }: {
+  params: Promise<{ id: string }>; searchParams: Promise<{ set?: string }>;
+}) {
   const { access, profile } = await getFamilySession();
   if (!access.allowed) return null;
   const { id } = await params;
+  const written = (await searchParams).set === "written";
   const base = `/subjects/${id}/english`;
   return <main className={s.page}>
     <nav className={s.back}><Link href={`/subjects/${id}`}>← 英语首页</Link>
       <Link href={base + "/term-review"} prefetch={false}>复习知识点 →</Link></nav>
     <header className={s.hero}>
-      <p className={s.kicker}>译林版 · 六年级上册　/　中等偏难 · 修订版</p>
+      <p className={s.kicker}>译林版 · 六年级上册　/　中等偏难</p>
       <h1>英语期末模拟卷</h1>
-      <p>10 套原创试卷 · 每卷 60 分钟 · 满分 100 分</p>
+      <p>20 套原创试卷 · 每卷 60 分钟 · 满分 100 分</p>
+      <nav className={s.editions} aria-label="选择试卷类型">
+        <Link href={base + "/final-exams"} aria-current={!written ? "page" : undefined}>01–10 · 含听力</Link>
+        <Link href={base + "/final-exams?set=written"} aria-current={written ? "page" : undefined}>11–20 · 全手写</Link>
+      </nav>
       <div className={s.distribution}>
-        <span>听力 30</span><span>语言与交际 30</span><span>完形与阅读 30</span><span>写作 10</span>
+        {written ? <><span>语法 60</span><span>汉译英 15</span><span>阅读 15</span><span>写作 10</span></> :
+          <><span>听力 30</span><span>语言与交际 30</span><span>完形与阅读 30</span><span>写作 10</span></>}
       </div>
     </header>
+    {written ? <WrittenDirectory base={base} /> : <>
     <p className={s.note}>每卷覆盖八个单元，含听对话选图、短文首字母填空和任务型阅读。交卷后可看 70 道题的解析、听力原文和作文范文。作文按评分表自评。新旧答卷分开保存在本机浏览器。</p>
     <a className={s.download} href="/api/english/final-exams/media/student.pdf" download>下载 10 套空白学生卷 <span>A4 · 60 页　↓</span></a>
     <div className={s.library}>
@@ -47,5 +57,6 @@ export default async function Exams({ params }: { params: Promise<{ id: string }
       <p><a href="https://github.com/Everydaaaaaaaaaaaaaaay/rplearn/blob/a2846cef061f41fbcea81c4b69fc056f5e18b928/Research/GuYouJi-English-Benchmark/CompleteCoverage20261017/SchoolListeningSourceModes-v0.32.json" target="_blank" rel="noreferrer">东城区听力结构记录</a>　<a href="https://github.com/zhuguli1021-eng/primary-english-knowledge-graph/tree/main/corpus/六年级上" target="_blank" rel="noreferrer">人教 PEP 六上模拟卷 15–20</a></p>
       <p>听力由英语合成语音朗读。使用 Piper 英式英语 Alba 和 Alan 声音模型。<a href="https://datashare.ed.ac.uk/handle/10283/3270" target="_blank" rel="noreferrer">Alba 语料</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
     </details>
+    </>}
   </main>;
 }
