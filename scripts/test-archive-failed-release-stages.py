@@ -206,4 +206,34 @@ with tempfile.TemporaryDirectory() as folder:
             assert helper.tree(source.readlink()) == original
             assert helper.preserve_interrupted_upload(releases, data) == 'already-archived'
             checks.append('interrupted-transfer-preserved-byte-for-byte-with-existing-path-and-retry')
+with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'ensure_inactive') as inactive:
+    root = Path(folder)
+    data, releases = root / 'data', root / 'releases'
+    identity = helper.FAILED_PREFLIGHT
+    source = releases / identity
+    (source / '.next').mkdir(parents=True)
+    (source / '.next/BUILD_ID').write_text('failed-build')
+    (source / 'release-metadata.json').write_text(json.dumps(dict(commit=identity.split('-')[0], buildId='failed-build')))
+    (source / 'retained').write_bytes(b'fixture')
+    archives = data / 'failed-release-archives'
+    archives.mkdir(mode=0o700, parents=True)
+    receipt = data / 'backups' / ('before-main-' + identity) / 'receipt.json'
+    receipt.parent.mkdir(parents=True)
+    state = dict(status='deployed', release=identity, commit=identity.split('-')[0],
+                 previousDirectory=str(releases / ('previous-' + identity)), oldBuildId='old', newBuildId='failed-build')
+    receipt.write_text(json.dumps(state))
+    receipt.chmod(0o600)
+    preserve = lambda: helper.preserve_failed_preflight(releases, data)
+    reject('refuse-deployed-stage', preserve)
+    state['status'] = 'preparation-failed'
+    receipt.write_text(json.dumps(state))
+    with patch.object(helper.shutil, 'disk_usage', return_value=SimpleNamespace(free=10 * 1024**3)):
+        reject('preserve-data-reserve', preserve)
+    expected = helper.tree(source)
+    with patch.object(helper.shutil, 'disk_usage', return_value=SimpleNamespace(free=11 * 1024**3)):
+        assert preserve() == 'archived-and-verified'
+    assert inactive.called and source.is_symlink() and helper.tree(source.resolve()) == expected
+    assert preserve() == 'already-archived'
+    checks.append('failed-preflight-fully-verified-and-retry-safe')
+
 print(json.dumps({'status': 'pass', 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))

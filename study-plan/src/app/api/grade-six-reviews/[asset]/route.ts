@@ -15,7 +15,7 @@ async function serve(request: NextRequest, context: Context) {
     return new Response(null, { status: 401, headers });
   }
   const { asset: id } = await context.params;
-  if (/^math-final-(?:answers(?:-(?:[1-9]|10))?|pack)$/.test(id)) {
+  if (/^math-final-(?:answers(?:-\d+)?|pack)$/.test(id)) {
     headers.set("Cache-Control", "private, no-store");
     const student = parseStudentProfileCookie(request.cookies.get(STUDENT_PROFILE_COOKIE)?.value).id;
     if (!mayDownloadExam(id, await examSummary(student))) return new Response(null, { status: 403, headers });

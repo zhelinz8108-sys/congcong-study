@@ -59,8 +59,10 @@ export async function verifyMathFinalExams(base, headers) {
   assert.equal(cover.headers.get("content-type"), "image/webp");
   assert.equal(Buffer.from(await cover.arrayBuffer()).toString("ascii", 8, 12), "WEBP");
   const edition = JSON.parse(await readFile(new URL("../content/math-final-revision/edition.json", import.meta.url), "utf8"));
+  const extension = JSON.parse(await readFile(new URL("../content/math-final-extension/edition.json", import.meta.url), "utf8"));
+  const reviewed = [...edition.papers, ...extension.papers];
   let finished = 0;
-  for (let number = 1; number <= 10; number++) {
+  for (let number = 1; number <= 30; number++) {
     const path = directory + "/" + number;
     assert.ok(listing.includes(`href="${path}"`), path);
     const page = await get(path + "?view=answers");
@@ -71,9 +73,11 @@ export async function verifyMathFinalExams(base, headers) {
     assert.deepEqual([...article.matchAll(/<li id="q(\d+)"/g)].map(m => Number(m[1])), Array.from({length:50},(_,i)=>i+1));
     assert.ok(article.includes("<mfrac>") && article.includes("<svg") && article.includes('class="draw-layer"'));
     assert.ok((article.match(/type="radio"/g) ?? []).length >= 60 && article.includes('name="field-50.'));
-    auditExamFigures(article, number);
+    const coverage = auditExamFigures(article, number);
+    if (number > 10) assert.equal(coverage.missing + coverage.pending, 0);
     if (number >= 2) {
-      const expected = edition.papers[number - 2];
+      const expected = reviewed[number - 2];
+      assert.equal(expected.number, number);
       verifyEditedStems(article, expected);
       const printable = await get(files + "student-" + number);
       assert.equal(printable.status, 200);
@@ -92,8 +96,8 @@ export async function verifyMathFinalExams(base, headers) {
     assert.equal(await pdf.text(), "%PDF-");
   }
   for (const id of ["pack","answers"]) {
-    assert.equal(listing.includes(`href="${files}${id}?download=1"`), finished === 10);
-    assert.equal((await get(files + id, {method:"HEAD"})).status, finished === 10 ? 200 : 403);
+    assert.equal(listing.includes(`href="${files}${id}?download=1"`), finished === 30);
+    assert.equal((await get(files + id, {method:"HEAD"})).status, finished === 30 ? 200 : 403);
   }
   const incomplete = await get("/api/math/final-exams/1", {method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({revision:0,values:{}})});
   assert.equal(incomplete.status,400);
@@ -102,6 +106,6 @@ export async function verifyMathFinalExams(base, headers) {
   for (const file of ["student-1","answers-10","pack"]) assert.equal((await get(files+file,{method:"HEAD",headers:{}})).status,401);
   const signedOut = await get(directory+"/1",{headers:{}});
   assert.doesNotMatch(await signedOut.text(),/class="exam-sheet"|id="q50"/);
-  assert.equal((await get(files+"student-11")).status,404);
-  console.log("Verified 10 interactive final exams, 500 online questions, answer gates, PDF access and incomplete-submission protection on "+new URL(base).host);
+  assert.equal((await get(files+"student-31")).status,404);
+  console.log("Verified 30 interactive final exams, 1500 online questions, answer gates, PDF access and incomplete-submission protection on "+new URL(base).host);
 }

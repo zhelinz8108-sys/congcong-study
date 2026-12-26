@@ -10,7 +10,7 @@ import { gradeExam, type ExamGrade, type ExamPaper } from "./math-final-grading"
 let book: Promise<ExamPaper[]> | undefined;
 export async function getExamPaper(number: number) {
   book ??= readReviewFile(assessmentAsset).then(bytes => {
-    const papers: ExamPaper[] = JSON.parse(brotliDecompressSync(bytes, { maxOutputLength: 2_000_000 }).toString("utf8"));
+    const papers: ExamPaper[] = JSON.parse(brotliDecompressSync(bytes, { maxOutputLength: 5_000_000 }).toString("utf8"));
     if (papers.length !== finalExamNames.length || papers.some(p => p.questions.length !== 50 || p.keys.length !== 50)) {
       throw new Error("Invalid final exam edition");
     }
@@ -67,9 +67,22 @@ async function prepareTable() {
       await client.query("BEGIN");
       await client.query("SELECT pg_advisory_xact_lock(hashtextextended('math-final-papers-schema',0))");
       await client.query(`CREATE TABLE IF NOT EXISTS math_final_papers (
-        student_id text NOT NULL, paper smallint NOT NULL CHECK(paper BETWEEN 1 AND 10),
+        student_id text NOT NULL, paper smallint NOT NULL CHECK(paper BETWEEN 1 AND 30),
         answers jsonb NOT NULL, revision integer NOT NULL, grade jsonb, submitted_at timestamptz,
         PRIMARY KEY(student_id,paper), CHECK((grade IS NULL) = (submitted_at IS NULL)))`);
+      // Widen the existing ten-paper constraint once under the schema lock.
+      // No draft, submission or historical grade is rewritten.
+      await client.query(`DO $migration$
+        BEGIN
+          IF EXISTS (SELECT 1 FROM pg_constraint
+            WHERE conrelid = 'math_final_papers'::regclass
+              AND conname = 'math_final_papers_paper_check'
+              AND pg_get_constraintdef(oid) LIKE '%paper <= 10%') THEN
+            ALTER TABLE math_final_papers
+              DROP CONSTRAINT math_final_papers_paper_check,
+              ADD CONSTRAINT math_final_papers_paper_check CHECK (paper BETWEEN 1 AND 30);
+          END IF;
+        END $migration$`);
       await client.query("COMMIT");
     } catch (error) { await client.query("ROLLBACK"); throw error; }
     finally { client.release(); }

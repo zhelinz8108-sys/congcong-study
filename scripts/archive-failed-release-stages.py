@@ -153,6 +153,55 @@ def preserve_interrupted_upload(releases, data):
     return move_verified(source, destination, pending, receipt, INTERRUPTED_UPLOAD)
 
 
+# An inactive preflight which failed before the activation rename. Never
+# select a stage by age, size, name pattern or user input.
+FAILED_PREFLIGHT = '5e2cad2db88f85c6c387ae4c2133b8236cbaf481-48934109502-1'
+
+
+def preserve_failed_preflight(releases, data):
+    identity = FAILED_PREFLIGHT
+    archives = data / 'failed-release-archives'
+    no_links(archives)
+    require(archives.is_dir() and archives.stat().st_uid == os.geteuid()
+            and stat.S_IMODE(archives.stat().st_mode) == 0o700, 'Expected private stage archive')
+    source = releases / identity
+    pending = releases / ('.archiving-' + identity)
+    target = archives / identity
+    previous = releases / ('previous-' + identity)
+    require(not os.path.lexists(previous), 'Activation history detected')
+    if source.is_symlink():
+        require(source.readlink() == target, 'Unexpected stage link')
+    candidate = target if source.is_symlink() else source if source.exists() else pending
+    no_links(candidate)
+    ensure_inactive(candidate, identity)
+    if pending.exists():
+        ensure_inactive(pending, identity)
+    record = data / 'backups' / ('before-main-' + identity) / 'receipt.json'
+    metadata = candidate / 'release-metadata.json'
+    build = candidate / '.next/BUILD_ID'
+    for filename in (record, metadata, build):
+        no_links(filename)
+        require(filename.is_file() and filename.stat().st_nlink == 1 and
+                filename.stat().st_size <= 65536, 'Invalid release identity file')
+    require(record.stat().st_uid == os.geteuid() and not record.stat().st_mode & 0o077,
+            'Expected a private release receipt')
+    state = json.loads(record.read_text())
+    release = json.loads(metadata.read_text())
+    build_id = build.read_text().strip()
+    require(build_id and state.get('status') == 'preparation-failed' and
+            state.get('release') == identity and state.get('previousDirectory') == str(previous) and
+            state.get('commit') == release.get('commit') == identity.split('-')[0] and
+            state.get('newBuildId') == release.get('buildId') == build_id and
+            state.get('oldBuildId') and state.get('oldBuildId') != build_id,
+            'Expected the reviewed preflight failure')
+    if not target.exists():
+        manifest = tree(candidate)
+        size = sum((v[3] + 4095) // 4096 * 4096 + 4096 for v in manifest.values())
+        require(size <= 128 * 1024**2 and shutil.disk_usage(data).free >= 10 * 1024**3 + size,
+                'Insufficient space to retain the preflight in full')
+    return move_verified(source, target, pending, archives / (identity + '.json'), identity)
+
+
 def move_verified(source, destination, pending, receipt, identity, mutable=False):
     def verify_receipt(manifest):
         expected = {'release': identity, 'sha256': digest(manifest), 'files': len(manifest)}
@@ -342,6 +391,7 @@ def main():
     operation.add_argument('--apply', action='store_true')
     operation.add_argument('--prepare-indexes', action='store_true')
     operation.add_argument('--preserve-interrupted-upload', action='store_true')
+    operation.add_argument('--preserve-failed-preflight', action='store_true')
     args = parser.parse_args()
     require(os.geteuid() == 0, 'Archive relocation must run as root')
     no_links(RELEASES); no_links(DATA)
@@ -355,6 +405,9 @@ def main():
         acquire_lock(lock)
         if args.prepare_indexes:
             print(json.dumps({'generatedAptPreparation': prepare_generated_apt_indexes()}), flush=True)
+            return
+        if args.preserve_failed_preflight:
+            print(json.dumps({'preservedPreflight': preserve_failed_preflight(RELEASES, DATA)}), flush=True)
             return
         if args.preserve_interrupted_upload:
             print(json.dumps({'reviewedInterruptedUpload': preserve_interrupted_upload(RELEASES, DATA)}), flush=True)

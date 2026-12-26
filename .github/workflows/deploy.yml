@@ -95,6 +95,13 @@ jobs:
           ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
             "sudo -n python3 - --prepare-indexes" < scripts/archive-failed-release-stages.py
 
+      - name: Prepare only verified unused npm download objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
+            "sudo -n python3 - --apply" < scripts/prepare-release-download-cache.py
+
       - name: Prepare only reviewed obsolete generated release files
         shell: bash
         run: |
@@ -119,6 +126,14 @@ jobs:
             status=0
             prepare_space || status=$?
           fi
+          # Preserve the complete inactive preflight only if the normal
+          # duplicate checks cannot meet this checkout's measured budget.
+          if [[ $status == 75 ]]; then
+            ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
+              "sudo -n python3 - --preserve-failed-preflight" < scripts/archive-failed-release-stages.py
+            status=0
+            prepare_space || status=$?
+          fi
           # Only if measured capacity still falls short, losslessly compact one
           # previously reviewed gzip at a time. Stop as soon as preflight passes.
           for archive in \
@@ -138,13 +153,6 @@ jobs:
         run: |
           set -euo pipefail
           ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" "sudo -n python3 -" < scripts/prepare-release-root-reserve.py
-
-      - name: Prepare only verified unused npm download objects
-        shell: bash
-        run: |
-          set -euo pipefail
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-            "sudo -n python3 - --apply" < scripts/prepare-release-download-cache.py
 
       - name: Archive only this task's unused failed stages with full verification
         shell: bash

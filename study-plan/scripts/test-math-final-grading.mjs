@@ -13,7 +13,7 @@ const envelope = JSON.parse(await readFile(path.resolve("content/grade-six-revie
 const bytes = Buffer.from(decryptEnglishSixKnowledge(envelope,process.env.HOLIDAY_MATH_700_KEY),"base64");
 assert.equal(createHash("sha256").update(bytes).digest("hex"),metadata.sha256);
 const papers = JSON.parse(brotliDecompressSync(bytes).toString());
-assert.equal(papers.length,10);
+assert.equal(papers.length,30);
 for (const [n,paper] of papers.entries()) {
   assert.equal(paper.questions.length,50);
   assert.equal(paper.keys.length,50);
@@ -48,7 +48,7 @@ for (const [kind,a,b,ok] of [
   ["simplestFraction","2/4","1/2",false],["ratio","4：8","1:2",true],["simplestRatio","4：8","1:2",false],
   ["pi","(49/3)π","49π/3",true],["pi","49/3","49π/3",false],["binary","10.0","10",false],
 ]) assert.equal(fieldCorrect({kind,label:"结果"},a,b),ok);
-console.log("Verified 500 full-credit answers, every required field, alternate geometry, invalid answers and exact two-point scoring.");
+console.log("Verified 1500 full-credit answers, every required field, alternate geometry, invalid answers and exact two-point scoring.");
 
 // Validate protected downloads without HTTP access to a real student's answer sheets.
 const guides = JSON.parse(await readFile(path.join(appRoot,"src/data/grade-six-reviews.json"),"utf8"));
@@ -64,8 +64,8 @@ for (const guide of guides.filter(g => g.id.startsWith("math-final-"))) {
   if (guide.type === "application/pdf") assert.equal(file.subarray(0,5).toString(),"%PDF-");
   else {
     const zip = new AdmZip(file);
-    assert.equal(zip.getEntries().length,20);
-    for (let n=1;n<=10;n++) for (const label of ["学生卷","答案解析"]) {
+    assert.equal(zip.getEntries().length,60);
+    for (let n=1;n<=30;n++) for (const label of ["学生卷","答案解析"]) {
       assert.equal(zip.readFile(label+"/第"+String(n).padStart(2,"0")+"卷-"+label+".pdf").subarray(0,5).toString(),"%PDF-");
     }
   }

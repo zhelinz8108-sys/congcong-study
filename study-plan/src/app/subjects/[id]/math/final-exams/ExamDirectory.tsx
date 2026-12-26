@@ -15,6 +15,26 @@ const topics = [
   "半圆缺口 · 长方形缩小 · 整包购买",
   "扇形面积 · 线段平移 · 溶液配比",
   "圆孔面积 · 方格画圆 · 剪纸方案",
+  "方中圆 · 平移补点 · 租船方案",
+  "圆环面积 · 轴对称 · 交错发车",
+  "曲边周长 · 补成矩形 · 比赛排程",
+  "扇形拼板 · 画圆 · 还原账本",
+  "正方形对角线 · 绕点旋转 · 锯木方案",
+  "拼接门牌 · 按比放大 · 投票反推",
+  "弓形 · 补平行四边形 · 推算空杯",
+  "四角扇形 · 确定中点 · 窗框材料",
+  "缺口周长 · 按比缩小 · 两次平均",
+  "圆内挖孔 · 格点寻路 · 二进制编码",
+  "梯形变形 · 正方形补全 · 颜料调色",
+  "缺角面积 · 等积三角形 · 重叠铺路",
+  "圆环反推 · 直径找圆心 · 耗材取整",
+  "扇形周长 · 中心对称 · 行程图",
+  "割补法 · 折线移动 · 比较赛道",
+  "半圆弧 · 对称三角形 · 方格计数",
+  "边角余料 · 面积反推 · 分批运送",
+  "半圆拼合 · 复合变换 · 积木队列",
+  "等积转化 · 直角折线 · 约定运算",
+  "围边比较 · 正方形对角线 · 取球策略",
 ];
 const filters = ["全部", "待开始", "作答中", "已交卷"] as const;
 type Filter = typeof filters[number];
@@ -41,7 +61,7 @@ export default function ExamDirectory({ directory, records, canPrintKeys }: {
         <p className="exam-cover-spec">每卷 50 题<span>·</span>每题 2 分<span>·</span>满分 100 分</p>
         <div className="exam-cover-actions">
           <Link className="exam-cover-go" href={selected.href} prefetch={false}>{primary}模拟{selected.name}<span aria-hidden="true">→</span></Link>
-          <span className="cover-completion">已交 <b>{finished}</b> / 10 卷</span>
+          <span className="cover-completion">已交 <b>{finished}</b> / {papers.length} 卷</span>
         </div>
       </div>
     </header>
@@ -52,16 +72,19 @@ export default function ExamDirectory({ directory, records, canPrintKeys }: {
       <div className="exam-filters" role="group" aria-label="按作答状态筛选">
         {filters.map(f => <button type="button" key={f} aria-pressed={f === filter} onClick={() => setFilter(f)}>{f}<span>{f === "全部" ? papers.length : papers.filter(p => p.status === f).length}</span></button>)}
       </div>
+      {filter === "全部" && <nav className="exam-jumps" aria-label="按卷号定位">
+        {[1, 11, 21].map(first => <a href={"#paper-"+first} key={first}>第 {first}–{first+9} 卷</a>)}
+      </nav>}
       {visible.length ? <ol className="exam-list" aria-label="模拟试卷">{visible.map(({paper, name, record, status, href}) =>
-        <li key={paper}><Link className="exam-paper-link" href={href} prefetch={false} data-status={status}>
-          <span className={"paper-cover-mark cover-"+paper} aria-hidden="true"><i/><b/></span>
+        <li key={paper} id={"paper-"+paper}><Link className="exam-paper-link" href={href} prefetch={false} data-status={status}>
+          <span className={"paper-cover-mark cover-"+((paper-1)%10+1)} aria-hidden="true"><i/><b/></span>
           <span className="paper-info"><strong>模拟{name}</strong><span className="paper-topics">{topics[paper-1]}</span></span>
           <span className="paper-action">
             <span>{record ? record.score === null ? "继续作答" : record.score + " 分 · 查看解析" : "开始答题"}</span>
             {record && record.score === null && <small>已答 {record.answered} / 50</small>}
           </span><span className="paper-arrow" aria-hidden="true">→</span>
         </Link></li>
-      )}</ol> : <div className="exam-empty" role="status"><p>{filter === "已交卷" ? "交卷后，可以在这里查看成绩和解析。" : filter === "作答中" ? "还没有作答中的试卷。" : "十份卷子都已开始。"}</p>
+      )}</ol> : <div className="exam-empty" role="status"><p>{filter === "已交卷" ? "交卷后，可以在这里查看成绩和解析。" : filter === "作答中" ? "还没有作答中的试卷。" : "所有试卷都已开始。"}</p>
         <button type="button" onClick={() => setFilter("全部")}>查看全部试卷 →</button></div>}
       {canPrintKeys && <div className="exam-downloads"><a href="/api/grade-six-reviews/math-final-answers?download=1" download>全套答案解析 PDF</a><a href="/api/grade-six-reviews/math-final-pack?download=1" download>逐卷打印包 ZIP</a></div>}
     </section>

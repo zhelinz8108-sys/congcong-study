@@ -127,7 +127,7 @@ export default function PaperForm({ number, student, initial, questions, directo
                 <div className="exam-stem" dangerouslySetInnerHTML={{ __html: question.stem }} />
                 {question.grid ? <ExamDrawing question={question} values={values} locked={locked} change={draft.change} />
                   : question.figure ? <figure dangerouslySetInnerHTML={{ __html: question.figure }} />
-                  : <QuestionFigure stem={question.stem} />}
+                  : number <= 10 ? <QuestionFigure stem={question.stem} /> : null}
                 <div className="exam-inputs">{question.fields.map(field => <Field key={field.id} field={field} value={values[field.id] ?? ""} locked={locked} change={v => draft.change(field.id,v)}/>)}</div>
                 {n >= 27 && (!result || values[workId]) && <details className="exam-work" open={result ? true : undefined}><summary>我的解题过程{!result && "（选填）"}</summary>
                   {result ? <p>{values[workId]}</p> : <textarea aria-label={"第 "+n+" 题解题过程"} maxLength={800} disabled={locked} rows={2} value={values[workId] ?? ""} onChange={e => draft.change(workId,e.target.value)} />}</details>}

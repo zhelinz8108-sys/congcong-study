@@ -108,6 +108,10 @@ function serve(asset, { method = "GET", range, profile = "draft", access = "vali
 }
 assert.equal((await serve("guide", { access: "" })).status, 401);
 assert.equal((await serve("math-final-answers-1", { method: "HEAD" })).status, 403);
+for (const n of [11, 20, 30]) {
+  assert.equal((await serve("math-final-answers-" + n)).status, 403);
+}
+assert.equal((await serve("math-final-student-31")).status, 404);
 assert.equal((await serve("missing")).status, 404);
 assert.equal(reads, 0);
 

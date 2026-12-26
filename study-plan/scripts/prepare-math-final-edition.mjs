@@ -47,6 +47,7 @@ export async function compileMathFinalEdition(root, secret) {
   const assessment = await loadJSON(metadata);
   const guides = await loadJSON(catalog);
   const student = guides.find(g => g.id === "math-final-student");
+  const answers = guides.find(g => g.id === "math-final-answers");
   const pack = guides.find(g => g.id === "math-final-pack");
   const manifest = await loadJSON(path.join(revision, "edition.json"));
   assert.equal(assessment.sha256, manifest.source, "Rebase the editorial changes on the new edition");
@@ -68,11 +69,12 @@ export async function compileMathFinalEdition(root, secret) {
   assert.equal(book.length, 10);
   const archive = new AdmZip(await readAsset(pack));
   const combined = await PDFDocument.create();
-  async function append(pdf) {
+  const combinedAnswers = await PDFDocument.create();
+  async function append(pdf, target = combined) {
     const source = await PDFDocument.load(pdf, { updateMetadata: false });
-    const pages = await combined.copyPages(source, source.getPageIndices());
+    const pages = await target.copyPages(source, source.getPageIndices());
     assert.ok(pages.length);
-    for (const page of pages) combined.addPage(page);
+    for (const page of pages) target.addPage(page);
   }
   // Keep the original first paper and every answer booklet byte for byte.
   const name = n => "学生卷/第" + String(n).padStart(2, "0") + "卷-学生卷.pdf";
@@ -86,6 +88,42 @@ export async function compileMathFinalEdition(root, secret) {
     await append(pdf);
     archive.updateFile(name(update.number), pdf);
     assert.equal(digest(archive.readFile(name(update.number))), check.student);
+  }
+
+  const extension = path.join(root, "content/math-final-extension");
+  const additional = await loadJSON(path.join(extension, "edition.json"));
+  const chunks = [];
+  for (let i = 1; i <= additional.parts; i++) chunks.push(await open(path.join(extension, "part-" + i + ".encrypted.json")));
+  const payload = Buffer.concat(chunks);
+  assert.equal(digest(payload), additional.sha256);
+  const { books, pdfs } = JSON.parse(brotliDecompressSync(payload, { maxOutputLength: 48_000_000 }));
+  assert.equal(books.length, 20);
+  assert.equal(pdfs.length, books.length);
+  assert.equal(additional.papers.length, books.length);
+  await append(await readAsset(answers), combinedAnswers);
+  const stems = new Set();
+  for (const [i, paper] of books.entries()) {
+    const number = 11 + i;
+    const expected = additional.papers[i];
+    assert.equal(expected.number, number);
+    assert.equal(paper.questions.length, 50);
+    assert.equal(paper.keys.length, 50);
+    assert.equal(digest(JSON.stringify(paper.questions.map(q => q.stem))), expected.stems);
+    assert.doesNotMatch(JSON.stringify(paper), /<(?:script|iframe|foreignObject|image|object|embed|a)\b|\bon\w+\s*=|javascript:/i);
+    for (const q of paper.questions) {
+      assert.ok(q.stem && !stems.has(q.stem), "Duplicated new question on paper " + number);
+      stems.add(q.stem);
+    }
+    book.push(paper);
+    for (const [type, label, output] of [["student", "学生卷", combined], ["answers", "答案解析", combinedAnswers]]) {
+      const file = label + "/第" + number + "卷-" + label + ".pdf";
+      const pdf = Buffer.from(pdfs[i][type], "base64");
+      assert.equal(digest(pdf), expected[type]);
+      await append(pdf, output);
+      assert.ok(!archive.getEntry(file));
+      archive.addFile(file, pdf);
+      assert.equal(digest(archive.readFile(file)), expected[type]);
+    }
   }
 
   // Use new inodes, even when the release was seeded from existing assets.
@@ -104,6 +142,7 @@ export async function compileMathFinalEdition(root, secret) {
   }
   await saveAsset(assessment, brotliCompressSync(Buffer.from(JSON.stringify(book))));
   await saveAsset(student, Buffer.from(await combined.save()));
+  await saveAsset(answers, Buffer.from(await combinedAnswers.save()));
   await saveAsset(pack, archive.toBuffer());
   await replaceJSON(metadata, assessment);
   await replaceJSON(catalog, guides);

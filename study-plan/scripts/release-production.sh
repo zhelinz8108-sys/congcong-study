@@ -686,7 +686,7 @@ systemctl start study-plan.service
 wait_healthy 3001 || fail 'Activated database/storage health failed.'
 run_worker verify "$app" 3001
 # Forward bounded aggregate counts only. No question text or learner data.
-sed -nE '/^Exam diagrams paper=([1-9]|10) checked=50 original=[0-9]{1,2} grid=[0-9]{1,2} compass=[0-9]{1,2} route=[0-9]{1,2} reference=[0-9]{1,2} missing=[0-9]{1,2} geometry=[0-9]{1,2} pending=[0-9]{1,2} added=[0-9]{1,2} positionAdded=[0-9]{1,2} geometryAdded=[0-9]{1,2}$/p' "$backup/verify.log" | tail -n 10
+sed -nE '/^Exam diagrams paper=([1-9]|[12][0-9]|30) checked=50 original=[0-9]{1,2} grid=[0-9]{1,2} compass=[0-9]{1,2} route=[0-9]{1,2} reference=[0-9]{1,2} missing=[0-9]{1,2} geometry=[0-9]{1,2} pending=[0-9]{1,2} added=[0-9]{1,2} positionAdded=[0-9]{1,2} geometryAdded=[0-9]{1,2}$/p' "$backup/verify.log" | tail -n 30
 sed -nE '/^Vocabulary book [1-3]: source=[0-9]+ retained=[0-9]+ removed=[0-9]+$/p' "$backup/verify.log"
 grep -Fx 'English homepage navigation verified.' "$backup/verify.log"
 grep -Fx 'Math homepage navigation verified.' "$backup/verify.log"
