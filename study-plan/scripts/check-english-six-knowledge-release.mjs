@@ -122,7 +122,9 @@ for (let n = 1; n <= 10; n++) {
   assert.ok(directory.text.includes(`href="${examPath}/${n}"`));
   const exam = await get(examPath + "/" + n);
   assert.equal(exam.response.status, 200);
-  assert.equal((exam.text.match(/data-question="/g) || []).length, 65);
+  assert.equal((exam.text.match(/data-question="/g) || []).length, 70);
+  assert.equal((exam.text.match(/<img [^>]*src="data:image\/svg/g) || []).length, 6);
+  assert.ok(exam.text.includes("短文首字母填空"));
   assert.doesNotMatch(exam.text, /"marks":\[|参考范文|听力原文/);
   const track = await fetch(base + "/api/english/final-exams/media/" + n + ".mp3", {
     headers: { ...headers, Range: "bytes=0-15" }, signal: AbortSignal.timeout(8000),
@@ -135,4 +137,4 @@ assert.equal(blankPaper.status, 200);
 assert.equal(blankPaper.headers.get("content-type"), "application/pdf");
 const privateExam = await get(examPath + "/1", false);
 assert.doesNotMatch(privateExam.text, /data-english-paper=|data-question=/);
-console.log("English final exams verified: 10 papers, 650 items, private audio ranges and student PDF.");
+console.log("English final exams verified: 10 papers, 700 items, private audio ranges and student PDF.");

@@ -3,14 +3,15 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { catalogue } from "@/lib/english-term/detail/catalogue";
-import { letter, type Assessment, type EnglishPaper, type ExamSection, type Explanation } from "@/lib/english-finals";
+import { itemCount, letter, type Assessment, type EnglishPaper, type ExamSection, type Explanation } from "@/lib/english-finals";
 import { writing } from "./writing";
+import { listeningPictures } from "./pictures";
 import times from "./times.json";
 
-const lengths = [5, 5, 5, 5, 3, 7, 5, 5, 5, 5, 5, 5, 5];
-const points =  [1, 2, 2, 1, 1, 1, 1, 2, 1, 1, 1, 2, 2];
+const lengths = [5, 5, 5, 5, 3, 7, 5, 5, 5, 5, 5, 5, 5, 5];
+const points =  [1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2];
 // Fixed variants balance the 30 three-way questions on each paper (10 A, 10 B, 10 C).
-const variants = [780, 2045, 227, 868, 243, 306, 522, 384, 293, 172];
+const variants = [309, 194, 3634, 983, 556, 4644, 227, 1307, 652, 725];
 // Question order is fixed across the printed edition, browser and grading API.
 function arrange(seed: string, values: string[]) {
   if (values.length === 2 && values.includes("True") && values.includes("False")) return ["True", "False"];
@@ -48,7 +49,7 @@ function parse(number: number) {
   const key: Omit<Explanation, "correct">[] = [];
   const sections = collections.flatMap(group => group[i]).map(([header, ...rows], section): ExamSection => {
     if (lengths[section] !== rows.length) throw new Error("Wrong section length: " + number + "/" + section);
-    const matching = section === 8;
+    const matching = section === 9;
     const [title, second, third, script] = unpack(header, matching ? 3 : 4);
     const passage = matching ? second : third;
     const instruction = matching ? "从六个选项中选出五个补全对话，每项限用一次。" : second;
@@ -67,10 +68,12 @@ function parse(number: number) {
       const options = matching ? bank.map((_, n) => letter(n)) : fill ? [] : arrange(number + "/" + variants[i] + "/" + id, values);
       const answers = matching ? [letter(bank.indexOf(raw))] : fill ? values : [values[0]];
       key.push({ answers, why, point: ref, lesson: topic.title, script: audio });
-      return { id, stem, options, points: points[section] };
+      const pictures = section === 1 ? listeningPictures(number, id, options) : undefined;
+      return { id, stem, options, points: points[section], ...(pictures && { pictures }) };
     });
     return { title, instruction, passage, bank, questions };
   });
+  if (sections.length !== lengths.length || key.length !== itemCount) throw new Error("Incomplete exam " + number);
   const paper: EnglishPaper = { ...summaries[i], task, targets, times: times[i], sections };
   return { paper, key, solution: { model, tip, point, scripts } };
 }

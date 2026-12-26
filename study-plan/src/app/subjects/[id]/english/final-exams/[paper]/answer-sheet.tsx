@@ -1,13 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { bands, criteria, letter, skillFor, skills, writingGuide,
   type Assessment, type EnglishPaper, type Explanation, type Prompt } from "@/lib/english-finals";
-import { blank, score, useAttempt } from "../progress";
+import { blank, score, useAttempt, PreviousAttempt } from "../progress";
 import s from "../exams.module.css";
 
-const numerals = "一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四".split(" ");
+const numerals = "一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五".split(" ");
 const target = (id: string) => document.getElementById(id)?.scrollIntoView({ block: "start" });
 const words = (text: string) => text.match(/[a-zA-Z0-9]+(?:['’-][a-zA-Z]+)*/g)?.length ?? 0;
 const media = (n: number) => "/api/english/final-exams/media/" + n + ".mp3";
@@ -49,15 +50,17 @@ function Item({ question: q, response, set, mark, base, disabled, matching }: {
   return <div className={s.item} id={"q-" + q.id} data-question={q.id}>
     <div className={s.stem} id={group}><b>{q.id}.</b><span>{q.stem}</span></div>
     {q.options.length
-      ? <div role="radiogroup" aria-labelledby={group} className={matching ? s.match : s.options}>
+      ? <div role="radiogroup" aria-labelledby={group} className={matching ? s.match : q.pictures ? s.options + " " + s.pictures : s.options}>
         {q.options.map((option, i) => <label key={option} data-checked={option === response}
           data-right={mark?.answers.includes(option)}>
           <input type="radio" name={group} value={option} checked={option === response} disabled={disabled}
             onChange={() => set(option)} />
-          {!matching && <b>{letter(i)}.</b>}{option}
+          {!matching && <b>{letter(i)}.</b>}
+          {q.pictures ? <Image src={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(q.pictures[i])}
+            width={100} height={60} unoptimized loading="eager" alt={option} /> : option}
         </label>)}
       </div>
-      : <input type="text" className={s.fill} aria-labelledby={group} placeholder="在此填入答案" autoCorrect="off"
+      : <input type="text" className={s.fill} aria-labelledby={group} placeholder={q.id >= 41 && q.id <= 45 ? "写完整单词，含首字母" : "在此填入答案"} autoCorrect="off"
         autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={180}
         value={response} disabled={disabled} onChange={e => set(e.target.value)} />}
     {mark && <div className={s.explain} data-wrong={!mark.correct}>
@@ -112,20 +115,21 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
       <button onClick={() => window.print()}>打印空白卷</button>
     </nav>
     <header className={s.paperHead}>
-      <p className={s.kicker}>译林六上英语　/　期末模拟卷 {String(paper.number).padStart(2, "0")}</p>
+      <p className={s.kicker}>译林六上英语　/　修订版 · 期末模拟卷 {String(paper.number).padStart(2, "0")}</p>
       <h1>{paper.title}</h1>
       <p>建议 60 分钟　·　满分 100 分　·　中等偏难</p>
       <div className={s.print}>班级 __________　姓名 __________　得分 ________</div>
     </header>
-    {!report && <p className={s.note}>填空只写空缺部分。听力可分段播放，每题读两遍。答卷自动保存在当前浏览器，切换设备不会同步。</p>}
+    <PreviousAttempt profile={profile} number={paper.number} />
+    {!report && <p className={s.note}>听力可分段播放，每段读两遍。首字母填空请写完整单词。答卷自动保存在当前浏览器，切换设备不会同步。</p>}
     {temporary && <p role="alert" className={s.warning}>浏览器禁止保存，关闭本页会丢失本次作答。</p>}
     <div className={s.jump}>
       <select aria-label="跳到大题" value="" onChange={e => target(e.target.value)}>
         <option value="" disabled>跳到大题</option>
         {paper.sections.map((section, i) => <option key={i} value={"sec-" + i}>{numerals[i]}、{section.title}</option>)}
-        <option value="q-66">十四、书面表达</option>
+        <option value="q-71">十五、书面表达</option>
       </select>
-      <span>{report ? "错题 " + mistakes.length : "已答 " + (66 - unanswered.length) + "/66"}</span>
+      <span>{report ? "错题 " + mistakes.length : "已答 " + (71 - unanswered.length) + "/71"}</span>
       <button onClick={() => target(report ? "result" : "submit")}>{report ? "成绩" : "交卷"}</button>
     </div>
     {report && <section className={s.result} id="result" aria-live="polite">
@@ -133,12 +137,12 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
       <h2>{total === null ? "客观题 " + report.score + " / 90" : "总分 " + total + " / 100"}</h2>
       <div className={s.distribution}>
         {subtotals.map((n, i) => <span key={i}>{skills[i]} {n}/{bands[i]}</span>)}
-        <button onClick={() => target("q-66")}>{total === null ? "作文待评" : "写作 " + (total - report.score) + "/10"} →</button>
+        <button onClick={() => target("q-71")}>{total === null ? "作文待评" : "写作 " + (total - report.score) + "/10"} →</button>
       </div>
       <p>{mistakes.length ? "点题号看错题或漏答题的解析。" : "客观题全部答对了！"}</p>
       <div className={s.grid}>{mistakes.map(n => <button key={n} onClick={() => target("q-" + n)}>{n}</button>)}</div>
       <div className={s.row}>
-        <button onClick={() => target("q-66")}>范文与评分表 →</button>
+        <button onClick={() => target("q-71")}>范文与评分表 →</button>
         <button onClick={() => {
           if (window.confirm("重新作答会清空本卷在本机的答案、作文和成绩。确定重做吗？")) {
             save(blank()); window.scrollTo(0, 0);
@@ -166,11 +170,11 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
             }} mark={report?.marks[q.id - 1]} base={base} disabled={blocked} matching={section.bank.length > 0} />)}
         </section>)}
     </div>)}
-    <div className={s.area} id="q-66">
+    <div className={s.area} id="q-71">
       <h2><span>04</span>书面表达 · 10 分</h2>
       <section className={s.section}>
-        <h3>十四、英语写作</h3><p className={s.instruction}>{writingGuide}</p>
-        <label className={s.task} htmlFor="essay">66. {paper.task}</label>
+        <h3>十五、英语写作</h3><p className={s.instruction}>{writingGuide}</p>
+        <label className={s.task} htmlFor="essay">71. {paper.task}</label>
         <textarea rows={9} id="essay" value={essay} maxLength={3000} disabled={blocked} autoCorrect="off" spellCheck={false}
           placeholder="Write here..." onChange={e => { save({ ...attempt, essay: e.target.value }); setConfirm(false); }} />
         <div className={s.print}>{Array.from({ length: 10 }, (_, n) => <hr key={n} />)}</div>

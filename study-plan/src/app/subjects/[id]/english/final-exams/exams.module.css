@@ -61,6 +61,7 @@ a.entry:hover { text-decoration:none!important; border-color:#cd7640;box-shadow:
 .entry strong { display:inline-block; margin-top:.35rem; color:var(--rust);font-size:.92rem }
 .reference { margin:1.4rem 0; padding-top:1rem; border-top:1px solid var(--line) }
 .reference p { margin:.75rem 0 }
+.page [data-old-exam] { margin:1rem 0; color:var(--muted); white-space:pre-wrap }
 .reference summary,.reference a,.review a,.explain a { color:var(--rust);font-weight:bold }
 .jump {
   position:sticky;top:0;z-index:3;
@@ -99,6 +100,7 @@ a.entry:hover { text-decoration:none!important; border-color:#cd7640;box-shadow:
 .item { padding:1.1rem 0;border-top:1px solid #f2e6d9 }
 .item:last-child { padding-bottom:.15rem }
 .stem { display:flex;align-items:baseline;gap:.62rem;font-size:1.08rem;line-height:1.65;white-space:pre-line }
+.stem b { flex:none; white-space:nowrap }
 .stem b,.bank b { color:var(--rust);font-weight:750 }
 .options { display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.72rem }
 .match { margin-top:.6rem }
@@ -115,6 +117,10 @@ a.entry:hover { text-decoration:none!important; border-color:#cd7640;box-shadow:
 .match label { align-items:center }
 .match input,.options input { margin-right:.2rem;flex-shrink:0 }
 .options b { color:var(--muted) }
+.pictures { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.25rem,1.4vw,.75rem) }
+.options.pictures label { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:.25rem; padding:.4rem; min-width:0 }
+.pictures img { grid-column:1/-1; margin:auto; width:min(100%,8.5rem); height:auto }
+.pictures b { font-size:.95rem }
 .page label[data-checked="true"] { background:#ffedda;border-color:#bc5b25 }
 .page label[data-right="true"] { background:#ebf6ef;border-color:#559768;color:#205834 }
 .page label[data-checked="true"][data-right="false"] { background:#fdf1ee;border-color:#b24a36 }
@@ -162,7 +168,7 @@ a.entry:hover { text-decoration:none!important; border-color:#cd7640;box-shadow:
   .stem { font-size:1.03rem }
 }
 @media print {
-  :global(body):has(.page) > :not(.page):not(:has(.page)),.back,.audio,.explain,.submit,.note,.warning,.review,.jump,.result,.transcript,
+  :global(body):has(.page) > :not(.page):not(:has(.page)),.page [data-old-exam],.back,.audio,.explain,.submit,.note,.warning,.review,.jump,.result,.transcript,
   .page input,.page textarea,.page button { display:none!important }
   :global(body):has(.page) { background:white;display:block }
   main.page { margin:0;width:100%;color:black;line-height:1.45;font-size:11pt }
@@ -178,5 +184,8 @@ a.entry:hover { text-decoration:none!important; border-color:#cd7640;box-shadow:
   .passage,.bank { padding:.3rem .6rem; border:1px solid #ccc; margin:.5rem 0 }
   .options,.match { margin:.15em 0 0 1.4em;gap:1.4rem }
   .page .options label,.page .match label { padding:0;min-height:0;background:none!important;color:black!important;border:none!important }
+  .page .pictures { display:flex; gap:1.7rem }
+  .page .pictures label { display:flex }
+  .pictures img { width:66pt }
   .item:has(.fill)::after { content:"";display:block;width:75%;border-bottom:1px solid #999;margin:1.35em 0 .2em 1.3em }
 }

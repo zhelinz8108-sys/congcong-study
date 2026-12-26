@@ -1,12 +1,12 @@
 "use client";
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-import type { Assessment } from "@/lib/english-finals";
+import { itemCount, type Assessment } from "@/lib/english-finals";
 
 export type Attempt = {
   answers: string[]; essay: string; report: Assessment | null; rubric: string[];
 };
 export function blank(): Attempt {
-  return { answers: Array(65).fill(""), essay: "", report: null, rubric: ["", "", "", ""] };
+  return { answers: Array(itemCount).fill(""), essay: "", report: null, rubric: ["", "", "", ""] };
 }
 export function score(attempt: Attempt) {
   if (!attempt.report || attempt.rubric.includes("")) return null;
@@ -23,8 +23,7 @@ const subscribe = (update: () => void) => {
   };
 };
 const server = () => null;
-export function useAttempt(profile: string, number: number) {
-  const key = `english:finals:2026:v1:${profile}:${number}`;
+function useStoredAttempt(key: string, count: number) {
   const read = useCallback(() => {
     if (temporary.has(key)) return temporary.get(key)!;
     try { return localStorage.getItem(key) ?? ""; } catch { return ""; }
@@ -34,13 +33,18 @@ export function useAttempt(profile: string, number: number) {
     if (data) {
       try {
         const value = JSON.parse(data) as Attempt;
-        if (Array.isArray(value.answers) && value.answers.length === 65 && value.answers.every(a => typeof a === "string")
+        if (Array.isArray(value.answers) && value.answers.length === count && value.answers.every(a => typeof a === "string")
           && typeof value.essay === "string" && Array.isArray(value.rubric) && value.rubric.length === 4
-          && (!value.report || value.report.marks?.length === 65)) return value;
+          && (!value.report || value.report.marks?.length === count)) return value;
       } catch { /* A damaged browser record must not block the paper. */ }
     }
     return blank();
-  }, [data]);
+  }, [data, count]);
+  return { data, attempt };
+}
+export function useAttempt(profile: string, number: number) {
+  const key = `english:finals:2026:v2:${profile}:${number}`;
+  const { data, attempt } = useStoredAttempt(key, itemCount);
   function save(value: Attempt) {
     const encoded = JSON.stringify(value);
     try {
@@ -58,5 +62,21 @@ export function PaperStatus({ profile, number }: { profile: string; number: numb
   const total = score(attempt);
   const done = [...attempt.answers, attempt.essay].filter(x => x.trim()).length;
   return <strong>{total !== null ? `总分 ${total} / 100 · 看解析` : attempt.report
-    ? `客观题 ${attempt.report.score} / 90 · 作文待评` : done ? `继续答题 · 已答 ${done} / 66` : "开始答题"}</strong>;
+    ? `客观题 ${attempt.report.score} / 90 · 作文待评` : done ? `继续答题 · 已答 ${done} / ${itemCount + 1}` : "开始答题"}</strong>;
+}
+
+// The original 65 items have different numbers and choices. Preserve the
+// learner's own draft and result for reading, without copying them into v2.
+export function PreviousAttempt({ profile, number }: { profile: string; number: number }) {
+  const { attempt } = useStoredAttempt(`english:finals:2026:v1:${profile}:${number}`, 65);
+  const { essay, answers, report } = attempt;
+  if (!essay && !report && !answers.some(a => a.trim())) return null;
+  const total = score(attempt);
+  return <details data-old-exam="">
+    <summary>查看初版作答记录 · {total !== null ? `总分 ${total} / 100` :
+      report ? `客观题 ${report.score} / 90` : "未交卷"}</summary>
+    <p>下方保留你在初版填写的答案，题号和选项与修订版不同。</p>
+    {answers.map((a, i) => a.trim() ? <p key={i}>{i + 1}. {a}</p> : null)}
+    {essay && <p>66. {essay}</p>}
+  </details>;
 }

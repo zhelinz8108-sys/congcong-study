@@ -16,14 +16,14 @@ export default async function Exams({ params }: { params: Promise<{ id: string }
     <nav className={s.back}><Link href={`/subjects/${id}`}>← 英语首页</Link>
       <Link href={base + "/term-review"} prefetch={false}>复习知识点 →</Link></nav>
     <header className={s.hero}>
-      <p className={s.kicker}>译林版 · 六年级上册　/　中等偏难</p>
+      <p className={s.kicker}>译林版 · 六年级上册　/　中等偏难 · 修订版</p>
       <h1>英语期末模拟卷</h1>
       <p>10 套原创试卷 · 每卷 60 分钟 · 满分 100 分</p>
       <div className={s.distribution}>
         <span>听力 30</span><span>语言与交际 30</span><span>完形与阅读 30</span><span>写作 10</span>
       </div>
     </header>
-    <p className={s.note}>每卷覆盖八个单元。听力材料读两遍，交卷后看逐题解析、原文和范文。作文按评分表自评。答卷保存在本机浏览器。</p>
+    <p className={s.note}>每卷覆盖八个单元，含听对话选图、短文首字母填空和任务型阅读。交卷后可看 70 道题的解析、听力原文和作文范文。作文按评分表自评。新旧答卷分开保存在本机浏览器。</p>
     <a className={s.download} href="/api/english/final-exams/media/student.pdf" download>下载 10 套空白学生卷 <span>A4 · 60 页　↓</span></a>
     <div className={s.library}>
       {summaries.map(item => <Link prefetch={false} href={base + "/final-exams/" + item.number}
@@ -41,8 +41,10 @@ export default async function Exams({ params }: { params: Promise<{ id: string }
       </Link>)}
     </div>
     <details className={s.reference}><summary>命题参考与听力说明</summary>
-      <p>考点来自本站译林六上八个单元。参考东城区 2024—2025 学年第一学期六年级英语期末卷的公开听力题型记录，以及六份人教 PEP 版六上模拟卷的笔试任务。题目、分值和范文均为本站另行设计。</p>
-      <p><a href="https://github.com/Everydaaaaaaaaaaaaaaay/rplearn/blob/a2846cef061f41fbcea81c4b69fc056f5e18b928/Research/GuYouJi-English-Benchmark/CompleteCoverage20261017/SchoolListeningSourceModes-v0.32.json" target="_blank" rel="noreferrer">东城区听力结构记录</a>　<a href="https://github.com/zhuguli1021-eng/primary-english-knowledge-graph/tree/main/corpus/六年级上" target="_blank" rel="noreferrer">六上卷 15–20 的公开题面</a></p>
+      <p>按本站 2026 秋译林六上八单元编写。修订参考了<a href="https://github.com/Xuu-zz/English-Grammar-quiz-66/blob/main/lianxi.html#L647-L1947" target="_blank" rel="noreferrer">新版单元拔高练习</a>的改句、补句和首字母填空，以及<a href="https://github.com/shinelee2014/listen-pick" target="_blank" rel="noreferrer">苏州小学听力练习</a>的听音选图形式。</p>
+      <p>尚未核实江苏新版期末真卷。题量、分值和难度由本站设计。每卷保留基础题，较难的题目要求结合上下文、辨别计划变化或整合多条线索。</p>
+      <p>初版还参考过以下跨教材资料。</p>
+      <p><a href="https://github.com/Everydaaaaaaaaaaaaaaay/rplearn/blob/a2846cef061f41fbcea81c4b69fc056f5e18b928/Research/GuYouJi-English-Benchmark/CompleteCoverage20261017/SchoolListeningSourceModes-v0.32.json" target="_blank" rel="noreferrer">东城区听力结构记录</a>　<a href="https://github.com/zhuguli1021-eng/primary-english-knowledge-graph/tree/main/corpus/六年级上" target="_blank" rel="noreferrer">人教 PEP 六上模拟卷 15–20</a></p>
       <p>听力由英语合成语音朗读。使用 Piper 英式英语 Alba 和 Alan 声音模型。<a href="https://datashare.ed.ac.uk/handle/10283/3270" target="_blank" rel="noreferrer">Alba 语料</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
     </details>
   </main>;

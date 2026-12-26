@@ -1,4 +1,4 @@
-export type Prompt = { id: number; stem: string; options: string[]; points: number };
+export type Prompt = { id: number; stem: string; options: string[]; pictures?: string[]; points: number };
 export type ExamSection = {
   title: string; instruction: string; passage: string; bank: string[]; questions: Prompt[];
 };
@@ -9,6 +9,7 @@ export type EnglishPaper = ExamSummary & {
 export type Explanation = { correct: boolean; answers: string[]; why: string; point: string; lesson: string; script: string };
 export type Assessment = { marks: Explanation[]; score: number; model: string; tip: string; point: string; scripts: string[] };
 
+export const itemCount = 70;
 export const skills = ["听力", "语言与交际", "完形与阅读", "书面表达"];
 export const bands = [30, 30, 30, 10];
 export const criteria = [
@@ -19,7 +20,7 @@ export const criteria = [
 ] as const;
 export const writingGuide = "根据要求用英语写一篇不少于 50 词的短文。标题、称呼和署名不计入词数，不出现真实学校或姓名。";
 export function skillFor(index: number) {
-  return index < 4 ? 0 : index < 9 ? 1 : index < 13 ? 2 : 3;
+  return index < 4 ? 0 : index < 10 ? 1 : index < 14 ? 2 : 3;
 }
 export const letter = (index: number) => String.fromCharCode(65 + index);
 export function validPaper(value: string) {

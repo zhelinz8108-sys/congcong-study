@@ -5,7 +5,7 @@
 2.08|选择合适的应答。|It's the king's.~It's behind the curtain.~It's a gold one.|Whose 问帽子归谁，the king's 表示国王的。|Whose hat is this on the chair?
 3.32|选择合适的应答。|My music teacher did.~She taught us a song.~I learnt it on Tuesday.|Who 是做动作的人，回答要指出教唱的人。|Who taught you the new song?
 5.27|选择合适的应答。|Yes, we will.~Yes, we were.~Yes, they did.|Will you two 问你们俩是否愿意帮忙收起椅子。回答者也在其中，肯定回答用 we will。|Will you two help put the chairs away?
-@听对话，选答案|听五段小对话，根据每段对话选择正确答案。|-|-
+@听对话，选图或答案|听五段小对话，按问题选出相符的图片或文字。|-|-
 1.18|When will the children start singing?|At half past three.~At three.~At four.|三点到场，半小时后开始唱，四点结束。|M: Do we start singing at three?\nF: Come at three to get ready. We'll start half an hour later and finish at four.
 1.10|What will the boy try next?|Singing the words.~Writing the words again.~Reading the words faster.|男孩写过两次仍记不住，最后接受了唱出来的建议。|M: I wrote the words twice, but I still forget them.\nF: Try singing them to a tune you know.\nM: I'll try that now.
 7.09|What did the children use to make the moon?|An old paper plate.~A yellow box.~A round mirror.|男孩猜是镜子，女孩说明月亮是涂成黄色的旧纸盘。|M: Is that big moon a round mirror?\nF: No, we painted an old paper plate yellow. The mirror is in the box.
@@ -30,7 +30,7 @@
 2.06|选择合适的应答。|No, that's all right. I have another one.~You're welcome. Thanks for the gift.~Yes, it's your turn now.|对方为弄断尺子道歉，That's all right 表示谅解。|I'm sorry I broke your ruler. Are you upset with me?
 3.33|选择合适的应答。|The woman at the desk.~A small blue bag.~At the front gate.|Who 在这里问接收钱包的人，不能只说地点。|Who did you give the lost wallet to?
 6.29|选择合适的应答。|Of course. Here you are.~Yes, I put them on.~They were on the bus.|pass me 是请人递东西，用 Here you are 回应请求。|Will you pass me those glasses, please?
-@听对话，选答案|听五段小对话，根据每段对话选择正确答案。|-|-
+@听对话，选图或答案|听五段小对话，按问题选出相符的图片或文字。|-|-
 2.08|Which lunch box is the girl's?|The one with a fish.~The one with a cat.~The one with a bird.|猫图案的饭盒属于女孩的兄弟，Mine has a fish on it 说明她自己的饭盒上有鱼。|M: Is this box with a cat yours?\nF: That's my brother's. Mine has a fish on it.\nM: Here it is, next to the one with a bird.
 8.40|Where did the boy last use his card?|On the bus.~In the shop.~At the cinema.|购物时用现金，看完电影后才刷卡乘车，最后一次用卡是在公交车上。|F: Did you pay by card at the shop?\nM: No, I paid in cash. Then I used my card at the cinema and again on the bus home.
 2.18|Who bought the book?|Jack.~Ella.~Sam.|借书的是埃拉，买书的是杰克，萨姆还没开始借。|F: Is this Ella's book, Jack?\nM: I bought it last week. Ella borrowed it from me.\nF: Can Sam borrow it next?\nM: Yes, when Ella gives it back.
@@ -55,7 +55,7 @@
 3.39|选择合适的应答。|She studied plants.~Yes, she did.~In the fields.|问题请人从两项研究对象中选择一种，plants 回答了选择。|Did she study plants or animals?
 3.36|选择合适的应答。|Because he never gave up.~He was my uncle.~I saw him on Friday.|Why 问敬佩的原因，never gave up 说的是坚持的品质。|Why do you admire the young runner?
 5.34|选择合适的应答。|Sure. We need one more guide.~I joined last week.~She went with her class.|对方想加入讲解小组，Sure 表示同意并说明还缺一人。|Can I join your team of museum guides?
-@听对话，选答案|听五段小对话，根据每段对话选择正确答案。|-|-
+@听对话，选图或答案|听五段小对话，按问题选出相符的图片或文字。|-|-
 3.30|When did the doctor open her own hospital?|In 1970.~In 1967.~In 1977.|她在一九六七年成为医生，三年后开医院，是一九七〇年。|M: I wrote that she opened the hospital in nineteen sixty-seven.\nF: That's when she became a doctor. She opened her own hospital three years later.
 3.03|What did the scientist invent?|A new lamp.~A cave.~A small fish.|鱼和山洞原本就存在，新发明的是寻找鱼用的灯。|F: Did he invent something to help him see inside the cave?\nM: Yes, a new lamp. With it he discovered a very small fish.
 4.37|Who drew the picture of the nurse?|Her son.~Her father.~Her daughter.|女孩说明画是护士的儿子画的，女儿只是把画带来。|M: Did the nurse's father draw this picture of her?\nF: No, her son did. Her daughter brought it here last week.
@@ -80,7 +80,7 @@
 5.35|选择合适的应答。|I'd love to, but I have a lesson then.~Yes, I made some yesterday.~No, there weren't any.|Would you like to 是邀请，先表示愿意，再说明那时有课，是礼貌婉拒。|Would you like to make dumplings with us this afternoon?
 4.44|选择合适的应答。|For my grandparents.~My brother did.~Some fish and rice.|Who … for 问为谁做饭，不能答做饭的人或菜单。|Who did you cook dinner for?
 3.38|选择合适的应答。|It was lovely.~By train.~At my uncle's house.|How was 问体验如何，lovely 表示很愉快。|How was your family party last night?
-@听对话，选答案|听五段小对话，根据每段对话选择正确答案。|-|-
+@听对话，选图或答案|听五段小对话，按问题选出相符的图片或文字。|-|-
 4.05|How old is Grandma today?|Sixty-two.~Twenty-six.~Eight.|六根长蜡烛表示六十岁，两根短的再加两岁。|M: Only eight candles for Grandma?\nF: Each long one means ten years. Each short one means one year.\nM: I see six long ones and two short ones.
 4.28|When will the cousins visit?|On Sunday morning.~On Saturday evening.~On Sunday evening.|原定周六晚上，因为火车要到第二天早晨才到，改为周日上午见。|F: Are our cousins still coming on Saturday evening?\nM: Their train won't arrive until the next morning. They'll come straight here for breakfast.
 2.21|Who is the little boy in red to the woman?|Her nephew.~Her son.~Her brother.|my sister’s son 指这位女士的姐妹的儿子，也就是她的外甥。|M: Is the boy in red your son?\nF: My son is in green. The one in red is my sister's son.
@@ -105,7 +105,7 @@
 5.50|选择合适的应答。|The floor is wet.~I bought them yesterday.~It's in the kitchen.|Why 问慢走的原因。地面湿，走快了容易滑倒。|Why should we walk slowly here?
 5.19|选择合适的应答。|Don't worry. I'll take one.~They were heavy yesterday.~I can see two bags.|对方搬不动两个袋子，主动分担一个是直接提供帮助。|These bags are heavy. Can you help me carry them?
 5.36|选择合适的应答。|Thank you. We worked together.~Sorry, I won't do it again.~Yes, I'll start tomorrow.|对方称赞小组刚做完的工作，合适的回应是道谢并肯定合作。|The square looks wonderful. How did your team do such a great job?
-@听对话，选答案|听五段小对话，根据每段对话选择正确答案。|-|-
+@听对话，选图或答案|听五段小对话，按问题选出相符的图片或文字。|-|-
 5.47|Which bin can the children use now?|The one near the bridge.~The one outside the shop.~The one by the bus stop.|商店外的桶已满，车站旁的坏了，桥边的才有空间。|F: The bin outside the shop is full. How about the one by the bus stop?\nM: It's broken. There's an empty one near the bridge.
 5.03|How many children will count the bikes?|Six.~Eight.~Four.|八人里两人去数汽车，其余六人负责数自行车。|M: Have all eight children gone to count bikes?\nF: Two of them are counting cars. The others are counting bikes in pairs.
 5.13|Why did the boy fall down?|He stepped on a banana skin.~He ran into a tree.~He slipped on wet grass.|草地是干的，男孩说明踩中了树下的香蕉皮。|F: Did you fall because the grass was wet?\nM: It was dry. I stepped on a banana skin under that tree.
@@ -130,7 +130,7 @@
 6.34|选择合适的应答。|I'll also take my own cup.~I'll use both sides of each sheet.~I drew on the back too.|已经提到双面用纸，else 要求补充另一种做法，自带杯子符合。|You'll use both sides of the paper. What else will you do?
 6.35|选择合适的应答。|For an hour.~At seven o'clock.~Once a month.|How long 问持续时长，用 for an hour 回答。|How long does the green club meeting last?
 6.30|选择合适的应答。|Our monitor will.~A picture of the Earth.~After the lesson.|Who 问负责画画的人，monitor 指班长。|Who will draw the picture on our poster?
-@听对话，选答案|听五段小对话，根据每段对话选择正确答案。|-|-
+@听对话，选图或答案|听五段小对话，按问题选出相符的图片或文字。|-|-
 6.15|How many sheets will the girl need?|Three.~Six.~Twelve.|每面画一幅，两面都用，六幅画需要三张纸。|M: Do you need six sheets of paper for your six pictures?\nF: I can draw one picture on each side. I'll use both sides of every sheet.
 6.36|How long was it before they needed the lights again?|Forty minutes.~An hour.~Twenty minutes.|八点半关灯，九点十分又需要用灯。从八点半到九点是三十分钟，再加十分钟，共四十分钟。|F: Did you keep the lights off for the whole hour from half past eight?\nM: We turned them off at half past eight, but we needed them again at ten past nine.
 6.09|What will Dad do with the water in the bowl?|Water the flowers.~Wash the rice again.~Fill a drinking bottle.|碗里是洗米水，爸爸留着给植物浇水。|M: Don't pour that water away. I've just washed the rice in it.\nF: Shall I put it in your drinking bottle, Dad?\nM: No, it's for the flowers.
@@ -155,7 +155,7 @@
 7.34|选择合适的应答。|Thanks! The bag was my own idea.~No, I didn't buy that bag.~It's a quarter to ten.|对方夸想法有创意，先道谢再介绍作品很自然。|What a clever bag! Did you think of it yourself?
 3.35|选择合适的应答。|I tied them together with string.~I made three of them.~I finished after lunch.|How did you join 问怎样连接，用绳子系起来是具体办法。|How did you join the two boxes?
 5.33|选择合适的应答。|Great! I'll get a small box for them.~They fell off my coat.~No, I can't see his shoes.|对方提议一起收好纽扣，取盒子来装是接受并采取行动。|Shall we keep these buttons for our next art lesson?
-@听对话，选答案|听五段小对话，根据每段对话选择正确答案。|-|-
+@听对话，选图或答案|听五段小对话，按问题选出相符的图片或文字。|-|-
 7.03|How many bags did the children finish?|Three.~Four.~Eight.|四条裤子中还有一条没用，每条做一个包，完成了三个。|M: Did you make one bag from each pair of jeans?\nF: Yes. We had four pairs, but there's still one pair we haven't used.
 7.06|Where should the boy put the jar?|In the box for glass.~In the box for paper.~In the box for metal.|去掉纸标签和金属盖后，问的是玻璃罐本身。|F: Take off the paper label and the metal lid first.\nM: Now where does the jar go?\nF: With the other glass things over there.
 7.37|What must the girl do just before painting?|Dry the tin.~Wash the tin.~Put the pencils in.|已经洗净，涂色前还需擦干，最后才能放铅笔。|F: The tin is clean now. Can I paint it?\nM: Dry it first. After you paint it, wait a day before putting your pencils in.
@@ -180,7 +180,7 @@
 1.29|选择合适的应答。|No, there weren't.~No, they didn't.~No, he wasn't.|Were there 问过去有没有，简答要保留 there，复数用 weren't。|Were there any tall buildings near your old school?
 8.11|选择合适的应答。|She usually pays by phone.~She bought a phone.~It costs thirty yuan.|How does … pay 问平时怎样付款，by phone 表示用手机付。|How does your grandma usually pay for fruit now?
 4.07|选择合适的应答。|That's my dad as a boy.~It's my father's bike.~He took it in summer.|Who 问照片上的小男孩是谁，as a boy 说明是爸爸小时候。|Who's the little boy on the bike in this photo?
-@听对话，选答案|听五段小对话，根据每段对话选择正确答案。|-|-
+@听对话，选图或答案|听五段小对话，按问题选出相符的图片或文字。|-|-
 8.42|How much time does the new journey save?|Thirty minutes.~Twenty minutes.~Fifty minutes.|原来五十分钟，现在二十分钟，少花了三十分钟。|F: Did the old bus take fifteen minutes to reach town?\nM: Fifty, not fifteen. The new train takes only twenty.
 8.13|How much did Grandpa pay for the camera?|Fifty yuan.~Fifteen yuan.~Sixty-five yuan.|十五元是相册的价钱，照相机花了五十元。|M: Did Grandpa really buy this camera for fifteen yuan?\nF: That was the price of the photo book. The camera cost fifty yuan.
 4.49|Who has the watch now?|The boy.~His mother.~His grandfather.|手表先由外公或爷爷送给妈妈，今年又由妈妈转送给男孩。|F: Is that Grandpa's old watch on your wrist?\nM: Yes. He gave it to Mum, and she gave it to me on my birthday this year.
@@ -205,7 +205,7 @@
 1.25|选择合适的应答。|It's Helen's turn.~It's on the left.~It's a lovely picture.|Whose turn 问轮到谁，Helen's 表示海伦的。|Whose turn is it to introduce the next picture?
 3.22|选择合适的应答。|You're welcome. It's just over there.~Yes, I drew that map.~Thank you for coming yesterday.|对方道谢并问是否快到，You're welcome 回应感谢，over there 指出目的地就在附近。|Thanks for showing us the way. Are we nearly there?
 5.41|选择合适的应答。|In the sports hall.~Our sports teacher will.~Because it's raining.|if 引出下雨的条件，Where 要求说出备用场地。|Where will we play the games if it rains?
-@听对话，选答案|听五段小对话，根据每段对话选择正确答案。|-|-
+@听对话，选图或答案|听五段小对话，按问题选出相符的图片或文字。|-|-
 7.18|Which activity can the family still join at ten fifteen?|The art show.~The singing lesson.~The garden walk.|十点十五分花园参观已结束，唱歌课已满，只有美术展还开放且能参加。|M: It's a quarter past ten. Can we join the garden walk?\nF: It ended at ten. The singing lesson is full, but the art show is open until eleven.
 4.36|What will the children do just before the group photo?|Sing a song.~Have lunch.~Visit the library.|合影在唱完歌之后、吃饭之前，图书馆留到下午参观。|F: Shall we take the group photo after lunch?\nM: Let's take it as soon as we finish singing, before we eat. We'll see the library this afternoon.
 8.19|What will the girl use to show her work?|Her paper pictures.~A computer.~Her father's phone.|电脑不能用，爸爸的手机也不在，女孩决定拿出纸画。|M: The computer won't start. Can you use Dad's phone?\nF: He's taken it to work. Luckily, I brought my pictures on paper. I'll show those.
@@ -230,7 +230,7 @@
 4.30|选择合适的应答。|To my little sister.~A story I wrote.~On my next birthday.|Who … to 问将收到礼物的人，答妹妹。|Who will you give your storybook to?
 3.53|选择合适的应答。|I'll keep trying when things get hard.~I met him at the pool.~He won the race in June.|问题问怎样向运动员学习，遇到困难继续努力是可以照做的行动。|How will you follow the swimmer's example?
 6.34|选择合适的应答。|I'll also save rainwater for the trees.~I'll plant a tree too.~I planted one yesterday.|要求在种树以外再想一种办法，收集雨水是新的措施。|You plan to plant a tree. What else will you do for the park?
-@听对话，选答案|听五段小对话，根据每段对话选择正确答案。|-|-
+@听对话，选图或答案|听五段小对话，按问题选出相符的图片或文字。|-|-
 4.21|How old will the girl be when she opens the letter?|Eighteen.~Sixteen.~Twelve.|女孩今天十二岁，约定六年后打开信，届时十八岁。|M: Happy twelfth birthday! Will you open this letter when you're sixteen?\nF: I'll wait six years from today. Then I'll open it with you.
 2.43|What did the boy decide to write about?|Giving back extra money.~Winning a prize.~Buying a new bike.|他选择写退还多找的钱，能用行动说明诚实。|F: Will you write about the prize you won or your new bike?\nM: Neither. I'll write about the day a shopkeeper gave me too much change and I gave it back.
 7.13|What is the old suitcase used for now?|Keeping books.~Carrying clothes.~Growing flowers.|行李箱以前装衣服，曾考虑种花，实际已改成小书箱。|M: Grandma used to pack clothes in that case. Are you going to grow flowers in it?\nF: That was my first idea. Now it's a little library for our street.
