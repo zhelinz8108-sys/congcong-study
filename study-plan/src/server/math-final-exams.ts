@@ -2,37 +2,61 @@ import "server-only";
 import { brotliDecompressSync } from "node:zlib";
 import type { PoolClient } from "pg";
 import { pool } from "@/lib/db";
+import originalAsset from "@/data/math-final-original.json";
 import assessmentAsset from "@/data/math-final-assessment.json";
 import { finalExamNames, questionAnswered, type ExamState, type ExamValues, type ExamSummary } from "@/lib/math-final-exams";
 import { readReviewFile } from "./grade-six-reviews";
 import { gradeExam, type ExamGrade, type ExamPaper } from "./math-final-grading";
 
-let book: Promise<ExamPaper[]> | undefined;
-export async function getExamPaper(number: number) {
-  book ??= readReviewFile(assessmentAsset).then(bytes => {
-    const papers: ExamPaper[] = JSON.parse(brotliDecompressSync(bytes, { maxOutputLength: 5_000_000 }).toString("utf8"));
-    if (papers.length !== finalExamNames.length || papers.some(p => p.questions.length !== 50 || p.keys.length !== 50)) {
-      throw new Error("Invalid final exam edition");
-    }
-    return papers;
-  }).catch(error => { book = undefined; throw error; });
-  return (await book)[number - 1];
+// The previous edition only contains papers 11–30. Keep its keys paired
+// with its submissions, even after the main set and PDFs are replaced.
+const books = new Map<string, Promise<ExamPaper[]>>();
+export async function getExamPaper(number: number, legacy = false) {
+  const original = number > 10 && legacy;
+  const asset = original ? originalAsset : assessmentAsset;
+  const offset = original ? 10 : 0;
+  let book = books.get(asset.id);
+  if (!book) {
+    book = readReviewFile(asset).then(bytes => {
+      const papers: ExamPaper[] = JSON.parse(brotliDecompressSync(bytes, { maxOutputLength: 5_000_000 }).toString("utf8"));
+      if (papers.length !== finalExamNames.length - offset || papers.some(p => p.questions.length !== 50 || p.keys.length !== 50)) {
+        throw new Error("Invalid final exam edition");
+      }
+      return papers;
+    }).catch(error => { books.delete(asset.id); throw error; });
+    books.set(asset.id, book);
+  }
+  return (await book)[number - 1 - offset];
+}
+
+// Only fixed SQL identifiers are used. Old releases can continue to read
+// the original table during rollout or rollback without seeing new answers.
+function examTable(number: number, legacy: boolean) {
+  return number > 10 && !legacy ? "math_final_papers_v2" : "math_final_papers";
 }
 
 type RecordRow = { paper: number; answers: ExamValues; revision: number; grade: ExamGrade | null; submitted_at: Date | null };
 type SummaryRow = Pick<ExamSummary, "paper" | "score">;
 function missingTable(error: unknown) { return (error as { code?: string })?.code === "42P01"; }
-export async function examSummary(student: string, includeProgress = false): Promise<ExamSummary[]> {
+async function summaries(student: string, includeProgress: boolean, first: number, last: number, legacy: boolean): Promise<ExamSummary[]> {
   try {
     const { rows } = await pool.query<SummaryRow & { draft: ExamValues | null }>(
       `SELECT paper, (grade->>'score')::int AS score, CASE WHEN $2::boolean AND grade IS NULL THEN answers END AS draft
-       FROM math_final_papers WHERE student_id=$1 ORDER BY paper`, [student, includeProgress]);
+       FROM ${examTable(first, legacy)} WHERE student_id=$1 AND paper BETWEEN $3 AND $4 ORDER BY paper`, [student, includeProgress, first, last]);
     return Promise.all(rows.map(async ({ paper, score, draft }) => {
       if (!draft) return { paper, score, answered: score === null ? 0 : 50 };
-      const { questions } = await getExamPaper(paper);
+      const { questions } = await getExamPaper(paper, legacy);
       return { paper, score, answered: questions.filter(q => questionAnswered(q, draft)).length };
     }));
   } catch (error) { if (missingTable(error)) return []; throw error; }
+}
+export async function examSummary(student: string, includeProgress = false, legacy = false): Promise<ExamSummary[]> {
+  if (legacy) return summaries(student, includeProgress, 11, 30, true);
+  const [first, extension] = await Promise.all([
+    summaries(student, includeProgress, 1, 10, false),
+    summaries(student, includeProgress, 11, 30, false),
+  ]);
+  return first.concat(extension);
 }
 export function mayDownloadExam(id: string, rows: SummaryRow[]) {
   if (id === "math-final-pack" || id === "math-final-answers") return rows.filter(row => row.score !== null).length === finalExamNames.length;
@@ -51,10 +75,12 @@ function stateFromRow(row: RecordRow | undefined, paper: ExamPaper): ExamState {
   }
   return state;
 }
-const select = "SELECT paper, answers, revision, grade, submitted_at FROM math_final_papers WHERE student_id=$1 AND paper=$2";
-export async function examState(student: string, number: number, paper: ExamPaper) {
+function select(number: number, legacy: boolean) {
+  return `SELECT paper, answers, revision, grade, submitted_at FROM ${examTable(number, legacy)} WHERE student_id=$1 AND paper=$2`;
+}
+export async function examState(student: string, number: number, paper: ExamPaper, legacy = false) {
   try {
-    const record = await pool.query<RecordRow>(select, [student, number]);
+    const record = await pool.query<RecordRow>(select(number, legacy), [student, number]);
     return stateFromRow(record.rows[0], paper);
   } catch (error) { if (missingTable(error)) return stateFromRow(undefined, paper); throw error; }
 }
@@ -83,6 +109,8 @@ async function prepareTable() {
               ADD CONSTRAINT math_final_papers_paper_check CHECK (paper BETWEEN 1 AND 30);
           END IF;
         END $migration$`);
+      await client.query(`CREATE TABLE IF NOT EXISTS math_final_papers_v2 (
+        LIKE math_final_papers INCLUDING ALL, CHECK (paper BETWEEN 11 AND 30))`);
       await client.query("COMMIT");
     } catch (error) { await client.query("ROLLBACK"); throw error; }
     finally { client.release(); }
@@ -92,30 +120,31 @@ async function prepareTable() {
 export class ExamRevisionConflict extends Error {
   constructor(public state: ExamState) { super("这份卷子在其他页面有更新。"); }
 }
-async function recordFinishedPaper(client: PoolClient, student: string, number: number) {
+async function recordFinishedPaper(client: PoolClient, student: string, number: number, legacy: boolean) {
+  const updated = number > 10 && !legacy;
   const created = await client.query(`INSERT INTO practice_rounds(student_id, activity, session_key, answered, due_at)
-    VALUES($1,$2,$3,50,now()) RETURNING id`, [student, "数学期末模拟 · " + finalExamNames[number - 1], "math-final:" + number]);
+    VALUES($1,$2,$3,50,now()) RETURNING id`, [student, "数学期末模拟 · " + finalExamNames[number - 1] + (updated ? "（进阶版）" : ""), (updated ? "math-final:v2:" : "math-final:") + number]);
   await client.query("UPDATE practice_rounds SET finished_at=now() WHERE id=$1", [created.rows[0].id]);
 }
-export async function saveExam(student: string, number: number, paper: ExamPaper, values: ExamValues, revision: number, submit: boolean) {
+export async function saveExam(student: string, number: number, paper: ExamPaper, values: ExamValues, revision: number, submit: boolean, legacy = false) {
   await prepareTable();
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
     await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", [`math-final:${student}:${number}`]);
-    const prior = (await client.query<RecordRow>(select, [student, number])).rows[0];
+    const prior = (await client.query<RecordRow>(select(number, legacy), [student, number])).rows[0];
     if (prior?.submitted_at) {
       await client.query("COMMIT");
       return stateFromRow(prior, paper);
     }
     if ((prior?.revision ?? 0) !== revision) throw new ExamRevisionConflict(stateFromRow(prior, paper));
     const grade = submit ? gradeExam(paper, values) : null;
-    const saved = await client.query<RecordRow>(`INSERT INTO math_final_papers(student_id,paper,answers,revision,grade,submitted_at)
+    const saved = await client.query<RecordRow>(`INSERT INTO ${examTable(number, legacy)}(student_id,paper,answers,revision,grade,submitted_at)
       VALUES($1,$2,$3,$4,$5,CASE WHEN $6::boolean THEN now() END)
       ON CONFLICT(student_id,paper) DO UPDATE SET answers=EXCLUDED.answers, revision=EXCLUDED.revision,
       grade=EXCLUDED.grade, submitted_at=EXCLUDED.submitted_at RETURNING *`,
       [student, number, JSON.stringify(values), revision + 1, grade ? JSON.stringify(grade) : null, submit]);
-    if (submit) await recordFinishedPaper(client, student, number);
+    if (submit) await recordFinishedPaper(client, student, number, legacy);
     await client.query("COMMIT");
     return stateFromRow(saved.rows[0], paper);
   } catch (error) { await client.query("ROLLBACK"); throw error; }

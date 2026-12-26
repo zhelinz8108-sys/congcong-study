@@ -44,11 +44,11 @@ function ReferenceValue({ value }: { value: string }) {
     <span>{fraction[1]}{fraction[2]}</span><span>{fraction[3]}</span>
   </span>;
 }
-export default function PaperForm({ number, student, initial, questions, directory, children }: {
-  number: number; student: string; initial: ExamState; questions: ExamQuestion[]; directory: string; children: ReactNode;
+export default function PaperForm({ number, legacy = false, student, initial, questions, directory, children }: {
+  number: number; legacy?: boolean; student: string; initial: ExamState; questions: ExamQuestion[]; directory: string; children: ReactNode;
 }) {
   const router = useRouter();
-  const draft = useExamDraft(number, student, initial);
+  const draft = useExamDraft(number, student, initial, legacy);
   const { values, result } = draft;
   const answered = questions.map(q => questionAnswered(q, values));
   const missing = answered.indexOf(false), count = answered.filter(Boolean).length;
@@ -100,6 +100,13 @@ export default function PaperForm({ number, student, initial, questions, directo
       resultHeading.current?.focus();
     }
   }, [result, initial.submittedAt]);
+  if (legacy && initial.revision === 0 && !draft.restored) {
+    return <>
+      <nav className="exam-breadcrumb" aria-label="返回"><Link href={directory} prefetch={false}>← 全部试卷</Link></nav>
+      {children}
+      <p className="exam-empty" role="status">{draft.ready ? "没有找到这份原版试卷的作答记录。" : "正在读取本机草稿…"}</p>
+    </>;
+  }
   return <>
     <nav className="exam-breadcrumb" aria-label="返回"><Link href={directory} prefetch={false} onNavigate={event => {
       if (!result) {
@@ -114,7 +121,7 @@ export default function PaperForm({ number, student, initial, questions, directo
       </div><div><h3>本卷成绩</h3><p>答对 {correct} 题 · 答错 {50-correct} 题</p><small>已交卷 · 答案已锁定</small></div></div>
       <div className="exam-tools"><button type="button" onClick={openSheet}>答题卡</button>
         <button type="button" aria-pressed={onlyWrong} disabled={correct === 50} onClick={() => setOnlyWrong(!onlyWrong)}>{onlyWrong ? "显示全部题目" : "只看错题"}</button>
-        <a href={finalExamPdf(number,"answers")} download>下载本卷答案解析 ↓</a></div>
+        {!legacy && <a href={finalExamPdf(number,"answers")} download>下载本卷答案解析 ↓</a>}</div>
     </section> : <section className="exam-progress" aria-label="作答进度">
       <div className="exam-progress-top"><div><strong>已答 {count}</strong><span> / 50 题</span></div>
         <button type="button" className="sheet-trigger" onClick={openSheet}><i className="grid-icon" aria-hidden="true"/>答题卡</button></div>
@@ -162,7 +169,7 @@ export default function PaperForm({ number, student, initial, questions, directo
       </nav>}
     </form>
     {!result && <div className="exam-utilities"><details><summary>试卷说明</summary><p>每题 2 分。多项作答全部正确得分。圆周率取 3.14，要求用 π 表示时保留 π。</p></details>
-      <a href={finalExamPdf(number,"student")} download>打印本卷 ↓</a>
+      {!legacy && <a href={finalExamPdf(number,"student")} download>打印本卷 ↓</a>}
       {count === 50 && current !== 49 && <button type="button" onClick={openSheet}>检查并交卷 →</button>}</div>}
     {draft.failure && <aside role="alert" className="exam-save-error">{draft.failure}
       {draft.conflict ? <><button type="button" onClick={() => draft.resolve(true)}>保留我的修改</button><button type="button" onClick={() => draft.resolve(false)}>采用云端作答</button></>

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { finalExamNames, type ExamSummary } from "@/lib/math-final-exams";
+import { hasOriginalDraft } from "./[paper]/useExamDraft";
 
 const topics = [
   "圆内正方形 · 平行四边形补图 · 购买方案",
@@ -39,15 +40,47 @@ const topics = [
 const filters = ["全部", "待开始", "作答中", "已交卷"] as const;
 type Filter = typeof filters[number];
 
-export default function ExamDirectory({ directory, records, canPrintKeys }: {
-  directory: string; records: ExamSummary[]; canPrintKeys: boolean;
+export default function ExamDirectory({ directory, student, records, originalRecords = [], canPrintKeys }: {
+  directory: string; student: string; records: ExamSummary[]; originalRecords: ExamSummary[]; canPrintKeys: boolean;
 }) {
   const [filter, setFilter] = useState<Filter>("全部");
+  const [localDrafts, setLocalDrafts] = useState<number[]>([]);
+  useEffect(() => {
+    let mounted = true;
+    function readDrafts() {
+      if (mounted) setLocalDrafts(finalExamNames.map((_, i) => i + 1).filter(n => hasOriginalDraft(student, n)));
+    }
+    queueMicrotask(readDrafts);
+    window.addEventListener("storage", readDrafts);
+    window.addEventListener("pageshow", readDrafts);
+    return () => {
+      mounted = false;
+      window.removeEventListener("storage", readDrafts);
+      window.removeEventListener("pageshow", readDrafts);
+    };
+  }, [student]);
   const papers = finalExamNames.map((name, index) => {
     const paper = index + 1, record = records.find(r => r.paper === paper);
     const status = !record ? "待开始" : record.score === null ? "作答中" : "已交卷";
     return { paper, name, record, status, href: directory + "/" + paper };
   });
+  const originals = papers.flatMap(p => {
+    const record = originalRecords.find(r => r.paper === p.paper);
+    if (!record && !localDrafts.includes(p.paper)) return [];
+    return [{ ...p, record, status: record?.score == null ? "作答中" : "已交卷", href: p.href + "?edition=original" }];
+  });
+  function row({ paper, name, record, status, href }: typeof papers[number], original = false) {
+    return <li key={paper} id={(original ? "original-" : "paper-")+paper}>
+      <Link className="exam-paper-link" href={href} prefetch={false} data-status={status}>
+        <span className={"paper-cover-mark cover-"+((paper-1)%10+1)} aria-hidden="true"><i/><b/></span>
+        <span className="paper-info"><strong>模拟{name}{original && "（原版）"}</strong><span className="paper-topics">{topics[paper-1]}</span></span>
+        <span className="paper-action">
+          <span>{record ? record.score === null ? "继续作答" : record.score + " 分 · 查看解析" : original ? "继续本机草稿" : "开始答题"}</span>
+          {record && record.score === null && <small>已答 {record.answered} / 50</small>}
+        </span><span className="paper-arrow" aria-hidden="true">→</span>
+      </Link>
+    </li>;
+  }
   const selected = papers.find(p => p.status === "作答中") ?? papers.find(p => p.status === "待开始") ?? papers[0];
   const finished = papers.filter(p => p.status === "已交卷").length;
   const visible = papers.filter(p => filter === "全部" || p.status === filter);
@@ -74,19 +107,16 @@ export default function ExamDirectory({ directory, records, canPrintKeys }: {
       </div>
       {filter === "全部" && <nav className="exam-jumps" aria-label="按卷号定位">
         {[1, 11, 21].map(first => <a href={"#paper-"+first} key={first}>第 {first}–{first+9} 卷</a>)}
+        {originals.length > 0 && <a href="#original-library">原版作答记录</a>}
       </nav>}
-      {visible.length ? <ol className="exam-list" aria-label="模拟试卷">{visible.map(({paper, name, record, status, href}) =>
-        <li key={paper} id={"paper-"+paper}><Link className="exam-paper-link" href={href} prefetch={false} data-status={status}>
-          <span className={"paper-cover-mark cover-"+((paper-1)%10+1)} aria-hidden="true"><i/><b/></span>
-          <span className="paper-info"><strong>模拟{name}</strong><span className="paper-topics">{topics[paper-1]}</span></span>
-          <span className="paper-action">
-            <span>{record ? record.score === null ? "继续作答" : record.score + " 分 · 查看解析" : "开始答题"}</span>
-            {record && record.score === null && <small>已答 {record.answered} / 50</small>}
-          </span><span className="paper-arrow" aria-hidden="true">→</span>
-        </Link></li>
-      )}</ol> : <div className="exam-empty" role="status"><p>{filter === "已交卷" ? "交卷后，可以在这里查看成绩和解析。" : filter === "作答中" ? "还没有作答中的试卷。" : "所有试卷都已开始。"}</p>
+      {visible.length ? <ol className="exam-list" aria-label="模拟试卷">{visible.map(p => row(p))}</ol> : <div className="exam-empty" role="status"><p>{filter === "已交卷" ? "交卷后，可以在这里查看成绩和解析。" : filter === "作答中" ? "还没有作答中的试卷。" : "所有试卷都已开始。"}</p>
         <button type="button" onClick={() => setFilter("全部")}>查看全部试卷 →</button></div>}
       {canPrintKeys && <div className="exam-downloads"><a href="/api/grade-six-reviews/math-final-answers?download=1" download>全套答案解析 PDF</a><a href="/api/grade-six-reviews/math-final-pack?download=1" download>逐卷打印包 ZIP</a></div>}
     </section>
+    {originals.length > 0 && <section className="exam-library" aria-labelledby="original-library">
+      <div className="exam-library-head"><h2 id="original-library">原版作答记录</h2></div>
+      <p className="paper-topics">原版的进度和成绩单独保存，可以继续作答或查看解析。</p>
+      <ol className="exam-list" aria-label="原版模拟试卷">{originals.map(p => row(p, true))}</ol>
+    </section>}
   </>;
 }

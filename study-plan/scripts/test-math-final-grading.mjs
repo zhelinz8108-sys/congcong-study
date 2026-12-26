@@ -50,8 +50,29 @@ for (const [kind,a,b,ok] of [
 ]) assert.equal(fieldCorrect({kind,label:"结果"},a,b),ok);
 console.log("Verified 1500 full-credit answers, every required field, alternate geometry, invalid answers and exact two-point scoring.");
 
+// A saved result needs the exact question and key it was graded against.
+// Check the private archive before activating a release with new papers.
+const original = JSON.parse(await readFile(path.join(appRoot, "src/data/math-final-original.json"), "utf8"));
+const archived = JSON.parse(await readFile(path.resolve("content/grade-six-reviews", original.id + ".encrypted.json"), "utf8"));
+const compressed = Buffer.from(decryptEnglishSixKnowledge(archived, process.env.HOLIDAY_MATH_700_KEY), "base64");
+assert.equal(createHash("sha256").update(compressed).digest("hex"), original.sha256);
+const originals = JSON.parse(brotliDecompressSync(compressed).toString());
+assert.equal(originals.length, 20);
+for (const [n, previous] of originals.entries()) {
+  const current = papers[n + 10];
+  assert.equal(previous.questions.length, 50);
+  assert.equal(previous.keys.length, 50);
+  const answers = Object.fromEntries(previous.questions.flatMap((q, i) =>
+    q.fields.map((f, j) => [f.id, previous.keys[i].values[j]])));
+  assert.equal(gradeExam(previous, cleanExamValues(previous.questions, answers, true)).score, 100);
+  assert.notDeepEqual(current.questions, previous.questions);
+}
+const fields = papers.map(p => p.questions.reduce((n, q) => n + q.fields.length, 0));
+console.log("Verified 20 archived final exams. Required responses by paper:", fields.join(","));
+
 // Validate protected downloads without HTTP access to a real student's answer sheets.
 const guides = JSON.parse(await readFile(path.join(appRoot,"src/data/grade-six-reviews.json"),"utf8"));
+assert.ok(!guides.some(g => g.id === original.id));
 for (const guide of guides.filter(g => g.id.startsWith("math-final-"))) {
   const parts = [];
   for (let i=0;i<(guide.parts ?? 1);i++) {

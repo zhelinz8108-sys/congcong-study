@@ -116,6 +116,17 @@ export async function verifyMathFinalExams(base, headers) {
   assert.equal(incomplete.status,400);
   const error = await incomplete.json();
   assert.deepEqual(Object.keys(error),["error"]);
+  // A tab opened before the change has no edition. It must never save
+  // its answers into the revised exam, or receive another edition's marks.
+  for (const [edition, expected] of [[undefined, 409], [2, 400], [1, 400]]) {
+    const attempt = await get("/api/math/final-exams/11", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ revision: 0, values: {}, edition }),
+    });
+    assert.equal(attempt.status, expected);
+    assert.deepEqual(Object.keys(await attempt.json()), ["error"]);
+  }
+  assert.equal((await get(files+"original",{method:"HEAD"})).status,404);
   for (const file of ["student-1","answers-10","pack"]) assert.equal((await get(files+file,{method:"HEAD",headers:{}})).status,401);
   const signedOut = await get(directory+"/1",{headers:{}});
   assert.doesNotMatch(await signedOut.text(),/class="exam-sheet"|id="q50"/);

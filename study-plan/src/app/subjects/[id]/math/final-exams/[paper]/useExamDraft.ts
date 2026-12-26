@@ -3,6 +3,26 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ExamState, ExamValues } from "@/lib/math-final-exams";
 
 type Backup = { revision: number; base: ExamValues; values: ExamValues };
+function backupKey(student: string, number: number, edition: number) {
+  return `math-final-v${edition}:${student}:${number}`;
+}
+function readBackup(storageKey: string) {
+  try {
+    const cached = JSON.parse(localStorage.getItem(storageKey) ?? "null") as Backup | null;
+    if (!cached || !Number.isSafeInteger(cached.revision) || cached.revision < 0) return null;
+    for (const map of [cached.base, cached.values]) {
+      if (!map || typeof map !== "object" || Array.isArray(map) || Object.values(map).some(v => typeof v !== "string")) return null;
+    }
+    return cached;
+  } catch { return null; }
+}
+function hasAnswers(cached: Backup | null) {
+  return !!cached && Object.values(cached.values).some(value => value.trim());
+}
+export function hasOriginalDraft(student: string, number: number) {
+  return number > 10 && hasAnswers(readBackup(backupKey(student, number, 1)));
+}
+
 function mergeChanges(base: ExamValues, local: ExamValues, cloud: ExamValues) {
   const merged = { ...cloud };
   let conflict = false;
@@ -13,7 +33,7 @@ function mergeChanges(base: ExamValues, local: ExamValues, cloud: ExamValues) {
   }
   return { merged, conflict };
 }
-export function useExamDraft(number: number, student: string, initial: ExamState) {
+export function useExamDraft(number: number, student: string, initial: ExamState, legacy = false) {
   const [values, setValues] = useState(initial.values);
   const [result, setResult] = useState(initial.submittedAt ? initial : null);
   const [saving, setSaving] = useState("");
@@ -21,11 +41,13 @@ export function useExamDraft(number: number, student: string, initial: ExamState
   const [sending, setSending] = useState(false);
   const [conflict, setConflict] = useState(false);
   const [ready, setReady] = useState(false);
+  const [restored, setRestored] = useState(false);
   const current = useRef(initial.values), cloud = useRef(initial), dirty = useRef(false);
   const closing = useRef(false), paused = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const queue = useRef(Promise.resolve());
-  const storageKey = `math-final-v1:${student}:${number}`;
+  const edition = number <= 10 || legacy ? 1 : 2;
+  const storageKey = backupKey(student, number, edition);
   const backup = useCallback(() => {
     try {
       if (dirty.current && !cloud.current.submittedAt)
@@ -41,7 +63,7 @@ export function useExamDraft(number: number, student: string, initial: ExamState
       setSaving(submit ? "正在交卷…" : "正在保存…"); setFailure("");
       const response = await fetch(`/api/math/final-exams/${number}`, {
         method: submit ? "POST" : "PUT", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({values: snapshot, revision: base.revision}), cache: "no-store",
+        body: JSON.stringify({values: snapshot, revision: base.revision, edition}), cache: "no-store",
       });
       const data = await response.json();
       if (response.status === 409 && data.state) {
@@ -63,15 +85,19 @@ export function useExamDraft(number: number, student: string, initial: ExamState
       setSaving(""); setFailure(error instanceof Error && error.message !== "Failed to fetch" ? error.message : "网络未连接，恢复后可重试。");
     }).finally(() => { if (submit) { closing.current = false; setSending(false); } });
     return queue.current;
-  }, [backup, number]);
+  }, [backup, number, edition]);
   useEffect(() => {
     let mounted = true;
     queueMicrotask(() => {
       if (!mounted) return;
       try {
-        const cached = JSON.parse(localStorage.getItem(storageKey) ?? "null") as Backup | null;
-        if (!initial.submittedAt && cached && cached.values && cached.base) {
-          const changes = mergeChanges(cached.base, cached.values, initial.values);
+        const cached = readBackup(storageKey);
+        const localOnly = legacy && initial.revision === 0;
+        if (!initial.submittedAt && cached && (!localOnly || hasAnswers(cached))) {
+          // With no server copy the entire original draft must survive, including
+          // answers unchanged since the local backup's last known revision.
+          const changes = mergeChanges(localOnly ? {} : cached.base, cached.values, initial.values);
+          setRestored(true);
           apply(changes.merged); dirty.current = true;
           paused.current = changes.conflict; setConflict(changes.conflict);
           if (changes.conflict) setFailure("另一台设备也改了同一项，请选择要保留的作答。");
@@ -90,7 +116,7 @@ export function useExamDraft(number: number, student: string, initial: ExamState
       document.removeEventListener("visibilitychange", saveOnHide);
       if (dirty.current) void enqueue(false);
     };
-  }, [enqueue, initial, storageKey]);
+  }, [enqueue, initial, storageKey, legacy]);
   function change(id: string, value: string) {
     if (closing.current || cloud.current.submittedAt || paused.current) return;
     const next = { ...current.current };
@@ -109,5 +135,5 @@ export function useExamDraft(number: number, student: string, initial: ExamState
     if (useLocal) void enqueue(false);
     else { apply(cloud.current.values); dirty.current = false; backup(); setSaving("已保存"); }
   }
-  return { values, result, saving, failure, sending, ready, conflict, resolve, change, submit, retry: () => enqueue(false) };
+  return { values, result, saving, failure, sending, ready, restored, conflict, resolve, change, submit, retry: () => enqueue(false) };
 }
