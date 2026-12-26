@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import os
+import runpy
 from pathlib import Path
 import tempfile
 from unittest.mock import patch
@@ -21,6 +22,31 @@ def reject(name, function):
     else:
         raise AssertionError(name)
 
+
+# Staging the 300 verified playback tracks does not shrink the size of any
+# archive or the measured rsync payload. Only their old upload estimate changes.
+app = (Path(__file__).resolve().parents[1] / 'study-plan').resolve()
+playback = runpy.run_path(str(app / 'scripts/stage-playback.py'))
+fast = runpy.run_path(str(Path(__file__).with_name('prepare-fast-release-space.py')))
+assert playback['TRACKS'] == helper.PLAYBACK_NAMES
+assert helper.PLAYBACK_PLAN == fast['PLAYBACK_PLAN']
+tracks = playback['inventory'](app)
+fixture = {name: [0o644, 0, 0, size, sha, None] for name, (size, sha) in tracks.items()}
+fixture['src/sample.ts'] = [0o644, 0, 0, 999, 'sample', None]
+if helper.hashlib.sha256(json.dumps(tracks).encode()).hexdigest() == helper.PLAYBACK_PLAN:
+    assert helper.code_bytes(fixture) == fast['PLAYBACK_BYTES'] + 999
+    assert helper.code_bytes(fixture, helper.PLAYBACK_PLAN) == 999
+    assert helper.code_bytes(fixture, 'unrecognized') == helper.code_bytes(fixture)
+    first = helper.PLAYBACK_NAMES[0]
+    fixture[first][4] = 'f' * 64
+    assert helper.code_bytes(fixture, helper.PLAYBACK_PLAN) == helper.code_bytes(fixture)
+    del fixture[first]
+assert helper.code_bytes(fixture, helper.PLAYBACK_PLAN) == helper.code_bytes(fixture)
+assert helper.measured_budget(None, None, None) == 0
+assert helper.measured_budget(1200, 100, helper.PLAYBACK_PLAN) == 1300
+for sizes in [(None, None), (0, 0), (1, 2), (-5, 1), (1, None)]:
+    reject('invalid-measurement-rejected', lambda: helper.measured_budget(*sizes, helper.PLAYBACK_PLAN))
+checks.append('staged-audio-must-match-entire-verified-plan-in-each-archive-and-both-capacity-checks')
 
 with tempfile.TemporaryDirectory() as apt_folder:
     apt = Path(apt_folder)

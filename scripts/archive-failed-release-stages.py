@@ -106,11 +106,32 @@ def ensure_inactive(source, identity, app=Path('/www/study-plan')):
     require(not process.stdout.strip(), 'A worker still uses this stage; leave it untouched')
 
 
-def code_bytes(manifest):
+# Match the exact ordered, independently verified plan written by seed-release-upload.
+# Retain the full historic estimate if even one fingerprint differs.
+PLAYBACK_PLAN = "d963c15042a7c5fcfc75b60f4d5b9c4b0ef0027efb0d8bb4a4dcf373e3f1ae4f"
+PLAYBACK_NAMES = tuple(f'public/{folder}/{number:0{width}d}.mp3'
+                       for folder, width in (('audio', 3), ('audio2', 2), ('audio3', 3))
+                       for number in range(1, 101))
+
+
+def code_bytes(manifest, playback_sha=None):
     excluded = ('content/english-six', 'content/toefl-listening', 'public/uploads', 'public/listening', 'content/chinese-six/pages', 'content/grade6-bank/private')
-    return sum(metadata[3] for name, metadata in manifest.items()
+    total = sum(metadata[3] for name, metadata in manifest.items()
                if not any(part.startswith(('.env', '.next')) or part in ('.data', 'node_modules') for part in name.split('/'))
                and not name.endswith('.private.json') and not any(name == prefix or name.startswith(prefix + '/') for prefix in excluded))
+    if playback_sha == PLAYBACK_PLAN:
+        tracks = {name: manifest[name][3:5] for name in PLAYBACK_NAMES if name in manifest}
+        if hashlib.sha256(json.dumps(tracks).encode()).hexdigest() == PLAYBACK_PLAN:
+            return total - sum(item[0] for item in tracks.values())
+    return total
+
+
+def measured_budget(upload_bytes, largest_file_bytes, playback_sha):
+    if upload_bytes is None and largest_file_bytes is None and playback_sha is None:
+        return 0
+    require(upload_bytes and largest_file_bytes and 0 < largest_file_bytes <= upload_bytes,
+            'Expected positive byte counts for the measured payload and its largest file')
+    return upload_bytes + largest_file_bytes
 
 
 def relocate(releases, archives, identity):
@@ -392,6 +413,9 @@ def main():
     operation.add_argument('--prepare-indexes', action='store_true')
     operation.add_argument('--preserve-interrupted-upload', action='store_true')
     operation.add_argument('--preserve-failed-preflight', action='store_true')
+    parser.add_argument('--upload-bytes', type=int)
+    parser.add_argument('--largest-file-bytes', type=int)
+    parser.add_argument('--playback-sha')
     args = parser.parse_args()
     require(os.geteuid() == 0, 'Archive relocation must run as root')
     no_links(RELEASES); no_links(DATA)
@@ -414,7 +438,7 @@ def main():
             return
         PROGRESS['phase'] = 'checking-failed-stages'
         needed = 0
-        largest = 0
+        largest = measured_budget(args.upload_bytes, args.largest_file_bytes, args.playback_sha)
         for identity in FAILED_RELEASES:
             candidate = RELEASES / identity
             pending = RELEASES / ('.archiving-' + identity)
@@ -425,14 +449,14 @@ def main():
             if candidate.is_symlink():
                 target = DATA / 'failed-release-archives' / identity
                 require(candidate.readlink() == target, 'Unexpected existing stage symlink')
-                largest = max(largest, code_bytes(tree(target)))
+                largest = max(largest, code_bytes(tree(target), args.playback_sha))
             elif candidate.exists():
                 contents = tree(candidate)
                 if not (DATA / 'failed-release-archives' / identity).exists():
                     needed += sum(item[3] for item in contents.values())
-                largest = max(largest, code_bytes(contents))
+                largest = max(largest, code_bytes(contents, args.playback_sha))
             elif pending.exists():
-                largest = max(largest, code_bytes(tree(pending)))
+                largest = max(largest, code_bytes(tree(pending), args.playback_sha))
         print('::notice title=Release storage before archiving::' + json.dumps({'rootFreeMiB': shutil.disk_usage(RELEASES).free // 1024**2, 'dataFreeMiB': shutil.disk_usage(DATA).free // 1024**2, 'archiveMiB': needed // 1024**2}), flush=True)
         require(shutil.disk_usage(DATA).free >= 10 * 1024**3 + needed, 'Retain 10 GiB of data-disk headroom after archiving')
         archives = DATA / 'failed-release-archives'

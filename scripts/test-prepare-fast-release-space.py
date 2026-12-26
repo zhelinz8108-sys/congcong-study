@@ -79,6 +79,12 @@ for invalid in ((-1,), (0,), (None, 1), (100, -1), (100, 0), (100, 101)):
     else:
         raise AssertionError('Invalid upload size was accepted')
 checks.append('measured-upload-keeps-full-build-headroom-and-transfer-margin')
+mib = 1024**2
+assert helper.target_for_upload(445 * mib, 9 * mib, 'wrong') == helper.ARCHIVE_PREFLIGHT_FLOOR
+assert helper.target_for_upload(445 * mib, 9 * mib, helper.PLAYBACK_PLAN) == helper.ARCHIVE_PREFLIGHT_FLOOR - helper.PLAYBACK_BYTES
+assert helper.target_for_upload(512 * mib, 20 * mib, helper.PLAYBACK_PLAN) == (4096 + 512 + 20 + 64 + 16) * mib
+assert helper.target_for_upload(900 * mib, 400 * mib, helper.PLAYBACK_PLAN) == (4096 + 900 + 400 + 64 + 16) * mib
+checks.append('playback-changes-only-historical-estimate-never-measured-upload-or-build-reserve')
 assert helper.target_for_upload(445 * 1024**2, 9 * 1024**2) == (4819 + 16) * 1024**2
 assert helper.target_for_upload(445 * 1024**2) == (4096 + 445 + 256) * 1024**2
 checks.append('measured-deferred-playback-upload-also-prepares-the-existing-archive-preflight-budget')

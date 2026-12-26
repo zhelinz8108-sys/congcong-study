@@ -89,6 +89,10 @@ TRANSFER_HEADROOM = 64 * 1024**2
 # archive preflight still budgets 4819 MiB for the largest retained stage.
 # Leave 16 MiB between the two checks for concurrent filesystem activity.
 ARCHIVE_PREFLIGHT_FLOOR = (4819 + 16) * 1024**2
+# A complete staged-playback.json binds all 300 public paths, lengths and
+# content digests. A partial, changed or missing plan keeps the original floor.
+PLAYBACK_PLAN = "d963c15042a7c5fcfc75b60f4d5b9c4b0ef0027efb0d8bb4a4dcf373e3f1ae4f"
+PLAYBACK_BYTES = 205886974
 DIRECTORY_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
 DUPLICATE_ROOTS = ('src', 'content', 'public', 'scripts')
@@ -584,7 +588,7 @@ def recover_space(live, releases, backups, available, apply=False, target=TARGET
             'requiredRootMiB': metrics['requiredRootMiB'], 'generatedCandidates': metrics['generatedCandidates'], **duplicates}
 
 
-def target_for_upload(upload_bytes, largest_file_bytes=None):
+def target_for_upload(upload_bytes, largest_file_bytes=None, playback_sha=None):
     if upload_bytes is None:
         require(largest_file_bytes is None, 'A largest file size requires a checkout size')
         return TARGET_FREE
@@ -594,6 +598,10 @@ def target_for_upload(upload_bytes, largest_file_bytes=None):
     require(0 < largest_file_bytes <= upload_bytes, 'Invalid largest checkout file size')
     # rsync writes one temporary replacement at a time beside the seeded files.
     measured = BUILD_HEADROOM + upload_bytes + largest_file_bytes + TRANSFER_HEADROOM
+    if playback_sha == PLAYBACK_PLAN:
+        # Only the historic estimate includes the staged tracks. Never subtract
+        # from measured bytes. Keep the 16 MiB gap before the second check.
+        return max(measured + 16 * 1024**2, ARCHIVE_PREFLIGHT_FLOOR - PLAYBACK_BYTES)
     return max(measured, ARCHIVE_PREFLIGHT_FLOOR)
 
 
@@ -601,8 +609,9 @@ def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--apply', action='store_true')
     parser.add_argument('--upload-bytes', type=int, help='Allocated bytes in the clean runner checkout')
     parser.add_argument('--largest-file-bytes', type=int, help='Size of the largest regular file in that checkout')
+    parser.add_argument('--playback-sha')
     args = parser.parse_args()
-    target = target_for_upload(args.upload_bytes, args.largest_file_bytes)
+    target = target_for_upload(args.upload_bytes, args.largest_file_bytes, args.playback_sha)
     require(os.geteuid() == 0, 'Root is required for fixed release-space preparation')
     no_links(LOCK)
     descriptor = os.open(LOCK, os.O_RDWR | os.O_NOFOLLOW)
