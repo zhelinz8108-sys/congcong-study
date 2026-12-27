@@ -9,6 +9,8 @@ export type EnglishPaper = WrittenPaper | ListeningPaper;
 export type Explanation = { correct: boolean; answers: string[]; why: string; point: string; lesson: string; related?: { point: string; lesson: string }; script: string };
 export type Assessment = { marks: Explanation[]; score: number; model: string; tip: string; point: string; scripts: string[] };
 
+// Bump together for browser drafts, submissions and cacheable exam media.
+export const examRevision = 3;
 export const itemCount = 70;
 export const writtenCount = 40;
 export const writtenSkills = ["语法", "情境表达", "完形填空", "阅读理解"];
@@ -16,7 +18,7 @@ export const writtenBands = [60, 10, 15, 15];
 export const sprintSkills = ["语言运用", "阅读填记", "交际与应用", "完形填空", "阅读推理"];
 export const sprintBands = [50, 10, 10, 15, 15];
 export const writtenSkillFor = (index: number) => index < 4 ? 0 : index - 3;
-export const writtenPdf = (name: string | number) => "/api/english/final-exams/media/written-" + name + ".pdf?v=2";
+export const writtenPdf = (name: string | number) => "/api/english/final-exams/media/written-" + name + ".pdf?v=" + examRevision;
 export const skills = ["听力", "语言与交际", "完形与阅读", "书面表达"];
 export const bands = [30, 30, 30, 10];
 export const criteria = [

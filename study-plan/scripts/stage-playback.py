@@ -28,12 +28,8 @@ MEDIA_FOLDERS = (
     'content/chinese-six/sealed/pages/sentences', 'content/chinese-six/sealed/pages/writing',
     'content/toefl-temp/audio',
 )
-MEDIA_PLAN = '086a0b7d7d41a4d3bd242201294e8510bfb5f256622637cfe086f715a5683dc4'
+MEDIA_PLAN = '839c80a0a8b7b3908a6f347a0165fc27f3bad48ca01b52aa593084eb57e5c7dd'
 MEDIA_NAMES = 'e8cab7f088af0113bafc2e84d67afae304cbaacde74c4df97f74a8267bd0f002'
-
-
-FINAL_AUDIO = tuple(f'content/english-finals/audio/{n}.mp3' for n in range(1, 11))
-
 
 # Static downloads and covers used only at runtime. In particular, never stage
 # the math-final files (rebuilt in place) or the prebuild PEP reader this way.
@@ -91,9 +87,9 @@ def fingerprint(path):
 def inventory(root):
     tracks = {name: fingerprint(root / name) for name in TRACKS if os.path.lexists(root / name)}
     media = {name: fingerprint(root / name) for name in media_names(root)}
-    finals = {name: fingerprint(root / name) for name in FINAL_AUDIO if os.path.lexists(root / name)}
     reviews = {name: fingerprint(root / name) for name in REVIEW_FILES if os.path.lexists(root / name)}
-    combined = {**tracks, **media, **finals, **reviews}
+    # Final exam recordings travel in the measured upload with their matching questions.
+    combined = {**tracks, **media, **reviews}
     return combined if digest(combined) == MEDIA_PLAN else tracks
 
 

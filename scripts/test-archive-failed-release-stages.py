@@ -41,11 +41,15 @@ if playback['digest'](full) == helper.MEDIA_PLAN:
     assert len(reviews) == 41 and reviews <= full.keys()
     assert all('math-final' not in name and 'pep-six-grammar-reader' not in name for name in reviews)
     assert set(playback['matching_tracks'](app, set(full) - reviews, full)) == set(helper.PLAYBACK_NAMES)
-    historical = {k: v for k, v in full.items() if k not in playback['FINAL_AUDIO'] and k not in practice and k not in reviews}
-    assert len(full) == 7842 and len(historical) == 7753
+    finals = {f'content/english-finals/audio/{i}.mp3' for i in range(1, 11)}
+    assert finals.isdisjoint(full)
+    assert not playback['valid_plan']({**full, min(finals): full[min(practice)]})
+    historical = {k: v for k, v in full.items() if k not in practice and k not in reviews}
+    assert len(full) == 7832 and len(historical) == 7753
     assert playback['digest'](historical) == helper.ARCHIVE_MEDIA_PLAN
     assert sum(v[0] for v in historical.values()) == fast['MEDIA_BYTES']
-    assert playback['matching_tracks'](app, set(full), full) == full
+    assert playback['matching_tracks'](app, set(full) | finals, full) == full
+    checks.append('english-final-recordings-always-transferred-with-questions')
     folder = helper.MEDIA_FOLDERS[0] + '/'
     example = next(n for n in full if n.startswith(folder))
     assert not playback['valid_plan']({name: v for name, v in full.items() if name != min(practice)})

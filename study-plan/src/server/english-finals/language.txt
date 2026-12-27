@@ -5,8 +5,8 @@
 8.33|演员想在情绪发生转折的地方稍停一下。哪种读法最合适？|I was afraid / but I tried again.~I was / afraid but I tried again.~I was afraid but I / tried again.|but 连接害怕和再试一次这两层意思，在它前面停顿最能突出转折。|-
 @情境选择|读清上下文，选出能使句意和语法都正确的一项。|-|-
 1.14|The boy is inside the theatre. His seat is in the first row, near the stage. He is sitting ___ the theatre.|in the front of~in front of~behind|inside 和 first row 把位置限定在剧场内部的前排，front 前要用 the。|-
-6.12|“The music is too loud, but our dancers still need it.” “All right. I'll ___ a little.”|turn it down~turn it off~turn it up|跳舞还需要伴奏，不能关掉。音乐太响，应把音量调小。|-
-4.28|We usually practise in the afternoon, but our first show is ___ the morning of 12 May.|on~in~at|这里说的是五月十二日这个具体日子的上午，用 on。|-
+6.12|“The music is too loud, but our dancers still need it.” “All right. I'll ___ a little.”|turn it down~turn it off~turn it up|too loud 说明音量太大，still need it 又排除了关掉音乐。turn down 表示调低，代词 it 要放在 turn 和 down 中间。|-
+4.28|We usually practise in the afternoon, but our first show is ___ the morning of 12 May.|on~in~at|泛指上午用 in the morning。读到 of 12 May 就要改看整段时间，它特指五月十二日上午，所以用 on。at 通常用于具体时刻。|-
 3.19|The girls sang for an hour without a break. They were thirsty, so they stopped ___ some water before the last song.|to drink~drinking~drink|一直唱歌没有休息。因为口渴要暂停唱歌去喝水，stop to do 表示停下手头的事去做另一件事。|-
 2.25|“There are six of us in the play. Each of us ___ a different hat. Mine is blue.”|has~have~are|each of us 强调每一个人，作主语时按单数处理。表示拥有帽子，用 has。|-
 7.24|“Look! They made a little boat out of a shoe.” “___ unusual idea!”|What an~What a~How an|idea 是单数可数名词，unusual 以元音开头，感叹整个名词短语用 What an。|-
@@ -14,7 +14,7 @@
 @词形与拼写|按括号里的词或中文提示补全句子，每空写一个英语单词。|-|-
 1.34|Last spring my uncle ___ (teach) me a song for the school show.|=taught|Last spring 说明是过去的事。teach 是不规则动词，过去式是 taught。|-
 8.26|The lights went out, so the children ___ (stop) dancing at once.|=stopped|went out 提示过去。stop 末尾双写 p，再加 -ed。|-
-3.01|In our story, two little birds save the whole town. They are the real ___ (hero).|=heroes|两只小鸟都是英雄。hero 的复数是在词尾加 es。|-
+3.01|In our story, two little birds save the whole town. They are the real ___ (hero).|=heroes|主语 two little birds 指两只鸟，后面还用 They are 回指，因此要用复数。hero 变复数加 -es，写成 heroes。|-
 4.01|Eight children sang before me. I was the ___ (nine) singer.|=ninth|前面有八位，自己排第九。nine 去掉末尾的 e 再加 th。|-
 1.18|Please finish ___ (make) the rabbit's ears before lunch.|=making|finish 后接动作的 -ing 形式。make 去 e 加 ing。|-
 @句子运用|按要求补全句子。只写空缺部分，不重复已给的标点，词数以题中要求为准。|-|-
@@ -24,7 +24,7 @@
 7.29|What a lovely song it is! 用 How 开头，按陈述语序改写完整感叹句，主语用 the song。___!|=How lovely the song is|把形容词 lovely 放在 How 后，主语 the song 在 is 前。|-
 3.22|“谢谢你帮助我登台。”用 help 的适当形式填三个词。Thank you ___ get on stage.|=for helping me|感谢某人做某事用 thank you for doing。帮助我用 help me，me 放在 helping 后。|-
 @短文首字母填空|根据上下文和首字母补全短文，每空写一个完整单词。|I played a snail in our school play. The first time I spoke in (1) f___ of my class, my voice was very small. I was (2) a___ of making a mistake. “Just try (3) y___ best,” said Miss Wu. I kept (4) p___ my lines at home. On Friday, as my snail reached the very (5) t___ of the hill, even the children in the last row could hear me!|-
-1.14|第 1 空（f___）|=front|演员面对全班说话，在大家面前用 in front of。|-
+1.14|第 1 空（f___）|=front|演员站在全班面前说话，短语是 in front of。先用前后的 in 和 of 判断缺的是中间的词，再按首字母 f 写出 front。|-
 1.12|第 2 空（a___）|=afraid|声音很小，老师又鼓励他，说明他怕出错。be afraid of 后可接 making。|-
 1.08|第 3 空（y___）|=your|老师对小演员说“尽你的全力”，祈使句省略了 you，用 your。|-
 1.16|第 4 空（p___）|=practising~practicing|台词越练越响亮。keep 后接动词的 -ing 形式，英式写 practising，美式写 practicing。|-
@@ -38,7 +38,7 @@
 2.11|“Did you find your card?” “Not yet. I ___ it for half an hour before school.”|looked for~found~gave away|Not yet 说明还没有找到。花了半小时寻找只能说明过程，用 looked for。|-
 1.19|I remember ___ my blue pen on the desk. I can still see that moment in my mind.|putting~to put~put|说话人能回想起当时的画面，表示记得做过的动作，用 remember doing。|-
 3.32|“___ the missing coat to the office?” “The girl in red did.”|Who took~Who takes~Who will take|答语用 did，说明问过去的事。Who 作主语，直接接 take 的过去式 took。|-
-8.40|I got a note on Friday. It was written on Wednesday and said, “I lost my keys yesterday.” When did the writer lose the keys?|On Tuesday.~On Thursday.~On Wednesday.|yesterday 要从写纸条的星期三往前推一天，不从收到纸条的星期五推算。|-
+8.40|I got a note on Friday. Mum wrote it on Wednesday. It says, “I lost my keys yesterday.” When did the writer lose the keys?|On Tuesday.~On Thursday.~On Wednesday.|先分清收到纸条和妈妈写纸条的时间。妈妈在星期三写 yesterday，指星期二。若从星期五往前推，就会误选星期四。|-
 7.36|Mum took two rings out of a small box and put them in her bag. What does “them” mean?|the two rings~the small box~the bag|them 代替复数名词，rings 符合。box 和 bag 都只有一个。|-
 6.16|There are two children's names on the bag. I know only one child, but the teacher knows ___.|both of them~both of they~both them|一共两个孩子，老师两个都认识。both 接代词用 both of 加宾格 them。|-
 4.49|Sue gave May a shell. May gave Sue a postcard. Sue later lost the gift she got from May. What did Sue lose?|a postcard~a shell~both gifts|先分清赠送方向。Sue 送出去的是贝壳，从 May 手里收到的是明信片。|-
@@ -69,15 +69,15 @@
 3.28|A card says, “Born in 1940. Won a prize in 1960.” We do not know the months. Which answer includes all her possible ages when she won?|19 or 20~20 only~20 or 21|两个年份相差二十年。获奖时当年生日可能还没到，所以可能是十九岁，也可能是二十岁。|-
 3.02|“Was she a singer?” “No. She was famous ___ her stories about children.”|as a writer, especially for~for a writer, especially as~as a writer, especially at|writer 说明身份，用 famous as。stories 说明成名的原因，用 famous for。|-
 5.18|We missed the first ten minutes of the talk. Luckily, we still got there ___ to hear the last part.|in time~on time~too late|已经迟到，排除准时。仍赶上最后一段，用 in time to hear。|-
-4.27|“Was the picture first shown in 1987?” “No, it was first shown ___.”|in 1988, on 16 October~on 1988, in 16 October~at 1988, on 16 October|单独的年份前用 in，具体到十月十六日这一天用 on。|-
-7.11|The bamboo was cut up and turned into soft pulp (纸浆). The paper in this old book was made ___ bamboo.|from~by~in|竹子经过加工变成纸浆，最后做成纸。追溯这种原料用 be made from。|-
-2.04|“I thought he was born in May. I checked the book and I was wrong.” Does this prove the speaker told a lie?|No. It may have been a mistake.~Yes. Every wrong date is a lie.~Yes. The speaker knew the date all along.|说谎要有故意隐瞒或说假话的证据。原话只表明记错并查证了日期。|-
+4.27|“Did she first show the picture in 1987?” “No, she first showed it ___.”|in 1988, on 16 October~on 1988, in 16 October~at 1988, on 16 October|时间精确到哪一级决定介词。单独的年份前用 in，具体到十月十六日这一天用 on。看完整个日期再选，不能只看开头的月份。|-
+7.11|They cut up bamboo and made soft pulp (纸浆). The paper in this old book was made ___ bamboo.|from~by~in|竹子经过加工变成纸浆，最后做成纸。追溯这种原料用 be made from。|-
+2.04|“I thought he was born in May. I checked the book and I was wrong.” Does this prove the speaker told a lie?|No. Maybe it was a mistake.~Yes. Every wrong date is a lie.~Yes. The speaker knew the date all along.|先说 I thought，再说查书后发现自己错了。这只能证明原先记错了，无法证明他明知日期有误还故意这么说，所以选 No。|-
 6.22|“These old letters are important to ___. They tell our family's story.”|us~we~our|to 后面表示“对谁而言”，需要宾格。our 是修饰名词的物主代词。|-
 @词形与拼写|读懂人物记录，按提示写出合适的词形，每空一词。|-|-
-3.03|The machine was new. We wanted to meet its ___ (invent), the woman who made it first.|=inventor|空格指发明机器的人，后面还用 the woman 说明身份。invent 加 or 变成 inventor。|-
-3.08|This is the village where the young doctor ___ (grow) up in the 1980s.|=grew|二十世纪八十年代是过去，grow up 的过去式为 grew up。|-
+3.03|The machine was new. We wanted to meet its ___ (invent), Ms Li. She made it first.|=inventor|空格前是物主代词 its，空格后是 Ms Li。She made it first 说明李女士发明了机器。invent 加 -or 表示发明者，题中只有一人，用 inventor。|-
+3.08|The young doctor ___ (grow) up in this village in the 1980s.|=grew|grow up 表示长大。in the 1980s 指过去的时间，grow 是不规则动词，过去式为 grew。只填 grew，题目中已有 up。|-
 4.37|Before cameras were common, the artist ___ (draw) pictures of local families.|=drew|Before cameras were common 把时间放到过去，draw 的过去式是 drew。|-
-1.31|In 2005, our town ___ (plan) a museum for the old teacher.|=planned|plan 末尾是短元音加一个辅音，双写 n 再加 -ed。|-
+1.31|In 2005, our town ___ (plan) a museum for the old teacher.|=planned|先看 In 2005 确定用过去式。plan 以一个短元音和一个辅音结尾，要双写 n 再加 -ed，拼成 planned，注意中间有两个 n。|-
 8.22|The list of names on the wall ___ (be) much longer now than it was in 2010.|=is|主语中心词 list 是单数，now 要用现在时。names 只说明清单的内容。|-
 @句子运用|按要求补写人物介绍或参观对话，每题只写一个连续的答案。|-|-
 3.27|根据资料“出生地 Suzhou，出生年份 1952”完成句子，用 born，先写地点。Dr Lu ___ in 1952.|=was born in Suzhou|主语是一个人，出生用 was born，城市前加 in，年份已在空后。|-
@@ -101,11 +101,11 @@
 5.35|“Would you like to come for dinner at six?” “___. My train won't arrive until eight.”|I'd love to, but I can't~Yes, I'll be there at six~Could we eat at five instead?|火车到八点才到，五点或六点都赶不上。先表示愿意，再委婉说明不能赴约。|-
 7.03|One pair of red trousers ___ for the baby. The other two pairs are for his brothers.|is~are~be|数的是 pair。one pair 表示一条，用 is，two pairs 表示两条，用 are。|-
 3.26|Uncle Wu sent a parcel from Nanjing. The twins opened it today. Which sentence tells the story from the twins’ side?|They got a parcel from Uncle Wu.~They sent a parcel to Uncle Wu.~They gave Uncle Wu a parcel.|寄包裹的人是吴叔叔，接收者是双胞胎。从收件人角度说，用 got … from。|-
-1.25|The order was Dad, Mum, me. Mum and I changed places. Dad has just finished singing. Whose turn is it now?|It's my turn.~It's Mum's turn.~It's Dad's turn again.|妈妈和我调换位置后，我排在爸爸后面，轮到我用 my turn。|-
-2.21|My brother brought his son to our family dinner. I am the boy's aunt. He is my ___.|nephew~uncle~brother|从姑姑的角度看，兄弟的儿子是侄子，英语用 nephew。|-
+1.25|The order was Dad, Mum, me. Mum and I changed places. Dad just finished singing. Whose turn is it now?|It's my turn.~It's Mum's turn.~It's Dad's turn again.|先按 Dad、Mum、me 排好，交换妈妈和我的位置后变成 Dad、me、Mum。爸爸刚唱完，接下来轮到我，用 my turn。|-
+2.21|My brother brought his son to our family dinner. I am the boy's aunt. He is my ___.|nephew~uncle~brother|先找叙述者 I，她是男孩的姑姑。再反过来看，男孩是她兄弟的儿子，称为 nephew。uncle 是男性长辈，亲属方向相反。|-
 4.05|On a birthday cake, a big candle stands for ten years and a small one for one year. How can we show 74 years with the fewest candles?|Seven big ones and four small ones.~Six big ones and fourteen small ones.~Four big ones and seven small ones.|要用最少的蜡烛，每十根小蜡烛就换成一根大的。七大四小表示七十四岁，共十一根。六大十四小也表示七十四岁，却要二十根。四大七小只表示四十七岁。|-
 @词形与拼写|按提示填写正确的单词，数字请写成英语单词，每空一词。|-|-
-4.20|The party was moved from 11 June to the next day. It is now on the ___ (twelve) of June.|=twelfth|十一日的后一天是十二日。twelve 的序数词要把 ve 换成 f 再加 th。|-
+4.20|We moved the party from 11 June to the next day. It is now on the ___ (twelve) of June.|=twelfth|十一日的后一天是十二日。twelve 的序数词要把 ve 换成 f 再加 th。|-
 8.23|My little cousin usually ___ (wash) the fruit while the grown-ups cook.|=washes|usually 提示习惯，cousin 是单数，wash 以 sh 结尾，加 es。|-
 4.38|We bought a cake, but Aunt Li ___ (bring) one from home too.|=brought|买蛋糕用 bought，从家里带来是 bring 的过去式 brought，别漏写 r。|-
 6.13|I took just one slice of pie and ___ (eat) it up before the games began.|=ate|took 和 began 表明动作已经完成。eat 的过去式为 ate，eat it up 表示把它吃光。|-
@@ -131,9 +131,9 @@
 5.16|Which report describes plogging?|We picked up litter as we jogged.~We ran past a bin and went home.~We sat down and sorted the paper.|慢跑捡垃圾要求一边慢跑一边拾捡。as we jogged 说明两个动作同时发生。|-
 5.29|“Why are there so many marks on the wall?” “People write on it. They make the wall ___.”|dirty~dirt~dirtily|墙上留下了许多印迹。make the wall dirty 表示“把墙弄脏”，用形容词 dirty 表示结果。|-
 8.42|The old bus took an hour and a half to reach town. The new one takes 55 minutes. How much time do we save on each trip?|35 minutes~45 minutes~55 minutes|一小时半等于九十分钟。旧车用时减去新车用时是九十减五十五，节省三十五分钟。|-
-3.09|The class checked the same tree twice. In May it had five flowers. In June it had three small apples. What can the notes show?|Three apples were seen in June.~Every flower became an apple.~There were eight apples altogether.|两次记录的对象分别是花和果实。只能确定六月看见三个苹果，不能把花和果实相加。|-
+3.09|The class checked the same tree twice. In May it had five flowers. In June it had three small apples. What can the notes show?|We saw three apples in June.~Every flower became an apple.~There were eight apples altogether.|五月记录花，六月记录果。六月有三个小苹果是观察结果。不能把花和苹果相加，也无法根据这两次观察断定每朵花都能结果。|-
 1.21|The street was busy. The police officer asked ___ on the pavement (人行道).|us to stay~we to stay~us staying|ask someone to do something 表示请某人做某事。asked 后用宾格 us，再用 to stay。|-
-6.07|A sign says “Use it again.” Which family follows the sign?|They wash an old jar and put buttons in it.~They buy a new jar every week.~They throw out a jar after one use.|旧罐子洗净后装纽扣，保留了同一个容器并再次使用。|-
+6.07|A sign says “Use it again.” Which family follows the sign?|They wash an old jar and put buttons in it.~They buy a new jar every week.~They throw out a jar after one use.|again 要求同一件物品再次使用。旧罐子洗净改装纽扣，虽然用途变了，容器仍是原来那个。每周购买新罐子就不符合要求。|-
 4.34|“Are you looking for this dog?” “No. I know where it lives. Its owner is away, so I am ___ it for a week.”|looking after~looking for~looking up|狗就在眼前，主人外出，回答者代为照看，用 look after。look for 是寻找。|-
 @词形与拼写|根据调查记录和括号内的提示写单词。给出首字母的题请写完整单词。|-|-
 5.01|Please put the ___ (垃圾，以 ru 开头，共 7 个字母) in the bin, not beside it.|=rubbish|rubbish 表示“垃圾”，以 ru 开头，共七个字母，通常作不可数名词，不加 s。|-
@@ -178,11 +178,11 @@
 6.36|A film begins at 2 p.m. and ends at 3 p.m. 用 from 和 to 表示时段，填四个英语单词。The film runs ___ in the afternoon.|=from two to three|from 后写开始时间，to 后写结束时间。题目要用英语写出两个钟点。|-
 5.27|Will you and Amy bring new plastic bags? 根据“We'll use our old cloth bags instead.”写出否定简答，使用缩写。No, ___.|=we won't|问的是你和艾米，回答时说我们。用旧布袋代替新塑料袋，说明答案是否定的。|-
 3.25|高年级学生帮低年级学生给罐子分类。用 them 指低年级学生，用 sort 填两个词。The older pupils helped ___ the cans.|=them sort|help 后接宾格 them，再接原形 sort。题目限两个词，省略 to。|-
-@短文首字母填空|根据上下文和首字母补全短文，每空写一个完整单词。|Our school garden used to need six buckets of fresh water a day. Then we visited the kitchen. The cook washes (1) v___ like carrots and potatoes before (2) b___ lunch and dinner. Now she puts a bowl under the (3) t___ to catch the water. We get two buckets from her each time. That's (4) f___ buckets a day! We now (5) s___ water by giving our beans a drink from the kitchen.|-
+@短文首字母填空|根据上下文和首字母补全短文，每空写一个完整单词。|Our school garden once needed six buckets of fresh water a day. Then we visited the kitchen. The cook washes (1) v___ like carrots and potatoes before (2) b___ lunch and dinner. Now she puts a bowl under the (3) t___ to catch the water. We get two buckets from her each time. That's (4) f___ buckets a day! We now (5) s___ water by giving our beans a drink from the kitchen.|-
 6.05|第 1 空（v___）|=vegetables|胡萝卜和土豆是两种蔬菜，表示这一类食物用复数 vegetables。|-
 6.16|第 2 空（b___）|=both|午饭和晚饭前都要洗菜。both … and … 表示两者都包括。|-
-6.46|第 3 空（t___）|=tap|要接住洗菜时流下的水，就把碗放在水龙头 tap 下。|-
-6.44|第 4 空（f___）|=four|午饭和晚饭前各接两桶，一天共四桶。六桶是原来每天的用量。|-
+6.46|第 3 空（t___）|=tap|碗用于接洗菜时流下的水，所以应放在出水口下面。结合首字母 t，写表示水龙头的 tap，别把接水的容器误作水源。|-
+6.44|第 4 空（f___）|=four|午饭前两桶，晚饭前又两桶，一天共四桶。题目记录的是现在能收集的水量，六桶是原来的每日用量。按首字母 f 填 four。|-
 6.49|第 5 空（s___）|=save|用洗菜水浇豆子能节约用水。主语是 we，save water 中的动词用原形。|-
 #7
 @语音辨析|按英式发音检查旧物交换会的标语和解说词。|-|-
@@ -200,8 +200,8 @@
 @词形与拼写|根据材料和时间线索，按提示填写一个完整的单词。|-|-
 7.22|Yesterday I cut out two round ears and ___ (stick) them on the bear's head.|=stuck|cut 的现在式和过去式同形。Yesterday 说明两件事都在过去发生，stick 的过去式是 stuck。|-
 2.20|For the forest play, we turned three old socks into three grey ___ (wolf).|=wolves|三只狼要用复数。wolf 的 f 要换成 ves，拼成 wolves。|-
-3.11|The children used ___ (竹子，首字母 b) to make the frame of the kite. 请写完整单词。|=bamboo|竹子作风筝骨架的材料，写 bamboo，末尾有两个 o。|-
-4.22|This was the ___ (twenty) toy we made for the children's home. 写序数词。|=twentieth|整十的 twenty 变序数词，去掉 y 再加 ieth。|-
+3.11|The children used ___ (竹子，首字母 b) to make the frame of the kite. 请写完整单词。|=bamboo|题目问做风筝骨架所用的材料，竹子写作 bamboo。这里作材料名使用，无须加复数词尾。首字母 b 也要写入，末尾连写两个 o。|-
+4.22|This was the ___ (twenty) toy we made for the children's home. 写序数词。|=twentieth|the 后要说明这是做的第几个玩具。整十数 twenty 变序数词时，把末尾 y 改为 ie 再加 th，得到 twentieth。|-
 7.20|Before the sale began, there ___ (be) a little paint left in each tin.|=was|paint 泛指颜料，用单数。began 表示过去，因此要用 was。|-
 @句子运用|按提示完成制作说明、感叹句或同义改写，只填空缺部分。|-|-
 7.26|Your work is beautiful. 改为 What 开头的感叹句，保留 work（指工作，不可数），不写主语和谓语。___!|=What beautiful work|work 在此指做出来的工作成果，按不可数名词处理。What 后接 beautiful work，不加 a。|-
@@ -218,16 +218,16 @@
 #8
 @语音辨析|看照片说明，按英式读音选出重音、元音或停顿正确的一项。|-|-
 8.13|请分别单独重读“十五”和“五十”。哪种读法符合通常的重音规律？大写部分表示重读。|fif-TEEN, FIF-ty~FIF-teen, fif-TY~fif-TEEN, fif-TY|单独读数时，fifteen 通常重读后面的 teen，fifty 重读前面的 fif。|-
-3.48|In which sentence is read pronounced like the colour red?|I read this letter in 1998.~I can read the date now.~Did you read the name yesterday?|in 1998 指过去且没有助动词，read 作过去式读 /red/。在 can 或 did 后还原为 /riːd/。|-
+3.48|In which sentence do read and red sound the same?|I read this letter in 1998.~I can read the date now.~Did you read the name yesterday?|in 1998 指过去且没有助动词，read 作过去式读 /red/。在 can 或 did 后还原为 /riːd/。|-
 8.34|读 “In those days we went to school on foot.” 时，只在方式短语前停一次。斜线该放在哪里？|In those days we went to school / on foot.~In those days we went to school on / foot.~In those days we went to / school on foot.|on foot 整体表示步行。题目要求在方式短语前停，把 on 和 foot 连在一起。|-
 @情境选择|读照片背后的故事，根据上下文选择最恰当的一项。|-|-
 8.04|“Why call it a smart door?” “It ___.”|opens when it sees my face~has a new glass window~has a picture of a robot on it|能识别人脸并自动打开体现了 smart 的智能含义。新玻璃和机器人图案都不能说明这一点。|-
-1.41|A note dated 15 June says, “We took this photo three days ago.” When was the photo taken?|12 June~15 June~18 June|从写下纸条的六月十五日往前数三天，得到六月十二日。|-
+1.41|A note dated 15 June says, “We took this photo three days ago.” When did they take it?|12 June~15 June~18 June|three days ago 要从写纸条的六月十五日往前数。十四日是一天前，十三日是两天前，十二日才是三天前。答案为 12 June。|-
 2.22|Grandpa was away from Monday morning until Thursday night. When was he away?|On Tuesday afternoon.~After he came home on Thursday.~On Sunday before he left.|星期二下午处在离开和返回之间。周日还没离开，周四夜里回来后也已不在外地。|-
 6.35|“How long did the journey last?” “Only sixty minutes, but it felt much longer.” Which sentence is correct?|It lasted an hour.~It last an hour.~It lasted a hour.|旅程已经结束，用过去式 lasted。hour 的 h 不发音，读音以元音开头，前面用 an。|-
 5.12|“After our train arrived, Aunt Min picked us up and drove us home.” What did she do?|She met us and took us home.~She learnt a new word.~She found something on the floor.|火车到站、开车回家和宾语 us 都说明 pick up 在这里表示接人。|-
 7.15|Grandpa met a boy on the ship. He made ___, and they still write to each other.|friends with him~friend with him~friends with he|make friends with 是固定搭配，哪怕只认识一个人也用 friends。with 后跟宾格 him。|-
-4.18|“That's me as a baby. Now my own son is twelve!” Which reply is about how quickly the years have passed?|Time flies!~Take your time!~It's time for lunch!|婴儿长大后自己的孩子都十二岁了，用 Time flies 感叹时光过得快。|-
+4.18|“That's me as a baby. Now my own son is twelve!” Which reply means that time goes by quickly?|Time flies!~Take your time!~It's time for lunch!|照片里的婴儿如今已经当上家长，自己的孩子都十二岁了，适合感叹 Time flies!（时光飞逝）。Take your time! 是让别人别着急。|-
 @词形与拼写|比较过去和现在，按提示写出合适的单词，每空一词。|-|-
 3.46|As a child, Grandpa ___ (know) every family in the street. Today he knows only three.|=knew|As a child 描述童年。know 的过去式为 knew，后一句 knows 描述现在。|-
 8.17|My sister played Chinese chess with Grandpa last night. She ___ (win) the first game but lost the next two.|=won|played、last night 和 lost 都提示一般过去时。win 的过去式是 won。|-
@@ -241,8 +241,8 @@
 8.14|爷爷过去每天花半小时看报。用 spend 的过去式和 read 的适当形式。Grandpa ___ newspapers every day then. 半小时请用 half an hour。|=spent half an hour reading|过去的 spend 是 spent。人作主语时，花时间做某事用 spend 加时间再接动词的 -ing 形式。|-
 8.07|保留 meeting，用 online 改写并合并两句。We had a meeting on the Internet. We also bought tickets on the Internet. → We had an ___ and bought tickets online.|=online meeting|online 可以放在名词前作定语，an online meeting 表示线上会议。句尾的 online 说明购票方式。|-
 @短文首字母填空|根据上下文和首字母补全短文，每空写一个完整单词。|Grandpa showed me a photo of his first bookshop. “I was twenty (1) w___ I opened this shop. People paid in (2) c___,” he said, pointing to a box of notes and coins. Today Grandpa works from (3) h___, selling books online from his bedroom. Last Monday a girl (4) b___ a book for ten yuan on Grandpa's website. She got it three days later, on (5) T___. Inside was a copy of that old photo.|-
-8.31|第 1 空（w___）|=when|爷爷开这家店时二十岁，用 when 连接年龄和开店这件事。|-
-8.11|第 2 空（c___）|=cash|纸币和硬币都是现金，用现金付款是 pay in cash。|-
+8.31|第 1 空（w___）|=when|一边是爷爷开店这件事，一边是当时二十岁的年龄。用 when 表示“当……时”，把两个信息连起来。首字母 w 也与之相符。|-
+8.11|第 2 空（c___）|=cash|纸币和硬币都属于现金。用现金付款说 pay in cash，in 已经给出，只补 cash。它在这里表示支付方式，无须加复数词尾。|-
 8.09|第 3 空（h___）|=home|爷爷在自家卧室上网卖书，居家办公用 work from home。|-
 8.12|第 4 空（b___）|=bought|周一在网站上买书，三天后才收到。buy 的过去式是 bought。|-
 8.40|第 5 空（T___）|=Thursday|从周一往后数三天，周二、周三、周四。周四是 Thursday。|-
@@ -256,7 +256,7 @@
 4.24|One class printed three dates on its invitation. Which line has all three endings right?|11th, 12th, 13th~11st, 12nd, 13rd~11th, 12nd, 13th|末两位为 11、12、13 时统一用 th，不能只看个位上的 1、2、3。|-
 3.38|A visitor asks, “How was the science show?” Which reply gives an opinion about the show?|It was exciting, but a bit short.~It was in the school hall.~It lasted ten minutes.|How was …? 要求描述感受或效果。exciting 和 short 都是对演出的评价。|-
 8.29|“Does the little robot carry bags?” “No, it doesn't carry bags or ___ doors. It only shows us the way.”|open~opens~opened|否定句中 doesn't 后的两个动作由 or 连接，carry 和 open 都用原形。|-
-5.42|The garden team needs a helper from ten to eleven who can bring gloves. Who meets both needs?|Ava has gloves and is free all morning.~Bo is free all day but has no gloves.~Dan has gloves but is free only after ten thirty.|时间要覆盖十点到十一点全程，还得自带手套。Ava 两项都满足。|-
+5.42|The garden team needs help from ten to eleven. Bring gloves! Who meets both needs?|Ava has gloves and is free all morning.~Bo is free all day but has no gloves.~Dan has gloves but is free only after ten thirty.|时间和物品要同时满足条件。Bo 有时间却没有手套，Dan 有手套却十点半以后才有空。Ava 整个上午有空，也有手套。|-
 7.32|“How did your class make the model bridge?” Which reply explains the method?|We joined six small boxes with string.~It's a model of a famous bridge.~We'll show it at two.|How did 问做法。用绳子把盒子连起来是具体步骤，作品名称和展出时刻都不回答怎样做。|-
 6.04|Nine lamps are on. We need four for the art show and two more for the stairs. How many unused lamps can we turn off?|Three.~Five.~Seven.|九盏灯中四盏照展品，另外两盏照楼梯。九减四再减二，还能关三盏。|-
 @词形与拼写|将括号内的词变成符合上下文的形式，每空一词。|-|-
@@ -273,7 +273,7 @@
 2.27|我知道该做什么，却不知道怎么做。用 how、do 和 it 填四个词。I know what to do, but I don't know ___.|=how to do it|前半句已经点出任务，后半句说方法，用 how to do it。it 代替那件事。|-
 @短文首字母填空|根据上下文和首字母补全短文，每空写一个完整单词。|Our paper bird workshop ran (1) f___ nine to ten on Open Day. I cut each sheet into four squares. “Would you like a red bird (2) o___ a blue one?” I asked a girl. She chose a blue (3) p___ of paper. “I'm afraid of (4) m___ a mistake,” she said. Her first two birds had only one wing each. On her (5) t___ try, the bird had two beautiful wings.|-
 6.36|第 1 空（f___）|=from|九点开始，十点结束。表示从几点到几点用 from … to …。|-
-6.28|第 2 空（o___）|=or|红鸟和蓝鸟二选一，女孩选了蓝色，两个选项用 or 连接。|-
+6.28|第 2 空（o___）|=or|题目让女孩在红鸟和蓝鸟之间选一只，后面她只选了蓝鸟。表示二选一要用 or。and 会把两者并列起来，不能突出选择关系。|-
 3.10|第 3 空（p___）|=piece|把一张纸裁成四块，女孩选了其中一块。piece of paper 表示一片纸。|-
 1.12|第 4 空（m___）|=making|“犯错”用 make a mistake，be afraid of 后面接动作要用 making。|-
 4.19|第 5 空（t___）|=third|前两次都没成功，接下来成功的这一次是第三次，写序数词 third。|-
@@ -283,13 +283,13 @@
 3.47|Read “We walked from the farm to the park.” Which word has the same vowel as both farm and park?|start~warm~work|farm、park 和 start 的 ar 都读 /ɑː/。warm 的元音是 /ɔː/，work 的是 /ɜː/。|-
 5.37|Which group has /ɜː/ in all three words?|bird, nurse, first~girl, horse, turn~dirty, short, shirt|bird 和 first 中的 ir 以及 nurse 中的 ur 都读 /ɜː/。horse 和 short 的元音为 /ɔː/。|-
 @情境选择|读来信中的回忆和愿望。注意区分谁在说话、已经做了什么和准备做什么。|-|-
-8.38|I'm Leo, a boy of twelve. Dad wrote, “I will teach my daughter to play chess.” I have just one sister. Who will learn from Dad?|My sister.~My aunt.~My mother.|引号中的 my 表示爸爸的。爸爸的女儿就是写信人利奥的姐妹。|-
+8.38|I'm Leo, a boy of twelve. Dad wrote, “I will teach my daughter to play chess.” I have just one sister. Who will learn from Dad?|My sister.~My aunt.~My mother.|先确定引号里的说话人是爸爸，所以 my daughter 是爸爸的女儿。再回到男孩 Leo 的角度，爸爸的女儿就是他的姐妹，选 My sister。|-
 1.10|“I still can't remember the dates.” “Try making a song with them.” What does the second speaker suggest?|Test a different way of learning.~Give up learning the dates.~Sing only after learning all the dates.|try doing 表示试试某种方法。把日期编进歌里是为了帮助记忆。|-
-2.43|A boy sold his old watch. He knew it stopped every night. Which action shows he was honest with the buyer?|He explained the problem before taking the money.~He said the watch always worked.~He covered the watch with a lovely picture and said it was perfect.|男孩明知手表每晚会停。在收钱前说明故障，买方才能了解实情。|-
+2.43|A boy sold his old watch. He knew it stopped every night. Which action shows he was honest with the buyer?|He explained the problem before taking the money.~He said the watch always worked.~He covered the watch with a lovely picture and said it was perfect.|男孩在卖表前就知道它每晚会停。判断诚信要看买家决定付款前能否了解实情，因此应选先说明故障的做法，事后才解释就太晚了。|-
 6.19|“A strong bag costs more now, but it can save us money in the long run.” What does the writer mean?|We may spend less over several years.~The bag is cheaper on the first day.~We must buy another one next year.|costs more now 和 but 提醒我们比较今天和以后。in the long run 表示从长远来看。|-
 7.39|“I turned an old shirt into a lunch bag. Now I use it instead of ___ a new one.”|buying~buy~bought|instead of 后接一个动作时用动词的 -ing 形式。这里表示省去了买新袋子的事。|-
-5.21|“Today the square is full of litter. Once we finish our work tomorrow, it ___ clean again.”|will be~will~will is|tomorrow 表示将来，clean 说明广场的状态，要在 will 后加 be。|-
-4.14|“Our family celebrates this festival on the same lunar date each year.” Which detail could change from year to year?|The date on a January–December calendar.~The lunar month of the festival.~The lunar day of the festival.|固定的是农历的月和日。农历日期对应的公历日期可能每年不同。|-
+5.21|“Today the square is full of litter. After our clean-up tomorrow, it ___ clean again.”|will be~will~will is|tomorrow 表示将来，clean 说明广场的状态，要在 will 后加 be。|-
+4.14|“Our family celebrates this festival on the same lunar date each year.” Which detail could change from year to year?|The date on a January–December calendar.~The lunar month of the festival.~The lunar day of the festival.|同一个农历节日固定的是农历的月和日。农历与公历的对应关系每年可能变化，所以普通公历日历上的日期可以不同。|-
 @词形与拼写|按来信中的时间和提示，写出合适的一个单词。|-|-
 4.02|“My brother shows his love for Grandpa by ___ (cook) dinner every Sunday.”|=cooking|by 后面接动词的 -ing 形式说明方式。cook 后直接加 ing。|-
 2.23|“When I was small, my big sister ___ (watch) me while our parents were at work.”|=watched|从句用了 was 和 were。这里回忆姐姐照看我的事，watch 要加 ed。|-

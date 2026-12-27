@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = 'ed84e58ac2401ac2ad88147add6f64ab90db68b1'
-PROTECTED = 'previous-' + COMMIT + '-52147073331-1'
-OLDER = 'previous-ffe62e8cf1c5eebaf0c8b7767b2ec0631f31e57f-52139339495-1'
+COMMIT = '1e7b646158418364edc23dcae782ea71aebaea53'
+PROTECTED = 'previous-' + COMMIT + '-52153391550-1'
+OLDER = 'previous-ed84e58ac2401ac2ad88147add6f64ab90db68b1-52147073331-1'
 # This preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
 FAILED_STAGE = 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1'
@@ -44,16 +44,15 @@ AUTHORING_RELEASES = (
 )
 AUTHORING_DIR = Path('src/音频/1. 完整版：朗读句子和单词')
 AUTHORING_COPIES = frozenset(f'{n:03d}.mp3' for n in range(1, 101) if n != 20)
-DUPLICATE_RELEASES = (
+# Retired builds with an additional byte-for-byte copy of the compiled
+# continuous track. Never enumerate this independent runtime collection.
+RETIRED_TRACK_COPIES = (
+    'previous-ffe62e8cf1c5eebaf0c8b7767b2ec0631f31e57f-52139339495-1',
     'previous-12dde7673f4e05b224f0cef4e51ff8c43648f4d1-52134146888-1',
     'previous-c599444dc2b6a2dedf386c7ece737cde84ffeb39-52124456743-1',
     'previous-d6cf437c0509e1cf9032efa161d6d824df024bd3-52057415290-1',
     'previous-f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1',
     'previous-edadacfc00aadd295b59007376f78c47a5a051e4-51922727646-1',
-)
-# Retired builds with an additional byte-for-byte copy of the compiled
-# continuous track. Never enumerate this independent runtime collection.
-RETIRED_TRACK_COPIES = (
     'previous-a810779f721d8bc4010d09707cfa7cd45d3dad0d-51902658921-1',
     'previous-cfa85399cbbaa403e5f9a25fb6fd0b614c7b6efc-51896165335-1',
     'previous-c9213b31a5a12190a571513ab879f3c20a8d9c6f-51893292035-1',
@@ -102,7 +101,9 @@ RETIRED_TRACK_COPIES = (
     'previous-c64ae9005711af6475daf44698224ba85048916a-43834284884-1',
     'previous-37adda11b81ee4c73c90d931656c0f5d22902103-43653324834-1',
 )
-DUPLICATE_RELEASES += RETIRED_TRACK_COPIES
+DUPLICATE_RELEASES = (
+    *RETIRED_TRACK_COPIES,
+)
 CONTINUOUS_TRACK = Path('content/toefl-listening/6.6/continuous.m4a')
 CONTINUOUS_DIGEST = 'c0ee75fde0a4facd6f3436dea5e39effa8d19d80586b8aa47248307d9a9d89a3'
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
@@ -117,7 +118,7 @@ ARCHIVE_PREFLIGHT_FLOOR = (4819 + 16) * 1024**2
 # content digests. A partial, changed or missing plan keeps the original floor.
 PLAYBACK_PLAN = "d963c15042a7c5fcfc75b60f4d5b9c4b0ef0027efb0d8bb4a4dcf373e3f1ae4f"
 PLAYBACK_BYTES = 205886974
-MEDIA_PLAN = '086a0b7d7d41a4d3bd242201294e8510bfb5f256622637cfe086f715a5683dc4'
+MEDIA_PLAN = '839c80a0a8b7b3908a6f347a0165fc27f3bad48ca01b52aa593084eb57e5c7dd'
 # Only the files present in the old archives. Never deduct the new MP3s.
 MEDIA_BYTES = 539187949
 # The four historical uploads also included 99 redundant authoring MP3s.
@@ -694,7 +695,7 @@ def compact_old_indexes(device, available, required):
 
 # Only previously inspected, non-runnable releases with a dedicated tree
 # containing math booklet outputs. Never follow a moved archive to data.
-BOOKLET_BASELINE = 'ed84e58ac2401ac2ad88147add6f64ab90db68b1'
+BOOKLET_BASELINE = '1e7b646158418364edc23dcae782ea71aebaea53'
 BOOKLET_RELEASES = (
     'previous-f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1',
     'previous-edadacfc00aadd295b59007376f78c47a5a051e4-51922727646-1',
@@ -702,6 +703,10 @@ BOOKLET_RELEASES = (
     'previous-9f722b5f027ee919a803406adbbf667e2417209a-51886983754-1',
     'previous-ea6d7cca663b42f31494c8567e93bc96fc5f092a-51876640413-1',
     'previous-be827814c83395fa971e69a279eb4c28d14de010-51874221072-1',
+    'previous-ffe62e8cf1c5eebaf0c8b7767b2ec0631f31e57f-52139339495-1',
+    'previous-12dde7673f4e05b224f0cef4e51ff8c43648f4d1-52134146888-1',
+    'previous-c599444dc2b6a2dedf386c7ece737cde84ffeb39-52124456743-1',
+    'previous-d6cf437c0509e1cf9032efa161d6d824df024bd3-52057415290-1',
 )
 BOOKLET_NAME = re.compile(r'math-final-(?:assessment|answers|original|pack|student)(?:-[2-8])?\.encrypted\.json(?:\.gz)?')
 

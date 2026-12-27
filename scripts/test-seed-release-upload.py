@@ -100,8 +100,12 @@ try:
     tracks = {originals + '001.mp3': 'same', 'public/audio/001.mp3': 'same',
               originals + '020.mp3': 'other take', 'public/audio/020.mp3': 'published',
               originals + '021.mp3': 'unique', 'src/other/001.mp3': 'same'}
+    finals = {f'content/english-finals/audio/{i}.mp3': f'new recording {i}' for i in range(1, 11)}
+    tracks.update(finals)
     for name, value in tracks.items():
         write(samples, name, value)
+        if name in finals:
+            (samples / name).chmod(0o644)
     write(samples, 'public/audio/021.mp3', 'unique')  # untracked
     initial = b''.join(name.encode() + b'\0' for name in tracks)
     output = root / 'release-input'
@@ -127,6 +131,8 @@ try:
     write(live, changed, 'previous!')
     write(live, 'public/audio/021.mp3', 'unique')
     write(live, 'public/audio/999.mp3', 'unrelated')
+    for name in finals:
+        write(live, name, 'previous recording')
     inventory = playback['inventory'](live)
     matches = playback['matching_tracks'](samples, set(tracks), inventory)
     assert set(matches) == {first}
@@ -135,6 +141,12 @@ try:
     assert skipped == 1 and set(helper.decode_manifest(early)) == kept - {first}
     assert (partial / changed).read_text() == 'published'
     assert not (partial / first).exists()
+    for name, current in finals.items():
+        assert (partial / name).read_text() == current and (live / name).read_text() == 'previous recording'
+        if os.name != 'nt':
+            assert stat.S_IMODE((partial / name).stat().st_mode) == 0o600
+            assert stat.S_IMODE((samples / name).stat().st_mode) == 0o644
+    results.append('english-finals-all-ten-recordings-private-in-upload-and-independent-of-live-audio')
     restore = playback['restore']
     enough = lambda: 4 * 1024**3
     expect_reject('postbuild-space-checked-before-any-copy', lambda: restore(partial, live, matches, lambda: 1))

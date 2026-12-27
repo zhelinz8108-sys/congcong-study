@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { bands as listeningBands, criteria, letter, skillFor as listeningSkillFor, skills as listeningSkills,
+import { bands as listeningBands, criteria, examRevision, letter, skillFor as listeningSkillFor, skills as listeningSkills,
   sprintBands, sprintSkills, writtenBands, writtenPdf, writtenSkillFor, writtenSkills, writingGuide, type ListeningPaper,
   type Assessment, type EnglishPaper, type Explanation, type Prompt } from "@/lib/english-finals";
 import { blank, score, useAttempt, PreviousAttempt } from "../progress";
@@ -12,7 +12,7 @@ import s from "../exams.module.css";
 const numerals = "一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五".split(" ");
 const target = (id: string) => document.getElementById(id)?.scrollIntoView({ block: "start" });
 const words = (text: string) => text.match(/[a-zA-Z0-9]+(?:['’-][a-zA-Z]+)*/g)?.length ?? 0;
-const media = (n: number) => "/api/english/final-exams/media/" + n + ".mp3";
+const media = (n: number) => "/api/english/final-exams/media/" + n + ".mp3?v=" + examRevision;
 
 function AudioPlayer({ paper }: { paper: ListeningPaper }) {
   const player = useRef<HTMLAudioElement>(null);
@@ -28,7 +28,7 @@ function AudioPlayer({ paper }: { paper: ListeningPaper }) {
   }
   return <div className={s.audio}>
     <div className={s.row}><strong>听力 · 每段读两遍</strong>
-      <a href={media(paper.number) + "?download=1"} download>下载 MP3 ↓</a></div>
+      <a href={media(paper.number) + "&download=1"} download>下载 MP3 ↓</a></div>
     <audio controls preload="metadata" aria-label="本卷听力" src={media(paper.number)}
       ref={player} onError={() => setError(true)} onPlaying={() => setError(false)} />
     <div className={s.controls}>{["问答", "对话", "判断", "听写"].map((label, i) =>
@@ -134,7 +134,7 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
       // Only objective responses leave the device. The composition stays in the browser.
       const result = await fetch("/api/english/final-exams/" + paper.number, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ profile, answers }), signal: AbortSignal.timeout(25000),
+        body: JSON.stringify({ profile, answers, revision: examRevision }), signal: AbortSignal.timeout(25000),
       });
       const data = await result.json();
       if (!result.ok || !data.marks) throw new Error(data.error ?? "交卷失败，请稍后再试。");
@@ -160,7 +160,7 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
       <p>建议 60 分钟　·　满分 100 分　·　{sprint ? "八单元综合" : advanced ? "综合提高" : "中等偏难"}</p>
       <div className={s.print}>班级 __________　姓名 __________　得分 ________</div>
     </header>
-    {listening && <PreviousAttempt profile={profile} number={paper.number} />}
+    <PreviousAttempt profile={profile} number={paper.number} />
     {!report && <p className={s.note}>{listening ? "听力可分段播放，每段读两遍。首字母填空请写完整单词。" :
       "25 道单选，15 道填空。每空填 1–2 个单词，交卷后自动评分。"}答卷自动保存在当前浏览器，切换设备不会同步。</p>}
     {temporary && <p role="alert" className={s.warning}>浏览器禁止保存，关闭本页会丢失本次作答。</p>}

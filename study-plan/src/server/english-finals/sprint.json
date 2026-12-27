@@ -164,14 +164,14 @@
               "id": 10,
               "ref": "2.09",
               "also": "2.10",
-              "stem": "Liu met us as we were going home.（用 way 保留原意）",
+              "stem": "We left school for home. Before we got home, we met Liu.（用 way 保留原意）",
               "answer": "Liu met us on our way home.",
               "options": [
                 "Liu met us on our way home.",
                 "We met Liu on our way to home.",
                 "Liu met us on his way home."
               ],
-              "why": "原句说 we 正在回家，故用 our。home 在此是副词，前面不加 to。his 会换掉回家的人。"
+              "why": "第一句的 we 是回家的人，改写为 on our way。home 在这里表示方向，前面省去 to。换成 his 就变成了刘在回家。"
             }
           ]
         },
@@ -588,7 +588,7 @@
               "id": 4,
               "ref": "2.01",
               "also": "2.02",
-              "stem": "It took us an hour to find ___ honest answer. We wanted the truth, even if it took time.",
+              "stem": "We waited an hour for ___ honest answer. We did not want a quick lie.",
               "answer": "an",
               "options": [
                 "a",
@@ -764,12 +764,12 @@
             },
             {
               "id": 19,
-              "ref": "2.14",
-              "also": "",
-              "stem": "I [break] the toy yesterday. Dad fixed it and it works again now.  改为 ___",
-              "answer": "broke",
+              "ref": "6.03",
+              "also": "6.41",
+              "stem": "食堂标语（用缩写） Take only what you need. [Not waste] food!  改为 ___",
+              "answer": "Don't waste",
               "options": [],
-              "why": "yesterday 对应我弄坏玩具的动作，now 只说修好后的状态。break 的过去式是 broke，不能按规则加 ed。"
+              "why": "第一句提示按需取餐，第二句要劝大家别浪费。否定祈使句用 Do not 加动词原形，按要求把前两个词缩写为 Don’t，保留 waste。"
             },
             {
               "id": 20,
@@ -1003,29 +1003,29 @@
             },
             {
               "id": 38,
-              "ref": "2.43",
-              "also": "",
-              "stem": "Why did Mo say he left the room?",
-              "answer": "To get a broom.",
+              "ref": "2.47",
+              "also": "2.43",
+              "stem": "Which note gives the right order for Mo’s story?",
+              "answer": "Broke the vase → got a broom → said sorry.",
               "options": [
-                "To buy a new vase.",
-                "To close the window.",
-                "To get a broom."
+                "Got a broom → broke the vase → said sorry.",
+                "Broke the vase → said sorry → got a broom.",
+                "Broke the vase → got a broom → said sorry."
               ],
-              "why": "他说去取 this，要回读他进来时手里拿着扫帚。赔钱是后来做的事，窗户更早就关了。"
+              "why": "先按照片确定花瓶打碎的时间，再看 Mo 回来时手里已经有扫帚。他说没先告诉大家就离开了，所以应先写犯错，再取扫帚，最后写道歉。"
             },
             {
               "id": 39,
               "ref": "2.16",
               "also": "2.47",
-              "stem": "Why might the class trust Mo with the money?",
-              "answer": "He told the truth and put things right.",
+              "stem": "Which line explains the choice at the next sale?",
+              "answer": "Mo told the truth and got a good name.",
               "options": [
-                "He never made a mistake.",
-                "He took all three photos.",
-                "He told the truth and put things right."
+                "Mo got a new name after the sale.",
+                "Mo paid less and got a good price.",
+                "Mo told the truth and got a good name."
               ],
-              "why": "前文有认错、清扫、赔偿三条行动证据。赢得信任可从这些行为推断，不能说他从未犯错。"
+              "why": "下次义卖班里放心把钱交给 Mo，说明他认错、打扫和赔偿赢得了信任。get a good name 是赢得好名声，过去式用 got，和改名字或价钱无关。"
             },
             {
               "id": 40,
@@ -1034,11 +1034,11 @@
               "stem": "Choose the best ending for Mo's diary.",
               "answer": "I broke it. Honesty helps people trust me.",
               "options": [
-                "I break it yesterday. Honesty helped no one.",
+                "I break it yesterday. Honesty helps people trust me.",
                 "I broke it. Honesty helps people trust me.",
-                "Gao broke it. I only watched."
+                "The wind broke it. I only helped clean up."
               ],
-              "why": "写当天经过用过去式 broke，写一般道理用现在时 helps。还要核对真正打碎花瓶的人是 Mo。"
+              "why": "日记先记过去的事，break 要变为 broke，再用现在时 helps 写道理。窗户在花瓶打碎前已经关上，不能把责任推给风。"
             }
           ]
         }
@@ -1137,16 +1137,16 @@
             },
             {
               "id": 7,
-              "ref": "2.08",
-              "also": "",
-              "stem": "These are my uncle's glasses.（对物主提问）",
-              "answer": "Whose glasses are these?",
+              "ref": "2.30",
+              "also": "2.08",
+              "stem": "Today is Monday. I found my uncle’s glasses last Friday.（用 ago 改写，保留物主和时间）",
+              "answer": "I found my uncle’s glasses three days ago.",
               "options": [
-                "Whose glasses are these?",
-                "Whose glasses is this?",
-                "Who's wearing these glasses?"
+                "I found my uncle’s glasses three days ago.",
+                "I found my uncle’s glasses two days ago.",
+                "My uncle found my glasses three days ago."
               ],
-              "why": "问东西是谁的，用 Whose。glasses 搭配 are these。谁正戴着眼镜和眼镜属于谁是两个问题。"
+              "why": "从周一往前数，昨天是周日，两天前是周六，三天前才是周五。three days ago 不加介词。眼镜属于叔叔，找到的人仍然是我。"
             },
             {
               "id": 8,
@@ -1480,7 +1480,7 @@
           ]
         },
         {
-          "passage": "Which Seed Did Better?\nThe garden club had two dreams. We wanted pods（豆荚）with more seeds inside, and we wanted to pick them before the summer holiday. This year our last day at school was 30 June.\nWe planted ten white seeds and ten black seeds on the same day. Each group got the same amount of water and sunlight. Eight white seeds and six black seeds grew into plants. Each plant gave us one pod.\nOn 25 June we picked all the pods from the black group. Each pod had five seeds inside. We had to wait until 2 July for the white group. Each of those pods had four seeds. Mr Lin came back to school to pick them for us.\n“White wins. We got more seeds,” said Bo. “Black wins. Look at our two dreams,” said Mei.\nOur teacher wrote on the board, “One pod? All the pods? Or the day we can pick them?” Next year we can plant only one colour. We want a whole class to pick the pods together during school time.",
+          "passage": "Which Seed Did Better?\nThe garden club had two dreams. We wanted pods（豆荚）with more seeds inside, and we wanted to pick them before the summer holiday. This year our last day at school was 30 June.\nWe planted ten white seeds and ten black seeds on the same day. Each group got the same amount of water and sunlight. Eight white seeds and six black seeds grew into plants. Each plant gave us one pod.\nOn 25 June we picked all the pods from the black group. Each pod had five seeds inside. We had to wait until 2 July for the white group. Each of those pods had four seeds. Mr Lin came back to school to pick them for us.\n“White wins. We got more seeds,” said Bo. “Black wins. Look at our two dreams,” said Mei.\nOur teacher wrote on the board, “One pod? All the pods? Or the date for picking them?” Next year we can plant only one colour. We want a whole class to pick the pods together during school time.",
           "items": [
             {
               "id": 36,
@@ -1525,7 +1525,7 @@
               "id": 39,
               "ref": "3.55",
               "also": "",
-              "stem": "Why was Mr Lin needed on 2 July?",
+              "stem": "Why did Mr Lin pick the white group’s pods on 2 July?",
               "answer": "The children were on holiday.",
               "options": [
                 "The children were on holiday.",
@@ -1797,7 +1797,7 @@
           ]
         },
         {
-          "passage": "A Page for Our School Book\nOur teacher asked us to write about a scientist, give an example of his work and end with something we can do. I chose Yuan Longping. He was born in 1930. He spent many years in the fields. He worked hard to help people grow more rice. People call him the father of hybrid rice（杂交水稻）. His work still helps farmers today.\nI cannot do all his work, but I can keep a notebook. I will use it to record what I see. This week I will draw the same plant every morning and write down one change. — Lan\nPlan. Job: (21) ___. Special rice: (22) ___ rice. Who still gets help: (23) ___. Tool for Lan's records: a (24) ___. When to draw: every (25) ___.",
+          "passage": "A Page for Our School Book\nOur teacher asked us to write about a scientist, give an example of his work and end with our own action plan. I chose Yuan Longping. He was born in 1930. He spent many years in the fields. He worked hard to help people grow more rice. People call him the father of hybrid rice（杂交水稻）. His work still helps farmers today.\nI cannot do all his work, but I can keep a notebook. I will use it to record what I see. This week I will draw the same plant every morning and write down one change. — Lan\nPlan. Job: (21) ___. Special rice: (22) ___ rice. Who still gets help: (23) ___. Tool for Lan's records: a (24) ___. When to draw: every (25) ___.",
           "items": [
             {
               "id": 21,
@@ -1917,59 +1917,59 @@
           ]
         },
         {
-          "passage": "We read that plogging began in Sweden（瑞典）. “Let's try it on our way to the river,” said Li. We took two bags and began to run. Li stopped after only six steps. “Are you tired already?” I asked. She held up a banana (31) ___. Then we ran to a bus stop. The bin there was (32) ___. Two bottles were on the ground beside it. There was no room in it. We put them in our bag and told a worker about the bin. Near the bridge we saw a sign: “Wet floor.” We (33) ___ until we came to a dry path. It usually takes ten minutes to run to the river. Today we took twenty minutes. “Our time was worse,” said Li, “but look at the (34) ___!” They were both full. Next Saturday we will bring our friends and start (35) ___ so we can do more before lunch.",
+          "passage": "A runner from Sweden（瑞典）visited our school in China. “I learnt to go plogging in Japan,” she said. “But it all began in my own country.” We wrote a title for our school paper: “Plogging: From (31) ___ to Our Town”.\nOn Saturday Li and I took two bags and ran to the river. After six steps Li stopped. “Tired already?” I asked. She picked up a yellow (32) ___ from the ground. “Someone had a banana here!” At the bus stop two bottles lay beside a bin. The bin was (33) ___. There was no room for a single bottle. We put them in our bag and told a worker about the bin.\nNear the bridge we saw a sign: “Wet floor.” The path was (34) ___ so we walked slowly. It usually takes ten minutes to run to the river. Today we took twenty. “We took longer,” said Li, “but both bags are full!” Next Saturday we will start (35) ___ so we can do more before lunch.",
           "items": [
             {
               "id": 31,
-              "ref": "5.02",
+              "ref": "5.45",
               "also": "5.16",
               "stem": "第 31 空",
-              "answer": "skin",
+              "answer": "Sweden",
               "options": [
-                "tree",
-                "skin",
-                "flower"
+                "Japan",
+                "Sweden",
+                "China"
               ],
-              "why": "活动要边跑边捡垃圾。能在跑了六步后拾起并举给同伴看的，最符合情境的是香蕉皮。"
+              "why": "先找起源线索 began in my own country。说话人来自瑞典，她在日本学会这项运动，后来到中国介绍。标题要填发源地 Sweden。"
             },
             {
               "id": 32,
-              "ref": "5.47",
-              "also": "5.48",
+              "ref": "5.02",
+              "also": "5.16",
               "stem": "第 32 空",
-              "answer": "full",
+              "answer": "skin",
               "options": [
-                "empty",
-                "new",
-                "full"
+                "leaf",
+                "flower",
+                "skin"
               ],
-              "why": "原文说已没有空间，所以把两个瓶子装进自己的袋子。由此可知，原来的桶已经装满。"
+              "why": "下文说有人在这里吃过香蕉，地上能捡到的黄色废弃物应是香蕉皮。skin 除了指皮肤，还可以指水果的外皮。"
             },
             {
               "id": 33,
-              "ref": "5.50",
-              "also": "",
+              "ref": "5.47",
+              "also": "5.48",
               "stem": "第 33 空",
-              "answer": "walked slowly",
+              "answer": "full",
               "options": [
-                "walked slowly",
-                "ran faster",
-                "closed our eyes"
+                "full",
+                "empty",
+                "broken"
               ],
-              "why": "地面湿可能打滑，直到干燥小路才适合继续跑。放慢脚步既符合警示，也能解释全程比平时久。"
+              "why": "there was no room 表示连一个瓶子也放不下，所以桶已装满。瓶子在桶旁地上，不能据此断定桶坏了。"
             },
             {
               "id": 34,
-              "ref": "5.45",
-              "also": "5.46",
+              "ref": "5.50",
+              "also": "",
               "stem": "第 34 空",
-              "answer": "bags",
+              "answer": "slippery",
               "options": [
-                "shoes",
-                "bags",
-                "clocks"
+                "crowded",
+                "slippery",
+                "dry"
               ],
-              "why": "开头说明在尝试来自瑞典的慢跑捡垃圾活动。后一句两个都满了，回指最初的两个袋子，体现清洁成果。"
+              "why": "把前后的线索连起来看，Wet floor 表明地面湿，walked slowly 表明两人放慢脚步防止摔倒。slippery 表示湿滑的，文中没有人多的线索。"
             },
             {
               "id": 35,
@@ -1993,14 +1993,14 @@
               "id": 36,
               "ref": "4.07",
               "also": "",
-              "stem": "Who is telling the story outside the three notes?",
+              "stem": "Which kid tells the story outside the three notes?",
               "answer": "The little sister.",
               "options": [
                 "The birthday boy.",
                 "The children's mother.",
                 "The little sister."
               ],
-              "why": "最后说自己是当天家中唯一不满十岁的女孩，又说次日剪短头发。与妈妈所说的长发妹妹对应。"
+              "why": "kid 指小孩。叙述者是当天家里唯一不到十岁的女孩，且次日剪了头发。把这两条线索与妈妈写的长发妹妹对照，排除哥哥和妈妈。"
             },
             {
               "id": 37,
@@ -2164,16 +2164,16 @@
             },
             {
               "id": 8,
-              "ref": "8.15",
-              "also": "",
-              "stem": "He went to Nanjing by high-speed train, then walked to the hotel.（保持路线和方式不变）",
-              "answer": "He took a high-speed train to Nanjing and walked to the hotel.",
+              "ref": "4.26",
+              "also": "4.09",
+              "stem": "Ticket to Nanjing: 7th August, 8:40.（把月份写在前面，时间不变）",
+              "answer": "August 7th, twenty to nine",
               "options": [
-                "He took a train, then rode to the hotel.",
-                "He walked to Nanjing, then took a train.",
-                "He took a high-speed train to Nanjing and walked to the hotel."
+                "July 8th, twenty to nine",
+                "August 7th, twenty past eight",
+                "August 7th, twenty to nine"
               ],
-              "why": "by high-speed train 可换为 took a high-speed train，walked 说明下车后步行。交通方式和先后顺序都要保留。"
+              "why": "先按英文日期找日和月，7th August 是八月七日，交换位置写 August 7th。8:40 距九点差二十分钟，用 twenty to nine。"
             },
             {
               "id": 9,
@@ -2867,14 +2867,14 @@
               "id": 26,
               "ref": "3.15",
               "also": "",
-              "stem": "“It was difficult to make the first lamp.” Which follow-up question checks the result?",
-              "answer": "Did you make it in the end?",
+              "stem": "Mei tried six times to make a lamp. On the last try it worked. What can she say?",
+              "answer": "It was difficult but not impossible.",
               "options": [
-                "Did you make it in the end?",
-                "How old is the lamp maker?",
-                "Why do you like lamps?"
+                "It was difficult but not impossible.",
+                "It was impossible even on my last try.",
+                "It was easy for me on the first try."
               ],
-              "why": "difficult 只说困难，成功与否尚未说明。要确认结果，追问最终有没有做出来，不能直接推断不可能。"
+              "why": "六次尝试说明做灯很费力，符合 difficult。最后灯亮了，说明能够做到，要用 not impossible。不要把第一次没成功等同于永远做不到。"
             },
             {
               "id": 27,
@@ -2931,7 +2931,7 @@
           ]
         },
         {
-          "passage": "Last weekend we went to see our grandparents for Grandpa's birthday. The lunch was at twelve (31) ___ 18th May. We arrived an hour early. Grandma was making noodles. Grandpa was at the door with a shopping bag. “I forgot the eggs,” he said. “Can you go and buy some for me?” My sister and I took the bag and (32) ___ to the shop. There we saw a big birthday cake. We had money for the eggs (33) ___ nothing more. Back home we found a little cake on the table. Grandpa laughed. “Your grandma made (34) ___ this morning. Your trip gave me time to put the candles on.” We counted seven. “One for every ten years,” he told us. It was his (35) ___ birthday. We sang together and then had our noodles.",
+          "passage": "Last weekend we went to see our grandparents for Grandpa's birthday. The lunch was at twelve (31) ___ 18th May. We arrived an hour early. Grandma stood by a pot of noodles. Grandpa was at the door with a shopping bag. “I forgot the eggs,” he said. “Can you go and buy some for me?” My sister and I took the bag and (32) ___ to the shop. There we saw a big birthday cake. We had money for the eggs (33) ___ nothing more. Back home we found a little cake on the table. Grandpa laughed. “Your grandma made (34) ___ this morning. Your trip gave me time to put the candles on.” We counted seven. “One for every ten years,” he told us. It was his (35) ___ birthday. We sang together and then had our noodles.",
           "items": [
             {
               "id": 31,
@@ -3318,16 +3318,16 @@
           ]
         },
         {
-          "passage": "A Night and a Day\nOur class started a green project in March. For Earth Hour we asked families to turn off lights they didn't need from half past eight to half past nine in the evening. We told them, “Leave one light on at the stairs if anyone needs it. Safety comes first.”\nWe will also give a talk on Earth Day in April. Before the talk we will ask families about their use of lights. At the talk we will share the answers. After it we will put our ideas on the school wall.\nProject notes. First month: (21) ___. Earth Hour ends at half past (22) ___. Keep a light by the (23) ___ if needed. In (24) ___ we will give a talk. The last place for our ideas: the school (25) ___.",
+          "passage": "A Night and a Day\nOur class started a green project in March. We invited families to take part in Earth Hour. We asked them to turn off extra lights from half past eight to half past nine in the evening. We told them, “Leave one light on at the stairs if anyone needs it. Safety comes first.”\nWe will also give a talk on Earth Day in April. Before the talk we will ask families about their use of lights. At the talk we will share the answers. After it we will put our ideas on the school wall.\nProject notes. First month: (21) ___. Earth Hour ends at half past (22) ___. Keep a light by the (23) ___ if needed. In (24) ___ we will give a talk. Our class started the project. Families could (25) ___ in Earth Hour.",
           "items": [
             {
               "id": 21,
-              "ref": "6.48",
-              "also": "",
+              "ref": "4.08",
+              "also": "6.48",
               "stem": "第 21 空",
               "answer": "March",
               "options": [],
-              "why": "第一句给出整个项目的起始月份 March。四月安排了另一项活动，不能把它当成项目开始时间。"
+              "why": "笔记要填项目开始的月份，定位 started a green project in March。March 是三月，April 是四月，后者只对应后面的讲座。"
             },
             {
               "id": 22,
@@ -3359,11 +3359,11 @@
             {
               "id": 25,
               "ref": "6.38",
-              "also": "6.43",
+              "also": "",
               "stem": "第 25 空",
-              "answer": "wall",
+              "answer": "take part",
               "options": [],
-              "why": "顺序是先问家庭，再在讲座上分享，最后张贴想法。school 已给出，只补 wall，不能写讲座地点。"
+              "why": "班级是发起者，家庭是参加者。原文 invited families to take part in 给出了搭配。could 后用动词原形，空后已有 in，只填 take part 两词。"
             }
           ]
         },
@@ -3400,7 +3400,7 @@
               "id": 28,
               "ref": "2.22",
               "also": "2.23",
-              "stem": "“Mum is away till Friday. It's Thursday. Can you watch my little brother?” What is needed?",
+              "stem": "“Mum is away till Friday. It’s Thursday. Can you watch my little brother today?” What does the speaker want?",
               "answer": "Help with the boy today.",
               "options": [
                 "Help with the boy today.",
@@ -3424,21 +3424,21 @@
             },
             {
               "id": 30,
-              "ref": "8.18",
-              "also": "",
-              "stem": "You expected a birthday card. A little robot came out of the box and said your name. What shows surprise?",
-              "answer": "What a surprise! How does it know my name?",
+              "ref": "6.48",
+              "also": "6.43",
+              "stem": "Our green project starts on Friday. On Thursday we need a plan. Which note gives a job and a time for this project?",
+              "answer": "Li and I will check the bins at noon on Friday.",
               "options": [
-                "I knew it was a robot all along.",
-                "Please send the same card again.",
-                "What a surprise! How does it know my name?"
+                "Li and I checked the bins last Friday.",
+                "We need clean bins. Please help us soon.",
+                "Li and I will check the bins at noon on Friday."
               ],
-              "why": "原来以为是卡片，出现会叫名字的机器人，预想和实际不同。What a surprise 表达惊喜，早就知道与题意相反。"
+              "why": "project 指项目。周四要写周五实施的计划，找出执行人 Li and I 和时间 at noon on Friday，再核对 will。上周的记录和笼统的号召都不能代替计划。"
             }
           ]
         },
         {
-          "passage": "Grandpa wanted a new phone. My sister found one with a great camera. I liked another one because I could play games on it. “Who is the phone (31) ___?” Mum asked. We went back to Grandpa. He showed us a small book full of names. “I can read them here, but the names on my old phone are too (32) ___ for me. And I often call the wrong person.” We took him to the shop. He tried three phones. With the first he took a nice photo. With the second he called Mum without asking for (33) ___. The third was the best for games. We chose the (34) ___ one. That night my phone rang. “I found your name all by myself,” said Grandpa. I was happier than when I got my (35) ___ phone.",
+          "passage": "Grandpa wanted a new smartphone. My sister found one with a great camera. I liked another one because I could play games on it. “Who is the phone (31) ___?” Mum asked. We asked Grandpa about his old smartphone. He showed us a small book full of names. “I can read them here, but the names on my old phone are too (32) ___ for me. And I often call the wrong person.” We took him to the shop. He tried three phones. With the first he took a nice photo. With the second he called Mum without asking for (33) ___. The third was the best for games. We chose the (34) ___ one. That night my phone rang. “I found your name all by myself,” said Grandpa. I was happier than when I got my (35) ___ phone.",
           "items": [
             {
               "id": 31,
@@ -3464,7 +3464,7 @@
                 "loud",
                 "small"
               ],
-              "why": "爷爷能读本子里的名字，却容易在手机上拨错。问题在字太小，和音量、速度没有关系。"
+              "why": "smartphone 是智能手机。爷爷能读本子上的名字，在手机上却常拨错号码，需要看清文字。这说明显示的字太小，和音量或速度无关。"
             },
             {
               "id": 33,
@@ -3508,7 +3508,7 @@
           ]
         },
         {
-          "passage": "A Blue Ribbon for One Card\nAt our school show, each team got a star for its model. Only one team got a blue ribbon（丝带）for its card. Read the rules.\nTell us what you made and what you used. Give the maker's name and the place where you made it. End with a real change at home. A plan for next week does not count.\nRed card. I am Sue. At home I made a little boat with an old box. I put a piece of red silk on a bamboo stick. On Sunday I will try it in our bath.\nYellow card. I am Jun. I made a little house with a milk box. It is for my keys. Now I can always find them before I leave home.\nGreen card. I am Ben. In our art room I made a bag with an old shirt. Now Dad takes it to the market. He no longer needs a new plastic bag each time.\nThe prize was for the words on the card. The teachers did not see the models until later.",
+          "passage": "A Blue Ribbon for One Card\nAt our school show, each team got a star for its model. Only one team got a blue ribbon（丝带）for its card. Read the rules.\nTell us what you made and what you used. Give the maker’s name. Did you make it at home, at school or somewhere else? Tell us the place. End with a real change at home. A plan for next week does not count.\nRed card. I am Sue. At home I made a little boat with an old box. I put a piece of red silk on a bamboo stick. On Sunday I will try it in our bath.\nYellow card. I am Jun. I made a little house with a milk box. It is for my keys. Now I can always find them before I leave home.\nGreen card. I am Ben. In our art room I made a bag with an old shirt. Now Dad takes it to the market. He no longer needs a new plastic bag each time.\nThe prize was for the words on the card. The teachers did not see the models until later.",
           "items": [
             {
               "id": 36,
@@ -3528,10 +3528,10 @@
               "ref": "7.38",
               "also": "",
               "stem": "Which rule did Jun miss?",
-              "answer": "Give the place where he made it.",
+              "answer": "Say where he made it.",
               "options": [
                 "Say what changed.",
-                "Give the place where he made it.",
+                "Say where he made it.",
                 "Name the maker."
               ],
               "why": "Jun 自报姓名并写明现在出门前能找到钥匙。leave home 提到的是出门，未说明作品在哪里做成。"
@@ -3615,16 +3615,16 @@
             },
             {
               "id": 3,
-              "ref": "3.03",
-              "also": "3.07",
-              "stem": "The scientist ___ a cave and later invented a lamp to use inside it.",
-              "answer": "discovered",
+              "ref": "3.07",
+              "also": "3.03",
+              "stem": "The scientists found some wild rice. They then worked for years to ___ a new kind of rice from it.",
+              "answer": "develop",
               "options": [
-                "discovered",
-                "invented",
-                "made up"
+                "develop",
+                "discover",
+                "pick"
               ],
-              "why": "山洞本来就有，用 discovered 表示发现。后来为进洞造出的灯才是发明，不能把两类动作混为一谈。"
+              "why": "野生稻原来就有，找到它可以用 discover。空格说的是以它为基础，花几年研制新品种，要用 develop。pick 只是采摘或挑选。"
             },
             {
               "id": 4,
@@ -3659,16 +3659,16 @@
           "items": [
             {
               "id": 6,
-              "ref": "4.26",
-              "also": "4.12",
-              "stem": "Our card says “6th May”. Which note gives the very same date?",
-              "answer": "May 6th",
+              "ref": "4.12",
+              "also": "4.26",
+              "stem": "One show is on 31st May. The next show is a day later. Which date goes on the new card?",
+              "answer": "June 1st",
               "options": [
-                "May 16th",
-                "May 6th",
-                "June 5th"
+                "May 30th",
+                "June 1st",
+                "July 1st"
               ],
-              "why": "先确认 May 是五月，再把日子 6th 移到月份后。June 5th 是六月五日，不能把月份和日期的数字对调。"
+              "why": "先看 a day later 要向后推。五月有 31 天，再过一天就是六月一日。把 1st June 换成月份在前的写法，得到 June 1st。"
             },
             {
               "id": 7,
@@ -3945,7 +3945,7 @@
           ]
         },
         {
-          "passage": "At lunch our class used twelve plastic cups every day. On Monday we each brought a cup from home. “Now we use no (31) ___ cups!” said May. Then we saw the bags of old ones behind the kitchen. Our teacher asked, “Can they have a second life?” We made small holes in the bottom of each old cup, put in some earth（土壤）and planted flowers. When I watered mine, water ran out onto my book. “Put a plate (32) ___ it,” said May. I used the top of an old box instead. After that my book and the table both stayed (33) ___. At the end of the month the flowers went home with us, but the cups (34) ___ at school. A new group wanted to grow beans. They used the same cups, so we did not need to buy (35) ___ for them.",
+          "passage": "At lunch our class used twelve plastic cups every day. On Monday we each brought a cup from home. “Now we use no (31) ___ cups!” said May. Then we saw the bags of old ones behind the kitchen. Our teacher asked, “Can they have a second life?” We started a class (32) ___ called “A Garden in a Cup”. We made small holes in the bottom of each old cup, put in some earth（土壤）and planted flowers. When I watered mine, water ran out onto my book. “Put a plate under it,” said May. I used the top of an old box instead. After that my book and the table both stayed (33) ___. At the end of the month the flowers went home with us, but the cups (34) ___ at school. A new group wanted to grow beans. They used the same cups. We did not buy any more. “We can (35) ___ in two ways,” said May. “Use less and use things again.”",
           "items": [
             {
               "id": 31,
@@ -3965,17 +3965,17 @@
               "ref": "6.48",
               "also": "",
               "stem": "第 32 空",
-              "answer": "under",
+              "answer": "project",
               "options": [
-                "under",
-                "over",
-                "beside"
+                "project",
+                "picnic",
+                "sale"
               ],
-              "why": "水从杯底小孔流出，要接住水，盘子应放在杯子下面。放在旁边或上面都接不到杯底流出的水。"
+              "why": "题目叫“杯中花园”，下文依次写了种花、解决漏水问题、把杯子交给下一组。几项行动有共同目标，是班级项目 project，没有野餐或买卖。"
             },
             {
               "id": 33,
-              "ref": "6.20",
+              "ref": "6.07",
               "also": "",
               "stem": "第 33 空",
               "answer": "dry",
@@ -3984,7 +3984,7 @@
                 "wet",
                 "dry"
               ],
-              "why": "旧盒盖代替盘子接水，避免弄湿桌面。结合前一次书被淋到的经历，效果应是保持干燥。"
+              "why": "把旧盒盖再利用，放在花盆下接住流出的水。前面水流到书上，改进后书和桌子都保持干燥，所以用 dry，与 wet 相反。"
             },
             {
               "id": 34,
@@ -4001,16 +4001,16 @@
             },
             {
               "id": 35,
-              "ref": "6.03",
-              "also": "6.20",
+              "ref": "6.20",
+              "also": "6.03",
               "stem": "第 35 空",
-              "answer": "more cups",
+              "answer": "take care of the Earth",
               "options": [
-                "more cups",
-                "a new book",
-                "more paint"
+                "take care of the Earth",
+                "throw away all the old cups",
+                "use a new cup every day"
               ],
-              "why": "下一组需要容器，旧杯留校就能继续用。最后一句强调减少购买，前文明确重复利用的是哪样物品。"
+              "why": "末句概括少用和再利用两种做法。自带杯子能减少浪费，旧杯种花能重复利用，都是爱护地球。take care of 后直接接 the Earth。"
             }
           ]
         },
@@ -4072,15 +4072,15 @@
             {
               "id": 40,
               "ref": "8.44",
-              "also": "8.41",
-              "stem": "Which is the best new line for the report?",
+              "also": "8.39",
+              "stem": "Helen wants to write down the findings. Which line fits the report?",
               "answer": "Six of these ten visited their grandparents last week.",
               "options": [
                 "Every child visits Grandma every week.",
                 "Six of these ten visited their grandparents last week.",
                 "Only four of the ten made a video call."
               ],
-              "why": "结论要带上调查对象和时间。六个勾支持上周有六人去探望，不能扩大到每个星期。四人只勾 A，视频总人数是七人。"
+              "why": "write down the findings 是记下调查结果。十人中有六人在 B 栏打勾，只能说这六人上周去过。视频通话共有七人，四人是只选 A 的人数。"
             }
           ]
         }
@@ -4125,9 +4125,9 @@
               "ref": "6.01",
               "also": "6.18",
               "stem": "We coloured the poster green. Our next idea was to go green. What does the second “green” mean?",
-              "answer": "Live in a way that helps the Earth.",
+              "answer": "Do things to protect the Earth.",
               "options": [
-                "Live in a way that helps the Earth.",
+                "Do things to protect the Earth.",
                 "Draw the Earth in green.",
                 "Use only green paint."
               ],
@@ -4179,8 +4179,8 @@
             },
             {
               "id": 7,
-              "ref": "2.28",
-              "also": "2.29",
+              "ref": "2.29",
+              "also": "2.28",
               "stem": "“I wanted to fix the bell. I tried twice. It still made no sound.” Which is true?",
               "answer": "I tried but didn't fix it.",
               "options": [
@@ -4839,7 +4839,7 @@
           ]
         },
         {
-          "passage": "A Wet Page\nFriday, 5 June. Windy. I borrowed a book from the library on Wednesday. Yesterday I took it to the park with a bottle of milk. On my way back the wind took my cap. I ran after it. The bottle fell over in my bag. Only the map in the book got wet.\nI wanted to hide the page. This morning I showed it to Miss Green. She said, “Thank you for telling me. We can make a new map together.” I drew the roads and she added the names. I felt much better. — Jane\nDiary notes. Weather: (21) ___. Borrowed on (22) ___. What Jane ran after: her (23) ___. Part of the book that needed some work: the (24) ___. On the new map, the teacher wrote the (25) ___.",
+          "passage": "A Wet Page\nFriday, 5 June. Windy. I borrowed a book from the library on Wednesday. Yesterday I took it to the park with a bottle of milk. On my way back the wind took my cap. I ran after it. The bottle fell over in my bag. Only the map in the book got wet.\nI wanted to hide the page. This morning I showed it to Miss Green. She said, “Thank you for telling me. We can make a new map together.” I drew the roads and she added the names. I felt much better. — Jane\nDiary notes. Weather: (21) ___. Borrowed on (22) ___. What Jane ran after: her (23) ___. Only wet part of the book: the (24) ___. On the new map, the teacher wrote the (25) ___.",
           "items": [
             {
               "id": 21,
@@ -4875,7 +4875,7 @@
               "stem": "第 24 空",
               "answer": "map",
               "options": [],
-              "why": "only 限定受影响的部分。书里湿的是地图那一页，后面师生合作重画地图也能验证。"
+              "why": "先看 Only，找书里唯一弄湿的部分。文中说只有地图湿了，后面师生也一起重画地图。笔记中已有 the，只需填 map。"
             },
             {
               "id": 25,
@@ -4959,20 +4959,20 @@
           ]
         },
         {
-          "passage": "Dad and I share a computer. On Sunday I wrote down how we used it. At nine Dad began a video meeting at home. It ended at half past nine. He got a cup of tea. At ten he came back and bought two train tickets online in five minutes. “We can stay at home for this. We don't need to go to the (31) ___ now,” he said. At a quarter past ten I started a chess game. I played until a quarter to eleven. “My meeting and your game each took (32) ___,” Dad said. I looked at my notes. “But you used the computer for five minutes (33) ___ than I did!” At dinner a friend called. Dad sent a short message and put his phone (34) ___. After dinner he called his friend back. They talked while I (35) ___ the dishes.",
+          "passage": "Dad and I share a computer. On Sunday I wrote down how we used it. At nine Dad began a video meeting at home. It ended at half past nine. He got a cup of tea. At ten he came back and bought two train tickets online in five minutes. “We can buy tickets at home in five minutes. That makes life more (31) ___,” he said. At a quarter past ten I started a chess game. I played until a quarter to eleven. “My meeting and your game each took (32) ___,” Dad said. I looked at my notes. “But you used the computer for five minutes (33) ___ than I did!” At dinner a friend called. Dad sent a short message and put his phone (34) ___. After dinner he called his friend back. Mum had a long day at work. “I want to (35) ___,” I told Dad. I washed the dishes and swept the floor. Mum sat down with her tea.",
           "items": [
             {
               "id": 31,
               "ref": "8.03",
               "also": "",
               "stem": "第 31 空",
-              "answer": "station",
+              "answer": "convenient",
               "options": [
-                "park",
-                "kitchen",
-                "station"
+                "expensive",
+                "difficult",
+                "convenient"
               ],
-              "why": "this 指刚刚在线买火车票的事。这样省去的是去车站买票的路程，厨房和公园与买票无关。"
+              "why": "网上购票只需在家操作五分钟，省去了去车站的路程。make life more convenient 表示让生活更方便。花费的时间少不能推出价格更高。"
             },
             {
               "id": 32,
@@ -5018,13 +5018,13 @@
               "ref": "4.43",
               "also": "",
               "stem": "第 35 空",
-              "answer": "washed",
+              "answer": "do chores for Mum",
               "options": [
-                "bought",
-                "made",
-                "washed"
+                "buy tickets for Mum",
+                "play a game with Mum",
+                "do chores for Mum"
               ],
-              "why": "语境是晚饭后的家务。wash the dishes 表示洗碗，结合全文记录的时间要用过去式 washed。"
+              "why": "洗碗、扫地都是家务，用 do chores for Mum 概括。want to 后接动词原形。买票和下棋出现在上午，不能拿来解释晚饭后的行动。"
             }
           ]
         },

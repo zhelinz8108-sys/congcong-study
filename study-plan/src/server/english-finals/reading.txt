@@ -3,40 +3,40 @@
 1.12|第 1 空|making~make~made|be afraid of 后面的动作要用 -ing 形式。make 去掉词尾 e，再加 ing。|-
 2.05|第 2 空|said~told~says|这是在回忆朋友说过的原话，空后没有听话人，用 say 的过去式 said。|-
 1.25|第 3 空|my~me~I|说话的是日记里的“我”。turn 是名词，前面用 my，表示轮到我了。|-
-8.30|第 4 空|hear~heard~hearing|后排的人能听见台词，could 后接动词原形 hear。|-
+8.30|第 4 空|hear~heard~hearing|从后排观众的角度看，台词传到他们耳中，应用 hear 表示听见。could 已经表示过去的能力，后面接动词原形，不能再用 heard。|-
 1.02|第 5 空|part~voice~mistake|从只有一句台词到愿意挑战更多，play a bigger part 表示扮演戏份更重的角色。|-
 @读演出海报|对照海报与临时通知，判断下列说法是否正确。|RIVER SCHOOL • OUR FIRST SHOW\nSaturday 12th April • School garden\n2.00 Doors open for families\n2.20 A song by Class Six\n2.40 A play by Class Five\n3.10 Family photos\nTickets: Children free. Adults ¥8 each. Pay in cash at the gate.\nSaturday update: The garden is wet. The show and photos will be in the hall. The play will start ten minutes later. All other times stay the same.|-
-5.41|Families will watch the show in the garden if they arrive early.|False~True|临时通知把演出和拍照都改到礼堂，提前到也要去礼堂。|-
+5.41|Families will watch the show in the garden if they arrive early.|False~True|临时通知把演出和拍照都移到礼堂。题目说早到的家庭仍能在花园看演出，但通知没有给早到者例外，所以判断为错。|-
 1.01|A family arriving at 2.15 can still hear the whole song.|True~False|通知只推迟了戏剧，歌曲仍在两点二十开始。两点十五到，还有五分钟。|-
 5.40|There are thirty minutes between the start of the song and the new start of the play.|True~False|戏剧由两点四十推迟到两点五十，从歌曲开始的两点二十算起，正好相隔半小时。|-
-4.36|Family photos will be taken at 3.20 in the hall.|False~True|拍照也改到礼堂，但只有戏剧推迟十分钟。拍照仍在三点十分。|-
+4.36|Families will take photos at 3.20 in the hall.|False~True|把拍照的地点和时间分开核对。地点的确改到礼堂，但推迟十分钟的只有戏剧。拍照仍在三点十分，题中的三点二十分不对。|-
 8.10|A family of two adults and two children will get ¥4 back if they pay with a ¥20 note.|True~False|两个孩子免费，两个成人的票共十六元。用二十元现金支付，应找回四元。|-
-@阅读故事|读故事，选择最符合文意的答案。|At the school music show, everyone could see four children playing drums. Nobody could see Ivy. She sat behind a tall picture of a forest with a box of dry leaves.\nThree weeks earlier, the children asked Ivy to join them. She wanted to play a drum too, but there were only four. On her walk home, she heard something under her feet. It sounded like rain. She picked up some leaves and took them to school.\nOn the big day, Ivy shook her box slowly at first, then faster and faster. Then the drums sounded like thunder. A little boy in the front row opened his umbrella! After the show he went to find the person who had made the rain. Ivy gave him a leaf to take home.|-
-1.14|Why couldn't people see Ivy during the show?|A large picture was in front of her.~She was sitting in the front row.~She was outside the hall.|艾薇坐在一幅高大的森林画后面，挡住她的是画。|-
+@阅读故事|读故事，选择最符合文意的答案。|At the school music show, everyone could see four children playing drums. Nobody could see Ivy. She sat behind a tall picture of a forest with a box of dry leaves.\nThree weeks earlier, the children asked Ivy to join them. She wanted to play a drum too, but there were only four. On her walk home, she heard something under her feet. It sounded like rain. She picked up some leaves and took them to school.\nOn the big day, Ivy shook her box slowly at first, then faster and faster. Then the drums sounded like thunder. A little boy in the front row opened his umbrella! After the show he asked, “Who made the rain?” Ivy gave him a leaf to take home.|-
+1.14|Why couldn't people see Ivy during the show?|A large picture was in front of her.~She sat in the front row.~She was outside the hall.|第一段说 Ivy 坐在高高的森林画后面，所以图画挡住了她。坐在前排的是后来打伞的小男孩，两个人的位置不要混淆。|-
 1.47|In “It sounded like rain”, what does “It” mean?|The sound under Ivy's feet.~The sound of the four drums.~The sound of leaves in the box on stage.|这句话写在回家路上，紧接着“听见脚下的声音”。把树叶装进盒子表演是后来发生的事。|-
 1.46|Which sound came last in the children's show?|Drums like thunder.~Leaves moving slowly.~Leaves moving faster.|先慢慢摇树叶，接着越摇越快。第二个 Then 引出的才是鼓声模仿的雷声。|-
-3.52|Why did the boy probably open his umbrella?|He thought he heard real rain.~Ivy asked him to help make rain sounds.~He was one of the children in the show.|男孩坐在观众席前排，听到雨声和雷声就撑伞。演出后还去找“造雨”的人，可见音效很逼真。|-
+3.52|Why did the boy probably open his umbrella?|He thought he heard real rain.~Ivy asked him to help make rain sounds.~He was one of the children in the show.|男孩听到像雨一样的声音，又听到鼓声像雷声，就在前排打起了伞。表演后他还问是谁造的雨，可以推断他以为真下雨了。|-
 1.48|Which title best tells Ivy's story?|No Drum, but a Place in the Show~A Drum Lesson in the Forest~A Rainy Walk Home from the Show|没有多余的鼓是困难，艾薇想到用树叶模仿雨声，最终参加了演出。“森林”是画，回家路上听到的是像雨的声音。|-
 @任务型阅读|读舞台记录，补全工作笔记。每空一词，星期和数量用英文单词，其余从文中选。|Our dance group wanted a blue sea on stage. We had no money for new cloth. Mr Chen gave us some white sheets from last year's school play. We washed them on Monday. The next afternoon we painted the front of each sheet blue. We left the other side as it was.\nOn Wednesday, Tao held one end of a sheet and I held the other. We moved it up and down. What a wonderful sea! After the dance we folded the sheets and left them in the library for next year's show.|-
 6.07|Last year the school used the same sheets in a ___.|=play~show|床单来自去年的校园戏剧，后来又被用作舞蹈道具。具体类型是 play，概括为 show 也可。|-
 1.40|The group painted the sheets on ___ afternoon.|=Tuesday|周一洗床单，The next afternoon 指接下来一天的下午，也就是周二下午。|-
 6.15|After painting, the back of each sheet was still ___.|=white|床单原来是白色的，只涂蓝了一面，另一面保持原样，所以背面仍是白色。|-
 4.39|During the dance, ___ people held the ends of the sheet.|=two|Tao 抓住一端，叙述者 I 抓住另一端。负责拿这张床单的共两人。|-
-5.48|Next year's group can collect the sheets from the ___.|=library|舞蹈结束后，他们把床单叠好留在图书馆，供下一年的演出使用。|-
+5.48|Next year's group can collect the sheets from the ___.|=library|题目问下一届到哪里领床单。回到舞蹈结束后收存物品的句子，床单叠好后放在图书馆。空前已有 the，只写地点名词 library。|-
 #2
 @完形填空|读球场边的小故事，选出能使上下文连贯的答案。|After football practice, I found a red scarf on a bench. “Is this (1) ___?” I asked Joe. He looked at the white stars and shook his head. I (2) ___ it to the school office. A girl came in ten minutes later. “I lost a red scarf,” she said. Before showing the girl the scarf, the teacher asked, “What can you see (3) ___ it?” “White stars. My aunt (4) ___ them for me last winter.” The teacher smiled. The girl got her scarf (5) ___ before she went home.|-
 2.08|第 1 空|yours~your~you|问“这是你的吗”，空后没有名词，yours 代替 your scarf。|-
 3.23|第 2 空|took~takes~taking|发现围巾后把它带到办公室，叙述过去的动作，用 took it to。|-
-5.48|第 3 空|on~under~between|老师要核实围巾表面的图案。白色星星在围巾上，用 on。|-
+5.48|第 3 空|on~under~between|星星是围巾表面的图案，用 on 表示在物体表面。under 指在下方，between 要有两个或多个参照物，都不符合这里的图案位置。|-
 4.31|第 4 空|made~makes~make|last winter 指过去，星星是阿姨做的，make 的过去式是 made。|-
 2.13|第 5 空|back~away~down|get something back 表示拿回失物。女孩证明了围巾是自己的。|-
 @核对失物记录|根据失物登记和领取规则判断正误。|LOST AND FOUND • Library desk\nBlue bag • Found by Lin at the west gate at 8.20 • Still here\nBlue cap • Found by Kim in the library at 8.35 • Taken home by Joe at 4.00\nGreen bag • Found by Joe in the garden at 9.10 • Still here\nTo get a bag back, tell us two things inside it. A photo of the outside alone is not enough.\nDesk hours: Monday to Friday, 8.00–12.00 and 1.30–4.30.|-
-5.04|The bag found at the west gate and the cap are the same colour.|True~False|西门捡到的是蓝包，帽子的登记颜色也是蓝色。要对照前两行。|-
-8.40|The cap was the last of the three things to be found.|False~True|帽子是八点三十五发现的，绿包到九点十分才发现。四点是领走帽子的时间。|-
-2.11|Joe found one of the bags and took the cap home.|True~False|Joe 在花园发现绿包，下午又是他把蓝帽子领走。|-
-2.13|A child who can name just one thing in a bag can get it back by showing a photo of the outside too.|False~True|必须说出包内两样东西。说出一样再加一张外观照片，仍少一个包内物品的特征。|-
-6.36|On Wednesday the desk opens again an hour after it closes for lunch.|False~True|中午十二点结束，下午一点半才再开门。午间停办一个半小时。|-
-@阅读故事|读故事，根据物品的特征和人物的行动选择答案。|Every Friday, Sam borrowed a book from the little library on wheels. One Friday he borrowed a book about birds. That evening he found a bus ticket inside it. On the back someone had drawn a small brown bird with a blue tail. Under it were the words “My first bird, for Mum”.\nSam wanted to put the picture on his wall. Then he thought of the words. The next Friday he showed the ticket to the driver. “I remember a girl with a pencil,” she said. “She got off at the farm.”\nAt the farm, three children came up to the library. Sam kept the picture in his pocket and asked about a lost drawing. One girl told him the colour of the tail and read out the words from memory. Sam held out the ticket. “Mum will get her present at last!” she cried.|-
+5.04|The bag found at the west gate and the cap are the same colour.|True~False|题目比较的是颜色。先按 west gate 找到蓝包，再按 cap 找到帽子也是蓝色。物品种类不同，颜色相同，所以判断为对。|-
+8.40|They found the cap after the other two things.|False~True|帽子是八点三十五发现的，绿包到九点十分才发现。四点是领走帽子的时间。|-
+2.11|Joe found one of the bags and took the cap home.|True~False|先在发现人一栏查到 Joe 捡到绿包，再在领回记录中找到他取走蓝帽子。两个动作对应不同物品，但做这两件事的是同一个人。|-
+2.13|A photo of the bag and the name of just one thing inside are enough to get it back.|False~True|必须说出包内两样东西。说出一样再加一张外观照片，仍少一个包内物品的特征。|-
+6.36|On Wednesday the desk opens again an hour after it closes for lunch.|False~True|把午休拆成两段算。十二点到一点是一小时，一点到一点半又是半小时。总共停办九十分钟，超过题目所说的一小时。|-
+@阅读故事|读故事，根据物品的特征和人物的行动选择答案。|Every Friday, Sam borrowed a book from the little library on wheels. One Friday he borrowed a book about birds. That evening he found a bus ticket inside it. On the back he saw a small brown bird with a blue tail. Under it were the words “My first bird, for Mum”.\nSam wanted to put the picture on his wall. Then he thought of the words. The next Friday he showed the ticket to the driver. “I remember a girl with a pencil,” she said. “She got off at the farm.”\nAt the farm, three children came up to the library. Sam kept the picture in his pocket and asked about a lost drawing. One girl told him the colour of the tail and read out the words from memory. Sam held out the ticket. “Mum will get her present at last!” she cried.|-
 2.18|How did Sam get the book about birds?|He borrowed it.~He bought it from a girl.~His mother gave it to him.|故事第二句说 he borrowed a book about birds，说明这本书是 Sam 借来的。|-
 2.49|What first made Sam think again about keeping the picture?|The words under the bird.~The colour of the bird's tail.~The driver's story about a girl.|Sam 想把画贴在墙上，接着想起画下的赠言。问司机是下周五的事。|-
 3.56|In the driver's words “She got off at the farm”, who is “She”?|The girl with a pencil.~The girl’s mother.~The driver herself.|司机先提到一名拿铅笔的女孩，下一句的 She 就是这个女孩。说话人是司机。|-
@@ -47,12 +47,12 @@
 1.40|Lucy told the truth at home on ___ morning.|=Tuesday|星期一借伞，当天伞坏了。The next morning 是星期二早上，星期三是计划还伞的日子。|-
 3.44|Lucy learnt how to repair the umbrella from her ___.|=dad~father|He showed me 中的 He 指前一句的 Dad，写 dad 或 father 都可以。|-
 1.47|The piece Lucy took from the toolbox was a piece of ___.|=wire|前一句讲用铁丝修伞，后一句 a piece 省略了材料名。把两句连起来就是 a piece of wire。|-
-4.19|The umbrella opened on their ___ try.（填序数词）|=second|第一次修过后伞仍打不开。又试了一次才打开，成功的是第二次。|-
+4.19|The umbrella opened on their ___ try.（填序数词）|=second|题目问伞在第几次尝试时打开。修过一次仍打不开，第二次才成功。空前有物主代词 their，按要求填序数词 second，不能写 two。|-
 #3
 @完形填空|读人物展板的制作过程，选出各空的最佳答案。|Our class wanted to write about the first teacher in our village school. We (1) ___ an old photo in a box. On the back it said, “Mr Lu and his class, 1970.” Was he our first teacher? We went to (2) ___ Grandma. “I started school here (3) ___ 1965,” she said. “Miss Song taught us then.” She showed us her first school report. There (4) ___ a name on it. It was Miss Song's! We needed to check more reports before we could finish (5) ___ our school story.|-
-1.33|第 1 空|found~finds~finding|讲已经发生的发现，用 find 的过去式 found。|-
+1.33|第 1 空|found~finds~finding|前面 wanted 和后面 went 都在叙述过去的调查经过。找到照片也是已经发生的动作，find 的过去式为 found，不能用现在时 finds。|-
 4.45|第 2 空|visit~visited~visiting|went to 后面接原形 visit 表示去看望奶奶的目的。|-
-3.29|第 3 空|in~on~at|1965 是年份，没有给出具体月日，前面用 in。|-
+3.29|第 3 空|in~on~at|奶奶回忆上学的年份。1965 只指某一年，没有具体月日，所以用 in。给出某天才用 on，给出钟点通常用 at。|-
 1.29|第 4 空|was~were~is|回忆成绩单上有一个名字，a name 是单数，过去用 There was。|-
 1.17|第 5 空|writing~wrote~writes|finish 后接动词的 -ing 形式。write 去掉词尾 e 再加 ing，表示写完校史故事。|-
 @读人物年表|根据展厅的年表和说明判断正误。|THE WOMAN BEHIND OUR BRIDGE • Lin Mei\n1948 • Born in a small town by a river.\n1960 • Drew her first picture of a bridge.\n1970 • Joined a team in the city.\n1973 • The team finished its first bridge.\n2003 • Started a free class for young people.\nToday • Her students teach the class. Visitors can still walk across the 1973 bridge.\nPlease note: We know the years of these events, but not the months or days.|-
@@ -62,91 +62,91 @@
 3.54|Someone visiting today could walk on the team's bridge and take a class taught by Lin Mei's students.|True~False|最后一栏说明桥仍能通行，她的学生也在授课。这是她留下的两项成果。|-
 8.40|Lin Mei started the free class thirty years after she joined the team.|False~True|1970 年加入，2003 年开课，相差三十三年。相隔三十年的是大桥完工和开课。|-
 @阅读故事|读人物馆里的故事，选出有原文依据的答案。|Most visitors stopped to look at a golden cup in our school museum. Next to it was an old chair with one short leg. I wanted to move the chair away before our new pupils came. “Wait,” said Mr Tan. “Try sitting on it.”\nThe chair moved from side to side. Then he took a little bag from under the seat. Inside were small pieces of wood. I put one under the short leg. Now I could sit and write.\n“Years ago, our school had very little money,” he said. “Our cook, Mrs Wu, made hundreds of these pieces in her free time. She went from room to room with her bag.”\nThat afternoon I put a card on the chair. It read, “Please sit here. Then ask me about our cook.”|-
-3.16|What drew most visitors' eyes at the start of the story?|The golden cup.~The chair with one short leg.~The little bag under the seat.|故事开头，多数参观者停下来看的是金杯，旧椅子就在金杯旁边。|-
-7.36|What does “one” in “I put one under the short leg” mean?|A small piece of wood.~A school bag.~A chair.|前一句说袋里有一些小木片，one 代替其中一片。|-
+3.16|What drew most visitors' eyes at the start of the story?|The golden cup.~The chair with one short leg.~The little bag under the seat.|at the start 把范围限定在故事开头。那时吸引多数参观者的是金杯，旧椅子只用来说明位置，别用后来的关注点代替最初的。|-
+7.36|What does “one” in “I put one under the short leg” mean?|A small piece of wood.~A school bag.~A chair.|先看上一句提到的几块小木片，再代入“把一块垫在短腿下”检查是否合理。one 指其中一块木片，椅子本身是需要垫高的物品。|-
 3.55|How did Mrs Wu help pupils when money was short?|She made old chairs easier to use.~She sold pieces of wood to buy chairs.~She made a new chair for every room.|作者垫上小木片后就能坐稳写字。吴女士做了许多这种木片，让旧椅子能继续用。|-
-3.36|Why did Mr Tan ask the writer to sit down before showing the bag?|To let the writer feel the problem Mrs Wu solved.~To show why a new chair was needed.~To find out which chair the writer liked best.|先让作者感到摇晃，再拿出木片，前后对比，作者就明白了吴女士的工作有什么用。|-
+3.36|Why did Mr Tan ask the writer to sit down before showing the bag?|To help the writer understand Mrs Wu’s work.~To show the need for a new chair.~To find out which chair the writer liked best.|先试坐会感到椅子摇晃，再把木片垫到短腿下面就能坐稳。让作者亲自体验这个变化，才能明白吴女士做小木片的价值。|-
 8.44|How did the writer's idea about the chair change?|From wanting it gone to using it to tell a story.~From writing a card for it to giving it to the cook.~From using it to show the cup to fixing it for Mr Tan.|起初想把椅子移走，最后放上卡片让参观者试坐，说明作者想留下它来讲述厨师的故事。|-
 @任务型阅读|读采访稿，补全护鸟记录。每空一词，数量用英文单词，括号中的词按需变形，其余从文中选。|Reporter: Why did you want to help birds, May?\nMay: A bird once flew into the glass door of our shop. It couldn't see the glass.\nReporter: What did you do?\nMay: I drew three stars on old paper. My brother cut them out. We put them on the outside of the door, but the spaces between them were too big. We made seven more and put them in the spaces. Then birds could see the stars from the street.\nReporter: What's next?\nMay: I'll show the children at the library how to make them.|-
 7.01|The bird hit the shop door because it could not see the clear ___ it was made of.|=glass|门是玻璃的。It couldn't see the glass 解释了鸟撞上门的原因。|-
 4.37|Before her brother cut out the first stars, May ___ (draw) them.|=drew|剪之前先画。May 自述中的 I 指她自己，讲已做过的事，draw 变成 drew。|-
 7.09|May and her brother used old ___ to make the stars.|=paper|May 先在旧纸上画，再由兄弟沿着图案剪下来，原料是 paper。|-
-5.46|After they filled the spaces, there were ___ stars on the door.|=ten|原先的三颗没有拿走，又在空隙中加了七颗，所以门上一共有十颗。|-
+5.46|After they filled the spaces, there were ___ stars on the door.|=ten|门上原有三颗星，后来把七颗填进空隙，原来的没有拿走。题目问填完后的总数，三加七得十，所以填 ten。|-
 1.47|At the library, May will teach children to make ___.|=stars|最后一句 make them 的 them 指他们制作并贴到玻璃门上的星星。注意复数 stars。|-
 #4
 @完形填空|读生日聚会上的故事，为每个空选择恰当的词。|Last Sunday was Grandpa's (1) ___ birthday. He turned seventy that day. We wanted to give him a surprise, so we made a cake (2) ___ him. I put seven big candles on it. Each one stood for ten years. Grandpa looked at the cake and (3) ___, “Am I only seven?” We all laughed. Then my little sister ran to the kitchen. She (4) ___ back with a small card. It said, “Each candle means ten years!” Grandpa blew (5) ___ out in one go.|-
 4.22|第 1 空|seventieth~seventy~seventyth|满七十岁，过的是第七十个生日。seventy 的 y 换成 ieth。|-
-4.31|第 2 空|for~to~from|为爷爷做蛋糕，用 make a cake for him。|-
-3.44|第 3 空|said~told~speaks|引号里是爷爷当时说的原话，前后都在叙述过去，选 said。|-
+4.31|第 2 空|for~to~from|用 make a cake for someone 表示为某人做蛋糕。空后 him 是得到惊喜的爷爷，用 for 引出受益人。from 则表示来源。|-
+3.44|第 3 空|said~told~speaks|引号里是爷爷说的原话，前面 looked 与这里的动作都发生在上周日。用 said 引出原话，told 后一般要先说告诉了谁。|-
 8.27|第 4 空|came~comes~coming|妹妹跑进厨房后又拿卡片回来，过去的动作接着用 came back。|-
 4.35|第 5 空|them~they~it|吹灭的是七支蜡烛，用复数宾格 them，放在 blew 和 out 之间。|-
 @读家庭留言|读邀请和家庭群里的两条新消息，判断说法是否符合最终安排。|An invitation from Aunt Rose\nSunday 6th July • Family picnic at Hill Park\nMeet at the south gate at 10.00. Bring a cup. I will bring sandwiches.\nSaturday evening • Aunt Rose: Rain tomorrow! Let's meet at my house at 12.00 for lunch instead. I have cups here. Please bring fruit to share.\nSunday morning • Dad: Let's walk to Rose's house. We need twenty minutes. We'll leave home at 11.30. I'll bring apples for everyone.|-
-4.09|The family lunch is still on 6th July.|True~False|周六晚上说的是明天改地点和时间，日期仍是周日七月六日。|-
-5.41|The rain changed where the family would meet but not what time they would meet.|False~True|周六的消息把公园改为姨妈家，原定十点集合也改为十二点吃饭。两项安排都变了。|-
+4.09|The family lunch is still on 6th July.|True~False|先用周六晚上通知里的“明天”定位到周日七月六日，再看改动项目。时间和地点有变化，日期仍是七月六日，所以判断为对。|-
+5.41|The rain changed the meeting place but not the time.|False~True|周六的消息把公园改为姨妈家，原定十点集合也改为十二点吃饭。两项安排都变了。|-
 6.17|Dad's plan includes a twenty-minute walk with the fruit.|True~False|爸爸提议步行，需要二十分钟。他已准备好苹果，正是姨妈让大家带的水果。|-
 8.42|If Dad leaves ten minutes later than planned, he will be ten minutes late for lunch.|False~True|原定十一点半出门，晚十分钟就是十一点四十。步行二十分钟恰好十二点，仍能准时吃饭。|-
-5.40|A guest who leaves the cup at home and brings pears follows Aunt Rose's new message.|True~False|姨妈家已有杯子，新要求是带水果。梨符合新要求，杯子可以留在家里。|-
-@阅读故事|读节日故事，选出最合理的答案。|On the Double Ninth Festival, the children in West Street put a long table outside for their older neighbours. They left the middle seat for Mrs Ma. She used to make noodles for everyone, but this year she couldn't stand for long.\nWhen the food was ready, her seat was still empty. Bo found her at her window. “I can see everyone from here,” she said. On the table beside her was a small bowl of flour.\nBo went back and got a chair with wheels. But Mrs Ma pointed at the flour. “Could you bring that too?”\nAt the long table, she sat on the chair and showed the children how to make noodles. Bo's first noodle broke twice. Mrs Ma laughed. “Now I know what I'll teach you next year!”|-
-4.02|Why did the children leave the middle seat empty at first?|They were keeping it for Mrs Ma.~They were saving it for Bo's cooking lesson.~They wanted space for the bowl of flour.|孩子们一开始就把中间的位置留给马奶奶。面粉和教做面条的事后来才出现。|-
+5.40|You can follow Aunt Rose's new message and bring pears but no cup.|True~False|姨妈家已有杯子，新要求是带水果。梨符合新要求，杯子可以留在家里。|-
+@阅读故事|读节日故事，选出最合理的答案。|On the Double Ninth Festival, the children in West Street put a long table outside for their older neighbours. They left the middle seat for Mrs Ma. She often made noodles for everyone, but this year she couldn't stand for long.\nWhen the food was ready, her seat was still empty. Bo found her at her window. “I can see everyone from here,” she said. On the table beside her was a small bowl of flour.\nBo went back and got a chair with wheels. But Mrs Ma pointed at the flour. “Could you bring that too?”\nAt the long table, she sat on the chair and showed the children how to make noodles. Bo's first noodle broke twice. Mrs Ma laughed. “Now I know what I'll teach you next year!”|-
+4.02|Why did the children leave the middle seat empty at first?|They kept it for Mrs Ma.~They kept it for Bo's cooking lesson.~They wanted space for the bowl of flour.|第一段直接说明中间的座位留给马奶奶。当时孩子们还没看到面粉，也没计划学做面条。要根据 at first 找最初的原因。|-
 4.34|Which difficulty did Bo's chair help Mrs Ma with?|Standing for a long time.~Seeing her neighbours from home.~Finding flour for the noodles.|马奶奶不能久站，椅子让她能坐着教大家做面条。从窗口她已经能看到邻居，面粉也已备好。|-
 1.47|What does “that” in Mrs Ma's question mean?|The flour.~The chair with wheels.~The empty seat.|说话前她指着面粉，又说 too，说明除了椅子，还想把面粉带上。|-
-3.52|What do Mrs Ma's last words suggest she will probably do next year?|Show Bo how to make a noodle that doesn't break.~Teach Bo how to bring a chair to the table.~Ask Bo to teach her a new way to make noodles.|Bo 做的第一根面条断了两次，马奶奶接着笑说知道明年要教什么了，暗示要教他把面条做好。|-
+3.52|What do Mrs Ma's last words suggest she will probably do next year?|Show Bo how to make stronger noodles.~Teach Bo how to bring a chair to the table.~Ask Bo to teach her a new way to make noodles.|Bo 做的第一根面条断了两次，马奶奶接着笑说知道明年要教什么了，暗示要教他把面条做好。|-
 1.49|Which title best shows how the children and Mrs Ma helped each other?|A Chair for Mrs Ma, a Lesson for Bo~A Window for Mrs Ma, a Seat for Bo~Noodles from Bo, a Chair from Mrs Ma|Bo 给马奶奶拿来椅子，让她能参加聚会。马奶奶又教 Bo 做面条，标题要写对双方分别给了什么帮助。|-
 @任务型阅读|读感谢信，完成聚会记录。每空一词，括号中的词按句意变形，其余从信中选。|Dear Uncle Jack,\nThank you for our wonderful Spring Festival evening! Mum was away at work, so I didn't feel like singing at first. You gave me an old tin and two chopsticks. I tried playing the tin like a drum. Then your phone rang. It was Mum! She could see us on the screen. My cousin danced to my music. Mum took a photo of the two of us on her phone. Later she sent it to me. I printed it and put it in my diary.\nLove,\nJune|-
 1.24|At first June didn't want to ___ (singing) because her mum was away.|=sing|didn't feel like singing 表示“不想唱歌”。换用 want to 表达时，to 后还原成动词原形 sing。|-
-7.13|June made an old tin sound like a ___.|=drum|她把铁罐当作鼓来敲。题目问模仿的乐器，填 drum。|-
+7.13|June made an old tin sound like a ___.|=drum|sound like 表示听起来像。June 用旧铁罐敲出鼓声，问的是模仿哪件乐器。tin 是实际使用的材料，空中应填鼓 drum。|-
 4.49|The call from Mum came to Uncle ___'s phone.|=Jack|正文中 your phone 的 your 指收信人。回看开头 Dear Uncle Jack，接电话的是 Jack 叔叔。|-
 3.56|Mum took a picture of June and June's ___.|=cousin|June 在演奏，表亲跟着音乐跳舞。the two of us 指表演的两人，除 June 外就是她的表亲。|-
 4.52|After printing the picture, June kept it in her ___.|=diary|妈妈拍完照片再发给 June，June 才把它打印出来放进日记本。要找最后一步，填 diary。|-
 #5
 @完形填空|读小城调查队的记录，为各空选出最佳答案。|The steps near the fruit shop were often dirty. One afternoon we found banana skins on the ground. Lin wanted to put up a sign, but I asked her (1) ___ for ten minutes. We watched a boy put a banana skin (2) ___ the bin. A minute later a big black bird pulled it out! We (3) ___ the shopkeeper about it. He found an old wooden board and made a cover for the bin. Now birds can't open it, and the steps (4) ___ clean. What a clever (5) ___!|-
 3.21|第 1 空|to wait~waited~waiting|请某人做某事用 ask someone to do，这里是请她等十分钟。|-
-7.14|第 2 空|into~from~between|后面说鸟把果皮拉了出来，说明男孩先把果皮放进了桶里。|-
+7.14|第 2 空|into~from~between|后文说鸟把果皮从桶里拉出来，说明此前果皮被放进桶里。into 强调从外到内的方向，from 表示来源，方向恰好相反。|-
 2.05|第 3 空|told~said~tell|告诉店主某件事，用 tell someone about it。叙述过去用 told。|-
 5.29|第 4 空|stay~stays~staying|主语是复数 steps，说现在的情况用 stay clean，表示保持干净。|-
 7.24|第 5 空|idea~ideas~work|What a clever 后面要接单数可数名词，给桶加盖子是一个妙主意。|-
-@读街区调查表|读同一小组的两次调查结果，判断下列说法是否有记录支持。|EAST TOWN • Rubbish on the ground\nWe counted pieces of rubbish at 4 pm each Friday before the cleaners came.\nPlace     6th June     13th June\nBus stop        12        5\nPlayground      7        7\nBookshop door   3        6\nBetween our two visits: A bin was added at the bus stop. The bookshop held a street sale. We did not watch the sale or count the people there.|-
-8.39|The cleaners had already finished work when the group made its second count.|False~True|开头的 each Friday 包括两次调查，统计时清洁工都还没有到。|-
-5.46|On 6th June the bus stop had more rubbish than the other two places together.|True~False|车站有十二件，操场和书店门口共十件，十二大于十。|-
+@读街区调查表|读同一小组的两次调查结果，判断下列说法是否有记录支持。|EAST TOWN • Rubbish on the ground\nWe counted pieces of rubbish at 4 pm each Friday before the cleaners came.\nPlace     6th June     13th June\nBus stop        12        5\nPlayground      7        7\nBookshop door   3        6\nBetween our two visits: We got a new bin at the bus stop. The bookshop held a street sale. We did not watch the sale or count the people there.|-
+8.39|The cleaners finished work before the second count.|False~True|调查说明写着 each Friday before the cleaners came。两次统计都在清洁工到来之前。第二次统计时清洁工还没来，当然谈不上已经打扫完。|-
+5.46|On 6th June the bus stop had more rubbish than the other two places together.|True~False|together 要求把另外两处合起来比较。六月六日车站有十二件，操场和书店门口共十件。十二比十大，所以车站更多。|-
 8.01|Only one place had the same number of pieces on both Fridays.|True~False|车站从十二件降到五件，书店门口从三件增到六件，只有操场两次都是七件。|-
 6.44|The total for all three places fell by seven pieces in a week.|False~True|三处合计从二十二件降到十八件，减少四件。七件只是车站单独减少的数量。|-
 8.41|The survey proves that the people at the street sale dropped the rubbish.|False~True|书店门口的垃圾增加了，但调查者没有观察售卖活动，不能断定是谁扔的。|-
 @阅读故事|阅读河边的发现，选出最符合调查经过的答案。|On Monday a long line of white paper boats floated past Red Bridge. They looked pretty, but by Tuesday many were stuck in the grass beside the river. Where did they come from?\nNelly followed the river past a school and a park. At the park she found a wet boat. Inside it were the words “Happy birthday, Tim!” The park keeper remembered a party. The children put the boats in a small pool far from the river. They even picked them up before leaving.\n“Where did you put them?” Nelly asked Tim later. He showed her an open box behind the park gate. It was empty. Then a strong wind lifted a paper cup out of another box. Tim and Nelly looked at each other. “We need lids!” they said together.|-
 5.46|Which clue did Nelly find at the park, not beside Red Bridge?|A birthday message inside a boat.~Many boats caught in the grass.~A long line of boats moving past.|桥边见到的是一排漂过的纸船和后来卡在草里的船。到公园后，她才在一只湿纸船里看到祝福语。|-
 2.49|Why did the park keeper's story leave Nelly with a question?|The children used a pool far from the river and took the boats out.~The party was at the bridge, but the pool was empty.~Tim had a birthday party, but nobody made boats.|孩子们在远离河流的小池里放船，离开前还捡回了船。这样就更要追问船是怎么到河里的。|-
-1.47|What does “them” mean in “picked them up”?|The boats.~The boxes.~The paper cups.|前一句说孩子们把纸船放在小池里，离开前捡起的还是这些纸船。|-
+1.47|What does “them” mean in “picked them up”?|The boats.~The boxes.~The paper cups.|找 them 指代的复数物品，再核对前后动作。先把纸船放入小池，离开前又把它们捡起，两个动作针对的都是纸船。|-
 5.46|How did the boats most likely reach the river?|The wind blew them out of the box.~The children put them in the river after the party.~The keeper emptied the box into the river.|纸船被捡起后放在无盖的盒子里，后来盒子空了，又有纸杯被风吹起。风吹走纸船最符合这些线索。|-
 3.55|Which change would best solve the problem Tim and Nelly found?|Cover the boxes after putting things in them.~Move the party to a pool farther from the river.~Use smaller paper boats at the next party.|他们看到纸杯被风从盒子里吹走，才说需要盖子。把盒子盖好能防止里面的物品被吹走。|-
 @任务型阅读|读节水简报，补全检查记录。每空一词，时刻和数量用英文单词，其余从文中选。|A tap in the school toilets kept dripping all night. Early on Monday, Mr Hu put an empty bucket under it. At six he marked the water level with a pencil. There were two litres of water in it then. An hour later the bucket was full. It held five litres.\nMr Hu turned off the water and called a worker. She changed a small part inside the tap and turned the water back on. Mr Hu put a dry bowl under it before going home. Next morning there was no water in the bowl. He wrote “All clear” in his notebook.|-
-6.49|The water in the bucket came from a dripping ___.|=tap|水桶放在滴水的水龙头下面，接到的水来自 tap。|-
+6.49|The water in the bucket came from a dripping ___.|=tap|题目问水的来源，bucket 是接水的容器。沿着水滴向上找，水来自滴水的水龙头。dripping 已经给出，只填 tap。|-
 3.35|Mr Hu used a ___ to show how high the water was at six.|=pencil|marked the water level with a pencil 说明用铅笔做记号，以便稍后比较。|-
-6.36|The bucket was full at ___ o'clock on Monday morning.|=seven|六点画记号，一小时后桶满了。六点往后推一小时是七点。|-
+6.36|The bucket was full at ___ o'clock on Monday morning.|=seven|六点画记号，再过一小时水桶才满。题目问装满的时刻，把六点向后推一小时得到七点，空后已有 o’clock，填 seven。|-
 6.44|In the hour after Mr Hu made the mark, ___ more litres went into the bucket.|=three|做记号时已有两升，装满时有五升。这一小时新滴入的水是五减二，等于三升。|-
 3.55|Mr Hu wrote “All clear” because the bowl was still ___ the next morning.|=dry~empty|工人已经恢复供水，碗里到第二天却没有水，说明问题解决。按文中用词可写 dry（干的）或 empty（空的）。|-
 #6
 @完形填空|读节纸活动中的经历，选出能使语篇连贯的答案。|Our teacher gave us a job for Green Week. We had to make thirty small signs using only ten (1) ___ of paper. I tried cutting a page from an old calendar in half. Ten pages like that would give us only twenty signs. “Why not (2) ___ each page into three parts?” asked Pat. We tried her idea. It worked! We used the back of each sign to (3) ___ a picture. At lunch, children stopped (4) ___ at the signs. Next week we will (5) ___ them to the school library.|-
 3.10|第 1 空|pieces~piece~papers|十张纸用 ten pieces of paper。表示计量单位的 piece 变复数。|-
-1.26|第 2 空|cut~cutting~cuts|Why not 后直接接动词原形，建议把一张纸分成三份。|-
-6.18|第 3 空|draw~drew~drawing|用背面来画画，表示目的的 to 后接原形 draw。|-
+1.26|第 2 空|cut~cutting~cuts|这是建议把一张纸分成三份。Why not 后直接接动词原形 cut，不随主语加 -s，也不需要 -ing。整句相当于建议大家一起动手。|-
+6.18|第 3 空|draw~drew~drawing|用背面是做法，用来画画是目的。表示目的用 to 加动词原形，填 draw。即使整件事发生在过去，to 后也不用 drew。|-
 3.19|第 4 空|to look~looked~looks|孩子停下原来的活动去看标牌，表示停下来做另一件事用 stopped to look。|-
-5.20|第 5 空|take~took~taking|Next week 指将来，will 后面接原形 take。|-
-@查看午餐记录|读两天的食堂记录及说明，判断正误。|GREEN WEEK • The lunch team\nMonday • 60 pupils • 60 bowls of rice • 6 bowls left over\nThursday • 60 pupils • 60 bowls of rice • 2 bowls left over\nAll bowls were the same size. On Monday everyone got a full bowl at once. On Thursday pupils took a little first and came back for more if they wanted. We collected all the rice left on the plates and measured it in bowls. We did not count soup or vegetables.|-
+5.20|第 5 空|take~took~taking|Next week 指向下周的行动，will 已经表示将来。后面的动词用原形 take，不需要改成过去式 took 或现在分词 taking。|-
+@查看午餐记录|读两天的食堂记录及说明，判断正误。|GREEN WEEK • The lunch team\nMonday • 60 pupils • 60 bowls of rice • 6 bowls left over\nThursday • 60 pupils • 60 bowls of rice • 2 bowls left over\nAll bowls were the same size. On Monday everyone got a full bowl. On Thursday our sign said, “Take a little first. Come back for more!” Pupils did so. We measured the rice left on the plates in bowls. We did not count soup or vegetables.|-
 6.44|The team compared two days with the same number of pupils and the same amount of rice to start with.|True~False|两天都是六十人、六十碗米饭，记录还说明碗一样大，两项起始条件相同。|-
-6.13|On Thursday, taking a little rice first meant pupils could not ask for more.|False~True|周四先少取，吃完还想吃可以再来添饭。|-
-6.03|The team collected four fewer bowls of leftover rice on Thursday.|True~False|周一剩六碗，周四剩两碗，在同样大小的碗里相差四碗。|-
-6.05|The fall in leftover rice tells us that less soup was wasted too.|False~True|只测量了剩下的米饭，没有统计汤和蔬菜，所以无法比较两天浪费的汤。|-
+6.13|The Thursday sign means “Take a little. Never ask for more!”|False~True|看标语两句里的动作。Take a little first 让大家先少盛，Come back for more! 鼓励不够再添。题干用 Never 禁止添饭，意思恰好相反。|-
+6.03|The team collected four fewer bowls of leftover rice on Thursday.|True~False|记录用同样大小的碗来量剩饭。周一六碗、周四两碗，六减二等于四。four fewer 问减少了几碗，和周四剩下的两碗要分清。|-
+6.05|Less rice left over means pupils wasted less soup too.|False~True|两天统计的都是剩饭，最后一句明确说没有统计汤和蔬菜。即使米饭少剩了四碗，也不能据此判断汤浪费得少了。|-
 8.41|To find out if the new way saves rice every week, the team needs more records.|True~False|两份记录只说明这两天相差四碗。要判断以后每周是否都能节省，需要继续记录。|-
 @阅读故事|读校园里的节能小实验，选择最佳答案。|It was a sunny day, but the lights were on in Class Four. The Green Team turned them off. A boy at the back put up his hand. “I can't read my book now,” he said. His desk was beside a tall bookcase. It stood between him and the window.\nThe team tried moving his desk. Now he could see well, but nobody could open the door. A girl had another idea. With their teacher's help, the children put the bookcase against the wall by the door. They put the desk back where it was.\nThe next morning the room was bright without the lights. In the afternoon dark clouds came, so the team turned two lights on. This time the boy held up his book and smiled.|-
 1.47|What does “It” in “It stood between him and the window” mean?|The bookcase.~The boy's desk.~The door.|男孩的座位在高书柜旁。后文把书柜靠墙放后，原处的座位也能看清书，说明原来挡光的是书柜。|-
 3.55|Why did the team change its first plan even though the boy could read again?|His desk was in the way of the door.~The bookcase was still in front of his book.~His new seat was too far from the window.|挪桌子后男孩能看清了，可是教室的门打不开。要同时解决这两个问题，得换个办法。|-
 8.40|What did the room look like the next morning?|The desk was back in place and the bookcase was by the door.~The desk was by the door and the bookcase was by the window.~Both the desk and the bookcase were by the door.|最后挪到门边墙旁的是书柜。桌子只在第一次尝试时挡住门，后来放回了原位。|-
-6.47|Why did the team turn two lights on in the afternoon?|Less daylight came through the window.~The desk was moved back by the door.~The bookcase was put by the window again.|下午乌云遮住阳光，室内需要补光。文中没有再次搬动家具。|-
+6.47|Why did the team turn two lights on in the afternoon?|Less daylight came through the window.~They put the desk by the door.~They put the bookcase by the window again.|先定位 in the afternoon，找到 dark clouds came。乌云挡住阳光，室内变暗，所以开了两盏灯。搬动课桌和书柜是前一天的事。|-
 8.44|What did the team learn about saving energy?|Check the daylight and whether everyone can read.~Choose how many lights to use each morning and keep it that way.~Give the pupil at the back a different desk every day.|晴天先解决挡光问题，阴天又按需开灯。能否看清和室外光线一起决定了开灯的需要。|-
 @任务型阅读|读绿色出行通知，替参加者补全行程卡。每空一词，星期和时长用英文单词，其余从通知中选。|Walk with Us on Friday!\nCan you leave the car at home for one day? Meet our walking group outside the museum at eight. Mr Fox will lead the way. Mrs Bell will walk behind the last child. Wear a bright hat so that drivers can see you.\nIf you live far away, take a bus to the market and join us there at a quarter past eight. We will reach school at half past eight. Tell your parents about the plan the evening before the walk.|-
 5.40|Tell your parents about the plan on ___ evening.|=Thursday|步行活动在星期五。the evening before 是活动前一天晚上，即星期四晚上。|-
 5.43|The child at the very front of the line walks just behind Mr ___.|=Fox|Mr Fox 带队，Mrs Bell 在最后一名孩子身后。因此第一个孩子跟在 Fox 先生后面。|-
 1.22|To help drivers see you, put on a bright ___.|=hat|so that 说明目的，戴颜色醒目的帽子是为了让司机能看见你。|-
-8.15|A pupil who arrives by bus at 8.15 should meet the group at the ___.|=market|乘车的学生要在 a quarter past eight，也就是八点十五分，到市场加入。博物馆是八点的起点。|-
+8.15|At 8.15, pupils on the bus should join the group at the ___.|=market|乘车的学生要在 a quarter past eight，也就是八点十五分，到市场加入。博物馆是八点的起点。|-
 8.42|If you join at the market, you walk ___ minutes less than those starting at the museum.|=fifteen|到校时间都是八点半。从博物馆走是三十分钟，从市场走是十五分钟，两段步行时间相差十五分钟。|-
 #7
 @完形填空|读旧衣物的故事，在每个空选入最恰当的词。|There was a hole in one leg of my favourite pair of (1) ___. I wanted to throw them (2) ___, but my sister asked me to wait. She cut off both legs and closed one end of each with some strong thread. Then she (3) ___ two long pieces of cloth to the open ends. “Put your water bottle inside,” she said. I tried it. The bottle fitted well! Now we each (4) ___ a blue bottle bag. What (5) ___ things we can make from old clothes!|-
@@ -155,48 +155,48 @@
 1.31|第 3 空|added~adds~add|剪裤腿、缝底和加布条是接连发生的过去动作。add 是规则动词，末尾直接加 -ed，写成 added。|-
 8.22|第 4 空|have~has~having|这里的主语是 we，each 放在后面强调每个人，动词仍与 we 搭配。|-
 7.25|第 5 空|useful~a useful~an useful|things 是复数，感叹句用 What 加形容词和复数名词，中间不加冠词。|-
-@读交换会指南|根据物品交换会的规则和最新消息，判断正误。|THE STAR EXCHANGE • Saturday at the youth centre\n9.00–10.00 Bring clean toys or books. Get one star for each item we accept. No broken toys. No clothes.\n10.30–11.30 Spend one star on any book or two stars on any toy. No money needed.\n11.45 We will give all the books and toys left to the children's hospital.\nUpdate: Our clothes team will open a separate table on Sunday. Saturday's stars cannot be used there.|-
+@读交换会指南|根据物品交换会的规则和最新消息，判断正误。|THE STAR EXCHANGE • Saturday at the youth centre\n9.00–10.00 Bring clean toys or books. Get one star for each item we accept. No broken toys. No clothes.\n10.30–11.30 Spend one star on any book or two stars on any toy. No money needed.\n11.45 We will give all the books and toys left to the children's hospital.\nUpdate: Our clothes team will open a separate table on Sunday. You cannot use Saturday's stars there.|-
 5.42|A child bringing a clean book, a broken toy and a clean shirt at 9.30 can earn three stars.|False~True|九点半还在接收物品，但坏玩具和衣服都不收。三样东西中只有书能换到一颗星。|-
 8.10|Three stars will pay for a toy and a book, or for three books.|True~False|一个玩具加一本书共需三颗星。若只选书，每本一颗，三颗也能换三本。|-
 6.36|At 10.15, children can still bring books but cannot spend stars yet.|False~True|接收物品十点结束，兑换十点半才开始。十点十五既不能交书，也不能用星星。|-
-3.26|The hospital will get the books and toys that no one takes, fifteen minutes after the exchange ends.|True~False|兑换在十一点半结束，十一点四十五把余下的玩具和书送给儿童医院，两者相隔十五分钟。|-
-5.40|A child who saves two stars on Saturday can use them for clothes the next day.|False~True|周日开放衣物摊位，但最新通知说周六的星星在那里不能用，无论留下几颗都不行。|-
+3.26|The hospital will get the remaining books and toys fifteen minutes after the exchange ends.|True~False|兑换在十一点半结束，十一点四十五把余下的玩具和书送给儿童医院，两者相隔十五分钟。|-
+5.40|You can keep two stars on Saturday and use them for clothes the next day.|False~True|周日开放衣物摊位，但最新通知说周六的星星在那里不能用，无论留下几颗都不行。|-
 @阅读故事|阅读旧物展上的故事，选择有文本依据的答案。|At the art show, a little red bus won the most stars. The card beside it said, “Made by Finn.” There were twelve tiny faces at the windows. Each one had a different smile.\nA younger boy pulled Finn's sleeve. “Where's my name? I made the wheels.” Finn looked at the card. He wrote it on Monday, when the bus was only a shoe box with windows. On Tuesday the younger boy brought four black buttons. On Wednesday the children in the art club drew their own faces.\nFinn took down the card. There wasn't room for all the names on it, so he opened the roof of the bus. Soon a long roll of paper came out like a ticket. Every child's name was on it.|-
 7.38|Why did the first card name only Finn?|He wrote it before the other children helped.~He wrote it when the club finished the faces.~He wrote it after the boy asked about his name.|卡片是星期一写的。当时车身只是开了窗的鞋盒，其他孩子到周二和周三才参与。|-
 7.04|Which part of the bus most likely came from the four black buttons?|The wheels.~The faces.~The windows.|小男孩说自己做了轮子，回忆中他带来了四颗黑纽扣。窗户此前已有，脸是社团成员后来画的。|-
 8.40|What was on the bus before the younger boy brought his buttons?|Windows but no faces.~Both windows and faces.~Faces but no windows.|周一鞋盒上已有窗户，周二带来纽扣，周三大家才画脸。因此周二带来纽扣前有窗无人脸。|-
-1.47|In the last sentence, what does “it” refer to?|The roll of paper.~The roof.~The first card.|车顶伸出一长卷像车票一样的纸，孩子们的名字都写在这卷纸上。|-
+1.47|In the last sentence, what does “it” refer to?|The roll of paper.~The roof.~The first card.|把 it 分别换成前文的物品，检查哪一样能写下孩子们的名字。车顶伸出一长卷像车票的纸，名字写在纸卷上，车顶只是它伸出的位置。|-
 2.43|Why was a long paper ticket a good answer to the younger boy's question?|It had room to show who helped make the bus.~It let visitors give the bus more stars.~It showed visitors how to make a bus in three days.|男孩在问为什么没写自己的名字。旧卡片写不下所有人的名字，长纸卷就能让每个帮忙的孩子都得到认可。|-
 @任务型阅读|读手工课说明，给同伴写制作提示。每空一词，按题目提示变形，无提示则从文中选词。|Make a little home for your pencils. Ask an adult to cut the top off an empty milk carton. Wash the carton and leave it in the sun. When it is dry, cover the outside with a page from an old magazine. Make sure you can still see the picture you like.\nPut a few small stones inside at the bottom. Without them, the carton may fall over. Finally, add your pencils. Mine shows a tiger. What will yours look like?|-
-3.21|One job for an ___ is to cut off the top of the carton.|=adult|第一步要请一名成年人帮忙剪掉盒顶，填 adult。|-
+3.21|One job for an ___ is to cut off the top of the carton.|=adult|第一步是剪掉盒顶，出于安全要请成年人帮忙。空前 an 和空后要做的工作都指向表示人的单数名词 adult，不能填工具名称。|-
 7.37|The carton is still wet. Wait until it is ___ before you put the page on.|=dry|清洗后要放在太阳下晾干。When it is dry 是贴杂志页的条件，盒子还湿就要等。|-
 7.10|The tiger on the writer's carton was a picture in a ___.|=magazine|前文说明外面包的是杂志中的一页，末尾才说作者的作品上有一只老虎。合起来可知图案来自杂志。|-
 5.13|Small stones at the bottom keep the carton from ___ (fall) over.|=falling|Without them 中的 them 指小石子。没有它们盒子可能倒下，换成“防止倒下”用 keep … from falling over。|-
 7.02|The finished carton is a ___ holder.（用开头提到的文具名的单数形式）|=pencil|开头和最后一步都说用于装 pencils。给容器取名时常用名词单数作修饰语，因此写 pencil holder。|-
 #8
-@完形填空|阅读祖孙下棋的故事，根据上下文选择最佳答案。|In an old photo, Grandpa was at a table with a chessboard. He told me he often (1) ___ Chinese chess with his brother then. “Did you always (2) ___?” I asked. “No. He was very good!” Grandpa replied. His brother lives far away now. Every Sunday they play (3) ___ on their phones. This Sunday the Internet wasn't working, (4) ___ I took out a real board. Our game lasted an hour. I lost, but we both enjoyed (5) ___ together at the same table.|-
+@完形填空|阅读祖孙下棋的故事，根据上下文选择最佳答案。|In an old photo, Grandpa was at a table with a chessboard. He told me he often (1) ___ Chinese chess with his brother then. “Did you always (2) ___?” I asked. “No. He was very good!” Grandpa replied. His brother lives far away now. Every Sunday they play (3) ___ on their smartphones. This Sunday the Internet didn't work, (4) ___ I took out a real board. Our game lasted an hour. I lost, but we both enjoyed (5) ___ together at the same table.|-
 4.42|第 1 空|played~plays~playing|then 指照片里的过去，过去常下中国象棋用 played Chinese chess。|-
-8.17|第 2 空|win~won~wins|问过去是否总赢棋，Did 已表示过去，后面用 win。|-
+8.17|第 2 空|win~won~wins|问的是过去是否总赢棋。句首 Did 已经表示过去，后面的实义动词还原为 win。always 只说明频率，不改变这一规则。|-
 8.07|第 3 空|online~outside~abroad|兄弟住得远，每周用手机下棋，这周网络坏了才改用棋盘，可推断平时在线下棋。|-
-1.46|第 4 空|so~but~or|网络不能用是拿出棋盘的原因，后面写结果，用 so。|-
+1.46|第 4 空|so~but~or|网络不能用是原因，拿出真正的棋盘是结果。用 so 从原因引出结果。but 表示转折，or 表示选择，这里都不合适。|-
 1.17|第 5 空|sitting~sit~sat|enjoy 后接动词的 -ing 形式，sit 双写 t 加 ing。|-
 @读出行卡片|对照两张照片背面的记录，判断下列说法是否正确。|THE SAME TRIP • Home to the city library\nPhoto A • 1998 • Grandpa\nLeft home at 8.10. Walked to the bus stop for ten minutes. Waited fifteen minutes. Rode the bus for twenty minutes. Got off at the library gate. Paid ¥1 in cash.\nPhoto B • This Saturday • Grandpa and me\nLeft home at 8.30. Rode our bikes along the new river road. Reached the library gate at 8.55. No stops. No money spent.|-
 8.15|In 1998 Grandpa went all the way from home to the library by bus.|False~True|从家到车站的十分钟是步行，之后才坐公交车，所以公交只是其中一段。|-
-8.20|In 1998 the walk and the wait together took longer than the bus ride.|True~False|步行十分钟加候车十五分钟，共二十五分钟，超过二十分钟的车程。|-
-8.42|Both trips ended at the same time of day.|True~False|旧行程八点十分开始，用时四十五分钟，正好也是八点五十五到达。|-
-8.11|Grandpa paid cash for the first trip but spent nothing on the second.|True~False|第一次车费一元，用现金支付。第二次骑车，记录写明没有花钱。|-
+8.20|In 1998 the walk and the wait together took longer than the bus ride.|True~False|题目中的 together 提醒先合并步行和等车的时间。十分钟加十五分钟是二十五分钟，比二十分钟的车程多五分钟，判断为对。|-
+8.42|Both trips ended at the same time of day.|True~False|第一次从八点十分出发，步行、等车、乘车共四十五分钟，所以八点五十五分到。第二次也在这个时刻到达，出发时间不同并不影响判断。|-
+8.11|Grandpa paid cash for the first trip but spent nothing on the second.|True~False|分别核对两次记录。第一次付一元现金，第二次骑车没有花钱。spent nothing 指花费为零，两个条件都符合题意。|-
 8.42|The bus ride alone took longer than this Saturday's bike ride.|False~True|只算在公交车上的二十分钟，不计步行和候车。骑车从八点半到八点五十五，共二十五分钟，更长。|-
 @阅读故事|阅读关于一张老照片的故事，选择最佳答案。|Grandpa kept a photo of a wooden box on his desk. Behind the box stood a girl with long black hair. “That's your mum,” he told me. “And that was our radio.”\nWhen Mum was ten, she wanted to hear a story on the radio every Friday. One Friday the radio broke. Her father opened it but couldn't fix it. He sat behind the empty box and read a story in a funny voice. Mum laughed until her face turned red.\nYears later, Mum found a small machine to play the same old radio stories for him. Grandpa thanked her, but he asked for one more thing. That night Mum sat behind the wooden box with a book. This time it was Grandpa's turn to laugh.|-
 4.07|Who was the girl in the old photo?|The writer's mother as a child.~The writer's younger sister.~Grandpa's mother.|爷爷指着照片说 That's your mum，照片中的小女孩就是作者小时候的妈妈。|-
-8.19|Why did Grandpa use a funny voice behind the box?|He could not get the radio to work.~His daughter had lost the book.~He wanted to record a new radio show.|收音机坏了，他打开后也没有修好，就躲在木盒后亲自读故事给女儿听。|-
+8.19|Why did Grandpa use a funny voice behind the box?|He could not get the radio to work.~His daughter lost the book.~He wanted to record a new radio show.|收音机坏了，他打开后也没有修好，就躲在木盒后亲自读故事给女儿听。|-
 8.40|Which happened between the radio breaking and Mum finding a new machine?|Mum laughed at a story her father read.~Grandpa asked for one more thing.~Mum read behind the wooden box.|收音机坏掉后，当时十岁的妈妈听爸爸读故事，笑得满脸通红。另两件事都发生在多年后找到机器之后。|-
 3.56|In “Mum found a small machine to play the same old radio stories for him”, who is “him”?|Grandpa.~The writer.~A man on the radio.|多年后妈妈想给当年读故事的父亲播放老故事，下一句也是爷爷向她道谢。|-
 4.46|What did Grandpa probably want when he asked for “one more thing”?|For Mum to read to him as he once read to her.~For Mum to teach him to use the new machine.~For Mum to get the old radio working again.|当年爸爸在盒子后读，女儿笑。多年后两人换了角色，爷爷盼的是女儿亲自给他读一回。|-
-@任务型阅读|读两张街景照的介绍，补全讲解词。每空一词，括号中的词按需变形，其余从文中选。|Look at these pictures of King Street. In the first photo, taken in 1980, a postman is putting letters into a green box outside the station. Across the road, two women are buying fish from a boat at the fish market.\nNow look at the same place today. The station is a small museum. The boat is gone, but the fish market is still there. Behind the market you can see a garden. Mr Gao and his neighbours turned an old car park into that garden last year.|-
+@任务型阅读|读两张街景照的介绍，补全讲解词。每空一词，括号中的词按需变形，其余从文中选。|Look at these pictures of King Street. In the first photo from 1980, a postman is putting letters into a green box outside the station. Across the road, two women are buying fish from a boat at the fish market.\nNow look at the same place today. The station is a small museum. The boat is gone, but the fish market is still there. Behind the market you can see a garden. Mr Gao and his neighbours turned an old car park into that garden last year.|-
 8.06|In 1980 the postman used a green box for ___.|=letters|老照片中邮递员正在把信放进绿色箱子里，填复数 letters。|-
 2.31|In 1980, two women ___ (buy) fish from a boat.（用一般过去时）|=bought|讲解照片时用 are buying 描述画面。改为讲述当年发生的事，用 buy 的不规则过去式 bought。|-
 8.21|Today, the building across the road from the market is a ___.|=museum|旧照片里市场在车站对面。市场位置没变，原先的车站现已变成博物馆。|-
-8.43|A visitor in 1980 and a visitor today could both see the ___ market.|=fish|老照片里两名女子在鱼市买鱼。今天船已经不在，鱼市却仍在原处。|-
+8.43|A visitor in 1980 and a visitor today could both see the ___ market.|=fish|both 要求找过去和现在共有的事物。老照片中两位女士在鱼市买鱼，如今船不在了，鱼市还在。空后已有 market，只填 fish。|-
 7.13|Before last year's change, the land behind the market was a car ___.|=park|先找到市场后面的花园，再看 turned an old car park into that garden。花园原先是停车场。|-
 #9
 @完形填空|读校园开放日的准备故事，给每个空选择最佳答案。|We wanted our visitors to find the science room easily. On Friday, Ella and I (1) ___ a map of the school. We used both (2) ___ of an old card and laid it on a table at the gate. The map was on the front and a welcome message was on the back. On Saturday, the first visitors went the wrong way! We ran to the gate and looked at the map (3) ___ their side. It was upside down. We turned it round. “(4) ___ easy it is to follow now!” said a boy. We both felt (5) ___.|-
@@ -206,23 +206,23 @@
 7.27|第 4 空|How~What a~What|感叹的是形容词 easy，后面接 it is，用 How easy it is。|-
 4.51|第 5 空|happy~happily~were happy|地图摆正后，来访者终于能看懂了，两人都很开心。这里 felt 是系动词，后面直接接形容词 happy。|-
 @读开放日安排|阅读活动时间表和报名规则，判断正误。|OPEN DAY • Please stay from start to finish for each activity.\n9.00–9.25 • Make a kite • Art room • Bring two sticks.\n9.20–9.40 • Watch a play • Hall • No ticket needed.\n9.45–10.05 • Learn a dance • Hall • Ages ten and up.\n10.10–10.30 • Plant a tree • Garden • Children must come with an adult.\nIt takes ten minutes to walk from the hall to the garden. The art room is next to the hall.|-
-5.17|A visitor can finish the kite activity and still watch the whole play.|False~True|做风筝九点二十五结束，但戏剧九点二十已开场，重叠五分钟。|-
-1.01|A nine-year-old without a ticket can watch the play in the hall.|True~False|观看戏剧不用票，十岁及以上的限制只适用于学舞蹈。|-
-5.42|A child who turns ten on Open Day can stay in the hall after the play and join the dance lesson.|True~False|活动当天刚满十岁就符合 Ages ten and up。戏剧和舞蹈都在礼堂，中间还空出五分钟。|-
-8.42|A family finishing the dance lesson can walk to the garden in time to start planting.|False~True|十点零五分下课，再走十分钟是十点十五分，比植树开始晚五分钟。|-
+5.17|A visitor can finish the kite activity and still watch the whole play.|False~True|比较一个活动的结束和另一个活动的开始。做风筝九点二十五分才结束，戏剧九点二十分已开场，会错过前五分钟，不能看完整场。|-
+1.01|A nine-year-old without a ticket can watch the play in the hall.|True~False|先确认题目问看戏还是学舞蹈。看戏不用票，十岁及以上的限制只适用于舞蹈课。九岁的孩子没有票也可以在礼堂看戏。|-
+5.42|Lin turns ten on Open Day. She can stay in the hall after the play and join the dance lesson.|True~False|活动当天刚满十岁就符合 Ages ten and up。戏剧和舞蹈都在礼堂，中间还空出五分钟。|-
+8.42|A family finishing the dance lesson can walk to the garden in time to start planting.|False~True|十点零五分下课还要走十分钟，最快十点十五分到花园。植树十点十分已经开始，因此赶不上开头。不能忽略步行时间。|-
 5.43|A child with an adult can watch the whole play, then walk straight to the garden in time to plant a tree.|True~False|戏剧九点四十结束，走十分钟到花园是九点五十。植树十点十分开始，又有成人陪同，两项条件都满足。|-
 @阅读故事|阅读开放日的小插曲，理清编号、照片和声音之间的关系，选择最佳答案。|At our school history show, visitors could hear people talk about their first day at our school. Each place on the wall had a number below the photo. Press the same number on a little box to hear that person's story.\nAn old man pressed seven. A woman's voice came out. “That's my photo,” he said, “but that's my big sister's voice!” I checked the box. All the voices matched the numbers on my list. Then I saw two marks on the wall. The girl's photo at eight was too high. The photo at seven was too low.\nThe man remembered taking down both photos to clean the glass that morning. “I'm sorry,” he said. “I put them back in the wrong places.” He helped me change them over. Then he pressed seven again and smiled at his sister's story.|-
 8.03|How did visitors choose a story?|They pressed a number on a box.~They touched the glass over a photo.~They said a name to the box.|墙上照片下方有编号。按下小盒子上相同的编号，就能听到相应的故事。|-
 8.19|What helped the writer see that the problem was on the wall?|Two photos were at the wrong heights.~The box made no sound at number eight.~The man's sister said her photo was missing.|播放的声音和清单上的号码都对得上。墙上的痕迹却表明八号照片偏高、七号偏低，问题出在照片上。|-
 2.44|When did the mix-up most likely happen?|When the man put the photos back after cleaning.~When the writer tested the box.~When the man pressed seven a second time.|老人想起早晨清洁后把照片放错了位置。后面测试机器和再次按键时，问题早已出现。|-
-1.47|What does “them” in “change them over” mean?|The two photos.~The two voices.~The marks on the wall.|需要调换位置的是放反的照片。编号和录音都没有变。|-
+1.47|What does “them” in “change them over” mean?|The two photos.~The two voices.~The marks on the wall.|change them over 表示把两件东西互换位置。前文说两张照片摆反了，编号和录音都不需要移动，所以 them 代指两张照片。|-
 5.46|After the change, which number should the man's family press to hear his own story?|Eight.~Seven.~First seven, then eight.|七号声音始终是姐姐的，换回照片后七号是姐姐，八号才是老人本人。每段故事只需按一次对应号码。|-
 @任务型阅读|读科学社的实验说明，补全观察卡。每空一词，日期写星期全称，有括号的空按提示变形，其余从文中选。|How does water reach a flower? On Thursday evening put a white flower in each of two glasses. Use flowers of the same kind. Fill both glasses with clear water. Put a blue label on one glass and a green label on the other. Add some red colour only to the water in the glass with the green label. Keep both by the same window.\nThe next morning take a photo of each flower. The one in the coloured water should have red lines in it. Explain to our guests that water travels up the stem to the flower.|-
 7.01|At the start, put one flower in each of the two ___ (glass).|=glasses|glass 表示玻璃杯时可以数。two 后用复数，词尾是 ss，要加 es。|-
-3.09|Before any colour is added, both flowers are ___.|=white|两朵都是同种白花。杯上标签的颜色和后来加入水中的颜色都不代表花原来的颜色。|-
-6.18|The flower that may show red lines is in the glass with the ___ label.|=green|只给贴绿标签的杯子里的水加红色。红线会出现在吸收了这种水的花上，问题问的是标签颜色。|-
+3.09|Before you add colour, both flowers are ___.|=white|两朵都是同种白花。杯上标签的颜色和后来加入水中的颜色都不代表花原来的颜色。|-
+6.18|Look for red lines on the flower in the glass with the ___ label.|=green|只给贴绿标签的杯子里的水加红色。红线会出现在吸收了这种水的花上，问题问的是标签颜色。|-
 4.28|The time to take the photos is ___ morning.|=Friday|实验在周四晚上开始。The next morning 就是周五早上，填 Friday。|-
-3.09|On its way from the glass to the flower, the water goes up the ___.|=stem|最后一句说水沿着茎向上到花朵，先经过的部位是 stem。|-
+3.09|On its way from the glass to the flower, the water goes up the ___.|=stem|按水流方向找答案。水从玻璃杯里沿茎上升，最后到达花朵。题目已经给出起点和终点，空中要填中间经过的部位 stem。|-
 #10
 @完形填空|读写给未来自己的信，为五处空白选出恰当的答案。|Dear future me,\nToday I opened the box under my bed and (1) ___ my first English notebook. On the first page I wrote, “I can't speak English.” That was three years (2) ___. This morning I showed a visitor the way to our school in English! I still make mistakes, but I'm not afraid to (3) ___ again. Next summer I will join a reading club and (4) ___ stories to younger children. When you open this letter, please tell me one thing. Did you (5) ___ that promise?\nLove,\nAlex|-
 1.33|第 1 空|found~finds~finding|打开盒子和发现笔记本先后发生，opened 后用并列的过去式 found。|-
@@ -231,20 +231,20 @@
 5.20|第 4 空|read~reads~reading|加入社团和给孩子读故事都是将来的计划，共用 will，两个动作都用原形。|-
 2.35|第 5 空|keep~kept~keeping|keep a promise 表示遵守诺言，问句已有 Did，keep 用原形。|-
 @读时光盒公告|阅读社区公告和两张物品卡，根据全部条件判断正误。|A BOX FOR 2036 • What will you send to the future?\nBring one item to the town hall by Friday 18th December 2026. We will open the box on 18th December 2036.\nRules: Paper only. No food or plants. Write your name and today's date. Tell us in one sentence why you chose your item.\nCard A • Leo • 16th December 2026 • A paper map. It shows where my first home stood.\nCard B • Ivy • 17th December 2026 • A real leaf. It came from the tree my class planted.|-
-8.40|The box will be opened exactly ten years after the last day for bringing items.|True~False|截止日期和开盒日期都是十二月十八日，年份相差十年。|-
-4.10|A child who brings an item the day after Ivy wrote her card is still on time.|True~False|Ivy 的卡片日期是十二月十七日。第二天正好十八日，by Friday 包括截止当天。|-
+8.40|They will open the box exactly ten years after the last day for bringing items.|True~False|分别看收件截止日和开盒日。两天都是十二月十八日，月日相同，年份相差十年，正好符合 exactly ten years 的要求。|-
+4.10|I can bring an item the day after the date on Ivy’s card. That is still on time.|True~False|Ivy 的卡片日期是十二月十七日。第二天正好十八日，by Friday 包括截止当天。|-
 7.38|Leo's map is made of the right material, but his card leaves out why he chose it.|False~True|地图是纸质的，卡片第二句还写明它标出了第一个家的位置，正是选择这张地图的理由。|-
 5.42|Adding the name of the tree to her card would make Ivy's leaf fit all the rules.|False~True|Ivy 的问题在材料。即使补充树名，实物仍然是真叶子，不符合只能用纸的要求。|-
 7.02|A paper drawing of Ivy's leaf would meet the same material rule as Leo's map.|True~False|把真叶子改为纸上的画，和 Leo 的纸地图一样，符合 Paper only 的材料要求。|-
-@阅读故事|阅读来自过去的信，选择最符合文意的答案。|The envelope said, “To the child who lives here in ten years.” It was in a box under a loose floorboard in our new home. Inside was a letter from a boy called Kit and a picture of a tree.\n“I planted it by the wall today,” Kit wrote. “When you read this, can you count the birds in it for me?”\nI looked out. There was a tall tree by the wall, but I couldn't see a single bird. I almost wrote “zero” on the letter. Then I saw the line at the bottom. “I usually watch them before breakfast.”\nThe next morning I got up early. Two small birds were singing in the tree. I drew them on Kit's picture and added a new envelope. This time I wrote, “To the next child. Try looking up early!”|-
-8.06|Who was Kit's letter for?|A child living in the house ten years later.~A child living next door when he planted the tree.~A child who planted a tree there ten years earlier.|信封上的 here 指这所房子，in ten years 指从写信时起往后十年。|-
+@阅读故事|阅读来自过去的信，选择最符合文意的答案。|The envelope said, “For the child in this house in ten years.” It was in a box under a loose floorboard in our new home. Inside was a letter from a boy called Kit and a picture of a tree.\n“I planted it by the wall today,” Kit wrote. “When you read this, can you count the birds in it for me?”\nI looked out. There was a tall tree by the wall, but I couldn't see a single bird. I almost wrote “zero” on the letter. Then I saw the line at the bottom. “I usually watch them before breakfast.”\nThe next morning I got up early. Two small birds sang in the tree. I drew them on Kit's picture and added a new envelope. This time I wrote, “To the next child. Try looking up early!”|-
+8.06|Who was Kit's letter for?|A child living in the house ten years later.~A child living next door when he planted the tree.~The first child to plant a tree there.|信封写的是 in this house 和 in ten years。把地点和时间合在一起，收信人就是十年后住进这所房子的孩子。种树的人是写信的 Kit。|-
 8.01|Which detail helps the writer find the tree Kit wrote about?|It is still by the wall.~It is the same height as in Kit's picture.~It has two birds in it every morning.|Kit 写下种树的位置，作者望出去也看见树在墙边。信中没写树高，也没有说每天都有两只鸟。|-
 1.47|What does “them” mean in “I usually watch them before breakfast”?|The birds.~The children.~The letters.|Kit 先请人帮他数鸟，随后补充自己看鸟的时间，them 就指鸟。|-
-8.41|Why did the writer look for birds again the next morning?|Kit's note suggested a better time to look.~Kit asked for a count on two different days.~The writer had already seen two birds before bed.|第一次没看见鸟，信末却提示 Kit 通常在早饭前观察。换个时间能检验树上是否真没有鸟。|-
-3.53|What did the writer add for the next child?|A picture of the birds and a tip about when to look.~A drawing of a new tree and the date it was planted.~A count of all the birds Kit saw over ten years.|作者在 Kit 原来的图上添了两只鸟，还在信封上提醒清早抬头看。结合图画和文字才能选全。|-
-@任务型阅读|读写给未来居民的留言，补全社区纪念册。每空一词，数量用英文单词，括号内的词要变形，其余从文中选。|Dear neighbours of 2035,\nTen families started a shared kitchen in our street this spring. Each Saturday one family cooks lunch. No family cooks twice until all ten have had a turn. Our oldest cook is eighty. From her we learnt how to make soup with the green parts of vegetables we once threw away.\nWe weighed our food waste every week. In March it was six kilos a week. By May it was only two. We still need a place to grow our own food. We hope to start a garden behind the kitchen next spring. Are you eating vegetables from it now?|-
+8.41|Why did the writer look for birds again the next morning?|Kit's note suggested a better time to look.~Kit asked for a count on two different days.~The writer saw two birds before bed.|第一次没见到鸟，作者差点写下 zero。读到 Kit 通常早饭前观察的提示后，作者决定第二天早起再看。改变的是观察时间。|-
+3.53|What did the writer add for the next child?|A picture of the birds and a tip about when to look.~A drawing of a new tree and a date.~A count of birds over ten years.|作者在 Kit 原来的图上添了两只鸟，还在信封上提醒清早抬头看。结合图画和文字才能选全。|-
+@任务型阅读|读写给未来居民的留言，补全社区纪念册。每空一词，数量用英文单词，括号内的词要变形，其余从文中选。|Dear neighbours of 2035,\nTen families started a shared kitchen in our street this spring. Each Saturday one family cooks lunch. All ten take turns. Then we start again. Our oldest cook is eighty. From her we learnt how to make soup with the green parts of vegetables. In the past, we threw them away.\nWe weighed our food waste every week. In March it was six kilos a week. By May it was only two. We still need a place to grow our own food. We hope to start a garden behind the kitchen next spring. Are you eating vegetables from it now?|-
 5.43|The families need ___ Saturdays for everyone to cook once.|=ten|共十户，每周六只有一户负责。在第一户再次轮到前，十户各做一次就需要十个星期六。|-
 3.44|The oldest cook ___ (teach) the others a way to use more of each vegetable.（用一般过去时）|=taught|From her we learnt 说大家向她学习。换成这位厨师作主语，就要说她“教”了大家，用 teach 的过去式 taught。|-
-6.05|The green parts that once went to waste now go into ___.|=soup|原来扔掉的是蔬菜的绿色部分。年纪最大的厨师教大家用它们煮汤。|-
+6.05|They once threw the green parts away. Now they make ___.|=soup|原先丢弃的是蔬菜的绿色部分，后来厨师教大家把它们用来煮汤。题目问现在这些菜叶放进什么食物里，所以填成品 soup。|-
 6.44|In May the kitchen wasted ___ fewer kilos of food each week than in March.|=four|三月每周浪费六公斤，五月每周两公斤。问少了多少，用六减二，填 four。|-
-6.43|In the last question, “it” means the ___ the families hope to start.|=garden|信末问未来居民是否在吃那里种的蔬菜。回看上句，居民希望来年在厨房后面开辟菜园，it 指园子。|-
+6.43|The families hope to start a ___. The last “it” means this place.|=garden|信末问未来居民是否在吃那里种的蔬菜。回看上句，居民希望来年在厨房后面开辟菜园，it 指园子。|-

@@ -61,7 +61,7 @@ a.entry:hover { text-decoration:none!important; border-color:#cd7640;box-shadow:
 .entry strong { display:inline-block; margin-top:.35rem; color:var(--rust);font-size:.92rem }
 .reference { margin:1.4rem 0; padding-top:1rem; border-top:1px solid var(--line) }
 .reference p { margin:.75rem 0 }
-.page [data-old-exam] { margin:1rem 0; color:var(--muted); white-space:pre-wrap }
+.page [data-old-exam] { margin:1rem 0; overflow-wrap:anywhere; color:var(--muted); white-space:pre-wrap }
 .reference summary,.reference a,.review a,.explain a { color:var(--rust);font-weight:bold }
 .jump {
   position:sticky;top:0;z-index:3;

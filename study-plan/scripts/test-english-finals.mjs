@@ -205,3 +205,46 @@ for (const [i, paper] of [...written.papers, ...sprint.papers].entries()) {
 assert.deepEqual(sprintPoints, new Set(catalogue.flatMap((unit, i) =>
   unit.points.map((_, j) => (i+1) + "." + String(j+1).padStart(2, "0")))));
 console.log("Written finals passed: 30 papers, 750 choices, 450 short fills, 1200 solutions and 36 A4 files.");
+
+// Count distinct exams, not mentions in the explanations, secondary tags or essays.
+const primary = new Map([...sprintPoints].map(ref => [ref, new Set()]));
+const studentText = [];
+const correctAnswers = new Set();
+for (let number = 1; number <= 40; number++) {
+  const paper = getPaper(number);
+  const { marks, scripts } = assess(number, Array(70).fill(""));
+  const units = new Set();
+  studentText.push(...scripts);
+  for (const section of paper.sections) {
+    studentText.push(section.passage, ...section.bank);
+    for (const q of section.questions) {
+      const mark = marks[q.id - 1];
+      primary.get(mark.point).add(number);
+      units.add(mark.point[0]);
+      assert.ok(mark.why.length >= 30, `Brief explanation at ${number}/${q.id}`);
+      studentText.push(q.stem, ...q.options, mark.script, ...mark.answers);
+      for (const answer of mark.answers) correctAnswers.add(answer.toLowerCase());
+    }
+  }
+  assert.equal(units.size, 8);
+}
+assert.equal(primary.size, 388);
+for (const [ref, papers] of primary) assert.ok(papers.size >= 2, `Need another paper for U${ref}`);
+const vocabulary = new Set(studentText.join("\n").toLowerCase().match(/[a-z]+(?:['-][a-z]+)*/g));
+for (const unit of catalogue) {
+  for (const { terms } of unit.points) {
+    for (const [term] of terms) {
+      if (!term.includes(" ")) assert.ok(vocabulary.has(term.toLowerCase())
+        || (term === "e-book" && vocabulary.has("e-books")), `Missing vocabulary: ${term}`);
+    }
+  }
+}
+for (const term of ["develop", "smartphone", "kid", "slippery", "convenient", "get a good name",
+  "take care of the earth", "do chores for mum", "write down the findings"]) {
+  assert.ok([...correctAnswers].some(a => (" " + a + " ").includes(" " + term + " ")), term);
+}
+assert.doesNotMatch(studentText.join("\n"),
+  /\b(?:may have been|had never met|had (?:they|the children) taken|were going home|was making noodles)\b/i);
+const listening = Array.from({ length: 10 }, (_, i) => assess(i+1, Array(70).fill("")).marks.slice(0, 20)).flat();
+assert.ok(listening.some(mark => mark.point === "5.38" && /\bwill\b/i.test(mark.script) && /\bwheel\b/i.test(mark.script)));
+console.log("Revision checked: every catalogue point is a primary target on at least two distinct papers.");

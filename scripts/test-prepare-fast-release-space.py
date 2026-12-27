@@ -346,8 +346,9 @@ with tempfile.TemporaryDirectory() as directory:
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     live, releases, backups, protected, older, _ = fixture(root)
-    selected = helper.RETIRED_TRACK_COPIES[-1]
-    assert len(helper.RETIRED_TRACK_COPIES) == 48
+    selected = helper.RETIRED_TRACK_COPIES[0]
+    assert len(set(helper.RETIRED_TRACK_COPIES)) == len(helper.RETIRED_TRACK_COPIES) == 54
+    assert len(set(helper.DUPLICATE_RELEASES)) == len(helper.DUPLICATE_RELEASES)
     assert set(helper.RETIRED_TRACK_COPIES).issubset(helper.DUPLICATE_RELEASES)
     assert not set(helper.RETIRED_TRACK_COPIES).intersection((helper.PROTECTED, helper.OLDER))
     retired = releases / selected
@@ -715,7 +716,8 @@ with tempfile.TemporaryDirectory() as folder:
     import gzip
     import base64
     live, releases, backups, protected, older, _ = fixture(Path(folder))
-    chosen = helper.BOOKLET_RELEASES[0]
+    chosen = helper.BOOKLET_RELEASES[-1]
+    assert len(set(helper.BOOKLET_RELEASES)) == len(helper.BOOKLET_RELEASES) == 10
     assert set(helper.BOOKLET_RELEASES) <= set(helper.DUPLICATE_RELEASES)
     assert not set(helper.BOOKLET_RELEASES).intersection((helper.OLDER, helper.PROTECTED))
     root = releases / chosen

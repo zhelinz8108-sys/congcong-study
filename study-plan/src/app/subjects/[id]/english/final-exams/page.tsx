@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { sprintSkills, sprintBands } from "@/lib/english-finals";
+import { examRevision, sprintSkills, sprintBands } from "@/lib/english-finals";
 import { getFamilySession } from "@/server/family-session";
 import { summaries } from "@/server/english-finals/papers";
 import { WrittenDirectory } from "./written";
@@ -41,7 +41,7 @@ export default async function Exams({ params, searchParams }: {
     </header>
     {written ? <WrittenDirectory base={base} profile={profile.id} advanced={advanced} sprint={sprint} /> : <>
     <p className={s.note}>每卷覆盖八个单元，含听对话选图、短文首字母填空和任务型阅读。交卷后可看 70 道题的解析、听力原文和作文范文。作文按评分表自评。新旧答卷分开保存在本机浏览器。</p>
-    <a className={s.download} href="/api/english/final-exams/media/student.pdf" download>下载 10 套空白学生卷 <span>A4 · 60 页　↓</span></a>
+    <a className={s.download} href={`/api/english/final-exams/media/student.pdf?v=${examRevision}`} download>下载 10 套空白学生卷 <span>A4 · 60 页　↓</span></a>
     <div className={s.library}>
       {summaries.map(item => <Link prefetch={false} href={base + "/final-exams/" + item.number}
         key={item.number} className={s.entry}>

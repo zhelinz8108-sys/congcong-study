@@ -38,10 +38,10 @@ export const writing = [
   },
   {
     title: "绿色校园周", focus: "比较前后数据，根据证据提出能落实的建议。", point: "6.44",
-    task: "班级本周开展节纸活动。上周用了 100 张纸，本周用了 65 张。请为绿色校园周写英文简报，比较两次用量，写出两项可能帮助班级节纸的具体做法，再提出一项下周能检查效果的计划。",
-    targets: ["数据及变化方向", "两项节纸做法", "下周计划和检查办法"],
-    model: "Last week we used a hundred sheets of paper. This week we used only sixty-five. We saved thirty-five sheets! We wrote on both sides of the paper and used old calendars for drawing. Next week we will share one copy of each story in pairs. On Friday we will count the sheets again.",
-    tip: "区分用了 65 张和节省了 35 张。检查办法可以很简单，如隔一周再数一次。"
+    task: "班级本周开展节纸活动。上周用了 100 张纸，本周用了 65 张。请为绿色校园周写英文简报，比较两次用量，写出两项可能帮助班级节纸的具体做法，再提出一项下周能检查效果的计划。另写两句食堂标语，提醒大家按需取餐、不要浪费。",
+    targets: ["数据及变化方向", "两项节纸做法", "下周计划和检查办法、食堂标语"],
+    model: "Last week we used a hundred sheets of paper. This week we used only sixty-five. We saved thirty-five sheets! We wrote on both sides of the paper and used old calendars for drawing. Next week we will share one copy of each story in pairs. On Friday we will count the sheets again.\n\nTake only what you need. Don't waste food!",
+    tip: "区分用了 65 张和节省了 35 张。先用过去时写两项具体做法，再用 will 写下周计划和检查方法，如周五再数一次。标语另起一行，第一句用 Take 开头提醒按需取餐，第二句用 Don’t 加动词原形 waste 劝大家别浪费。"
   },
   {
     title: "旧物的新用途", focus: "读清材料和制作次序，介绍旧物怎样变成新作品。", point: "7.37",

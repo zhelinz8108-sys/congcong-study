@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { validPaper } from "@/lib/english-finals";
+import { examRevision, validPaper } from "@/lib/english-finals";
 import { getFamilySession } from "@/server/family-session";
 import { unsafeSubmissionOrigin } from "@/server/submission-request";
 import { readJsonObject } from "@/server/read-json-object";
@@ -17,8 +17,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   if (!data) return response({ error: "请检查作答内容。" }, 400);
   if (data.profile !== profile.id) return response({ error: "学习档案已切换，请回到原档案再交卷。" }, 409);
   const responses = data.answers;
-  // An open first-edition tab still contains 65 answers in a different order.
-  if (Number(paper) <= 10 && Array.isArray(responses) && responses.length === 65) {
+  // Older tabs may have the same number of answers but different questions.
+  if (data.revision !== examRevision) {
     return response({ error: "试卷已修订，请刷新后打开新版。旧答卷仍保留在本机。" }, 409);
   }
   const questions = getPaper(Number(paper)).sections.flatMap(s => s.questions);

@@ -13,7 +13,7 @@ export function WrittenDirectory({ base, profile, advanced, sprint }: { base: st
   const edition = sprint ? sprintBank.papers : written.papers.filter(paper => (paper.number > 20) === advanced);
   return <>
     <p className={s.note}>每卷 25 道单选、15 道填空，覆盖八个单元。{sprint
-      ? "十卷合计覆盖本站 388 个知识点。改错只写改好的部分，阅读填记从原文摘词，推理题注意通知和时间的变化。"
+      ? "十卷的主考点和关联考点合计涉及本站 388 个知识点。改错只写改好的部分，阅读填记从原文摘词，推理题注意通知和时间的变化。"
       : advanced
       ? "注意同一段中的时间变化。读到通知、日记和对话时，先标出人物和日期，再核对前后线索。"
       : "点选答案或填入 1–2 个单词即可。"}答卷保存在当前浏览器，交卷后自动评分，可查看错题解析。</p>
