@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = 'c599444dc2b6a2dedf386c7ece737cde84ffeb39'
-PROTECTED = 'previous-' + COMMIT + '-52124456743-1'
-OLDER = 'previous-d6cf437c0509e1cf9032efa161d6d824df024bd3-52057415290-1'
+COMMIT = '12dde7673f4e05b224f0cef4e51ff8c43648f4d1'
+PROTECTED = 'previous-' + COMMIT + '-52134146888-1'
+OLDER = 'previous-c599444dc2b6a2dedf386c7ece737cde84ffeb39-52124456743-1'
 # This preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
 FAILED_STAGE = 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1'
@@ -45,6 +45,7 @@ AUTHORING_RELEASES = (
 AUTHORING_DIR = Path('src/音频/1. 完整版：朗读句子和单词')
 AUTHORING_COPIES = frozenset(f'{n:03d}.mp3' for n in range(1, 101) if n != 20)
 DUPLICATE_RELEASES = (
+    'previous-d6cf437c0509e1cf9032efa161d6d824df024bd3-52057415290-1',
     'previous-f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1',
     'previous-edadacfc00aadd295b59007376f78c47a5a051e4-51922727646-1',
     'previous-a810779f721d8bc4010d09707cfa7cd45d3dad0d-51902658921-1',
@@ -74,6 +75,10 @@ DUPLICATE_RELEASES = (
     'previous-e9ef3ce337fc3a65f74c76de6dda5b2c49e7e51a-46153821781-1',
     'previous-e7f71e063540fc878a5f8c1c92532b231a53d2c1-46018048805-1',
     'previous-c4c9eabd8613a4fe2b3560c021ec2c8bbe3629d5-46011125811-1',
+)
+# Retired builds with an additional byte-for-byte copy of the compiled
+# continuous track. Never enumerate this independent runtime collection.
+RETIRED_TRACK_COPIES = (
     'previous-e07c65023715f6e74f67fa0dfe0756055caa2f44-45671713553-1',
     'previous-fc5895eae61b5b45c5a07c2fd91e3103361aa194-45669142939-1',
     'previous-bef9f3ddf790c6e5cb6cd530d9ecf5271b8b184f-45662919143-1',
@@ -95,6 +100,9 @@ DUPLICATE_RELEASES = (
     'previous-c64ae9005711af6475daf44698224ba85048916a-43834284884-1',
     'previous-37adda11b81ee4c73c90d931656c0f5d22902103-43653324834-1',
 )
+DUPLICATE_RELEASES += RETIRED_TRACK_COPIES
+CONTINUOUS_TRACK = Path('content/toefl-listening/6.6/continuous.m4a')
+CONTINUOUS_DIGEST = 'c0ee75fde0a4facd6f3436dea5e39effa8d19d80586b8aa47248307d9a9d89a3'
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
 UNMEASURED_UPLOAD_MARGIN = 256 * 1024**2
@@ -452,6 +460,18 @@ def duplicate_plan(live, releases, device, older_release=OLDER):
                 plans.append(index)
         except (OSError, SpaceError):
             pass
+    if older_release in RETIRED_TRACK_COPIES and older_release not in (OLDER, PROTECTED):
+        try:
+            # The caller checks the retired release receipt and inactivity.
+            # Leave all runnable versions, individual clips and links alone.
+            no_links(older / '.next')
+            if not os.path.lexists(older / 'node_modules') and os.listdir(older / '.next') == ['BUILD_ID']:
+                track = inspect_duplicate(tuple(root / CONTINUOUS_TRACK for root in (older, live, protected)), device)
+                if (track['allocated'] and track['sha256'] == CONTINUOUS_DIGEST
+                        and len({info[2:5] for info in track['signatures']}) == 1):
+                    plans.append(track)
+        except (OSError, SpaceError):
+            skipped += 1
     return sorted(plans, key=lambda row: row['allocated'], reverse=True), skipped
 
 
@@ -672,7 +692,7 @@ def compact_old_indexes(device, available, required):
 
 # Only previously inspected, non-runnable releases with a dedicated tree
 # containing math booklet outputs. Never follow a moved archive to data.
-BOOKLET_BASELINE = 'c599444dc2b6a2dedf386c7ece737cde84ffeb39'
+BOOKLET_BASELINE = '12dde7673f4e05b224f0cef4e51ff8c43648f4d1'
 BOOKLET_RELEASES = (
     'previous-f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1',
     'previous-edadacfc00aadd295b59007376f78c47a5a051e4-51922727646-1',

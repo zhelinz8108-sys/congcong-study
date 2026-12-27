@@ -343,6 +343,45 @@ with tempfile.TemporaryDirectory() as directory:
     assert snapshot(root) == before
     checks.append('symlinked-canonical-listening-storage-cannot-qualify-an-obsolete-copy-for-removal')
 
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory)
+    live, releases, backups, protected, older, _ = fixture(root)
+    selected = helper.RETIRED_TRACK_COPIES[-1]
+    assert len(helper.RETIRED_TRACK_COPIES) == 20
+    assert set(helper.RETIRED_TRACK_COPIES).issubset(helper.DUPLICATE_RELEASES)
+    assert not set(helper.RETIRED_TRACK_COPIES).intersection((helper.PROTECTED, helper.OLDER))
+    retired = releases / selected
+    write(retired / '.next/BUILD_ID', 'old')
+    rel = helper.CONTINUOUS_TRACK
+    assert not helper.duplicate_allowed(rel)
+    for directory in (live, protected, retired, older):
+        write(directory / rel, 'synthetic mix')
+        write(directory / rel.parent / 'clip-01.m4a', 'synthetic mix')
+
+    def track_plan(release=selected):
+        rows, _ = helper.duplicate_plan(live, releases, live.stat().st_dev, release)
+        return [row for row in rows if rel.parent in row['paths'][0].relative_to(releases / release).parents]
+
+    assert not track_plan()
+    with patch.object(helper, 'CONTINUOUS_DIGEST', helper.hashlib.sha256(b'synthetic mix').hexdigest()):
+        assert not track_plan(helper.OLDER)
+        for extra in (retired / 'node_modules', retired / '.next/server'):
+            extra.mkdir()
+            assert not track_plan()
+            extra.rmdir()
+        saved = protected / 'original'
+        (protected / rel).rename(saved)
+        (protected / rel).symlink_to(saved)
+        assert not track_plan()
+        (protected / rel).unlink()
+        saved.rename(protected / rel)
+        row, = track_plan()
+        assert row['paths'] == (retired / rel, live / rel, protected / rel)
+        (live / rel).write_text('later edition')
+        assert not track_plan()
+        expect_rejected(lambda: helper.inspect_duplicate(row['paths'], live.stat().st_dev, row, True), root)
+    checks.append('only-pinned-continuous-mix-in-reviewed-retired-builds-with-two-intact-immutable-copies')
+
 checkout = Path(__file__).resolve().parents[1] / 'study-plan'
 assert len(helper.AUTHORING_COPIES) == 99 and '020.mp3' not in helper.AUTHORING_COPIES
 for name in helper.AUTHORING_COPIES:
