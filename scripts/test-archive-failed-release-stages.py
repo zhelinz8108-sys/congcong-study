@@ -515,4 +515,53 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'ensure_inact
             assert all(helper.tree(path) == original for path, original in guarded.items())
             checks.append('offline-complete-copy-preserves-permissions-attributes-private-data-current-app-and-rollback')
 
+assert helper.OFFLINE_BASELINE == space.PROTECTED.removeprefix('previous-')
+assert all('previous-' + name in space.DUPLICATE_RELEASES for name in helper.RETIRED_REVIEWS)
+assert not set(helper.RETIRED_REVIEWS).intersection((*helper.OFFLINE_RELEASES, helper.OFFLINE_BASELINE))
+
+with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'ensure_inactive'):
+    data, releases, live, protected, failed, archives = stage_fixture(Path(folder))
+    release = helper.RETIRED_REVIEWS[0]
+    retained = releases / ('previous-' + release)
+    (retained / '.next').mkdir(parents=True)
+    (retained / '.next/BUILD_ID').write_text('retired')
+    previous = data / 'backups' / ('before-main-' + release) / 'receipt.json'
+    previous.parent.mkdir()
+    previous.write_text(json.dumps(dict(status='deployed', release=release, oldBuildId='retired',
+            previousDirectory=str(retained), commit=release.split('-')[0])))
+    previous.chmod(0o600)
+    source = retained / helper.REVIEW_PATH
+    source.mkdir(parents=True)
+    for asset in ('student', 'answers', 'pack', 'pack-2', 'assessment'):
+        (source / ('math-final-' + asset + '.encrypted.json')).write_bytes(os.urandom(128))
+    archive = archives / ('retired-reviews-' + release)
+    before = helper.tree(source)
+    guarded = {p: helper.tree(p) for p in (live, protected, data / 'backups')}
+    preserve = lambda: helper.preserve_offline_copy(releases, data, release)
+    reject('retired-review-same-device', preserve)
+    with patch.object(Path, 'stat', data_device), patch.object(Path, 'lstat', data_lstat), patch.object(
+            helper.shutil, 'disk_usage', return_value=free):
+        free.free = 10 * 1024**3
+        reject('retired-review-preserve-full-data-reserve', preserve)
+        free.free = 11 * 1024**3
+        (retained / 'node_modules').mkdir()
+        reject('retired-review-reject-runnable-release', preserve)
+        (retained / 'node_modules').rmdir()
+        for name in ['student.json', '.env', 'math-final-extra.encrypted.json']:
+            (source / name).write_text('unrelated')
+            reject('retired-review-reject-other-data', preserve)
+            (source / name).unlink()
+        alias = source / 'math-final-pack-3.encrypted.json'
+        alias.symlink_to(source / 'math-final-pack.encrypted.json')
+        reject('retired-review-reject-link', preserve)
+        alias.unlink()
+        assert helper.tree(source) == before and not archive.exists()
+        assert preserve() == 'archived-and-verified'
+        assert preserve() == 'already-archived'
+        assert source.is_symlink() and source.readlink() == archive and helper.tree(archive) == before
+        assert all(helper.tree(p) == snapshot for p, snapshot in guarded.items())
+        (archive / 'math-final-pack.encrypted.json').write_text('bad')
+        reject('retired-review-receipt-detects-change', preserve)
+        checks.append('retired-review-verified-move-preserves-app-backups-and-rollback')
+
 print(json.dumps({'status': 'pass', 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))

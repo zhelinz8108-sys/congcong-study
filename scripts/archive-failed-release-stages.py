@@ -370,7 +370,7 @@ def preserve_failed_preflight(releases, data):
 # Only these two obsolete, already stripped source trees retain the same
 # offline recordings. seed-release-upload.py excludes this exact directory.
 # The digest covers every Git filename, byte length and file SHA-256.
-OFFLINE_BASELINE = '9f722b5f027ee919a803406adbbf667e2417209a-51886983754-1'
+OFFLINE_BASELINE = 'f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1'
 OFFLINE_RELEASES = ('9a0beac07fc741f55675d4e1b7a310ed84b4affa-50580252926-1',
                     '5df675e3870a3dcccdd3e5108dedc1a6739e50e0-51863207270-1')
 OFFLINE_PATH = Path('src/音频/100个句子记完2000个中考单词-配套音频')
@@ -392,8 +392,36 @@ def offline_tree(path, device):
     return rows
 
 
+# These two non-runnable, already retired trees contain generated, individually
+# encrypted exam booklets. Their bytes vary by release, so they cannot be
+# dropped as duplicates. Preserve them intact using the same verified move.
+RETIRED_REVIEWS = ('a810779f721d8bc4010d09707cfa7cd45d3dad0d-51902658921-1',
+                   'cfa85399cbbaa403e5f9a25fb6fd0b614c7b6efc-51896165335-1')
+REVIEW_PATH = Path('content/grade-six-reviews')
+REVIEW_NAMES = frozenset('math-final-' + asset + suffix + '.encrypted.json'
+                         for asset in ('assessment', 'student', 'answers', 'pack', 'original')
+                         for suffix in ('', '-2', '-3', '-4', '-5', '-6', '-7', '-8'))
+
+
+def retired_review_tree(path, device):
+    no_links(path)
+    require(path.is_dir() and path.stat().st_dev == device, 'Unexpected review archive device')
+    entries = list(path.iterdir())
+    names = {entry.name for entry in entries}
+    required = {'math-final-' + key + '.encrypted.json' for key in ('student', 'answers', 'pack')}
+    require(required <= names <= REVIEW_NAMES,
+            f'Unexpected retired review files (missing={len(required-names)}, other={len(names-REVIEW_NAMES)}); keep all originals')
+    for entry in entries:
+        info = entry.lstat()
+        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_dev == device and
+                0 < info.st_size <= 12 * 1024**2, 'Unexpected review file identity')
+    rows = tree(path)
+    require(archive_budget(rows) <= PREFLIGHT_LIMIT, 'Review archive exceeds the approved bound')
+    return rows
+
+
 def check_offline_release(releases, data, release):
-    require(release in OFFLINE_RELEASES and release != OFFLINE_BASELINE, 'Unreviewed authoring source')
+    require(release in (*OFFLINE_RELEASES, *RETIRED_REVIEWS) and release != OFFLINE_BASELINE, 'Unreviewed authoring source')
     verify_baseline(releases, data, OFFLINE_BASELINE)
     directory = releases / ('previous-' + release)
     receipt = data / 'backups' / ('before-main-' + release) / 'receipt.json'
@@ -431,8 +459,10 @@ def preserve_offline_copy(releases, data, release):
     require(archives.is_dir() and archives.stat().st_uid == os.geteuid() and stat.S_IMODE(archives.stat().st_mode) == 0o700
             and archives.stat().st_dev == data.stat().st_dev != releases.stat().st_dev,
             'Separate private data archive required')
-    identity = 'offline-' + release
-    source = directory / OFFLINE_PATH
+    reviews = release in RETIRED_REVIEWS
+    validate = retired_review_tree if reviews else offline_tree
+    identity = ('retired-reviews-' if reviews else 'offline-') + release
+    source = directory / (REVIEW_PATH if reviews else OFFLINE_PATH)
     target = archives / identity
     pending = releases / ('.archiving-' + identity)
     receipt = archives / (identity + '.json')
@@ -446,17 +476,17 @@ def preserve_offline_copy(releases, data, release):
         require(source.readlink() == target and target.is_dir() and receipt.is_file(), 'Unexpected authoring link')
     else:
         copy = source if source.exists() else pending
-        rows = offline_tree(copy, releases.stat().st_dev)
+        rows = validate(copy, releases.stat().st_dev)
         size = archive_budget(rows)
         require(size <= PREFLIGHT_LIMIT and shutil.disk_usage(data).free >=
                 10 * 1024**3 + 2 * 1024**2 + (0 if target.exists() else size),
                 'Insufficient space for a complete private offline copy')
     if target.exists():
-        offline_tree(target, data.stat().st_dev)
+        validate(target, data.stat().st_dev)
 
     def verify_preservation(original):
         check_offline_release(releases, data, release)
-        offline_tree(target, data.stat().st_dev)
+        validate(target, data.stat().st_dev)
         require(shutil.disk_usage(data).free >= 10 * 1024**3, 'Insufficient data reserve; keep both copies')
         for path in [original, *original.iterdir()]:
             destination = target / path.relative_to(original)
@@ -700,8 +730,8 @@ def main():
             print(json.dumps({'generatedAptPreparation': prepare_generated_apt_indexes()}), flush=True)
             return
         if (args.preserve_failed_preflight or args.preserve_interrupted_upload) and offline_fallback(RELEASES, DATA):
-            release = OFFLINE_RELEASES[0 if args.preserve_interrupted_upload else 1]
-            print(json.dumps({'preservedInactiveAuthoring': preserve_offline_copy(RELEASES, DATA, release)}), flush=True)
+            release = RETIRED_REVIEWS[0 if args.preserve_interrupted_upload else 1]
+            print(json.dumps({'preservedRetiredReviews': preserve_offline_copy(RELEASES, DATA, release)}), flush=True)
             return
         if args.preserve_failed_preflight:
             print(json.dumps({'preservedPreflight': preserve_failed_preflight(RELEASES, DATA)}), flush=True)
