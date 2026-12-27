@@ -268,4 +268,54 @@ with tempfile.TemporaryDirectory() as folder:
         assert check(helper.NO_TRANSFER_FREE) == 'normal'
     checks.append('no-transfer-saves-cache-only-above-full-fallback-margin-and-for-exact-archived-stages')
 
+with tempfile.TemporaryDirectory() as folder:
+    assert (helper.MATH_STAGE, helper.REVIEW_PATH) == (archive['MATH_PREFLIGHT'], archive['REVIEW_PATH'])
+    assert (helper.FIRST_REVIEW, helper.LAST_REVIEW) == archive['RETIRED_REVIEWS']
+    data = Path(folder)
+    releases, archives = data / 'releases', data / 'failed-release-archives'
+    releases.mkdir()
+    archives.mkdir()
+    device = data.stat().st_dev
+
+    def preserved(name, link):
+        (archives / name).mkdir()
+        (archives / (name + '.json')).write_text('{}')
+        link.parent.mkdir(exist_ok=True, parents=True)
+        link.symlink_to(archives / name)
+
+    for name in (*helper.ARCHIVED_STAGES, helper.MATH_STAGE):
+        preserved(name, releases / name)
+    first, last = [releases / ('previous-' + name) / helper.REVIEW_PATH for name in archive['RETIRED_REVIEWS']]
+    preserved('retired-reviews-' + helper.FIRST_REVIEW, first)
+    last.mkdir(parents=True)
+    for name in ('pack', 'student', 'answers'):
+        (last / ('math-final-' + name + '.encrypted.json')).write_bytes(b'x' * 4101)
+    budget = archive['archive_budget'](archive['tree'](last)) + 2 * 1024**2
+    assert helper.remaining_review_budget(releases, data, device) == budget
+    threshold = 10 * 1024**3 + 64 * 1024**2 + budget
+    assert helper.prepare_cache(releases, data, device, lambda: threshold)['cacheObjectsReleased'] == 0
+    with patch.object(helper, 'recover_cache', return_value={}) as recover:
+        helper.prepare_cache(releases, data, device, lambda: threshold - 1)
+        assert recover.call_args.kwargs['target'] == threshold
+        def full_reserve():
+            helper.prepare_cache(releases, data, device, lambda: threshold)
+            assert 'target' not in recover.call_args.kwargs
+        (last / 'unexpected').write_text('x')
+        full_reserve()
+        (last / 'unexpected').unlink()
+        (last / 'math-final-answers-2.encrypted.json').symlink_to(last / 'math-final-student.encrypted.json')
+        full_reserve()
+        (last / 'math-final-answers-2.encrypted.json').unlink()
+        pending = releases / ('.archiving-retired-reviews-' + helper.LAST_REVIEW)
+        pending.mkdir()
+        full_reserve()
+        pending.rmdir()
+        last.rename(archives / ('retired-reviews-' + helper.LAST_REVIEW))
+        last.symlink_to(archives / ('retired-reviews-' + helper.LAST_REVIEW))
+        (archives / ('retired-reviews-' + helper.LAST_REVIEW + '.json')).write_text('{}')
+        assert helper.remaining_review_budget(releases, data, device) == 0
+        first.unlink()
+        full_reserve()
+    checks.append('measured-last-review-includes-every-block-and-both-margins-only-for-verified-archive-links')
+
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))

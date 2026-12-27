@@ -370,7 +370,7 @@ def preserve_failed_preflight(releases, data):
 # Only these two obsolete, already stripped source trees retain the same
 # offline recordings. seed-release-upload.py excludes this exact directory.
 # The digest covers every Git filename, byte length and file SHA-256.
-OFFLINE_BASELINE = 'f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1'
+OFFLINE_BASELINE = 'd6cf437c0509e1cf9032efa161d6d824df024bd3-52057415290-1'
 OFFLINE_RELEASES = ('9a0beac07fc741f55675d4e1b7a310ed84b4affa-50580252926-1',
                     '5df675e3870a3dcccdd3e5108dedc1a6739e50e0-51863207270-1')
 OFFLINE_PATH = Path('src/音频/100个句子记完2000个中考单词-配套音频')
@@ -731,7 +731,12 @@ def main():
             return
         if (args.preserve_failed_preflight or args.preserve_interrupted_upload) and offline_fallback(RELEASES, DATA):
             release = RETIRED_REVIEWS[0 if args.preserve_interrupted_upload else 1]
-            print(json.dumps({'preservedRetiredReviews': preserve_offline_copy(RELEASES, DATA, release)}), flush=True)
+            result = preserve_offline_copy(RELEASES, DATA, release)
+            # A verified, previously completed move reclaims nothing. Avoid
+            # rescanning all retired files before the only remaining move.
+            if args.preserve_interrupted_upload and result == 'already-archived':
+                result = preserve_offline_copy(RELEASES, DATA, RETIRED_REVIEWS[1])
+            print(json.dumps({'preservedRetiredReviews': result}), flush=True)
             return
         if args.preserve_failed_preflight:
             print(json.dumps({'preservedPreflight': preserve_failed_preflight(RELEASES, DATA)}), flush=True)

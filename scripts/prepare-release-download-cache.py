@@ -291,26 +291,79 @@ ARCHIVED_STAGES = (
 NO_TRANSFER_FREE = 10 * 1024**3 + (128 + 64) * 1024**2
 
 
+MATH_STAGE = 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1'
+FIRST_REVIEW = 'a810779f721d8bc4010d09707cfa7cd45d3dad0d-51902658921-1'
+LAST_REVIEW = 'cfa85399cbbaa403e5f9a25fb6fd0b614c7b6efc-51896165335-1'
+REVIEW_PATH = Path('content/grade-six-reviews')
+DATA_FLOOR = 10 * 1024**3 + 64 * 1024**2
+
+
+def archived_entry(releases, data, device, name, entry):
+    archives = data / 'failed-release-archives'
+    target, receipt = archives / name, archives / (name + '.json')
+    return (entry.is_symlink() and entry.readlink() == target and
+            not os.path.lexists(releases / ('.archiving-' + name)) and
+            stat.S_ISDIR(target.lstat().st_mode) and target.lstat().st_dev == device and
+            stat.S_ISREG(receipt.lstat().st_mode) and receipt.lstat().st_dev == device)
+
+
 def archive_transfer_complete(releases, data, device):
     archives = data / 'failed-release-archives'
     if archives.is_symlink() or archives.stat().st_dev != device:
         return False
-    for name in ARCHIVED_STAGES:
-        entry, target = releases / name, archives / name
-        receipt = archives / (name + '.json')
-        if (not entry.is_symlink() or entry.readlink() != target or
-                os.path.lexists(releases / ('.archiving-' + name)) or
-                not stat.S_ISDIR(target.lstat().st_mode) or target.lstat().st_dev != device or
-                not stat.S_ISREG(receipt.lstat().st_mode) or receipt.lstat().st_dev != device):
-            return False
-    return True
+    return all(archived_entry(releases, data, device, name, releases / name) for name in ARCHIVED_STAGES)
+
+
+def remaining_review_budget(releases, data, device):
+    """Narrow the fallback estimate only for the single known remaining move.
+
+    The archive script still checks its own whitelist, receipts, content,
+    active build, capacity and identities again immediately before moving.
+    """
+    first = releases / ('previous-' + FIRST_REVIEW) / REVIEW_PATH
+    last = releases / ('previous-' + LAST_REVIEW) / REVIEW_PATH
+    for folder in (first, last):
+        if folder.parent.parent.is_symlink() or folder.parent.is_symlink():
+            return None
+    if not (archived_entry(releases, data, device, MATH_STAGE, releases / MATH_STAGE)
+            and archived_entry(releases, data, device, 'retired-reviews-' + FIRST_REVIEW, first)):
+        return None
+    name = 'retired-reviews-' + LAST_REVIEW
+    if archived_entry(releases, data, device, name, last):
+        return 0
+    if (not stat.S_ISDIR(last.lstat().st_mode) or last.lstat().st_dev != releases.stat().st_dev or
+            os.path.lexists(releases / ('.archiving-' + name)) or
+            os.path.lexists(data / 'failed-release-archives' / name) or
+            os.path.lexists(data / 'failed-release-archives' / (name + '.partial')) or
+            os.path.lexists(data / 'failed-release-archives' / (name + '.json.pending')) or
+            os.path.lexists(data / 'failed-release-archives' / (name + '.json'))):
+        return None
+    # Match archive_budget: block rounding plus one block per entry, also
+    # include the directory and the full 2 MiB transfer margin.
+    budget = 4096 + 2 * 1024**2
+    files = list(last.iterdir())
+    if not 3 <= len(files) <= 40:
+        return None
+    for path in files:
+        info = path.lstat()
+        if (not re.fullmatch(r'math-final-(?:answers|assessment|pack|original|student)(?:-[2-8])?[.]encrypted[.]json', path.name)
+                or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                or info.st_dev != last.lstat().st_dev or not 0 < info.st_size <= 12 * 1024**2):
+            return None
+        budget += (info.st_size + 4095) // 4096 * 4096 + 4096
+    return budget if budget <= 128 * 1024**2 else None
 
 
 def prepare_cache(releases, data, device, available):
     free = available()
-    if NO_TRANSFER_FREE <= free < TARGET_FREE and archive_transfer_complete(releases, data, device):
-        return {'cacheObjectsReleased': 0, 'reclaimedMiB': 0, 'dataFreeMiB': free // 1024**2,
-                'cacheRecoveryNeeded': False, 'allStagesAlreadyArchived': True}
+    if DATA_FLOOR <= free < TARGET_FREE and archive_transfer_complete(releases, data, device):
+        if free >= NO_TRANSFER_FREE:
+            return {'cacheObjectsReleased': 0, 'reclaimedMiB': 0, 'dataFreeMiB': free // 1024**2,
+                    'cacheRecoveryNeeded': False, 'allStagesAlreadyArchived': True}
+        budget = remaining_review_budget(releases, data, device)
+        if budget is not None:
+            result = recover_cache(CACHE, PACKAGE_LOCK, available, device=device, target=DATA_FLOOR + budget)
+            return {**result, 'reviewReserveMiB': (budget + 1024**2 - 1) // 1024**2}
     return recover_cache(CACHE, PACKAGE_LOCK, available, device=device)
 
 
