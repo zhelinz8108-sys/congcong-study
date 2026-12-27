@@ -62,7 +62,7 @@ export function TermReview({ subject, profile, units, exam }: {
         <Link href={home}>← 英语首页</Link>
       </div>
       <header className={s.cover}>
-        <Image src="/english-term/cover.webp" width={2021} height={778}
+        <Image src="/english-term/reading.webp" width={2021} height={778}
           alt="秋日的校园里，两名同学正在一起读书" unoptimized loading="eager" />
         <div>
           <p>英语 <span> / </span> 六年级上册</p>

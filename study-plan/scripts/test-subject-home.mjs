@@ -134,6 +134,7 @@ test("English features both final exam sets directly after vocabulary, above rev
   assert.ok(finals?.includes('<h2 id="english-finals-title">期末模拟卷</h2>'));
   assert.match(finals, /href="[^"]*final-exams">[^]*?含听力 10 套<\/a>/);
   assert.match(finals, /href="[^"]*final-exams\?set=written">[^]*?无听力 10 套<\/a>/);
+  assert.ok(english.includes('/english-term/reading.webp'));
   assert.match(english, /english-knowledge\/1\.webp/);
   assert.equal((english.match(/aria-pressed=/g) ?? []).length, 8);
   assert.equal((english.match(/aria-pressed="true"/g) ?? []).length, 1);

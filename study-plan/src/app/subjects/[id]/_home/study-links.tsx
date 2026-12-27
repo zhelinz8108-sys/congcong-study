@@ -137,7 +137,7 @@ export function EnglishLinks({ id }: { id: string }) {
       </Link>
       <FinalExams id={id} />
       <Link href={`/subjects/${id}/english/term-review`} className={s.termReview} aria-label="六上英语期末总复习" prefetch={false}>
-        <Image src="/english-term/cover.webp" width={2021} height={778} alt="" unoptimized />
+        <Image src="/english-term/reading.webp" width={2021} height={778} alt="" unoptimized />
         <strong>六上英语期末总复习</strong>
         <small>全册连读 · 考点详解 · 期末自测</small>
         <span>开始复习 <span aria-hidden="true">→</span></span>

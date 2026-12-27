@@ -33,6 +33,7 @@ const book = await getEnglishSixKnowledgeBook();
 const reviewPath = `/subjects/${subject}/english/term-review`;
 const review = await get(reviewPath);
 assert.equal(review.response.status, 200);
+assert.ok(review.text.includes('/english-term/reading.webp'));
 const { firstHalf } = await loadHolidayTestModule("src/lib/english-term/units-1-4.ts");
 const { secondHalf } = await loadHolidayTestModule("src/lib/english-term/units-5-8.ts");
 checkEnglishTerm(review.text, [...firstHalf, ...secondHalf]);
@@ -57,7 +58,7 @@ for (const rsc of [false, true]) {
   assert.equal(anon.response.status, 200);
   assert.ok(!anon.text.includes("data-term-review") && !anon.text.includes(book.units[0].sections[0].id));
 }
-for (const name of ["cover", "autumn", "winter", "tense"]) {
+for (const name of ["reading", "autumn", "winter", "tense"]) {
   const asset = await fetch(base + "/english-term/" + name + ".webp", { signal: AbortSignal.timeout(10000) });
   assert.equal(asset.status, 200);
   assert.equal(Buffer.from(await asset.arrayBuffer()).toString("ascii", 8, 12), "WEBP");
