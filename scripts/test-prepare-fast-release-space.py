@@ -709,6 +709,42 @@ with tempfile.TemporaryDirectory() as directory:
         assert (releases / (stage.name + '-unreviewed') / 'node_modules/keep').is_file()
         checks.append('failed-stage-retry-uses-only-triple-verified-copies-retains-private-and-independent-data')
 
+        # Only the pinned failed focus run can extend the retired-clip check.
+        selected = helper.RETIRED_TRACK_COPIES[0]
+        retired = releases / selected
+        write(retired / '.next/BUILD_ID', 'retired')
+        old_receipt = backups / ('before-main-' + selected.removeprefix('previous-')) / 'receipt.json'
+        write(old_receipt, json.dumps(dict(status='deployed', previousDirectory=str(retired),
+                                          commit=selected.split('-')[1], oldBuildId='retired')))
+        old_receipt.chmod(0o600)
+        clips = [path for path, digest in helper.FOCUS_RETRY_CLIPS]
+        assert [path.name for path in clips] == ['clip-19.m4a', 'clip-27.m4a']
+        assert all(p.parent == helper.RETIRED_CLIP.parent and not helper.duplicate_allowed(p) for p in clips)
+        for place in (live, protected, retired, older, stage):
+            for path in (*clips, helper.RETIRED_CLIP.with_name('clip-18.m4a')):
+                write(place / path, 'test data')
+        digest = helper.hashlib.sha256(b'test data').hexdigest()
+        budget = (retired / clips[0]).stat().st_blocks * 512
+        room = lambda: sum(budget for p in clips if not (retired / p).exists())
+
+        def clip_retry(apply=True, target=2 * budget):
+            return helper.prune_duplicates(live, releases, backups, device, room, target, apply=apply)
+
+        with patch.object(helper, 'DUPLICATE_ROOTS', ()):
+            expect_rejected(clip_retry, root)
+            with patch.object(helper, 'FOCUS_RETRY_CLIPS', tuple((p, digest) for p in clips)):
+                with patch.object(helper, 'FAILED_BASELINE', 'different-production-release'):
+                    expect_rejected(clip_retry, root)
+                before = snapshot(root)
+                assert clip_retry(False)['duplicateCandidates'] == 2 and snapshot(root) == before
+                assert clip_retry(target=budget)['duplicateFilesRemoved'] == 1
+                del before[str((retired / clips[0]).relative_to(root))]
+                assert snapshot(root) == before
+                assert clip_retry()['duplicateFilesRemoved'] == 1
+                del before[str((retired / clips[1]).relative_to(root))]
+                assert snapshot(root) == before
+        checks.append('focus-retry-only-two-extra-pinned-retired-files-and-stop-at-first-sufficient-measurement')
+
 # The restore helper, archive, current inventory, and older checksum receipt
 # stay at their original paths. Only the retired, redundant index is encoded.
 legacy = runpy.run_path(str(Path(__file__).with_name('compact-extension-rollback.py')))

@@ -28,10 +28,10 @@ LOCK = Path('/run/study-plan-release/lock')
 COMMIT = '3e0334daa45d9f5280ccc6c7dad7447183dd35ea'
 PROTECTED = 'previous-' + COMMIT + '-52180372787-1'
 OLDER = 'previous-1e7b646158418364edc23dcae782ea71aebaea53-52153391550-1'
-# This preflight failed before activation. Do not carry this exception over
+# The focus preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
-FAILED_STAGE = 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1'
-FAILED_BASELINE = 'previous-ea6d7cca663b42f31494c8567e93bc96fc5f092a-51876640413-1'
+FAILED_STAGE = '158b68454361e6f47a9b62914a9f0745eeaa4679-52184685171-1'
+FAILED_BASELINE = 'previous-3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1'
 # The PEP upload lost its connection after seeding but before build or activation.
 INTERRUPTED_SEED = '13673194050036093ecc68b578223a553ddc097e-48915898908-1'
 SEED_PACKAGE_SHA256 = '79299b9d0f500bae4c11da6c38e252038aa29486fa710f1ad14e62f16645a4b7'
@@ -109,6 +109,11 @@ CONTINUOUS_TRACK = Path('content/toefl-listening/6.6/continuous.m4a')
 CONTINUOUS_DIGEST = 'c0ee75fde0a4facd6f3436dea5e39effa8d19d80586b8aa47248307d9a9d89a3'
 RETIRED_CLIP = Path('content/toefl-listening/6.6/clip-20.m4a')
 RETIRED_CLIP_DIGEST = '1efe261e865e79a1358030b9425179cc2e713d04cc88e4d28d5c5cf91c83dde5'
+# Additional fixed duplicate paths for the failed focus attempt only.
+FOCUS_RETRY_CLIPS = (
+    (RETIRED_CLIP.with_name('clip-19.m4a'), '0a4b227affd958b4591288128f642c4ea74cadcf7b5e88ecc2a188c032e4e514'),
+    (RETIRED_CLIP.with_name('clip-27.m4a'), 'eb9a3173f5602dc0c9c1d5ae9281640edccf037d0e9155ced52ff584a5e7c8fb'),
+)
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
 UNMEASURED_UPLOAD_MARGIN = 256 * 1024**2
@@ -865,18 +870,24 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
                                               target - capacity + 4 * 1024**2, {row['paths'][0] for row in plans})
             metrics['retiredBookletSavingsMiB'] = saved // 1024**2
         validate_layout(live, releases, backups)
-    # Last resort after lossless compression. Use only the one pinned clip
-    # from previously validated, non-runnable releases. Never walk any media tree.
-    if capacity + directory_bytes < target - available():
+    # Last resort after lossless compression. The extra clips are available
+    # only to this receipt-verified retry. Never walk a media directory.
+    fixed = [(RETIRED_CLIP, RETIRED_CLIP_DIGEST)]
+    if (failed in roots and FAILED_STAGE == '158b68454361e6f47a9b62914a9f0745eeaa4679-52184685171-1'
+            and PROTECTED == 'previous-3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1'):
+        fixed.extend(FOCUS_RETRY_CLIPS)
+    for relative, digest in fixed:
+        if capacity + directory_bytes >= target - available():
+            break
         for older in roots:
             if older.parent != releases:
                 continue
             try:
                 if not stripped_audio_release(older):
                     continue
-                paths = tuple(root / RETIRED_CLIP for root in (older, live, releases / PROTECTED))
+                paths = tuple(root / relative for root in (older, live, releases / PROTECTED))
                 clip = inspect_duplicate(paths, device)
-                if (clip['allocated'] and clip['sha256'] == RETIRED_CLIP_DIGEST
+                if (clip['allocated'] and clip['sha256'] == digest
                         and len({info[2:5] for info in clip['signatures']}) == 1):
                     plans.append({**clip, 'clipRelease': older.name})
                     capacity += clip['allocated']

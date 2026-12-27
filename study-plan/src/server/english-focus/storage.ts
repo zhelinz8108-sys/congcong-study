@@ -7,12 +7,17 @@ import { applyEntries } from "./grade";
 
 const prefix = "english:focus:v1:";
 export async function loadBooks(profile: string, code?: string) {
-  await ensureCloudProgressSchema();
+  // Page requests also run during read-only preflight. Only the first
+  // submission may initialise storage on an empty installation.
+  const table = await pool.query<{ present: boolean }>(
+    "SELECT to_regclass('student_cloud_state') IS NOT NULL AS present",
+  );
+  const books: Record<string, Book> = {};
+  if (!table.rows[0].present) return books;
   const { rows } = await pool.query<{ scope: string; payload: Book }>(
     "SELECT scope, payload FROM student_cloud_state WHERE student_id=$1 AND scope LIKE $2",
     [profile, prefix + (code ?? "%")],
   );
-  const books: Record<string, Book> = {};
   for (const row of rows) {
     const id = row.scope.slice(prefix.length);
     if (focusTitle(id)) books[id] = row.payload;

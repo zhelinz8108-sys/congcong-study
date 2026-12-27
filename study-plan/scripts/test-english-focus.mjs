@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { statSync } from "node:fs";
+import ts from "typescript";
+import { statSync, readFileSync } from "node:fs";
 import { loadHolidayTestModule as load } from "./holiday-math-test-utils.mjs";
 
 const { focusList, focusTypes, focusTopics, examTargets, dayOf, sequence, stats } =
@@ -121,6 +122,38 @@ assert.throws(() => applyEntries(lesson, {}, batch(0), now, false), InvalidAttem
 assert.throws(() => applyEntries(lesson, {}, [text, text], now, true), InvalidAttempt);
 assert.equal(mark({ stem: "改为否定句", answers: ["He did not go."] }, "He didn’t go！"), true);
 assert.equal(mark({ stem: "用缩写形式", answers: ["He didn't go."] }, "He did not go."), false);
+
+// Run the actual page storage code with a SELECT-only adapter. Both a fresh
+// database and a populated family database must work without any DDL.
+const compiled = ts.transpileModule(readFileSync("src/server/english-focus/storage.ts", "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+const storage = {};
+let present = false;
+const pool = {
+  async query(sql, params) {
+    assert.match(sql, /^SELECT /);
+    if (sql.includes("to_regclass")) return { rows: [{ present }] };
+    assert.ok(present);
+    assert.deepEqual(params, ["local-student", "english:focus:v1:t02"]);
+    return { rows: [{ scope: params[1], payload: book }] };
+  },
+};
+const dependencies = {
+  "server-only": {},
+  "@/lib/db": { pool },
+  "@/lib/cloud-progress-schema": {
+    ensureCloudProgressSchema() {
+      assert.fail("Page reads must never initialise the schema");
+    },
+  },
+  "@/lib/english-focus": await load("src/lib/english-focus.ts"),
+  "./grade": await load("src/server/english-focus/grade.ts"),
+};
+new Function("require", "exports", compiled)((name) => dependencies[name], storage);
+assert.deepEqual(await storage.loadBooks("local-student"), {});
+present = true;
+assert.deepEqual(await storage.loadBooks("local-student", "t02"), { t02: book });
 console.log("English focus tests passed", {
   modules: focusList.length,
   items: seen.size,
