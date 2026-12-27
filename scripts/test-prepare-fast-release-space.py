@@ -670,4 +670,76 @@ with tempfile.TemporaryDirectory() as folder:
         assert (retained / name).read_bytes() == value
     checks.append('original-index-resumes-with-restorable-bytes-mode-owner-times-xattrs-and-unchanged-restore-set')
 
+# Exercise the exact reviewed release identity and a synthetic encrypted-like
+# booklet in an isolated temporary folder. No production files are opened.
+with tempfile.TemporaryDirectory() as folder:
+    import gzip
+    import base64
+    live, releases, backups, protected, older, _ = fixture(Path(folder))
+    chosen = helper.BOOKLET_RELEASES[0]
+    assert set(helper.BOOKLET_RELEASES) <= set(helper.DUPLICATE_RELEASES)
+    assert not set(helper.BOOKLET_RELEASES).intersection((helper.OLDER, helper.PROTECTED))
+    root = releases / chosen
+    write(root / '.next/BUILD_ID', 'retired')
+    receipt = backups / ('before-main-' + chosen.removeprefix('previous-')) / 'receipt.json'
+    write(receipt, json.dumps(dict(status='deployed', commit=chosen.split('-')[1], previousDirectory=str(root),
+                                   oldBuildId='retired')))
+    receipt.chmod(0o600)
+    historic = root / 'content/grade-six-reviews'
+    source = historic / 'math-final-pack.encrypted.json'
+    output = source.with_suffix('.json.gz')
+    raw = base64.b64encode(os.urandom(256 * 1024))
+    for place in (historic, *(x / 'content/grade-six-reviews' for x in (live, protected, older))):
+        place.mkdir(parents=True)
+        (place / source.name).write_bytes(raw)
+    source.chmod(0o600)
+    os.setxattr(source, 'user.fixture', b'yes')
+    device = releases.stat().st_dev
+
+    def run_booklets(planned=()):
+        return helper.compact_retired_booklets(live, releases, backups, device,
+                                               lambda: 1 if not source.exists() else 0, 1, set(planned))
+
+    with patch.object(helper, 'BOOKLET_RELEASES', (chosen,)):
+        assert run_booklets([source]) == 0 and source.exists() and not output.exists()
+        with patch.object(helper, 'COMMIT', 'unrelated'):
+            assert run_booklets() == 0
+        with patch.object(helper, 'BOOKLET_RELEASES', (helper.PROTECTED,)):
+            expect_rejected(run_booklets, Path(folder))
+        for extra in (root / 'node_modules', root / '.next/server', historic / 'other.json'):
+            extra.mkdir()
+            expect_rejected(run_booklets, Path(folder))
+            extra.rmdir()
+        keep = root / 'kept'
+        source.rename(keep)
+        source.symlink_to(keep)
+        expect_rejected(run_booklets, Path(folder))
+        source.unlink()
+        os.link(keep, source)
+        expect_rejected(run_booklets, Path(folder))
+        source.unlink()
+        keep.rename(source)
+        output.write_bytes(gzip.compress(b'wrong'))
+        expect_rejected(run_booklets, Path(folder))
+        output.unlink()
+        output.symlink_to(source)
+        expect_rejected(run_booklets, Path(folder))
+        output.unlink()
+        os.utime(source, ns=(1670000000123456789, 1670000000987654321))
+        initial = source.stat()
+        with patch.object(helper.os, 'unlink', side_effect=OSError('interrupted')):
+            try:
+                run_booklets()
+            except OSError:
+                pass
+        assert source.is_file() and output.is_file()
+        assert run_booklets() > 0 and not source.exists() and run_booklets() == 0
+        resulting = output.stat()
+        for key in ('st_mode', 'st_uid', 'st_gid', 'st_atime_ns', 'st_mtime_ns'):
+            assert getattr(initial, key) == getattr(resulting, key)
+        assert os.getxattr(output, 'user.fixture') == b'yes' and gzip.decompress(output.read_bytes()) == raw
+        for place in (live, protected, older):
+            assert (place / 'content/grade-six-reviews' / source.name).read_bytes() == raw
+        checks.append('retired-booklet-round-trip-metadata-retry-planned-files-symlinks-rollback-and-live-guarded')
+
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))

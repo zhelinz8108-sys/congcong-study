@@ -4,11 +4,12 @@ The user authorized removing unused server content. Generated trees are
 preferred; an older source/material file is eligible only when independent
 byte-identical live and latest-rollback copies both remain verified intact.
 Uploads, independent media, configuration, backups and active restoration
-files are excluded. Only superseded index copies may be losslessly compressed.
+files are excluded. Only superseded indexes and retired booklet outputs may be losslessly compressed.
 Default is a read-only plan. The runner supplies its measured checkout size.
 """
 import argparse
 import fcntl
+import gzip
 import hashlib
 import json
 import lzma
@@ -18,14 +19,15 @@ import re
 import shutil
 import stat
 import tempfile
+import zlib
 
 LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = 'd6cf437c0509e1cf9032efa161d6d824df024bd3'
-PROTECTED = 'previous-' + COMMIT + '-52057415290-1'
-OLDER = 'previous-f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1'
+COMMIT = 'c599444dc2b6a2dedf386c7ece737cde84ffeb39'
+PROTECTED = 'previous-' + COMMIT + '-52124456743-1'
+OLDER = 'previous-d6cf437c0509e1cf9032efa161d6d824df024bd3-52057415290-1'
 # This preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
 FAILED_STAGE = 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1'
@@ -43,6 +45,7 @@ AUTHORING_RELEASES = (
 AUTHORING_DIR = Path('src/音频/1. 完整版：朗读句子和单词')
 AUTHORING_COPIES = frozenset(f'{n:03d}.mp3' for n in range(1, 101) if n != 20)
 DUPLICATE_RELEASES = (
+    'previous-f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1',
     'previous-edadacfc00aadd295b59007376f78c47a5a051e4-51922727646-1',
     'previous-a810779f721d8bc4010d09707cfa7cd45d3dad0d-51902658921-1',
     'previous-cfa85399cbbaa403e5f9a25fb6fd0b614c7b6efc-51896165335-1',
@@ -667,6 +670,103 @@ def compact_old_indexes(device, available, required):
     return saved
 
 
+# Only previously inspected, non-runnable releases with a dedicated tree
+# containing math booklet outputs. Never follow a moved archive to data.
+BOOKLET_BASELINE = 'c599444dc2b6a2dedf386c7ece737cde84ffeb39'
+BOOKLET_RELEASES = (
+    'previous-f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1',
+    'previous-edadacfc00aadd295b59007376f78c47a5a051e4-51922727646-1',
+    'previous-c9213b31a5a12190a571513ab879f3c20a8d9c6f-51893292035-1',
+    'previous-9f722b5f027ee919a803406adbbf667e2417209a-51886983754-1',
+    'previous-ea6d7cca663b42f31494c8567e93bc96fc5f092a-51876640413-1',
+    'previous-be827814c83395fa971e69a279eb4c28d14de010-51874221072-1',
+)
+BOOKLET_NAME = re.compile(r'math-final-(?:assessment|answers|original|pack|student)(?:-[2-8])?\.encrypted\.json(?:\.gz)?')
+
+
+def compact_booklet(parent, name, device):
+    """Retain the same file as a lossless gzip. Verify the full round trip before retiring the source."""
+    require(BOOKLET_NAME.fullmatch(name) and not name.endswith('.gz'), 'Unrecognized booklet')
+    packed = name + '.gz'
+
+    def read(entry):
+        fd = os.open(entry, FILE_FLAGS | os.O_NOATIME, dir_fd=parent)
+        with os.fdopen(fd, 'rb') as stream:
+            info = os.fstat(fd)
+            require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_dev == device
+                    and 0 < info.st_size <= 12 * 1024**2, 'Invalid retired booklet')
+            attrs = {key: os.getxattr(fd, key) for key in os.listxattr(fd)}
+            raw = stream.read(info.st_size + 1)
+            if entry == packed:
+                os.fsync(fd)
+            require(len(raw) == info.st_size and identity(os.fstat(fd)) == identity(info),
+                    'Retired booklet changed while reading')
+            return info, attrs, raw
+
+    original, attrs, raw = read(name)
+    if packed not in os.listdir(parent):
+        blob = gzip.compress(raw, compresslevel=6, mtime=0)
+        if len(blob) + 4096 >= original.st_blocks * 512:
+            return 0
+        # Exclusive creation, never overwrite a prior archive. An interrupted
+        # write keeps the source, and any existing target must pass the same checks.
+        fd = os.open(packed, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=parent)
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(blob)
+            stream.flush()
+            os.fchown(fd, original.st_uid, original.st_gid)
+            for key, value in attrs.items():
+                os.setxattr(fd, key, value)
+            os.fchmod(fd, stat.S_IMODE(original.st_mode))
+            os.utime(fd, ns=(original.st_atime_ns, original.st_mtime_ns))
+            os.fsync(fd)
+    compressed, packed_attrs, blob = read(packed)
+    os.fsync(parent)
+    decoder = zlib.decompressobj(31)
+    restored = decoder.decompress(blob, len(raw) + 1)
+    require(restored == raw and decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail
+            and identity(compressed)[2:5] == identity(original)[2:5] and packed_attrs == attrs
+            and (compressed.st_mtime_ns, compressed.st_atime_ns) == (original.st_mtime_ns, original.st_atime_ns)
+            and compressed.st_blocks < original.st_blocks, 'Booklet reconstruction failed; keep both copies')
+    for entry, expected in ((packed, compressed), (name, original)):
+        require(identity(os.stat(entry, dir_fd=parent, follow_symlinks=False)) == identity(expected),
+                'Booklet changed during verification; retain the source')
+    os.unlink(name, dir_fd=parent)
+    os.fsync(parent)
+    return (original.st_blocks - compressed.st_blocks) * 512
+
+
+def compact_retired_booklets(live, releases, backups, device, available, required, planned):
+    saved = 0
+    if COMMIT != BOOKLET_BASELINE:
+        return saved
+    for release in BOOKLET_RELEASES:
+        if available() >= required:
+            break
+        root = releases / release
+        folder = root / 'content/grade-six-reviews'
+        require(release in DUPLICATE_RELEASES and release not in (OLDER, PROTECTED)
+                and validate_layout(live, releases, backups, release) == device,
+                'Unreviewed historical booklet release')
+        require(not os.path.lexists(root / 'node_modules') and os.listdir(root / '.next') == ['BUILD_ID'],
+                'Expected a retired build without dependencies')
+        parent = open_directory(folder)
+        try:
+            names = os.listdir(parent)
+            require(os.fstat(parent).st_dev == device and 0 < len(names) <= 40
+                    and all(BOOKLET_NAME.fullmatch(name) for name in names), 'Unexpected historical output directory')
+            for name in sorted(names):
+                if available() >= required:
+                    break
+                if name.endswith('.gz') or folder / name in planned:
+                    continue
+                require(identity(folder.lstat())[:2] == identity(os.fstat(parent))[:2], 'Booklet directory changed')
+                saved += compact_booklet(parent, name, device)
+        finally:
+            os.close(parent)
+    return saved
+
+
 def prune_duplicates(live, releases, backups, device, available, target, apply=True):
     validate_layout(live, releases, backups)
     roots = [releases / OLDER, live, releases / PROTECTED]
@@ -719,6 +819,12 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         validate_layout(live, releases, backups)
         saved = compact_old_indexes(device, available, target - capacity - directory_bytes)
         metrics['historicalIndexSavingsMiB'] = saved // 1024**2
+        if capacity + directory_bytes < target - available():
+            # Do not depend on how many empty directory blocks the filesystem
+            # actually releases. Preserve a small allowance for concurrent use.
+            saved = compact_retired_booklets(live, releases, backups, device, available,
+                                              target - capacity + 4 * 1024**2, {row['paths'][0] for row in plans})
+            metrics['retiredBookletSavingsMiB'] = saved // 1024**2
         validate_layout(live, releases, backups)
     archive_next = False
     if (capacity + directory_bytes < max(0, target - available()) and failed in roots and
@@ -830,7 +936,7 @@ def recover_space(live, releases, backups, available, apply=False, target=TARGET
     final = available()
     require(final >= target, 'Reviewed generated content was insufficient; deployment remains blocked',
             removedTargets=removed, **{**metrics, 'rootFreeMiB': final // 1024**2})
-    return {'changed': bool(removed or duplicates.get('historicalIndexSavingsMiB') or duplicates.get('duplicateFilesRemoved') or duplicates.get('emptyDirectoriesRemoved')),
+    return {'changed': bool(removed or duplicates.get('historicalIndexSavingsMiB') or duplicates.get('retiredBookletSavingsMiB') or duplicates.get('duplicateFilesRemoved') or duplicates.get('emptyDirectoriesRemoved')),
             'removedTargets': removed, 'rootFreeMiB': final // 1024**2,
             'requiredRootMiB': metrics['requiredRootMiB'], 'generatedCandidates': metrics['generatedCandidates'], **duplicates}
 
