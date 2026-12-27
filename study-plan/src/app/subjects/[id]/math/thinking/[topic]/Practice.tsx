@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from "react";
 import {
-  getTrack,
   statusText,
   levels,
   levelAt,
@@ -12,8 +11,9 @@ import {
   type Check,
   type History,
   type Prompt,
-  type Track,
 } from "@/lib/math-thinking";
+import { getDay, getLesson, phase, type Lesson } from "@/lib/math-week";
+import { Pace } from "../../week/Pace";
 import s from "../thinking.module.css";
 
 function Diagram({ svg, label }: { svg: string; label: string }) {
@@ -51,7 +51,7 @@ function display(field: Prompt["fields"][number], v: string) {
 
 type Props = {
   student: string;
-  topic: Track;
+  topic: Lesson;
   initial: History;
   prompts: Prompt[];
   directory: string;
@@ -73,7 +73,9 @@ export default function Practice({ student, topic, initial, prompts, directory, 
   const heading = useRef<HTMLHeadingElement>(null);
   const lock = useRef(false);
   const prefix = "thinking-v1:" + student + ":" + topic + ":";
-  const lesson = getTrack(topic)!;
+  const lesson = getLesson(topic)!;
+  const day = getDay(topic);
+  const level = (i: number) => (day ? (day.id === "day7" ? "独立复测" : phase(i)) : levels[levelAt(i)]);
   const p = prompts[index],
     prior = records[index];
   const draft = drafts[index];
@@ -200,7 +202,7 @@ export default function Practice({ student, topic, initial, prompts, directory, 
     <main className={s.main}>
       <div className={s.topline}>
         <a className={s.back} href={directory}>
-          ← 全部专项
+          ← {day ? "七天安排" : "全部专项"}
         </a>
         <span>
           已练 {completed} / {prompts.length} 题
@@ -223,10 +225,11 @@ export default function Practice({ student, topic, initial, prompts, directory, 
         </button>
       </header>
       <progress value={completed} max={prompts.length} aria-label="本组已练题数" />
+      {day && <Pace day={day} index={index} storageKey={prefix + "timer"} />}
       {list && (
         <section className={s.picker} aria-label="选题">
           <div className={s.topline}>
-            <strong>全部 20 题</strong>
+            <strong>全部 {prompts.length} 题</strong>
             <label>
               <input type="checkbox" checked={filter} onChange={(e) => setFilter(e.target.checked)} />{" "}
               只看再练和待自评（{count}）
@@ -245,9 +248,7 @@ export default function Practice({ student, topic, initial, prompts, directory, 
                 <span>
                   {String(i + 1).padStart(2, "0")}　{q.title}
                 </span>
-                <small>
-                  {drafts[i] ? "草稿" : records[i] ? statusText[records[i].outcome] : levels[levelAt(i)]}
-                </small>
+                <small>{drafts[i] ? "草稿" : records[i] ? statusText[records[i].outcome] : level(i)}</small>
               </button>
             ),
           )}
@@ -255,12 +256,12 @@ export default function Practice({ student, topic, initial, prompts, directory, 
       )}
       <article className={s.sheet} key={index}>
         <div className={s.kicker}>
-          第 {index + 1} 题　／　{prompts.length}　 ·　{levels[levelAt(index)]}
+          第 {index + 1} 题　／　{prompts.length}　 ·　{level(index)}
         </div>
         <h2>{p.title}</h2>
         <p className={s.stem}>{p.stem}</p>
         {p.figure && <Diagram svg={p.figure} label="题图" />}
-        {!record && (
+        {!record && topic !== "day7" && (
           <details className={s.hint}>
             <summary>看一点提示</summary>
             <p>{p.hint}</p>
@@ -314,7 +315,9 @@ export default function Practice({ student, topic, initial, prompts, directory, 
                             edit(
                               i,
                               multi
-                                ? (chosen ? selected.filter((c) => c !== a) : [...selected, a]).sort().join(",")
+                                ? (chosen ? selected.filter((c) => c !== a) : [...selected, a])
+                                    .sort()
+                                    .join(",")
                                 : a,
                             )
                           }
@@ -427,7 +430,8 @@ export default function Practice({ student, topic, initial, prompts, directory, 
               <section className={s.self}>
                 <h4>自查要点</h4>
                 <p>
-                  文字理由由你自评，意思说清楚即可。{record.self ? "已记录本次自评。" : "逐条核对，做到的就打勾。"}
+                  文字理由由你自评，意思说清楚即可。
+                  {record.self ? "已记录本次自评。" : "逐条核对，做到的就打勾。"}
                 </p>
                 {record.mark.rubric.map((criterion, i) =>
                   record.self ? (
@@ -461,7 +465,12 @@ export default function Practice({ student, topic, initial, prompts, directory, 
                       >
                         我已掌握
                       </button>
-                      <button type="button" className={s.outline} disabled={busy} onClick={() => send("review")}>
+                      <button
+                        type="button"
+                        className={s.outline}
+                        disabled={busy}
+                        onClick={() => send("review")}
+                      >
                         标记再练
                       </button>
                     </div>
@@ -496,8 +505,41 @@ export default function Practice({ student, topic, initial, prompts, directory, 
           </div>
         )}
       </article>
+      {day && completed === prompts.length && record && (
+        <aside className={s.sheet}>
+          <h2>今天的 {completed} 题都练过了</h2>
+          <p className={s.muted}>
+            {count
+              ? "还有 " + count + " 题待自评或订正，打开选题就能逐一回看。"
+              : "挑一道题，遮住解析，说一说你是怎么检查结果的。"}
+          </p>
+          <div className={s.actions}>
+            <a className={s.primary} href={directory}>
+              {topic === "day7" ? "查看五项能力复测报告" : "查看一周进度"} →
+            </a>
+            {count > 0 && (
+              <button
+                type="button"
+                className={s.outline}
+                onClick={() => {
+                  setFilter(true);
+                  setList(true);
+                  window.scrollTo({ top: 0, behavior: "instant" });
+                }}
+              >
+                只看待自评和再练题
+              </button>
+            )}
+          </div>
+        </aside>
+      )}
       <nav className={s.bottom} aria-label="切换题目">
-        <button className={s.outline} type="button" disabled={index === 0 || busy} onClick={() => move(index - 1)}>
+        <button
+          className={s.outline}
+          type="button"
+          disabled={index === 0 || busy}
+          onClick={() => move(index - 1)}
+        >
           ← 上一题
         </button>
         {index + 1 < prompts.length ? (
@@ -510,7 +552,7 @@ export default function Practice({ student, topic, initial, prompts, directory, 
           </button>
         ) : (
           <a className={s.outline} href={directory}>
-            回专项首页 →
+            {day ? "回七天安排" : "回专项首页"} →
           </a>
         )}
       </nav>

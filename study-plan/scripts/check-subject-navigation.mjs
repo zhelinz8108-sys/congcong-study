@@ -7,7 +7,7 @@ export async function checkSubjectNavigation(base, headers) {
       ['/english/final-exams', '/english/term-review', '/english/six', '/english/six-grammar', '/english/extension-practice/unit-', '/vocab', '/english/six-knowledge/'],
       ['/english/atlas', '/english/grammar', '/reading', '/listening/2026-11-09', '/phrases', '/grammar', '/sentences', '/sentence-structure', '/grammar-guide']],
     ['Math', '4ea6b4fe-bfd3-440f-b780-6d71c2011609',
-      ['/math/atlas', '/math/problem-bank', '/math/extension-bank', '/math/final-exams', '/math/thinking'], ['/national-day-math', '/national-day-math-practice']],
+      ['/math/atlas', '/math/problem-bank', '/math/extension-bank', '/math/final-exams', '/math/week', '/math/thinking'], ['/national-day-math', '/national-day-math-practice']],
   ]) {
     const page = await fetch(base + '/subjects/' + id, {headers, signal: AbortSignal.timeout(10000)});
     assert.equal(page.status, 200);
@@ -30,8 +30,8 @@ export async function checkSubjectNavigation(base, headers) {
     console.log(`${subject} homepage navigation verified.`);
     if (subject === 'Math') {
       const root = '/subjects/' + id + '/math/thinking';
-      const read = async suffix => {
-        const response = await fetch(base + root + suffix, {headers, redirect:'error', signal:AbortSignal.timeout(10000)});
+      const read = async (suffix, directory = root) => {
+        const response = await fetch(base + directory + suffix, {headers, redirect:'error', signal:AbortSignal.timeout(10000)});
         assert.equal(response.status,200);
         return response.text();
       };
@@ -46,6 +46,16 @@ export async function checkSubjectNavigation(base, headers) {
         if (track === 'geometry') assert.ok(first.includes('放大题图'));
       }
       console.log('Math thinking navigation verified.');
+      const week = '/subjects/' + id + '/math/week';
+      const schedule = await read('', week);
+      assert.ok(schedule.includes('七天数学专项训练') && schedule.includes('/math/final-exams/4'));
+      for (let day = 1; day <= 7; day++) {
+        assert.ok(schedule.includes(week + '/day' + day + '?q='), 'Missing day ' + day);
+        const first = await read('/day' + day + '?q=1', week);
+        assert.ok(first.includes('今日安排') && first.includes('<article') && first.includes('<fieldset'), 'Day ' + day);
+        if ([1,3,4,5].includes(day)) assert.ok(first.includes('放大题图'), 'Missing diagram on day ' + day);
+      }
+      console.log('Math training week verified.');
     }
   }
 }

@@ -1,30 +1,35 @@
 import "server-only";
 import { pool } from "@/lib/db";
-import type { Check, History, Track } from "@/lib/math-thinking";
-import { getTrack } from "@/lib/math-thinking";
-import { bank, evaluate, ResponseError } from "./bank";
+import type { Check, History } from "@/lib/math-thinking";
+import { tracks } from "@/lib/math-thinking";
+import { getLesson, week, type Lesson } from "@/lib/math-week";
+import { lessons } from "./lessons";
+import { evaluate, ResponseError } from "./bank";
 
 type Row = {
-  track: Track;
+  track: Lesson;
   item: number;
   first_values: string[];
   latest: string[];
   revision: number;
   reflection: Check | null;
 };
-const result = (r: Row) => evaluate(bank[r.track][r.item], r.latest, r.first_values, r.revision, r.reflection);
+const result = (r: Row) =>
+  evaluate(lessons[r.track][r.item], r.latest, r.first_values, r.revision, r.reflection);
 
 // Fetching a lesson or a deployment probe is read-only, even on a new installation.
-export async function history(student: string, track?: Track) {
-  const byTopic: Partial<Record<Track, History>> = {};
+export async function history(student: string, group: Lesson | "week" | "thinking" = "thinking") {
+  const ids =
+    group === "week" ? week.map((d) => d.id) : group === "thinking" ? tracks.map((t) => t.id) : [group];
+  const byTopic: Partial<Record<Lesson, History>> = {};
   try {
     const { rows } = await pool.query<Row>(
       `SELECT track,item,first_values,latest,revision,reflection
-      FROM math_thinking_v1 WHERE student_id=$1 AND ($2::text IS NULL OR track=$2)`,
-      [student, track ?? null],
+      FROM math_thinking_v1 WHERE student_id=$1 AND track=ANY($2::text[])`,
+      [student, ids],
     );
     for (const r of rows) {
-      if (getTrack(r.track) && bank[r.track][r.item]) (byTopic[r.track] ??= {})[r.item] = result(r);
+      if (getLesson(r.track) && lessons[r.track][r.item]) (byTopic[r.track] ??= {})[r.item] = result(r);
     }
     return byTopic;
   } catch (error) {
@@ -61,12 +66,12 @@ async function ensureTable() {
 export class Conflict extends Error {}
 export async function save(
   student: string,
-  track: Track,
+  track: Lesson,
   item: number,
   revision: number,
   input: string[] | Check,
 ) {
-  if (typeof input === "string" && (!revision || !bank[track][item].rubric))
+  if (typeof input === "string" && (!revision || !lessons[track][item].rubric))
     throw new ResponseError("请先提交需要自评的题目。");
   await ensureTable();
   const args = [student, track, item];

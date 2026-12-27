@@ -163,6 +163,15 @@ export function MathLinks({ id }: { id: string }) {
           <span aria-hidden="true" className="text-[#945a3d]">→</span>
         </div>
       </Link>
+      <Link href={`/subjects/${id}/math/week`} className="block rounded-2xl border border-[#bfdcd5] border-l-4 border-l-[#167566] bg-[#f3faf6] p-5 shadow-sm transition-colors hover:bg-[#e9f6f0]" prefetch={false}>
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold text-stone-900">七天数学专项训练</h2>
+            <p className="mt-1 text-sm leading-6 text-stone-600">六上 · 每天 30–40 分钟 · 审题与说理、计费、圆、行程、位置和综合应用 · 第七天复测</p>
+          </div>
+          <span aria-hidden="true" className="text-[#17675d]">→</span>
+        </div>
+      </Link>
       <Link href={`/subjects/${id}/math/thinking`} className="block rounded-2xl border border-[#d8d8bd] bg-[#fffdf6] p-5 shadow-sm transition-colors hover:bg-[#f6f4e6]" style={{ borderLeftWidth: 4, borderLeftColor: '#25655d' }} prefetch={false}>
         <div className="flex items-center justify-between gap-4">
           <div>
