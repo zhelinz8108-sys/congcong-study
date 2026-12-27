@@ -347,7 +347,7 @@ with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     live, releases, backups, protected, older, _ = fixture(root)
     selected = helper.RETIRED_TRACK_COPIES[-1]
-    assert len(helper.RETIRED_TRACK_COPIES) == 32
+    assert len(helper.RETIRED_TRACK_COPIES) == 48
     assert set(helper.RETIRED_TRACK_COPIES).issubset(helper.DUPLICATE_RELEASES)
     assert not set(helper.RETIRED_TRACK_COPIES).intersection((helper.PROTECTED, helper.OLDER))
     retired = releases / selected

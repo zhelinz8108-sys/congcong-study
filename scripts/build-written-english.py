@@ -1,5 +1,5 @@
-"""Build the 11–20 and 21–30 written exam booklets from the site's canonical bank.
-Pass --advanced to print the 21–30 set. Needs reportlab, fontTools,
+"""Build the 11–40 written exam booklets from the site's canonical bank.
+Pass --advanced to print the 21–30 set or --sprint for 31–40. Needs reportlab, fontTools,
 Noto Sans, Noto Sans CJK SC and Liberation Serif (Debian/Ubuntu font paths).
 """
 import argparse
@@ -20,7 +20,13 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.colors import HexColor
 
 APP = Path(__file__).resolve().parents[1] / 'study-plan'
-INPUT = APP / 'src/server/english-finals/written.json'
+parser = argparse.ArgumentParser()
+edition = parser.add_mutually_exclusive_group()
+edition.add_argument('--advanced', action='store_true')
+edition.add_argument('--sprint', action='store_true')
+args = parser.parse_args() if __name__ == '__main__' else parser.parse_args([])
+SPRINT = args.sprint
+INPUT = APP / 'src/server/english-finals' / ('sprint.json' if SPRINT else 'written.json')
 OUT = APP / 'content/english-finals'
 TMP = TemporaryDirectory()
 CACHE = Path(TMP.name)
@@ -207,7 +213,7 @@ def section(b,y,j,teacher=False):
     b.text(11,y+14,cn(j+1)+'、'+D['names'][j],'SB',13.2,INK)
     b.text(WIDTH,y+13,f'每题 {points} 分    /    共 {value} 分','SB',10.2,col,'r')
     if teacher:return y+35
-    return y+43+b.para(0,y+34,D['instructions'][j],'S',10.6,14,WIDTH,GRAY)
+    return y+(36 if SPRINT else 43)+b.para(0,y+34,D['instructions'][j],'S',10.6,14,WIDTH,GRAY)
 
 def write_page(cv,b,bookmark=None):
     if bookmark:
@@ -221,7 +227,7 @@ def choices(b,q,y,z):
     """Keep a question intact. Stack longer reading choices in one column."""
     b.text(0,y,str(q['id'])+'.','SB',10.8,GREEN)
     stem=q['stem'].replace('→ ', '')
-    row=z*1.35
+    row=z*(1.27 if SPRINT else 1.35)
     if not q['options']:
         return y+b.para(26,y,stem,'R',z,row,WIDTH-26,FONT,91)
     if not 31<=q['id']<=35:
@@ -244,14 +250,15 @@ def student_page(p,page,z,gap):
     y=86
     if page==1:
         b.text(0,100,p['title'],'SB',18,INK)
-        label='综合提高' if p['number']>20 else '语法强化'
+        label='考前冲刺' if SPRINT else '综合提高' if p['number']>20 else '语法强化'
         b.text(WIDTH,98,label+'    /    60 分钟    /    100 分','SB',11,GREEN,'r')
         b.rect(0,112,WIDTH,27,PALE)
         b.text(8,130,'单选 25 题，圈出正确选项。填空 15 题，每空填 1-2 个单词。','SB',10.4,INK)
         b.text(WIDTH-79,130,'得分','S',10.4,INK)
         b.line(WIDTH-50,131,WIDTH-9,131,GRAY)
         y=153
-    for j in ([0,1],[2,3],[4,5],[6])[page-1]:
+    groups=([0,1],[2,3,4],[5,6],[7]) if SPRINT else ([0,1],[2,3],[4,5],[6])
+    for j in groups[page-1]:
         s=p['sections'][j]
         y=section(b,y,j)
         if s['passage']:
@@ -261,7 +268,7 @@ def student_page(p,page,z,gap):
             b.rect(0,y-12,WIDTH,height+14,GHOST)
             b.para(11,y+4,s['passage'],'R',z,line,width,FONT,29)
             y+=height+28
-        if j==3:
+        if j==(4 if SPRINT else 3):
             for k,q in enumerate(s['items']):
                 x=k*(WIDTH+8)/5
                 b.text(x,y,str(q['id'])+'.','SB',9.8,GREEN)
@@ -287,15 +294,17 @@ def student(cv,p):
 
 def key_item(b,q,y,z):
     b.text(0,y,str(q['id'])+'.','SB',10.5,WARM)
-    b.text(WIDTH,y,'U'+q['ref'],'SB',8.6,GRAY,'r')
+    refs='U'+q['ref']+(' + U'+q['also'] if q.get('also') else '')
+    b.text(WIDTH,y,refs,'SB',8.6,GRAY,'r')
     answer=q['answer']
     if q['options']:
         answer=letter(q['options'].index(answer))+'.  '+answer
-    y+=b.para(25,y,answer,'RB',z,z*1.21,WIDTH-78,INK)
+    y+=b.para(25,y,answer,'RB',z,z*1.21,WIDTH-(106 if q.get('also') else 78),INK)
     return y+b.para(25,y+1,q['why'],'S',z*.811,z*1.17,WIDTH-25,GRAY)+1
 
 def teacher(cv,p):
-    for page,ids in enumerate(([0,1],[2],[3,4],[5,6]),1):
+    groups=([0,1],[2,3],[4,5],[6,7]) if SPRINT else ([0,1],[2],[3,4],[5,6])
+    for page,ids in enumerate(groups,1):
         for z in [13.6,13.3,13,12.8,12.5,12.2,12,11.8,11.6,11.4]:
             b=titlebar(p,page,True)
             y=86
@@ -321,7 +330,7 @@ def teacher(cv,p):
 def generate(name,papers,teachers=False):
     cv=Canvas(str(OUT/name),pagesize=A4,pageCompression=1,invariant=1)
     span=f"第 {papers[0]['number']} 卷" if len(papers)==1 else f"第 {papers[0]['number']}-{papers[-1]['number']} 卷"
-    label='综合提高无听力卷' if papers[0]['number']>20 else '语法强化无听力卷'
+    label='考前冲刺无听力卷' if SPRINT else '综合提高无听力卷' if papers[0]['number']>20 else '语法强化无听力卷'
     cv.setTitle('译林六上英语  /  '+span+('  教师解析' if teachers else '  '+label))
     cv.setAuthor('聪聪学习')
     for p in papers:
@@ -329,13 +338,10 @@ def generate(name,papers,teachers=False):
     cv.save()
 
 if __name__=='__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--advanced', action='store_true')
-    advanced = parser.parse_args().advanced
-    start = 21 if advanced else 11
+    start = 31 if SPRINT else 21 if args.advanced else 11
     selected = [p for p in D['papers'] if start <= p['number'] < start + 10]
     assert [p['number'] for p in selected] == list(range(start, start + 10))
-    prefix = 'written-advanced-' if advanced else 'written-'
+    prefix = 'written-sprint-' if SPRINT else 'written-advanced-' if args.advanced else 'written-'
     generate(prefix+'student.pdf',selected)
     generate(prefix+'answers.pdf',selected,True)
     for paper in selected:

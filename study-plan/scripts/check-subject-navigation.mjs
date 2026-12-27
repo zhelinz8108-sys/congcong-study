@@ -19,7 +19,7 @@ export async function checkSubjectNavigation(base, headers) {
     assert.equal(asset.status, 200);
     const navigation = await asset.text();
     if (subject === 'English') {
-      assert.ok(navigation.includes('english-finals-title') && navigation.includes('?set=written') && navigation.includes('?set=advanced'),
+      assert.ok(navigation.includes('english-finals-title') && navigation.includes('?set=written') && navigation.includes('?set=advanced') && navigation.includes('?set=sprint'),
         'Missing featured exam set navigation');
       assert.ok(navigation.includes('/english-knowledge/') && navigation.includes('选择单元'), 'Missing illustrated unit picker');
       assert.ok(!navigation.includes('/english/annual-knowledge'), 'Duplicate English knowledge entry');

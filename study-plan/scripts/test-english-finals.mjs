@@ -92,8 +92,10 @@ assert.equal(readings.size, 40);
 console.log(`English finals passed: 10 papers, 700 marked items, 10 writing prompts, 120 scripts, 40 texts, ${targets.size} referenced lesson points.`);
 
 const written = JSON.parse(readFileSync("src/server/english-finals/written.json", "utf8"));
+const sprint = JSON.parse(readFileSync("src/server/english-finals/sprint.json", "utf8"));
+const sprintPoints = new Set();
 const { catalogue } = await load("src/lib/english-term/detail/catalogue.ts");
-const { validPaper, writtenCount, writtenBands, writtenSkillFor } = await load("src/lib/english-finals.ts");
+const { validPaper, writtenCount, writtenBands, sprintBands, writtenSkillFor } = await load("src/lib/english-finals.ts");
 const unique = new Set();
 async function booklet(name, pages) {
   const doc = await PDFDocument.load(readFileSync("content/english-finals/written-" + name + ".pdf"));
@@ -107,24 +109,37 @@ await booklet("student", 40);
 await booklet("answers", 40);
 await booklet("advanced-student", 40);
 await booklet("advanced-answers", 40);
+await booklet("sprint-student", 40);
+await booklet("sprint-answers", 40);
+for (const group of [sprint.names, sprint.points, sprint.instructions]) assert.equal(group.length, 8);
+assert.equal(sprint.papers.length, 10);
 for (const group of [written.names, written.points, written.instructions]) assert.equal(group.length, 7);
 assert.equal(written.papers.length, 20);
-for (const invalid of ["0", "01", "011", "20a", "31", "021", "11.0"]) assert.equal(validPaper(invalid), false);
-for (const [i, paper] of written.papers.entries()) {
+for (const invalid of ["0", "01", "011", "20a", "41", "031", "021", "11.0"]) assert.equal(validPaper(invalid), false);
+for (const [i, paper] of [...written.papers, ...sprint.papers].entries()) {
   const { number, sections } = paper;
   assert.equal(number, 11 + i);
   assert.equal(validPaper(String(number)), true);
   await booklet(number, 4);
   const prompts = getPaper(number);
   assert.doesNotMatch(JSON.stringify(prompts), /"(?:answer|why|lesson|audio|times|scripts|task|targets)"\s*:/);
-  assert.deepEqual(sections.map(s => s.items.length), [5,5,10,5,5,5,5]);
-  assert.equal(new Set(sections[2].items.map(q => q.ref[0])).size, 8);
-  for (const j of [3,5]) {
+  const isSprint = number > 30;
+  assert.deepEqual(sections.map(s => s.items.length), isSprint ? Array(8).fill(5) : [5,5,10,5,5,5,5]);
+  assert.deepEqual(prompts.sections.map(s => s.title), isSprint ? sprint.names : written.names);
+  if (isSprint) {
+    assert.equal(new Set(sections.flatMap(s => s.items.map(q => q.ref[0]))).size, 8);
+    assert.ok(sections[3].items.every(q => /\[[^\]]+\].*___/.test(q.stem)));
+    const source = sections[4].passage.split("(21)")[0].toLowerCase();
+    for (const q of sections[4].items) assert.ok(source.includes(q.answer.toLowerCase()));
+  } else {
+    assert.equal(new Set(sections[2].items.map(q => q.ref[0])).size, 8);
+  }
+  for (const j of isSprint ? [4,6] : [3,5]) {
     const gaps = [...sections[j].passage.matchAll(/\((\d+)\) ___/g)];
     assert.deepEqual(gaps.map(m => Number(m[1])), sections[j].items.map(q => q.id));
     assert.ok(sections[j].passage.split(/\s+/).length > 60);
   }
-  assert.ok(sections[6].passage.split(/\s+/).length > 100);
+  assert.ok(sections.at(-1).passage.split(/\s+/).length > 100);
   const items = sections.flatMap(s => s.items);
   if (number > 20) {
     assert.ok(new Set(items.map(q => q.ref)).size >= 30);
@@ -143,6 +158,16 @@ for (const [i, paper] of written.papers.entries()) {
     assert.equal(q.id, index + 1);
     const [u,n] = q.ref.split(".").map(Number);
     assert.equal(marks[index].lesson, catalogue[u-1].points[n-1].title);
+    if (isSprint) {
+      assert.ok(q.why.length >= 22);
+      sprintPoints.add(q.ref);
+      if (q.also) {
+        const [unit, point] = q.also.split(".").map(Number);
+        assert.equal(marks[index].related.point, q.also);
+        assert.equal(marks[index].related.lesson, catalogue[unit-1].points[point-1].title);
+        sprintPoints.add(q.also);
+      }
+    }
     assert.ok(q.stem && q.answer && q.why.length >= 8);
     assert.equal(marks[index].why, q.why);
     assert.deepEqual(prompt.options, q.options);
@@ -170,10 +195,13 @@ for (const [i, paper] of written.papers.entries()) {
     }
   }
   assert.deepEqual(counts.sort(), [8,8,9]);
-  const totals = writtenBands.map(() => 0);
+  const expected = isSprint ? sprintBands : writtenBands;
+  const totals = expected.map(() => 0);
   prompts.sections.forEach((s, j) => {
     totals[writtenSkillFor(j)] += s.questions.reduce((sum, q) => sum + q.points, 0);
   });
-  assert.deepEqual(totals, writtenBands);
+  assert.deepEqual(totals, expected);
 }
-console.log("Written finals passed: 20 papers, 500 choices, 300 short fills, 800 solutions and 24 A4 files.");
+assert.deepEqual(sprintPoints, new Set(catalogue.flatMap((unit, i) =>
+  unit.points.map((_, j) => (i+1) + "." + String(j+1).padStart(2, "0")))));
+console.log("Written finals passed: 30 papers, 750 choices, 450 short fills, 1200 solutions and 36 A4 files.");

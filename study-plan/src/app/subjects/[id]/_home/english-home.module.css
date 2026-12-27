@@ -363,9 +363,9 @@
   box-shadow: 0 .18rem 0 #094838;
 }
 .examLinks a:first-child:focus-visible { outline-color: #ffdc8a; }
-/* The illustration and heading open the default set. Keep both written links above it. */
+/* The illustration and heading open the default set. Keep the written links above it. */
 .examLinks a:first-child::after { content: ""; position: absolute; inset: 0; }
-.examLinks a:last-child { grid-column: 1 / -1; min-height: 2.7rem; }
+.examLinks a:nth-child(n+3) { grid-column: 1 / -1; min-height: 2.7rem; }
 .examLinks a:not(:first-child) { position: relative; border: 1px solid #7ab39f; color: #105747; background: #fffefa; }
 @media (hover: hover) {
   .examLinks a:first-child:hover { background: #084d41; }

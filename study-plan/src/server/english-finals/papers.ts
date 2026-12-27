@@ -6,6 +6,7 @@ import { catalogue } from "@/lib/english-term/detail/catalogue";
 import { itemCount, letter, type Assessment, type EnglishPaper, type ExamSection, type Explanation } from "@/lib/english-finals";
 import { writing } from "./writing";
 import { listeningPictures } from "./pictures";
+import sprint from "./sprint.json";
 import written from "./written.json";
 import times from "./times.json";
 
@@ -80,21 +81,26 @@ function parse(number: number) {
 }
 // Only send the prompts and options to the student. Keys, explanations and
 // lesson links stay on the server until submission or explicit answer review.
-function parseWritten({ number, title, focus, sections }: typeof written.papers[number]) {
+function parseWritten({ number, title, focus, sections }: typeof written.papers[number] | typeof sprint.papers[number]) {
+  const edition = number > 30 ? sprint : written;
   const key: Omit<Explanation, "correct">[] = [];
   const paper: EnglishPaper = { number, title, focus,
     sections: sections.map(({ passage, items }, i) => ({
-      title: written.names[i], instruction: written.instructions[i], passage, bank: [],
-      questions: items.map(({ id, ref, stem, answer, why, options }) => {
+      title: edition.names[i], instruction: edition.instructions[i], passage, bank: [],
+      questions: items.map(item => {
+        const { id, ref, stem, answer, why, options } = item;
+        const also = "also" in item ? item.also : "";
+        const [otherUnit, otherPoint] = also.split(".").map(Number);
+        const related = also ? { point: also, lesson: catalogue[otherUnit - 1].points[otherPoint - 1].title } : undefined;
         const [unit, n] = ref.split(".").map(Number);
-        key.push({ answers: [answer], why, point: ref, lesson: catalogue[unit - 1].points[n - 1].title, script: "" });
-        return { id, stem, options, points: written.points[i] };
+        key.push({ answers: [answer], why, point: ref, related, lesson: catalogue[unit - 1].points[n - 1].title, script: "" });
+        return { id, stem, options, points: edition.points[i] };
       }),
     })),
   };
   return { paper, key, solution: { scripts: [], model: "", tip: "", point: "" } };
 }
-const papers = [...summaries.map(s => parse(s.number)), ...written.papers.map(parseWritten)];
+const papers = [...summaries.map(s => parse(s.number)), ...written.papers.map(parseWritten), ...sprint.papers.map(parseWritten)];
 export function getPaper(number: number) {
   return papers[number - 1].paper;
 }

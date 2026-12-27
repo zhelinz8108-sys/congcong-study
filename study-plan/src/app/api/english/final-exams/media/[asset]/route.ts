@@ -3,7 +3,7 @@ import { mediaHandler } from "@/server/media-response";
 
 export const runtime = "nodejs";
 const serve = mediaHandler((asset, request) => {
-  if (/^written-(?:(?:advanced-)?(?:student|answers)|1[1-9]|2[0-9]|30)\.pdf$/.test(asset)) return {
+  if (/^written-(?:(?:(?:advanced|sprint)-)?(?:student|answers)|1[1-9]|[23][0-9]|40)\.pdf$/.test(asset)) return {
     file: path.join(process.cwd(), "content/english-finals", asset),
     type: "application/pdf", downloadName: "english-finals-" + asset,
   };

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { bands as listeningBands, criteria, letter, skillFor as listeningSkillFor, skills as listeningSkills,
-  writtenBands, writtenPdf, writtenSkillFor, writtenSkills, writingGuide, type ListeningPaper,
+  sprintBands, sprintSkills, writtenBands, writtenPdf, writtenSkillFor, writtenSkills, writingGuide, type ListeningPaper,
   type Assessment, type EnglishPaper, type Explanation, type Prompt } from "@/lib/english-finals";
 import { blank, score, useAttempt, PreviousAttempt } from "../progress";
 import s from "../exams.module.css";
@@ -89,6 +89,7 @@ function Item({ question: q, response, set, mark, base, disabled, matching, writ
       {mark.script && <p className={s.text} lang="en">{mark.script}</p>}
       <p>{mark.why}</p>
       <Topic point={mark.point} base={base} label={mark.lesson} />
+      {mark.related && <div><Topic point={mark.related.point} base={base} label={mark.related.lesson} /></div>}
     </div>}
   </div>;
 }
@@ -98,10 +99,12 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
   const { attempt, save, ready, temporary } = useAttempt(profile, paper.number);
   const { answers, essay, report, rubric } = attempt;
   const listening = "times" in paper;
+  const sprint = paper.number > 30;
   const advanced = paper.number > 20;
-  const indexUrl = base + "/final-exams" + (listening ? "" : advanced ? "?set=advanced" : "?set=written");
-  const skills = listening ? listeningSkills.slice(0, 3) : writtenSkills;
-  const bands = listening ? listeningBands : writtenBands;
+  const gapSection = sprint ? 4 : 3;
+  const indexUrl = base + "/final-exams" + (listening ? "" : sprint ? "?set=sprint" : advanced ? "?set=advanced" : "?set=written");
+  const skills = listening ? listeningSkills.slice(0, 3) : sprint ? sprintSkills : writtenSkills;
+  const bands = listening ? listeningBands : sprint ? sprintBands : writtenBands;
   const skillFor = listening ? listeningSkillFor : writtenSkillFor;
   const count = answers.length + (listening ? 1 : 0);
   const total = score(attempt);
@@ -152,9 +155,9 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
     <header className={s.paperHead}>
       <p className={s.kicker}>{listening
         ? "译林六上英语　/　修订版 · 期末模拟卷 " + String(paper.number).padStart(2, "0")
-        : "译林六上 · 第 " + paper.number + " 卷　/　无听力 · " + (advanced ? "综合提高" : "语法强化")}</p>
+        : "译林六上 · 第 " + paper.number + " 卷　/　无听力 · " + (sprint ? "考前冲刺" : advanced ? "综合提高" : "语法强化")}</p>
       <h1>{paper.title}</h1>
-      <p>建议 60 分钟　·　满分 100 分　·　{advanced ? "综合提高" : "中等偏难"}</p>
+      <p>建议 60 分钟　·　满分 100 分　·　{sprint ? "八单元综合" : advanced ? "综合提高" : "中等偏难"}</p>
       <div className={s.print}>班级 __________　姓名 __________　得分 ________</div>
     </header>
     {listening && <PreviousAttempt profile={profile} number={paper.number} />}
@@ -197,7 +200,7 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
           <h3>{numerals[index]}、{section.title}<small>每题 {section.questions[0].points} 分，共 {section.questions.length * section.questions[0].points} 分</small></h3>
           <p className={s.instruction}>{section.instruction}</p>
           {section.passage && <div className={s.passage} lang="en">
-            {!listening && index === 3 && !report
+            {!listening && index === gapSection && !report
               ? section.passage.split(/\((\d+)\) ___/).map((part, i) => i % 2 === 0 ? part :
                 <span key={part} className={s.numberedGap} id={"q-" + part} data-question={part}>
                   <b>({part})</b>
@@ -209,7 +212,7 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
           {section.bank.length > 0 && <div className={s.bank}>{section.bank.map((entry, i) =>
             <p key={entry}><b>{letter(i)}.</b> {entry}</p>)}</div>}
           {report?.scripts[index] && <div className={s.transcript}><strong>听力原文</strong><p lang="en">{report.scripts[index]}</p></div>}
-          {(listening || index !== 3 || report) && section.questions.map(q =>
+          {(listening || index !== gapSection || report) && section.questions.map(q =>
             <Item key={q.id} question={q} response={answers[q.id - 1]} set={value => answer(q.id, value)}
               mark={report?.marks[q.id - 1]} base={base} disabled={blocked} matching={section.bank.length > 0} written={!listening} />)}
         </section>)}
@@ -263,7 +266,7 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
         href={base + "/final-exams/" + paper.number + "?review=1"}>纸上做完了，查看答案与解析 →</Link>}
     </section> : <nav className={s.back}>
       <Link href={indexUrl}>← {listening ? "全部试卷" : "无听力卷目录"}</Link>
-      {paper.number < (listening ? 10 : advanced ? 30 : 20) && <Link href={base + "/final-exams/" + (paper.number + 1)} prefetch={false}>下一套 →</Link>}
+      {paper.number < (listening ? 10 : sprint ? 40 : advanced ? 30 : 20) && <Link href={base + "/final-exams/" + (paper.number + 1)} prefetch={false}>下一套 →</Link>}
     </nav>}
   </main>;
 }
