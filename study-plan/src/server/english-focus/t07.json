@@ -1,0 +1,251 @@
+{
+  "title": "单句改错",
+  "guide": [
+    "方括号内有一处错误。先找主语、时间和中心词，再检查动词、名词或介词。只填写替换括号的内容。",
+    "遇到两个动词，看看前面有没有 did、will、can 等，或者有要求后面接动名词的动词。",
+    "改完读整句确认没有重复成分。比如空后已经有 of，名词和量词不必重复写介词。"
+  ],
+  "example": "We did not [saw] a boat. 只写 see。did 已表示过去，动词要用原形，不能把 did not 再写一遍。",
+  "items": [
+    {
+      "stem": "The boys [is] in the school play now.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "are"
+      ],
+      "why": "方括号中是 is，应改为 are。boys 是复数，描述当前情况要用 be 的复数形式。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "We [plays] chess at lunch every day.\n按现在的习惯，只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "play"
+      ],
+      "why": "方括号中是 plays，应改为 play。一般现在时主语是 we，实义动词直接用原形。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "Joe saw [a] old man by the tree.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "an"
+      ],
+      "why": "方括号中是 a，应改为 an。old 的开头是元音音素，单数名词前的不定冠词要用 an。",
+      "ref": "2.02"
+    },
+    {
+      "stem": "The two [man] helped us carry the boxes.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "men"
+      ],
+      "why": "方括号中是 man，应改为 men。two 提醒写复数，man 的复数把 a 变成 e。",
+      "ref": "2.20"
+    },
+    {
+      "stem": "Did you [saw] the sign over there?\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "see"
+      ],
+      "why": "方括号中是 saw，应改为 see。Did 表示过去，后面的动词要用原形。无论主语是 I、he 还是 they，问过去的动作都可以用 Did。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "I need three [piece] of paper for my poster.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "pieces"
+      ],
+      "why": "方括号中是 piece，应改为 pieces。three 说明有三张，要把量词 piece 写成复数。",
+      "ref": "3.10"
+    },
+    {
+      "stem": "Today is the [two] day of our show.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "second"
+      ],
+      "why": "方括号中是 two，应改为 second。the 后表示演出的第二天，要用序数词。one、two、three 变序数词要换成 first、second、third，缩写为 1st、2nd、3rd。",
+      "ref": "4.19"
+    },
+    {
+      "stem": "The meeting begins [in] eight o'clock.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "at"
+      ],
+      "why": "方括号中是 in，应改为 at。eight o’clock 是具体钟点，时间介词要换成 at。",
+      "ref": "4.27"
+    },
+    {
+      "stem": "Will they [brings] the old toys tomorrow?\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "bring"
+      ],
+      "why": "方括号中是 brings，应改为 bring。will 后动词要用原形，不能加 s。",
+      "ref": "5.27"
+    },
+    {
+      "stem": "Remember to brush your [tooth] every day.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "teeth"
+      ],
+      "why": "方括号中是 tooth，应改为 teeth。刷牙一般指全部牙齿，tooth 的复数中 oo 变成 ee。",
+      "ref": "6.14"
+    },
+    {
+      "stem": "She enjoys [make] small paper stars.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "making"
+      ],
+      "why": "方括号中是 make，应改为 making。enjoy 后的动词要用动名词，make 去 e 再加 ing。",
+      "ref": "1.17"
+    },
+    {
+      "stem": "Please ask the children [wait] here.\n只改方括号内一处，写出改正后的两个词。",
+      "answers": [
+        "to wait"
+      ],
+      "why": "方括号中是 wait，应改为 to wait。ask 后已经有被请求的对象，接动作需加 to。",
+      "ref": "1.21"
+    },
+    {
+      "stem": "Each of my friends [have] a different idea.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "has"
+      ],
+      "why": "方括号中是 have，应改为 has。主语中心是 each，不受后面复数 friends 影响。",
+      "ref": "2.25"
+    },
+    {
+      "stem": "“Did Sue call last night?” “Yes, she [does].”\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "did"
+      ],
+      "why": "方括号中是 does，应改为 did。问句是一般过去时，肯定简答也要呼应 Did。先确定谁被问到，再用 Yes, 主语 + did. 或 No, 主语 + didn't. 问 you and Leo 时，两人一起回答用 we。",
+      "ref": "2.37"
+    },
+    {
+      "stem": "My uncle [is] born in Nanjing in 1978.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "was"
+      ],
+      "why": "方括号中是 is，应改为 was。出生在过去，主语 uncle 是单数，用 was born。",
+      "ref": "3.27"
+    },
+    {
+      "stem": "Thanks for [help] me with my English.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "helping"
+      ],
+      "why": "方括号中是 help，应改为 helping。for 是介词，后面的动作要用动名词。",
+      "ref": "3.22"
+    },
+    {
+      "stem": "Dad came home [in] the morning of 3 July.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "on"
+      ],
+      "why": "方括号中是 in，应改为 on。具体到了七月三日的上午，不能按普通的上午用 in。泛指早晨、下午或晚上，常说 in the morning、in the afternoon、in the evening。",
+      "ref": "4.28"
+    },
+    {
+      "stem": "The candles are ready. Can you blow [it] out?\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "them"
+      ],
+      "why": "方括号中是 it，应改为 them。代词指前一句的复数 candles，动词后面用宾格 them。",
+      "ref": "4.35"
+    },
+    {
+      "stem": "The playground will [is] clean after lunch.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "be"
+      ],
+      "why": "方括号中是 is，应改为 be。will 后只能用动词原形，状态 clean 前的 be 不能省去。",
+      "ref": "5.21"
+    },
+    {
+      "stem": "They save water by [take] short showers.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "taking"
+      ],
+      "why": "方括号中是 take，应改为 taking。by 后面用动名词表达方法，take 去 e 后再加 ing。",
+      "ref": "6.33"
+    },
+    {
+      "stem": "“[When] did the train stop?” “At Suzhou Station.”\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "Where"
+      ],
+      "why": "方括号中是 When，应改为 Where。回答给的是车站地点，At 在这里不是钟点，用 Where 询问。",
+      "ref": "3.34"
+    },
+    {
+      "stem": "This is my [grandparents] room. My grandpa and grandma share it.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "grandparents'"
+      ],
+      "why": "方括号中是 grandparents，应改为 grandparents'。指爷爷奶奶共有的房间，复数 grandparents 末尾补所有格的撇号。",
+      "ref": "4.33"
+    },
+    {
+      "stem": "The two [childs] each made a card for Grandma.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "children"
+      ],
+      "why": "方括号中是 childs，应改为 children。two 后接复数，child 的不规则复数不是加 s。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "Flowers make the garden [beautifully].\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "beautiful"
+      ],
+      "why": "方括号中是 beautifully，应改为 beautiful。make 后已有宾语 the garden，后面要用形容词说明变化后的状态。",
+      "ref": "5.29"
+    },
+    {
+      "stem": "Both of the boxes [has] a hole in the top.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "have"
+      ],
+      "why": "方括号中是 has，应改为 have。both of 后为复数 boxes，动词不能用第三人称单数。",
+      "ref": "6.16"
+    },
+    {
+      "stem": "One pair of old trousers [are] on the chair now.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "is"
+      ],
+      "why": "方括号中是 are，应改为 is。这里数的是一条，句子的主语核心是单数 pair。trousers 指裤子，形式是复数。",
+      "ref": "7.03"
+    },
+    {
+      "stem": "What [a] interesting idea your brother has!\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "an"
+      ],
+      "why": "方括号中是 a，应改为 an。idea 前的第一个音来自 interesting，开头是元音音素。",
+      "ref": "7.24"
+    },
+    {
+      "stem": "[What] quickly the boy finished his toy car!\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "How"
+      ],
+      "why": "方括号中是 What，应改为 How。直接感叹副词 quickly，要以 How 开头。",
+      "ref": "7.28"
+    },
+    {
+      "stem": "Dad usually works from home, but he [goes] to the office yesterday.\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "went"
+      ],
+      "why": "方括号中是 goes，应改为 went。前半说习惯，后半有 yesterday，go 改成过去式。",
+      "ref": "8.25"
+    },
+    {
+      "stem": "Does your brother read and [writes] emails every evening?\n只改方括号内一处，写出改正后的一个词。",
+      "answers": [
+        "write"
+      ],
+      "why": "方括号中是 writes，应改为 write。两个动作共用句首 Does，read 和 write 都要用原形。",
+      "ref": "8.29"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "title": "词形适当形式填空",
+  "guide": [
+    "先判断缺的是名词、动词、形容词还是副词。名词注意单复数，动词先看时间再看主语。",
+    "后面有动词原形要求的词要单独检查。例如 did、will、should 后面不再改变原形。",
+    "最后检查拼写。去 e、变 y、双写尾字母都有适用条件，不规则过去式要单独记。"
+  ],
+  "example": "The girls stopped running. stop 的过去式要双写 p，stop doing 表示不再做，run 变 running 要双写 n。",
+  "items": [
+    {
+      "stem": "That boy wants to meet the two ___ (hero) in the book.",
+      "answers": [
+        "heroes"
+      ],
+      "why": "括号中给的是 hero。two 表示两位英雄，hero 的复数在 o 后加 es。这里应填 heroes。",
+      "ref": "3.01"
+    },
+    {
+      "stem": "I put six ___ (candle) on my cake.",
+      "answers": [
+        "candles"
+      ],
+      "why": "括号中给的是 candle。数量 six 要求复数，candle 以 e 结尾只加 s。这里应填 candles。",
+      "ref": "4.05"
+    },
+    {
+      "stem": "Jane ___ (walk) to the theatre on Sundays.",
+      "answers": [
+        "walks"
+      ],
+      "why": "括号中给的是 walk。on Sundays 表示习惯，Jane 是第三人称单数。这里应填 walks。",
+      "ref": "8.23"
+    },
+    {
+      "stem": "Both doors ___ (be) open now.",
+      "answers": [
+        "are"
+      ],
+      "why": "括号中给的是 be。both 后有复数 doors，now 表示当下的状态。这里应填 are。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "Last night the boy ___ (play) a fox in our play.",
+      "answers": [
+        "played"
+      ],
+      "why": "括号中给的是 play。过去演了狐狸，play 的 y 前是元音，直接加 ed。这里应填 played。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "We ___ (come) to school early yesterday.",
+      "answers": [
+        "came"
+      ],
+      "why": "括号中给的是 come。yesterday 说明到校时间在过去，come 变成不规则过去式。这里应填 came。",
+      "ref": "1.32"
+    },
+    {
+      "stem": "The two sisters met a dog on ___ (they) way home.",
+      "answers": [
+        "their"
+      ],
+      "why": "括号中给的是 they。way 是名词，前面要用表示两人所属的形容词性物主代词。这里应填 their。",
+      "ref": "2.09"
+    },
+    {
+      "stem": "Three ___ (man) waited at the bus stop.",
+      "answers": [
+        "men"
+      ],
+      "why": "括号中给的是 man。three 说明人数不止一个，man 变复数要把 a 换成 e。这里应填 men。",
+      "ref": "2.20"
+    },
+    {
+      "stem": "My team came ___ (two) in the race. One team was ahead of us.",
+      "answers": [
+        "second"
+      ],
+      "why": "括号中给的是 two。前面只有一队，我们排第二，要把基数词改成序数词。这里应填 second。",
+      "ref": "4.19"
+    },
+    {
+      "stem": "Will the boys ___ (open) the gate at seven?",
+      "answers": [
+        "open"
+      ],
+      "why": "括号中给的是 open。疑问句开头的 Will 已表明将来，开门的动作保持原形。这里应填 open。",
+      "ref": "5.27"
+    },
+    {
+      "stem": "The children kept ___ (sing) even after the teacher left.",
+      "answers": [
+        "singing"
+      ],
+      "why": "括号中给的是 sing。keep 后用动名词表示持续做，sing 直接加 ing。这里应填 singing。",
+      "ref": "1.17"
+    },
+    {
+      "stem": "Leo ___ (practise) English with his friend every day.（按英式拼写）",
+      "answers": [
+        "practises"
+      ],
+      "why": "括号中给的是 practise。every day 说明习惯，Leo 是一个人，practise 末尾已有 e，再加 s。这里应填 practises。",
+      "ref": "1.16"
+    },
+    {
+      "stem": "When the girl saw the broken cup, she ___ (cry).",
+      "answers": [
+        "cried"
+      ],
+      "why": "括号中给的是 cry。saw 表示过去，cry 结尾的 y 前是辅音，变 y 为 i 再加 ed。这里应填 cried。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "Did he ___ (make) the two lamps by himself?",
+      "answers": [
+        "make"
+      ],
+      "why": "括号中给的是 make。问句里已有过去时的 Did，后面的 make 不能再变为 made。这里应填 make。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "The boy carried the glass ___ (careful) to the table.",
+      "answers": [
+        "carefully"
+      ],
+      "why": "括号中给的是 careful。空格说明搬玻璃杯的动作怎样进行，要用副词，careful 加 ly 后有两个 l。这里应填 carefully。",
+      "ref": "2.27"
+    },
+    {
+      "stem": "How many ___ (piece) of paper do we need?",
+      "answers": [
+        "pieces"
+      ],
+      "why": "括号中给的是 piece。many 后跟可数名词复数，在这里应变化的是量词 piece。这里应填 pieces。",
+      "ref": "3.10"
+    },
+    {
+      "stem": "Thanks for ___ (show) me the way to the station.",
+      "answers": [
+        "showing"
+      ],
+      "why": "括号中给的是 show。for 是介词，后面用动名词，不能填过去式 showed。这里应填 showing。",
+      "ref": "3.22"
+    },
+    {
+      "stem": "She is twenty today. This is her ___ (twenty) birthday.",
+      "answers": [
+        "twentieth"
+      ],
+      "why": "括号中给的是 twenty。birthday 前用序数词，twenty 去掉末尾 y 再加 ieth。这里应填 twentieth。",
+      "ref": "4.22"
+    },
+    {
+      "stem": "My cousin ___ (buy) a new scarf at the shop yesterday.",
+      "answers": [
+        "bought"
+      ],
+      "why": "括号中给的是 buy。at the shop 表明是购买动作，别把 buy 的过去式写成 brought。这里应填 bought。",
+      "ref": "4.38"
+    },
+    {
+      "stem": "The room looks clean now because Ben ___ (sweep) it ten minutes ago.",
+      "answers": [
+        "swept"
+      ],
+      "why": "括号中给的是 sweep。十分钟前扫的地，不能受前面现在的状态影响，sweep 过去式不加 ed。这里应填 swept。",
+      "ref": "5.06"
+    },
+    {
+      "stem": "A new bin can help us keep the street ___ (clean).",
+      "answers": [
+        "clean"
+      ],
+      "why": "括号中给的是 clean。keep 后已有宾语 the street，空格说明街道所处的状态，形容词不变。这里应填 clean。",
+      "ref": "5.29"
+    },
+    {
+      "stem": "The twins brush their ___ (tooth) twice a day.",
+      "answers": [
+        "teeth"
+      ],
+      "why": "括号中给的是 tooth。刷牙习惯用复数，tooth 的两个 o 要换成两个 e。这里应填 teeth。",
+      "ref": "6.14"
+    },
+    {
+      "stem": "They saved two sheets by ___ (write) on both sides.",
+      "answers": [
+        "writing"
+      ],
+      "why": "括号中给的是 write。by 引出办法，后面用动名词，write 要去掉不发音的 e 再加 ing。这里应填 writing。",
+      "ref": "6.33"
+    },
+    {
+      "stem": "Two pairs of shoes ___ (be) under that chair this morning. Now they are gone.",
+      "answers": [
+        "were"
+      ],
+      "why": "括号中给的是 be。主语核心是复数 pairs，后一句说明早晨有而现在没有，所以是过去状态。这里应填 were。",
+      "ref": "7.03"
+    },
+    {
+      "stem": "I ___ (run) up the playground steps and fell yesterday.",
+      "answers": [
+        "ran"
+      ],
+      "why": "括号中给的是 run。and 连接两个过去动作，fell 是过去式，前面也要用 run 的过去式。这里应填 ran。",
+      "ref": "7.22"
+    },
+    {
+      "stem": "How ___ (beautiful) the little girl sings! Everyone loves her voice.",
+      "answers": [
+        "beautifully"
+      ],
+      "why": "括号中给的是 beautiful。修饰动词 sings 要用副词，beautiful 加 ly 后保留原有的 l。这里应填 beautifully。",
+      "ref": "7.28"
+    },
+    {
+      "stem": "Dad reads every day. Look! He ___ (read) the news on his phone.（用两个词）",
+      "answers": [
+        "is reading"
+      ],
+      "why": "括号中给的是 read。Look 提示现在的动作，He 用 is，主要动词 read 加 ing。这里应填 is reading。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "The phone ___ (be) on the desk just now. Where is it now?",
+      "answers": [
+        "was"
+      ],
+      "why": "括号中给的是 be。just now 在第一句中表示刚才，与第二句现在的位置区分，主语为单数。这里应填 was。",
+      "ref": "8.25"
+    },
+    {
+      "stem": "Last winter they ___ (plan) a trip to Yangzhou but stayed at home in the end.",
+      "answers": [
+        "planned"
+      ],
+      "why": "括号中给的是 plan。去年冬天表过去，plan 的重读闭音节以短元音和一个辅音收尾，双写 n 再加 ed。这里应填 planned。",
+      "ref": "8.26"
+    },
+    {
+      "stem": "My aunt works at home and ___ (have) online meetings every Friday.",
+      "answers": [
+        "has"
+      ],
+      "why": "括号中给的是 have。works 和空格共用第三人称单数主语，虽离 meetings 很近，主语仍然是 aunt。这里应填 has。",
+      "ref": "8.29"
+    }
+  ]
+}

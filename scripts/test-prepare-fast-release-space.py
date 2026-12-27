@@ -88,6 +88,8 @@ assert helper.target_for_upload(512 * mib, 20 * mib, helper.PLAYBACK_PLAN) == (4
 assert helper.target_for_upload(900 * mib, 400 * mib, helper.PLAYBACK_PLAN) == (4096 + 900 + 400 + 64 + 16) * mib
 assert helper.target_for_upload(60 * mib, 9 * mib, helper.MEDIA_PLAN) == helper.ARCHIVE_PREFLIGHT_FLOOR - helper.MEDIA_BYTES - helper.AUTHORING_BYTES
 assert helper.target_for_upload(375 * mib, 10 * mib, helper.MEDIA_PLAN) == (4096 + 375 + 10 + 64 + 16) * mib
+assert helper.target_for_upload(60 * mib, 9 * mib, helper.BASE_MEDIA_PLAN) == helper.target_for_upload(60 * mib, 9 * mib, helper.MEDIA_PLAN)
+assert helper.target_for_upload(375 * mib, 10 * mib, helper.BASE_MEDIA_PLAN) == (4096 + 375 + 10 + 64 + 16) * mib
 checks.append('playback-changes-only-historical-estimate-never-measured-upload-or-build-reserve')
 assert helper.target_for_upload(445 * 1024**2, 9 * 1024**2) == (4819 + 16) * 1024**2
 assert helper.target_for_upload(445 * 1024**2) == (4096 + 445 + 256) * 1024**2
@@ -347,7 +349,7 @@ with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     live, releases, backups, protected, older, _ = fixture(root)
     selected = helper.RETIRED_TRACK_COPIES[0]
-    assert len(set(helper.RETIRED_TRACK_COPIES)) == len(helper.RETIRED_TRACK_COPIES) == 54
+    assert len(set(helper.RETIRED_TRACK_COPIES)) == len(helper.RETIRED_TRACK_COPIES) == 55
     assert len(set(helper.DUPLICATE_RELEASES)) == len(helper.DUPLICATE_RELEASES)
     assert set(helper.RETIRED_TRACK_COPIES).issubset(helper.DUPLICATE_RELEASES)
     assert not set(helper.RETIRED_TRACK_COPIES).intersection((helper.PROTECTED, helper.OLDER))
@@ -382,6 +384,78 @@ with tempfile.TemporaryDirectory() as directory:
         assert not track_plan()
         expect_rejected(lambda: helper.inspect_duplicate(row['paths'], live.stat().st_dev, row, True), root)
     checks.append('only-pinned-continuous-mix-in-reviewed-retired-builds-with-two-intact-immutable-copies')
+
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory)
+    live, releases, backups, protected, older, _ = fixture(root)
+    device = live.stat().st_dev
+    selected = helper.RETIRED_TRACK_COPIES[0]
+    retired = releases / selected
+    write(retired / '.next/BUILD_ID', 'stripped')
+    receipt = backups / ('before-main-' + selected.removeprefix('previous-')) / 'receipt.json'
+    write(receipt, json.dumps(dict(status='deployed', previousDirectory=str(retired),
+                                   commit=selected.split('-')[1], oldBuildId='stripped')))
+    receipt.chmod(0o600)
+    clip = helper.RETIRED_CLIP
+    assert clip == Path('content/toefl-listening/6.6/clip-20.m4a') and not helper.duplicate_allowed(clip)
+    for location in (live, protected, older, retired):
+        write(location / clip, 'immutable')
+        write(location / clip.with_name('clip-19.m4a'), 'immutable')
+    original = retired / clip
+    budget = original.stat().st_blocks * 512
+
+    def verify_clip(apply=True, target=1):
+        return helper.prune_duplicates(live, releases, backups, device,
+                                       lambda: 0 if original.exists() else budget, target, apply=apply)
+
+    with patch.object(helper, 'DUPLICATE_ROOTS', ()):
+        expect_rejected(verify_clip, root)  # Three identical files with an unknown digest.
+        with patch.object(helper, 'RETIRED_CLIP_DIGEST', helper.hashlib.sha256(b'immutable').hexdigest()):
+            before = snapshot(root)
+            assert verify_clip(False)['duplicateCandidates'] == 1 and snapshot(root) == before
+            expect_rejected(lambda: verify_clip(target=budget + 1), root)
+            for extra in ('node_modules', '.next/server'):
+                (retired / extra).mkdir()
+                expect_rejected(verify_clip, root)
+                (retired / extra).rmdir()
+            with patch.object(helper, 'RETIRED_TRACK_COPIES', (helper.OLDER, helper.PROTECTED)):
+                expect_rejected(verify_clip, root)
+            keeper = protected / clip
+            saved = protected / 'saved'
+            keeper.rename(saved)
+            expect_rejected(verify_clip, root)
+            keeper.symlink_to(saved)
+            expect_rejected(verify_clip, root)
+            keeper.unlink()
+            os.link(saved, keeper)
+            expect_rejected(verify_clip, root)
+            keeper.unlink()
+            saved.rename(keeper)
+            mode = keeper.stat().st_mode
+            keeper.chmod(mode ^ 0o100)
+            expect_rejected(verify_clip, root)
+            keeper.chmod(mode)
+            keeper.write_text('different')
+            expect_rejected(verify_clip, root)
+            keeper.write_text('immutable')
+            validate = helper.validate_layout
+            seen = []
+
+            def detect_reactivation(*args):
+                if args[-1] == selected:
+                    seen.append(selected)
+                    if len(seen) > 1:
+                        raise helper.SpaceError('Now in use')
+                return validate(*args)
+
+            with patch.object(helper, 'validate_layout', side_effect=detect_reactivation):
+                expect_rejected(verify_clip, root)
+            assert seen == [selected, selected]
+            before = snapshot(root)
+            assert verify_clip()['duplicateFilesRemoved'] == 1
+            del before[str(original.relative_to(root))]
+            assert snapshot(root) == before
+    checks.append('only-fixed-third-clip-copy-after-receipt-identity-independence-and-inactivity-recheck')
 
 checkout = Path(__file__).resolve().parents[1] / 'study-plan'
 assert len(helper.AUTHORING_COPIES) == 99 and '020.mp3' not in helper.AUTHORING_COPIES
@@ -717,7 +791,7 @@ with tempfile.TemporaryDirectory() as folder:
     import base64
     live, releases, backups, protected, older, _ = fixture(Path(folder))
     chosen = helper.BOOKLET_RELEASES[-1]
-    assert len(set(helper.BOOKLET_RELEASES)) == len(helper.BOOKLET_RELEASES) == 10
+    assert len(set(helper.BOOKLET_RELEASES)) == len(helper.BOOKLET_RELEASES) == 14
     assert set(helper.BOOKLET_RELEASES) <= set(helper.DUPLICATE_RELEASES)
     assert not set(helper.BOOKLET_RELEASES).intersection((helper.OLDER, helper.PROTECTED))
     root = releases / chosen

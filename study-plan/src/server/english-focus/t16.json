@@ -1,0 +1,388 @@
+{
+  "title": "听力理解与信息填记",
+  "guide": [
+    "问句先听开头。Whose 问物主，How long 问时长，含 or 的选择问句要在两个选项中明确表态。",
+    "听对话时，把最初的建议、后来的变化、最后的决定分开。but 和 instead 后面常有改动。",
+    "填表前圈清时间、地点或数量。第一遍听全意，第二遍核对数字、单位、名词单复数。听完再答，别边听边看文字。"
+  ],
+  "example": "How many more? We need ten. Six are here. 还差几人要用十减六，填 four。",
+  "items": [
+    {
+      "stem": "听问句，选择合适的应答。",
+      "ref": "1.25",
+      "answers": [
+        "It's Lily's turn."
+      ],
+      "why": "Whose turn 问现在轮到谁，回答要指出人。Lily’s 表示莉莉的，另外两句只评价或回顾了上一首歌。",
+      "options": [
+        "It's Lily's turn.",
+        "It was a good song.",
+        "Yes, I sang it."
+      ],
+      "audio": "I sang the first song. Whose turn is it now?"
+    },
+    {
+      "stem": "听问句，选出相应的日期回答。",
+      "ref": "4.25",
+      "answers": [
+        "It's on the third of May."
+      ],
+      "why": "date 问的是几月几日，the third of May 是五月三日。Friday 只回答星期，at three 只给钟点。",
+      "options": [
+        "It's on the third of May.",
+        "It's Friday.",
+        "At three in the afternoon."
+      ],
+      "audio": "What's the date of your school show?"
+    },
+    {
+      "stem": "听问句，选出正确的简短回答。",
+      "ref": "2.37",
+      "answers": [
+        "Yes, she did."
+      ],
+      "why": "开头 Did 和结尾 yesterday 都指向过去。主语 your sister 用 she 代替，问句用了 did，简答也要用 did。",
+      "options": [
+        "Yes, it is.",
+        "Yes, she does.",
+        "Yes, she did."
+      ],
+      "audio": "Did your sister find her watch yesterday?"
+    },
+    {
+      "stem": "听邀请，选出既有礼貌又明确接受的回答。",
+      "ref": "5.35",
+      "answers": [
+        "Sure. What time shall we meet?"
+      ],
+      "why": "听到 Would you like to join us 就知道对方发出邀请。Sure 明确接受，接着询问集合时间。Sorry 一句虽礼貌却是拒绝。",
+      "options": [
+        "Sure. What time shall we meet?",
+        "Sorry, I can't come.",
+        "It was a clean park."
+      ],
+      "audio": "We're going to clean the park. Would you like to join us?"
+    },
+    {
+      "stem": "听问句，选择能明确做出选择的回答。",
+      "ref": "6.28",
+      "answers": [
+        "I'll ride my bike."
+      ],
+      "why": "or 连着乘公共汽车和骑车两项。即使句首是 Will，也要选出具体方式，不能只说 Yes。gate 只说明地点。",
+      "options": [
+        "At the garden gate.",
+        "Yes, I will.",
+        "I'll ride my bike."
+      ],
+      "audio": "Will you take the bus or ride your bike to the garden?"
+    },
+    {
+      "stem": "听问题，选择能回答制作材料的句子。",
+      "ref": "7.32",
+      "answers": [
+        "Two old boxes."
+      ],
+      "why": "What did you use 问用了什么。两个旧盒子说的是材料，yesterday 表示时间，a home for a cat 解释作品用途。",
+      "options": [
+        "It's a home for a cat.",
+        "I made it yesterday.",
+        "Two old boxes."
+      ],
+      "audio": "What did you use to make this little house?"
+    },
+    {
+      "stem": "听问题，选择恰当的答语。",
+      "ref": "8.36",
+      "answers": [
+        "About forty minutes."
+      ],
+      "why": "How long 和 take 连用问路上花了多长时间。forty minutes 是时长，周一早上是时间点，每周三次是频率。",
+      "options": [
+        "On Monday morning.",
+        "About forty minutes.",
+        "Three times a week."
+      ],
+      "audio": "How long did it take your dad to get to work on foot?"
+    },
+    {
+      "stem": "听问题，找出能解释原因的一项。",
+      "ref": "3.36",
+      "answers": [
+        "To find the better one."
+      ],
+      "why": "Why 问原因或目的。To find the better one 表示为了找出更好的品种，另两项分别交代地点和频率。",
+      "options": [
+        "In two fields.",
+        "To find the better one.",
+        "Twice a year."
+      ],
+      "audio": "Why did the farmer grow two kinds of rice?"
+    },
+    {
+      "stem": "听对方说的话，选出合适的回应。",
+      "ref": "4.49",
+      "answers": [
+        "Thank you. I love it."
+      ],
+      "why": "孩子向爷爷祝贺并送贺卡，回答者是收礼物的爷爷。先感谢再说喜欢最合适，录音没有说孩子也在同一天过生日。",
+      "options": [
+        "Thank you. I love it.",
+        "Happy birthday to you too, my boy!",
+        "I gave it to you."
+      ],
+      "audio": "Happy birthday, Grandpa! I made this card for you."
+    },
+    {
+      "stem": "听问题，选择对应的答语。",
+      "ref": "2.08",
+      "answers": [
+        "It's my brother's."
+      ],
+      "why": "Whose 问物品归谁，my brother’s 后省略 scarf，表示我哥哥或弟弟的。red 是已知颜色，by bus 回答交通方式。",
+      "options": [
+        "It's red.",
+        "It's my brother's.",
+        "By bus."
+      ],
+      "audio": "Whose red scarf is this? I found it at the bus stop."
+    },
+    {
+      "stem": "Where will the children meet in the end?",
+      "ref": "5.40",
+      "answers": [
+        "At the school gate."
+      ],
+      "why": "第一句只是提议。图书馆周日不开门，随后双方同意在校门外见面。there 回指最后商定的地点，nine 才是集合时间。",
+      "options": [
+        "At the school gate.",
+        "At the park gate.",
+        "Inside the library."
+      ],
+      "audio": "Shall we meet inside the library? / It isn't open on Sunday. Let's meet outside the school gate. / Good. I'll wait there at nine."
+    },
+    {
+      "stem": "When will they have the party?",
+      "ref": "4.26",
+      "answers": [
+        "14 June"
+      ],
+      "why": "问题问聚会时间。生日是六月十二日，but 后说聚会晚两天。later 要往后数，十三日是一天后，十四日才是两天后。",
+      "options": [
+        "10 June",
+        "12 June",
+        "14 June"
+      ],
+      "audio": "Is your birthday on the twelfth of June, May? / Yes. But I'll have my party two days later. / Great! I'll bring a cake."
+    },
+    {
+      "stem": "Who broke the cup?",
+      "ref": "2.44",
+      "answers": [
+        "Sam's father."
+      ],
+      "why": "I think 只表示安的猜测。萨姆接着否定了这一点，并明确说 Dad broke it。把碎片放进盒子的人和打破杯子的人不同。",
+      "options": [
+        "Sam.",
+        "Sam's father.",
+        "Ann."
+      ],
+      "audio": "I think I broke your cup, Sam. / No, Ann. Dad broke it this morning. I put the pieces in that box. / Oh, I see."
+    },
+    {
+      "stem": "How does Grandpa usually buy fruit now?",
+      "ref": "8.07",
+      "answers": [
+        "On his phone."
+      ],
+      "why": "问题同时限定 usually 和 now。常用做法是用手机购买，昨天步行去市场只发生了一次。坐公交是谈到的旧做法。",
+      "options": [
+        "On his phone.",
+        "He takes a bus to the market.",
+        "He walks to the market."
+      ],
+      "audio": "Grandpa, do you still go to the market by bus? / No. I usually buy fruit on my phone now. Yesterday I walked to the market with a friend."
+    },
+    {
+      "stem": "Who will check the lights today?",
+      "ref": "6.30",
+      "answers": [
+        "Tom's sister."
+      ],
+      "why": "第一句只提出请求。Tom 的回答重新分工，他自己查水龙头，姐姐或妹妹查灯，第一位说话人最后负责窗户。",
+      "options": [
+        "Tom's sister.",
+        "Tom.",
+        "The first speaker."
+      ],
+      "audio": "Tom, will you check the lights again today? / I'll check the taps. My sister will check the lights. / All right. I'll check the windows."
+    },
+    {
+      "stem": "What did the second speaker do with the old shirt?",
+      "ref": "7.36",
+      "answers": [
+        "She made a ball."
+      ],
+      "why": "先锁定问题中的 shirt，再听材料对应的成品。旧连衣裙做成包，旧衬衫做成球。开头的猜测已经被 No 否定。",
+      "options": [
+        "She made a bag.",
+        "She made a ball.",
+        "She made a dress."
+      ],
+      "audio": "Did you make this bag with your old shirt? / No. I made the bag with an old dress. I used the shirt to make a ball for my dog."
+    },
+    {
+      "stem": "What helped Ben remember his line?",
+      "ref": "1.48",
+      "answers": [
+        "A picture."
+      ],
+      "why": "Ben 否定了看手上文字的说法。他画的是船，看到图才想起 river。区分手里实际画的东西和被唤起的单词。",
+      "options": [
+        "A word on his hand.",
+        "A song.",
+        "A picture."
+      ],
+      "audio": "Ben, did you read the words on your hand? / No. I drew a boat there. When I saw it, I remembered the word river."
+    },
+    {
+      "stem": "How did the second speaker learn about the doctor?",
+      "ref": "3.35",
+      "answers": [
+        "She spoke to his son."
+      ],
+      "why": "书里只有照片。最后的 He 紧接 his son，表示医生的儿子讲了故事。题目问故事的来源，不能一听到 book 就作答。",
+      "options": [
+        "She spoke to his son.",
+        "She read the story in a book.",
+        "She talked to the doctor."
+      ],
+      "audio": "Did you read the doctor's story in a book? / I found a photo in a book. Then I went to his village and talked to his son. He told me the story."
+    },
+    {
+      "stem": "How long did the walk and the wait take together?",
+      "ref": "8.42",
+      "answers": [
+        "Twenty minutes."
+      ],
+      "why": "题目中的 together 只合并步行和候车。十五分钟加五分钟是二十分钟。乘车的十分钟不在问题要求的范围内。",
+      "options": [
+        "Thirty minutes.",
+        "Twenty minutes.",
+        "Ten minutes."
+      ],
+      "audio": "Was it a long bus ride? / Only ten minutes. But I walked for fifteen minutes and waited for another five before I got on."
+    },
+    {
+      "stem": "What will they do on a rainy day?",
+      "ref": "5.41",
+      "answers": [
+        "Make signs at school."
+      ],
+      "why": "only on a dry day 限制了河边活动。下雨时用备用安排，地点是学校，任务是制作标牌，带纸也印证了这个计划。",
+      "options": [
+        "Clean the classroom.",
+        "Go to the river.",
+        "Make signs at school."
+      ],
+      "audio": "Shall we pick up litter by the river on Friday? / Only on a dry day. In the rain we'll stay at school and make signs. / I'll bring some paper then."
+    },
+    {
+      "stem": "听通知填一个地点词。Meet behind the ___.",
+      "ref": "5.39",
+      "answers": [
+        "library"
+      ],
+      "why": "usually 说明平常在校门边，tomorrow 才引出本次安排。听清 behind 后面的地点，题中有 the，只填 library。",
+      "audio": "This is a message for the art club. We usually meet by the school gate. Tomorrow please wait behind the library. Bring a pencil and a bag."
+    },
+    {
+      "stem": "听失物广播，补全一个颜色词。The inside of the bag is ___.",
+      "ref": "2.11",
+      "answers": [
+        "yellow"
+      ],
+      "why": "按部位整理三种颜色。包的外面是蓝色，正面星星是绿色，打开后看到的里面是黄色。inside 是这道题的定位词。",
+      "audio": "I found a blue bag on the bus. It has a green star on the front. Open the bag and you can see the yellow inside. Please come to Room Five."
+    },
+    {
+      "stem": "周二比周一少用了几张纸？用英文或数字填空。The class saved ___ sheets.",
+      "ref": "6.03",
+      "answers": [
+        "eighteen",
+        "18"
+      ],
+      "why": "先分清 used 是用了多少，saved 问节省多少。周一三十张减去周二十二张是十八张，英语写作 eighteen，别与 eighty 混淆。",
+      "audio": "On Monday we used thirty sheets of paper. On Tuesday we used twelve sheets. We wrote on both sides and took only one sheet at a time."
+    },
+    {
+      "stem": "听家庭留言，填一个物品名。Please bring the ___.",
+      "ref": "4.05",
+      "answers": [
+        "candles"
+      ],
+      "why": "区分已经买好的、要带的和不用带的物品。Please bring 后是 candles，录音用复数。杯子在桌上，不用从家里再带。",
+      "audio": "Hi, Jack. We bought a cake and some flowers this morning. Please bring the candles. The cups are on the table, so you can leave yours at home."
+    },
+    {
+      "stem": "填一个星期名。The girl returned the book on ___.",
+      "ref": "8.40",
+      "answers": [
+        "Thursday"
+      ],
+      "why": "先从周一往后推两天，周三读完。the next day 指读完的第二天，也就是周四。Friday 说的是讲述当天，不能直接抄最后一个日期。",
+      "audio": "On Monday I got a book from my friend. I finished it two days later. The next day I gave it back to her. Today is Friday and I have a new book."
+    },
+    {
+      "stem": "听报名要求，用英文或数字填人数。The club still needs ___ more children.",
+      "ref": "5.42",
+      "answers": [
+        "three",
+        "3"
+      ],
+      "why": "十二人是目标，七人和两人是两天已经加入的人数，合计九人。still needs 问还差几人，用十二减九得到三人。",
+      "audio": "We need twelve children to help at the school show. Seven gave me their names on Monday. Two more joined on Tuesday. Please tell me your name by Friday."
+    },
+    {
+      "stem": "填一个年份。She opened the reading room in ___.",
+      "ref": "3.30",
+      "answers": [
+        "2015",
+        "twenty fifteen",
+        "two thousand and fifteen",
+        "two thousand fifteen"
+      ],
+      "why": "先把三个明确年份按事件排好。ten years later 紧接来校的二〇〇五年，往后十年是二〇一五年，不能用参观年份二〇一七。",
+      "audio": "My teacher was born in nineteen eighty. She came to our school in two thousand and five. Ten years later she opened a reading room here. I went there in twenty seventeen."
+    },
+    {
+      "stem": "听制作步骤，填一个英文单词。Before you put in the flowers, add some ___.",
+      "ref": "7.37",
+      "answers": [
+        "water"
+      ],
+      "why": "before 要找插花前紧挨着的一步。先洗瓶子，再画星星，接着倒水，最后插花。some 后填不可数名词 water，不加复数词尾。",
+      "audio": "First wash an old bottle. Then draw some stars on it. Next put some water in it. Finally put in three flowers. You can change the water every day."
+    },
+    {
+      "stem": "听小调查，用英文或数字填人数。___ children used only the phone.",
+      "ref": "8.41",
+      "answers": [
+        "Four",
+        "4"
+      ],
+      "why": "六人用过电话，其中两人还当面去过，只有四人只用电话。另四人写信，虽然也是四人，却属于另一个组。注意 only 的限制。",
+      "audio": "I asked ten children about last Sunday. Six talked to Grandma on the phone. Four used only the phone. Two of the six also went to see her. The other four wrote letters."
+    },
+    {
+      "stem": "听最后通知，填英文或数字。The walk will start at a quarter past ___.",
+      "ref": "5.40",
+      "answers": [
+        "nine",
+        "9"
+      ],
+      "why": "这里问出发步行的时间。集合是九点，建议到达是八点五十，步行在九点十五分开始。a quarter past 表示过一刻，所以只填 nine。",
+      "audio": "Our walk usually starts at eight thirty. Tomorrow we'll meet at nine. Please get there ten minutes early. We will start walking fifteen minutes after nine. The bus leaves at ten."
+    }
+  ]
+}

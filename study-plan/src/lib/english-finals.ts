@@ -6,7 +6,7 @@ export type ExamSummary = { number: number; title: string; focus: string };
 export type WrittenPaper = ExamSummary & { sections: ExamSection[] };
 export type ListeningPaper = WrittenPaper & { times: number[]; task: string; targets: string[] };
 export type EnglishPaper = WrittenPaper | ListeningPaper;
-export type Explanation = { correct: boolean; answers: string[]; why: string; point: string; lesson: string; related?: { point: string; lesson: string }; script: string };
+export type Explanation = { focus?: string[]; correct: boolean; answers: string[]; why: string; point: string; lesson: string; related?: { point: string; lesson: string }; script: string };
 export type Assessment = { marks: Explanation[]; score: number; model: string; tip: string; point: string; scripts: string[] };
 
 // Bump together for browser drafts, submissions and cacheable exam media.

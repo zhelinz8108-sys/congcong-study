@@ -1,0 +1,299 @@
+{
+  "title": "动词后接 doing 还是 to do",
+  "guide": [
+    "enjoy、keep 和 finish 后接动作时，常用动词的 -ing 形式。先认出空格前的动词，再检查拼写。",
+    "want、plan、be ready 后面常接 to 加动词原形，表示想做、计划做或准备好做某事。",
+    "介词后接动作用 -ing 形式。说明做一件事的目的常用 to 加原形，先区分方法和目的。",
+    "stop doing 表示停止正在做的事。stop to do 是先停下原来的事，再去做另一件事。",
+    "remember to do 是记得要做某事，remember doing 是记得做过。判断事情已经发生还是尚待完成。",
+    "try to do 表示努力争取做到，try doing 常表示试一试某个办法。要结合目的和语境判断。"
+  ],
+  "example": "We stopped talking to listen to Grandma. 停下的是原来在做的“说话”，用 talking。停下来的目的是听奶奶说话，用 to listen。",
+  "items": [
+    {
+      "stem": "Mia enjoys ___ stories at night.",
+      "answers": [
+        "reading"
+      ],
+      "why": "enjoy 后面的动作是阅读，read 直接加 ing。enjoy、keep 和 finish 后接动作时，常用动词的 -ing 形式。先认出空格前的动词，再检查拼写。因此选 reading。",
+      "ref": "1.17",
+      "options": [
+        "to read",
+        "read",
+        "reading"
+      ]
+    },
+    {
+      "stem": "I want ___ (join) the drama club.",
+      "answers": [
+        "to join"
+      ],
+      "why": "表达加入社团的愿望，空格还需包含 to。want、plan、be ready 后面常接 to 加动词原形，表示想做、计划做或准备好做某事。所以这里写 to join。",
+      "ref": "1.24"
+    },
+    {
+      "stem": "Keep ___ (try), and you can do it!",
+      "answers": [
+        "trying"
+      ],
+      "why": "keep 提醒继续尝试，try 加 ing 时保留 y。enjoy、keep 和 finish 后接动作时，常用动词的 -ing 形式。先认出空格前的动词，再检查拼写。所以这里写 trying。",
+      "ref": "1.17"
+    },
+    {
+      "stem": "We plan ___ trees this Saturday.",
+      "answers": [
+        "to plant"
+      ],
+      "why": "周六植树是尚未实施的计划，plan 后接 to plant。want、plan、be ready 后面常接 to 加动词原形，表示想做、计划做或准备好做某事。因此选 to plant。",
+      "ref": "1.24",
+      "options": [
+        "planting",
+        "to plant",
+        "planted"
+      ]
+    },
+    {
+      "stem": "Tom finished ___ (write) his letter yesterday.",
+      "answers": [
+        "writing"
+      ],
+      "why": "finished 指完成写信，write 先去 e 再加 ing。enjoy、keep 和 finish 后接动作时，常用动词的 -ing 形式。先认出空格前的动词，再检查拼写。所以这里写 writing。",
+      "ref": "1.18"
+    },
+    {
+      "stem": "Are you ready ___ (start) the game?",
+      "answers": [
+        "to start"
+      ],
+      "why": "ready 后接准备开始的动作，需要连同 to 一起填。want、plan、be ready 后面常接 to 加动词原形，表示想做、计划做或准备好做某事。所以这里写 to start。",
+      "ref": "1.24"
+    },
+    {
+      "stem": "Thank you for ___ me.",
+      "answers": [
+        "helping"
+      ],
+      "why": "for 是介词，后面说明感谢对方所做的事。介词后接动作用 -ing 形式。说明做一件事的目的常用 to 加原形，先区分方法和目的。因此选 helping。",
+      "ref": "3.22",
+      "options": [
+        "helping",
+        "help",
+        "to help"
+      ]
+    },
+    {
+      "stem": "The children enjoy ___ (swim) in summer.",
+      "answers": [
+        "swimming"
+      ],
+      "why": "enjoy 后的 swim 需要双写末尾 m 再加 ing。enjoy、keep 和 finish 后接动作时，常用动词的 -ing 形式。先认出空格前的动词，再检查拼写。所以这里写 swimming。",
+      "ref": "1.17"
+    },
+    {
+      "stem": "Don't be afraid of ___ (make) mistakes.",
+      "answers": [
+        "making"
+      ],
+      "why": "of 是介词，make 在加 ing 前先去掉 e。介词后接动作用 -ing 形式。说明做一件事的目的常用 to 加原形，先区分方法和目的。所以这里写 making。",
+      "ref": "1.12"
+    },
+    {
+      "stem": "Grandpa wants ___ all of us.",
+      "answers": [
+        "to see"
+      ],
+      "why": "wants 中的 s 表明主语是第三人称单数，后面的 see 不再加 s。want、plan、be ready 后面常接 to 加动词原形，表示想做、计划做或准备好做某事。因此选 to see。",
+      "ref": "1.24",
+      "options": [
+        "to see",
+        "sees",
+        "seeing"
+      ]
+    },
+    {
+      "stem": "We save paper by ___ (use) both sides.",
+      "answers": [
+        "using"
+      ],
+      "why": "by 引出节约纸张的方法，use 先去 e。介词后接动作用 -ing 形式。说明做一件事的目的常用 to 加原形，先区分方法和目的。所以这里写 using。",
+      "ref": "6.33"
+    },
+    {
+      "stem": "We use both sides ___ paper.（表示目的）",
+      "answers": [
+        "to save"
+      ],
+      "why": "先写了做法，后面交代为了节约纸张。介词后接动作用 -ing 形式。说明做一件事的目的常用 to 加原形，先区分方法和目的。因此选 to save。",
+      "ref": "6.33",
+      "options": [
+        "saving",
+        "save",
+        "to save"
+      ]
+    },
+    {
+      "stem": "The teacher came in. We stopped ___ (talk) and sat quietly.（停止说话）",
+      "answers": [
+        "talking"
+      ],
+      "why": "进门后安静坐好，停止的是原来正在进行的谈话。stop doing 表示停止正在做的事。stop to do 是先停下原来的事，再去做另一件事。所以这里写 talking。",
+      "ref": "3.19"
+    },
+    {
+      "stem": "We walked for two hours. Then we stopped ___.（停下来休息）",
+      "answers": [
+        "to rest"
+      ],
+      "why": "原来的动作是走路，休息是停下来以后才去做的事。stop doing 表示停止正在做的事。stop to do 是先停下原来的事，再去做另一件事。因此选 to rest。",
+      "ref": "3.19",
+      "options": [
+        "resting",
+        "to rest",
+        "rest"
+      ]
+    },
+    {
+      "stem": "改正括号部分。She enjoys [to dance] with her friends. → ___",
+      "answers": [
+        "dancing"
+      ],
+      "why": "enjoy 的对象是跳舞，dance 不保留末尾不发音的 e。enjoy、keep 和 finish 后接动作时，常用动词的 -ing 形式。先认出空格前的动词，再检查拼写。所以这里写 dancing。",
+      "ref": "1.17"
+    },
+    {
+      "stem": "“You will go out soon. Remember ___ (close) the door before you leave.”",
+      "answers": [
+        "to close"
+      ],
+      "why": "还未出门，提醒对方一会儿要记得关门。remember to do 是记得要做某事，remember doing 是记得做过。判断事情已经发生还是尚待完成。所以这里写 to close。",
+      "ref": "1.19"
+    },
+    {
+      "stem": "I remember ___ (give) you my key yesterday.（记得给过）",
+      "answers": [
+        "giving"
+      ],
+      "why": "昨天给钥匙的动作已经发生，give 在 ing 前去 e。remember to do 是记得要做某事，remember doing 是记得做过。判断事情已经发生还是尚待完成。所以这里写 giving。",
+      "ref": "1.19"
+    },
+    {
+      "stem": "“This door won’t open. Try ___ it instead of pulling it.”（试试另一种方法）",
+      "answers": [
+        "pushing"
+      ],
+      "why": "从拉换成推是在试验解决办法，选 push 的 ing 形式。try to do 表示努力争取做到，try doing 常表示试一试某个办法。要结合目的和语境判断。因此选 pushing。",
+      "ref": "1.10",
+      "options": [
+        "pushes",
+        "push",
+        "pushing"
+      ]
+    },
+    {
+      "stem": "I didn’t want ___ (miss) the last bus.",
+      "answers": [
+        "to miss"
+      ],
+      "why": "didn’t 只让 want 还原，want 后仍需表达不想错过。want、plan、be ready 后面常接 to 加动词原形，表示想做、计划做或准备好做某事。所以这里写 to miss。",
+      "ref": "1.24"
+    },
+    {
+      "stem": "We went to the park ___ (pick up) litter.（表达目的）",
+      "answers": [
+        "to pick up"
+      ],
+      "why": "去公园的目的在于捡垃圾，短语动词 pick up 的两个词都要保留。介词后接动作用 -ing 形式。说明做一件事的目的常用 to 加原形，先区分方法和目的。所以这里写 to pick up。",
+      "ref": "6.33"
+    },
+    {
+      "stem": "The bell rang, but he kept drawing. At five he put down his pencil and stopped ___ (draw).",
+      "answers": [
+        "drawing"
+      ],
+      "why": "铃响后仍继续，放下笔才代表画画这件事结束。stop doing 表示停止正在做的事。stop to do 是先停下原来的事，再去做另一件事。所以这里写 drawing。",
+      "ref": "3.19"
+    },
+    {
+      "stem": "Choose the right pair. We help the Earth by ① ___ old bags. We do it ② ___ waste.",
+      "answers": [
+        "reusing, to cut"
+      ],
+      "why": "第一空 by 后说明做法，第二空解释这样做是为了减少浪费。介词后接动作用 -ing 形式。说明做一件事的目的常用 to 加原形，先区分方法和目的。因此选 reusing, to cut。",
+      "ref": "6.33",
+      "options": [
+        "reusing, to cut",
+        "reuse, to cut",
+        "to reuse, cutting"
+      ]
+    },
+    {
+      "stem": "He plans to write a story and enjoys ___ (read) stories too.",
+      "answers": [
+        "reading"
+      ],
+      "why": "plans 只管前面的 write，空格挨着 enjoys，应按后一个动词判断。enjoy、keep 和 finish 后接动作时，常用动词的 -ing 形式。先认出空格前的动词，再检查拼写。所以这里写 reading。",
+      "ref": "1.17"
+    },
+    {
+      "stem": "“I remember ___ (put) the card in this box last night. Where is it now?”",
+      "answers": [
+        "putting"
+      ],
+      "why": "现在找卡片，回忆的是昨晚放入的动作，put 先双写 t。remember to do 是记得要做某事，remember doing 是记得做过。判断事情已经发生还是尚待完成。所以这里写 putting。",
+      "ref": "1.19"
+    },
+    {
+      "stem": "选出合适的一组。We stopped ① ___ when the baby slept. Later we stopped on the way home ② ___ some milk.",
+      "answers": [
+        "singing, to buy"
+      ],
+      "why": "宝宝睡着后停止唱歌，回家途中停下来是为买牛奶，动作关系不同。stop doing 表示停止正在做的事。stop to do 是先停下原来的事，再去做另一件事。因此选 singing, to buy。",
+      "ref": "3.19",
+      "options": [
+        "to sing, buying",
+        "singing, to buy",
+        "to sing, to buy"
+      ]
+    },
+    {
+      "stem": "He tried ___ (lift) the box, but it was too heavy.（强调努力想举起来）",
+      "answers": [
+        "to lift"
+      ],
+      "why": "too heavy 说明举起很困难，强调为达到目标付出的努力。try to do 表示努力争取做到，try doing 常表示试一试某个办法。要结合目的和语境判断。所以这里写 to lift。",
+      "ref": "1.10"
+    },
+    {
+      "stem": "改正括号部分。Miss Li asked me [bringing] a map tomorrow. → ___",
+      "answers": [
+        "to bring"
+      ],
+      "why": "先找句中的请求者 Miss Li 和被请求的人 me。ask someone to do 表示请某人做某事，因此 me 后用 to bring，不能直接用 bringing。",
+      "ref": "3.21"
+    },
+    {
+      "stem": "“How did you learn the song?” “By ___ (listen) to it every day.”",
+      "answers": [
+        "listening"
+      ],
+      "why": "How 问办法，答句 By 后要把 listen 变成动名词，后面的 to 仍保留。介词后接动作用 -ing 形式。说明做一件事的目的常用 to 加原形，先区分方法和目的。所以这里写 listening。",
+      "ref": "6.33"
+    },
+    {
+      "stem": "I remember feeding the dog this morning. Please remember ___ (feed) it again tonight.",
+      "answers": [
+        "to feed"
+      ],
+      "why": "早上那次已经做过，今晚这次还没有做，后一个 remember 要表达提醒。remember to do 是记得要做某事，remember doing 是记得做过。判断事情已经发生还是尚待完成。所以这里写 to feed。",
+      "ref": "1.19"
+    },
+    {
+      "stem": "用英式拼写，只改括号内的部分。Ben wanted to sing, so he kept [to practise] after class. → ___",
+      "answers": [
+        "practising"
+      ],
+      "why": "wanted 后接 to sing 正确，但 kept 后用 ing，英式拼写 practise 去 e。enjoy、keep 和 finish 后接动作时，常用动词的 -ing 形式。先认出空格前的动词，再检查拼写。所以这里写 practising。",
+      "ref": "1.17"
+    }
+  ]
+}

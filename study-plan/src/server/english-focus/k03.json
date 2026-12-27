@@ -1,0 +1,300 @@
+{
+  "title": "一般过去时",
+  "guide": [
+    "过去的状态用 was 或 were。I、he、she、it 配 was，you、we、they 配 were。",
+    "过去已经完成的动作，用动词过去式。规则动词通常加 ed，原有词尾 e 时只加 d。",
+    "看到过去的时间后，再看动词是否规则。不规则动词要记住对应形式，不能直接加 ed。",
+    "过去的动作一般用 Did 提问，后接动词原形。肯定简答保留 did，否定简答用 didn’t。",
+    "讲同一段过去的经历，按动作发生的顺序检查各个动词。新动作接在 and 或 then 后也要用过去式。"
+  ],
+  "example": "Yesterday we were tired, but we finished the play. tired 表状态，we 后用 were。finish 描述做完演出这一动作，过去式是 finished。",
+  "items": [
+    {
+      "stem": "I ___ (be) ten last year.",
+      "answers": [
+        "was"
+      ],
+      "why": "last year 把年龄定位在去年，主语是 I。过去的状态用 was 或 were。I、he、she、it 配 was，you、we、they 配 were。所以这里写 was。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "We ___ our teacher last Sunday.",
+      "answers": [
+        "visited"
+      ],
+      "why": "last Sunday 指上周日，visit 是规则动词。过去已经完成的动作，用动词过去式。规则动词通常加 ed，原有词尾 e 时只加 d。因此选 visited。",
+      "ref": "1.31",
+      "options": [
+        "visited",
+        "visit",
+        "visits"
+      ]
+    },
+    {
+      "stem": "The bus ___ (come) at six yesterday.",
+      "answers": [
+        "came"
+      ],
+      "why": "昨天车来了，come 要把中间的 o 换成 a。看到过去的时间后，再看动词是否规则。不规则动词要记住对应形式，不能直接加 ed。所以这里写 came。",
+      "ref": "1.32"
+    },
+    {
+      "stem": "You ___ in the garden an hour ago.",
+      "answers": [
+        "were"
+      ],
+      "why": "ago 表示以前，you 即使只指一个人也配 were。过去的状态用 was 或 were。I、he、she、it 配 was，you、we、they 配 were。因此选 were。",
+      "ref": "1.28",
+      "options": [
+        "was",
+        "are",
+        "were"
+      ]
+    },
+    {
+      "stem": "My brother ___ (like) this toy when he was little.",
+      "answers": [
+        "liked"
+      ],
+      "why": "when he was little 说明小时候，like 末尾已有 e。过去已经完成的动作，用动词过去式。规则动词通常加 ed，原有词尾 e 时只加 d。所以这里写 liked。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "“Did they see the film last week?” “Yes, they ___.”",
+      "answers": [
+        "did"
+      ],
+      "why": "Did 开头问过去的经历，Yes 表示确实看过。过去的动作一般用 Did 提问，后接动词原形。肯定简答保留 did，否定简答用 didn’t。所以这里写 did。",
+      "ref": "1.37"
+    },
+    {
+      "stem": "The twins ___ their lunch at noon yesterday.",
+      "answers": [
+        "ate"
+      ],
+      "why": "yesterday 是过去，eat 的三个字母在过去式中重新排序。看到过去的时间后，再看动词是否规则。不规则动词要记住对应形式，不能直接加 ed。因此选 ate。",
+      "ref": "1.35",
+      "options": [
+        "eat",
+        "ate",
+        "eated"
+      ]
+    },
+    {
+      "stem": "Our hands ___ (be) dirty after the game yesterday.",
+      "answers": [
+        "were"
+      ],
+      "why": "hands 是复数，dirty 是比赛后的状态。过去的状态用 was 或 were。I、he、she、it 配 was，you、we、they 配 were。所以这里写 were。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "Leo ___ (open) the box two minutes ago.",
+      "answers": [
+        "opened"
+      ],
+      "why": "two minutes ago 说明已经打开，open 直接加 ed。过去已经完成的动作，用动词过去式。规则动词通常加 ed，原有词尾 e 时只加 d。所以这里写 opened。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "We ___ a small house ten years ago.",
+      "answers": [
+        "had"
+      ],
+      "why": "十年前拥有一间小房子，have 在这里表示拥有。看到过去的时间后，再看动词是否规则。不规则动词要记住对应形式，不能直接加 ed。因此选 had。",
+      "ref": "2.32",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ]
+    },
+    {
+      "stem": "___ Miss Sun take the train yesterday?（填助动词）",
+      "answers": [
+        "Did"
+      ],
+      "why": "动作 take 已经用原形，问的是昨天的出行。过去的动作一般用 Did 提问，后接动词原形。肯定简答保留 did，否定简答用 didn’t。所以这里写 Did。",
+      "ref": "1.37"
+    },
+    {
+      "stem": "There ___ only one seat left when we arrived.",
+      "answers": [
+        "was"
+      ],
+      "why": "arrived 提示过去，there 后的 one seat 决定单数。过去的状态用 was 或 were。I、he、she、it 配 was，you、we、they 配 were。因此选 was。",
+      "ref": "1.28",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ]
+    },
+    {
+      "stem": "My uncle ___ (teach) me this song last night.",
+      "answers": [
+        "taught"
+      ],
+      "why": "叔叔昨晚教我唱歌，teach 的过去式有字母组合 aught。看到过去的时间后，再看动词是否规则。不规则动词要记住对应形式，不能直接加 ed。所以这里写 taught。",
+      "ref": "1.34"
+    },
+    {
+      "stem": "The class ___ (use) both sides of the paper last term.",
+      "answers": [
+        "used"
+      ],
+      "why": "last term 是上学期，use 已经以 e 收尾。过去已经完成的动作，用动词过去式。规则动词通常加 ed，原有词尾 e 时只加 d。所以这里写 used。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "Sam got up and ___ his bed before breakfast yesterday.",
+      "answers": [
+        "made"
+      ],
+      "why": "got up 和整理床铺是昨天先后完成的两件事。讲同一段过去的经历，按动作发生的顺序检查各个动词。新动作接在 and 或 then 后也要用过去式。因此选 made。",
+      "ref": "8.27",
+      "options": [
+        "makes",
+        "make",
+        "made"
+      ]
+    },
+    {
+      "stem": "Where ___ (be) your new shoes this morning? I found them under the sofa.",
+      "answers": [
+        "were"
+      ],
+      "why": "后面的 found 说明事情已发生，shoes 是一双鞋的复数表达。过去的状态用 was 或 were。I、he、she、it 配 was，you、we、they 配 were。所以这里写 were。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "“Did Ann bring an umbrella?” “No, she ___.”",
+      "answers": [
+        "didn't",
+        "did not"
+      ],
+      "why": "问过去有没有带伞，不能用现在时 doesn’t 简答。过去的动作一般用 Did 提问，后接动词原形。肯定简答保留 did，否定简答用 didn’t。所以这里写 didn't。",
+      "ref": "1.37"
+    },
+    {
+      "stem": "My grandparents ___ rice here in the 1990s.",
+      "answers": [
+        "grew"
+      ],
+      "why": "过去种水稻用 grew，grew up 是人长大，不能直接接 rice。看到过去的时间后，再看动词是否规则。不规则动词要记住对应形式，不能直接加 ed。因此选 grew。",
+      "ref": "3.43",
+      "options": [
+        "grew",
+        "grew up",
+        "grow"
+      ]
+    },
+    {
+      "stem": "改正括号里的词。Last month our neighbours [move] to a new home. → ___",
+      "answers": [
+        "moved"
+      ],
+      "why": "搬家发生在上个月，move 只需再加 d。过去已经完成的动作，用动词过去式。规则动词通常加 ed，原有词尾 e 时只加 d。所以这里写 moved。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "We went to the farm, picked some apples and ___ (take) them home.",
+      "answers": [
+        "took"
+      ],
+      "why": "前面的 went 和 picked 给出时间线，最后把苹果带走。讲同一段过去的经历，按动作发生的顺序检查各个动词。新动作接在 and 或 then 后也要用过去式。所以这里写 took。",
+      "ref": "8.27"
+    },
+    {
+      "stem": "I read a story to Grandma last night. 句中 read 与哪个词同音？___",
+      "answers": [
+        "red"
+      ],
+      "why": "昨晚读过，read 的过去式拼写不变，但读音变成 /red/。看到过去的时间后，再看动词是否规则。不规则动词要记住对应形式，不能直接加 ed。因此选 red。",
+      "ref": "8.32",
+      "options": [
+        "ride",
+        "red",
+        "road"
+      ]
+    },
+    {
+      "stem": "补全对话。“Was the show good?” “Yes. You ___ (be) great on stage!”",
+      "answers": [
+        "were"
+      ],
+      "why": "问的是 show，回答转而称赞 you，不能照抄 Was。过去的状态用 was 或 were。I、he、she、it 配 was，you、we、they 配 were。所以这里写 were。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "A boy found my key and ___ (give) it back. I thanked him.",
+      "answers": [
+        "gave"
+      ],
+      "why": "第二个动作是归还，give 的过去式为 gave。讲同一段过去的经历，按动作发生的顺序检查各个动词。新动作接在 and 或 then 后也要用过去式。所以这里写 gave。",
+      "ref": "8.27"
+    },
+    {
+      "stem": "改写到昨天。The girl dances after class.\n___（保留 after class，加 yesterday）",
+      "answers": [
+        "The girl danced after class yesterday.",
+        "Yesterday the girl danced after class."
+      ],
+      "why": "原句 dances 表示习惯，改写先还原 dance，再写过去式。过去已经完成的动作，用动词过去式。规则动词通常加 ed，原有词尾 e 时只加 d。所以这里写 The girl danced after class yesterday。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "“How many cards did you sell?” “We ___ (sell) nine.”",
+      "answers": [
+        "sold"
+      ],
+      "why": "问句有 did 所以用 sell，答句没有助动词，应改成 sold。看到过去的时间后，再看动词是否规则。不规则动词要记住对应形式，不能直接加 ed。所以这里写 sold。",
+      "ref": "1.33"
+    },
+    {
+      "stem": "把陈述句改成一般疑问句。Jack walked home after lunch.\n___",
+      "answers": [
+        "Did Jack walk home after lunch?"
+      ],
+      "why": "walked 是具体动作，改问句把表示过去的任务交给 Did。过去的动作一般用 Did 提问，后接动词原形。肯定简答保留 did，否定简答用 didn’t。所以这里写 Did Jack walk home after lunch。",
+      "ref": "1.37"
+    },
+    {
+      "stem": "The fruit on these plates ___ fresh when I bought it.",
+      "answers": [
+        "was"
+      ],
+      "why": "fruit 指水果整体，it 也说明按单数处理，plates 只说位置。过去的状态用 was 或 were。I、he、she、it 配 was，you、we、they 配 were。因此选 was。",
+      "ref": "1.28",
+      "options": [
+        "were",
+        "are",
+        "was"
+      ]
+    },
+    {
+      "stem": "At dinner last night, Aunt Li put the cake on the table. Then she ___ (cut) it.",
+      "answers": [
+        "cut"
+      ],
+      "why": "last night 说明是过去的事，put 和 cut 的过去式恰好都与原形同形。讲同一段过去的经历，按动作发生的顺序检查各个动词。新动作接在 and 或 then 后也要用过去式。所以这里写 cut。",
+      "ref": "8.27"
+    },
+    {
+      "stem": "Last Friday Ben went to the zoo. What did he see? He ___ (see) three young tigers.",
+      "answers": [
+        "saw"
+      ],
+      "why": "回答要说见到了什么，see 的过去式为 saw，主语 he 不再加 s。看到过去的时间后，再看动词是否规则。不规则动词要记住对应形式，不能直接加 ed。所以这里写 saw。",
+      "ref": "2.33"
+    },
+    {
+      "stem": "Yesterday the wind blew my hat away. I ran after it but ___ (fall) down.",
+      "answers": [
+        "fell"
+      ],
+      "why": "blew 和 ran 表示昨天的经过，转折后的摔倒也发生在当时。讲同一段过去的经历，按动作发生的顺序检查各个动词。新动作接在 and 或 then 后也要用过去式。所以这里写 fell。",
+      "ref": "8.27"
+    }
+  ]
+}

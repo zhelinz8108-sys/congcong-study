@@ -1,0 +1,326 @@
+{
+  "title": "What 与 How 感叹句",
+  "guide": [
+    "先找被夸的部分。感叹一个名词短语用 What，直接突出形容词或副词用 How。",
+    "单数可数名词通常要带 a 或 an，按后面第一个音来选。复数和不可数名词前不要硬加冠词。",
+    "读到末尾再判断。How nice the bag is! 中 the bag 是主语，放在 nice 后面，不要误作 nice 后的中心名词。"
+  ],
+  "example": "What a useful box! useful 的首音是辅音 /j/。How useful the box is! 换用 How 后，把 the box 放在形容词之后。",
+  "items": [
+    {
+      "stem": "选出正确的感叹句开头。\n___ lovely cat it is!",
+      "answers": [
+        "What a"
+      ],
+      "why": "cat 是单数可数名词，感叹整个名词短语用 What。读 lovely 的第一个音，它是辅音，所以连冠词一起写 What a。",
+      "ref": "7.24",
+      "options": [
+        "What",
+        "What an",
+        "What a"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ tall trees they are!",
+      "answers": [
+        "What"
+      ],
+      "why": "中心词 trees 是复数名词，不能在前面加只修饰单数的 a 或 an。保留名词短语 tall trees，所以由 What 引导。",
+      "ref": "7.25"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ good news it is!",
+      "answers": [
+        "What"
+      ],
+      "why": "中心词 news 是不可数名词，即使指眼前这一份也不能随意加 a 或 an。保留名词短语 good news，所以由 What 引导。",
+      "ref": "7.26",
+      "options": [
+        "What",
+        "How",
+        "What a"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ warm the water is!",
+      "answers": [
+        "How"
+      ],
+      "why": "warm 是形容词，说明主语的特点。这里直接感叹这个特点，用 How，后面保留 the water is 的陈述语序。",
+      "ref": "7.27"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ interesting story it is!",
+      "answers": [
+        "What an"
+      ],
+      "why": "story 是单数可数名词，感叹整个名词短语用 What。读 interesting 的第一个音，它是元音，所以连冠词一起写 What an。",
+      "ref": "7.24",
+      "options": [
+        "How",
+        "What a",
+        "What an"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ big eyes the rabbit has!",
+      "answers": [
+        "What"
+      ],
+      "why": "中心词 eyes 是复数名词，不能在前面加只修饰单数的 a 或 an。保留名词短语 big eyes，所以由 What 引导。",
+      "ref": "7.25"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ fast the train goes!",
+      "answers": [
+        "How"
+      ],
+      "why": "fast 是副词，修饰后面的动作。这里直接感叹这个特点，用 How，后面保留 the train goes 的陈述语序。",
+      "ref": "7.28",
+      "options": [
+        "How",
+        "What a",
+        "What"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ nice weather it is!",
+      "answers": [
+        "What"
+      ],
+      "why": "中心词 weather 是不可数名词，即使指眼前这一份也不能随意加 a 或 an。保留名词短语 nice weather，所以由 What 引导。",
+      "ref": "7.26"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ small snail it is!",
+      "answers": [
+        "What a"
+      ],
+      "why": "snail 是单数可数名词，感叹整个名词短语用 What。读 small 的第一个音，它是辅音，所以连冠词一起写 What a。",
+      "ref": "7.24",
+      "options": [
+        "What a",
+        "What",
+        "What an"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ happy the players are!",
+      "answers": [
+        "How"
+      ],
+      "why": "happy 是形容词，说明主语的特点。这里直接感叹这个特点，用 How，后面保留 the players are 的陈述语序。",
+      "ref": "7.27"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ old photo this is!",
+      "answers": [
+        "What an"
+      ],
+      "why": "photo 是单数可数名词，感叹整个名词短语用 What。读 old 的第一个音，它是元音，所以连冠词一起写 What an。",
+      "ref": "7.24",
+      "options": [
+        "What a",
+        "What an",
+        "How"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ useful bag it is!",
+      "answers": [
+        "What a"
+      ],
+      "why": "bag 是单数可数名词，感叹整个名词短语用 What。读 useful 的第一个音，它是辅音，所以连冠词一起写 What a。",
+      "ref": "7.24"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ clean water it is!",
+      "answers": [
+        "What"
+      ],
+      "why": "中心词 water 是不可数名词，即使指眼前这一份也不能随意加 a 或 an。保留名词短语 clean water，所以由 What 引导。",
+      "ref": "7.26",
+      "options": [
+        "What",
+        "What a",
+        "How"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ funny stories they are!",
+      "answers": [
+        "What"
+      ],
+      "why": "中心词 stories 是复数名词，不能在前面加只修饰单数的 a 或 an。保留名词短语 funny stories，所以由 What 引导。",
+      "ref": "7.25"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ well she sings!",
+      "answers": [
+        "How"
+      ],
+      "why": "well 是副词，修饰后面的动作。这里直接感叹这个特点，用 How，后面保留 she sings 的陈述语序。",
+      "ref": "7.28",
+      "options": [
+        "What",
+        "How",
+        "What a"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ beautiful music it is!",
+      "answers": [
+        "What"
+      ],
+      "why": "中心词 music 是不可数名词，即使指眼前这一份也不能随意加 a 或 an。保留名词短语 beautiful music，所以由 What 引导。",
+      "ref": "7.26"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ loudly the boys shouted!",
+      "answers": [
+        "How"
+      ],
+      "why": "loudly 是副词，修饰后面的动作。这里直接感叹这个特点，用 How，后面保留 the boys shouted 的陈述语序。",
+      "ref": "7.28",
+      "options": [
+        "What a",
+        "How",
+        "What"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ honest child he is!",
+      "answers": [
+        "What an"
+      ],
+      "why": "child 是单数可数名词，感叹整个名词短语用 What。读 honest 的第一个音，它是元音，所以连冠词一起写 What an。",
+      "ref": "7.24"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ bright stars those are!",
+      "answers": [
+        "What"
+      ],
+      "why": "中心词 stars 是复数名词，不能在前面加只修饰单数的 a 或 an。保留名词短语 bright stars，所以由 What 引导。",
+      "ref": "7.25",
+      "options": [
+        "How",
+        "What",
+        "What a"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ exciting game it was!",
+      "answers": [
+        "What an"
+      ],
+      "why": "game 是单数可数名词，感叹整个名词短语用 What。读 exciting 的第一个音，它是元音，所以连冠词一起写 What an。",
+      "ref": "7.24"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ fresh air it is!",
+      "answers": [
+        "What"
+      ],
+      "why": "中心词 air 是不可数名词，即使指眼前这一份也不能随意加 a 或 an。保留名词短语 fresh air，所以由 What 引导。",
+      "ref": "7.26",
+      "options": [
+        "How",
+        "What a",
+        "What"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ carefully he drew the map!",
+      "answers": [
+        "How"
+      ],
+      "why": "carefully 是副词，修饰后面的动作。这里直接感叹这个特点，用 How，后面保留 he drew the map 的陈述语序。",
+      "ref": "7.28"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ beautiful flowers they picked!",
+      "answers": [
+        "What"
+      ],
+      "why": "中心词 flowers 是复数名词，不能在前面加只修饰单数的 a 或 an。保留名词短语 beautiful flowers，所以由 What 引导。",
+      "ref": "7.25",
+      "options": [
+        "What a",
+        "What",
+        "How"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ clever her idea is!",
+      "answers": [
+        "How"
+      ],
+      "why": "clever 是形容词，说明主语的特点。这里直接感叹这个特点，用 How，后面保留 her idea is 的陈述语序。",
+      "ref": "7.27"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ easy question that was!",
+      "answers": [
+        "What an"
+      ],
+      "why": "question 是单数可数名词，感叹整个名词短语用 What。读 easy 的第一个音，它是元音，所以连冠词一起写 What an。",
+      "ref": "7.24",
+      "options": [
+        "What an",
+        "How",
+        "What a"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ hard the farmers work!",
+      "answers": [
+        "How"
+      ],
+      "why": "hard 是副词，修饰后面的动作。这里直接感叹这个特点，用 How，后面保留 the farmers work 的陈述语序。",
+      "ref": "7.28"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ good advice it is!",
+      "answers": [
+        "What"
+      ],
+      "why": "中心词 advice 是不可数名词，即使指眼前这一份也不能随意加 a 或 an。保留名词短语 good advice，所以由 What 引导。",
+      "ref": "7.26",
+      "options": [
+        "What a",
+        "How",
+        "What"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ unusual hat she made!",
+      "answers": [
+        "What an"
+      ],
+      "why": "hat 是单数可数名词，感叹整个名词短语用 What。读 unusual 的第一个音，它是元音，所以连冠词一起写 What an。",
+      "ref": "7.24"
+    },
+    {
+      "stem": "选出正确的感叹句开头。\n___ sweet these peaches are!",
+      "answers": [
+        "How"
+      ],
+      "why": "sweet 是形容词，说明主语的特点。这里直接感叹这个特点，用 How，后面保留 these peaches are 的陈述语序。",
+      "ref": "7.27",
+      "options": [
+        "What",
+        "What a",
+        "How"
+      ]
+    },
+    {
+      "stem": "用 What 或 How 补全感叹句，必要时连同 a 或 an 一起填。\n___ long journey they had!",
+      "answers": [
+        "What a"
+      ],
+      "why": "journey 是单数可数名词，感叹整个名词短语用 What。读 long 的第一个音，它是辅音，所以连冠词一起写 What a。",
+      "ref": "7.24"
+    }
+  ]
+}

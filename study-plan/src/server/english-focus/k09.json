@@ -1,0 +1,297 @@
+{
+  "title": "did 与 didn’t 后的动词还原",
+  "guide": [
+    "Did 本身已表示过去，后面的动作词要还原。先确认原形，不能继续写过去式或第三人称单数。",
+    "过去没做某事，用 didn’t 或 did not 加动词原形。先写原形，去掉时态变化，保留原来的宾语。",
+    "第一个 did 是帮助提问或否定的助动词。表示“做”这件事的第二个动词仍要用原形 do。",
+    "用 Did 问过去的动作，简答保留 did 或 didn’t。若回答完整经历，肯定陈述里的动词仍用过去式。",
+    "问动作落在谁身上，需要 did 加主语和动词原形。若 Who 本身是动作发出者，通常直接接过去式。"
+  ],
+  "example": "Did he go home? He didn’t go home. 过去时由 did 承担，后面的 go 用原形。肯定陈述才写 He went home。",
+  "items": [
+    {
+      "stem": "Did he ___ to the farm last week?",
+      "answers": [
+        "go"
+      ],
+      "why": "went 的原形是 go，句首已经有 Did。Did 本身已表示过去，后面的动作词要还原。先确认原形，不能继续写过去式或第三人称单数。因此选 go。",
+      "ref": "2.35",
+      "options": [
+        "go",
+        "went",
+        "goes"
+      ]
+    },
+    {
+      "stem": "We didn't ___ (play) football yesterday.",
+      "answers": [
+        "play"
+      ],
+      "why": "play 规则变化后的 played 在否定句里要还原。过去没做某事，用 didn’t 或 did not 加动词原形。先写原形，去掉时态变化，保留原来的宾语。所以这里写 play。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "Did the boy ___ (take) your seat?",
+      "answers": [
+        "take"
+      ],
+      "why": "the boy 虽然是单数，也不能加 s。Did 本身已表示过去，后面的动作词要还原。先确认原形，不能继续写过去式或第三人称单数。所以这里写 take。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "I did not ___ a sign by the river.",
+      "answers": [
+        "see"
+      ],
+      "why": "完整的 did not 和缩写 didn’t 用法一样，saw 还原为 see。过去没做某事，用 didn’t 或 did not 加动词原形。先写原形，去掉时态变化，保留原来的宾语。因此选 see。",
+      "ref": "2.36",
+      "options": [
+        "saw",
+        "seeing",
+        "see"
+      ]
+    },
+    {
+      "stem": "What did you ___ (do) after the show?",
+      "answers": [
+        "do"
+      ],
+      "why": "前面的 did 只负责提问，空格才表示做了什么。第一个 did 是帮助提问或否定的助动词。表示“做”这件事的第二个动词仍要用原形 do。所以这里写 do。",
+      "ref": "2.38"
+    },
+    {
+      "stem": "Did Ann ___ (come) with you last night?",
+      "answers": [
+        "come"
+      ],
+      "why": "如果陈述到来写 came，问句改回 come。Did 本身已表示过去，后面的动作词要还原。先确认原形，不能继续写过去式或第三人称单数。所以这里写 come。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "She didn't ___ a ticket.",
+      "answers": [
+        "buy"
+      ],
+      "why": "bought 表示买了，买的原形是 buy。过去没做某事，用 didn’t 或 did not 加动词原形。先写原形，去掉时态变化，保留原来的宾语。因此选 buy。",
+      "ref": "2.36",
+      "options": [
+        "bought",
+        "buy",
+        "buys"
+      ]
+    },
+    {
+      "stem": "“Did the baby cry?” “Yes, she ___.”",
+      "answers": [
+        "did"
+      ],
+      "why": "这里是肯定简答，空后没有其他实义动词。用 Did 问过去的动作，简答保留 did 或 didn’t。若回答完整经历，肯定陈述里的动词仍用过去式。所以这里写 did。",
+      "ref": "2.37"
+    },
+    {
+      "stem": "Ben didn't ___ (eat) the last apple.",
+      "answers": [
+        "eat"
+      ],
+      "why": "ate 只有在肯定叙述时才表示吃了。过去没做某事，用 didn’t 或 did not 加动词原形。先写原形，去掉时态变化，保留原来的宾语。所以这里写 eat。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "When did they ___ the club?",
+      "answers": [
+        "start"
+      ],
+      "why": "When 放在最前面并不改变 did 后的规则。Did 本身已表示过去，后面的动作词要还原。先确认原形，不能继续写过去式或第三人称单数。因此选 start。",
+      "ref": "2.35",
+      "options": [
+        "started",
+        "start",
+        "starts"
+      ]
+    },
+    {
+      "stem": "改正括号里的词。Did Mr Brown [taught] you English? → ___",
+      "answers": [
+        "teach"
+      ],
+      "why": "taught 的原形是 teach，Mr Brown 不改变这个选择。Did 本身已表示过去，后面的动作词要还原。先确认原形，不能继续写过去式或第三人称单数。所以这里写 teach。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "改正括号里的词。I didn't [brought] my lunch. → ___",
+      "answers": [
+        "bring"
+      ],
+      "why": "brought 有 r，原形为 bring，不能写成 buy。过去没做某事，用 didn’t 或 did not 加动词原形。先写原形，去掉时态变化，保留原来的宾语。所以这里写 bring。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "My brother didn't ___ his homework at school.",
+      "answers": [
+        "do"
+      ],
+      "why": "do his homework 表示做作业，didn’t 只表示过去的否定。第一个 did 是帮助提问或否定的助动词。表示“做”这件事的第二个动词仍要用原形 do。因此选 do。",
+      "ref": "2.38",
+      "options": [
+        "do",
+        "did",
+        "does"
+      ]
+    },
+    {
+      "stem": "How many photos did your sister ___ (send) to you?",
+      "answers": [
+        "send"
+      ],
+      "why": "句首的数量和中间的 sister 都不影响 send 的形式。Did 本身已表示过去，后面的动作词要还原。先确认原形，不能继续写过去式或第三人称单数。所以这里写 send。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "“Did Tom win?” “Yes. He ___ (win) two games.”",
+      "answers": [
+        "won"
+      ],
+      "why": "这里是完整句，He 后没有助动词，win 必须用过去式 won。用 Did 问过去的动作，简答保留 did 或 didn’t。若回答完整经历，肯定陈述里的动词仍用过去式。所以这里写 won。",
+      "ref": "2.37"
+    },
+    {
+      "stem": "把 saw 这一处变成否定形式。Mum saw the note. → Mum ___ the note.",
+      "answers": [
+        "didn't see",
+        "did not see"
+      ],
+      "why": "把 saw 还原成 see，再把过去的否定放在前面。过去没做某事，用 didn’t 或 did not 加动词原形。先写原形，去掉时态变化，保留原来的宾语。所以这里写 didn't see。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "“Where did your uncle ___ in 2010?”",
+      "answers": [
+        "live"
+      ],
+      "why": "即使有 in 2010 提示过去，live 也不再加 d。Did 本身已表示过去，后面的动作词要还原。先确认原形，不能继续写过去式或第三人称单数。因此选 live。",
+      "ref": "2.35",
+      "options": [
+        "lived",
+        "lives",
+        "live"
+      ]
+    },
+    {
+      "stem": "纠正第二个 did。Why did they did that? → Why did they ___ that?",
+      "answers": [
+        "do"
+      ],
+      "why": "助动词和表示做事的动词挨得不近，两者仍要分工。第一个 did 是帮助提问或否定的助动词。表示“做”这件事的第二个动词仍要用原形 do。所以这里写 do。",
+      "ref": "2.38"
+    },
+    {
+      "stem": "I didn't ___ (read) his diary.（填写单词）",
+      "answers": [
+        "read"
+      ],
+      "why": "这里读作 /riːd/，read 原形和过去式拼写相同。过去没做某事，用 didn’t 或 did not 加动词原形。先写原形，去掉时态变化，保留原来的宾语。所以这里写 read。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "“Did you find the owner?” “No, we ___.”",
+      "answers": [
+        "didn't",
+        "did not"
+      ],
+      "why": "No 表示未找到，简答到否定助动词就结束。用 Did 问过去的动作，简答保留 did 或 didn’t。若回答完整经历，肯定陈述里的动词仍用过去式。所以这里写 didn't。",
+      "ref": "2.37"
+    },
+    {
+      "stem": "把陈述句改为一般疑问句。Lily grew flowers here.\n___",
+      "answers": [
+        "Did Lily grow flowers here?"
+      ],
+      "why": "把过去式 grew 还原为 grow，主语前加 Did。Did 本身已表示过去，后面的动作词要还原。先确认原形，不能继续写过去式或第三人称单数。所以这里写 Did Lily grow flowers here。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "改为否定句。Mike had a camera then.\n___",
+      "answers": [
+        "Mike didn't have a camera then.",
+        "Mike did not have a camera then."
+      ],
+      "why": "had 表示拥有，didn’t 后用 have，不能写 has。过去没做某事，用 didn’t 或 did not 加动词原形。先写原形，去掉时态变化，保留原来的宾语。所以这里写 Mike didn't have a camera then。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "“Who ___ the lost watch?” “Sam did.”",
+      "answers": [
+        "found"
+      ],
+      "why": "这里问捡到手表的人，Who 就是主语。问动作落在谁身上，需要 did 加主语和动词原形。若 Who 本身是动作发出者，通常直接接过去式。因此选 found。",
+      "ref": "3.32",
+      "options": [
+        "found",
+        "find",
+        "did found"
+      ]
+    },
+    {
+      "stem": "“Who did Sam ___ (help) yesterday?” “He helped an old man.”",
+      "answers": [
+        "help"
+      ],
+      "why": "Sam 已经是帮助者，Who 指被帮助的老人。问动作落在谁身上，需要 did 加主语和动词原形。若 Who 本身是动作发出者，通常直接接过去式。所以这里写 help。",
+      "ref": "3.33"
+    },
+    {
+      "stem": "They went to town in May.（对 in May 提问，用 When）\n___",
+      "answers": [
+        "When did they go to town?"
+      ],
+      "why": "删去时间短语，When 后加 did，went 要还原成 go。Did 本身已表示过去，后面的动作词要还原。先确认原形，不能继续写过去式或第三人称单数。所以这里写 When did they go to town。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "按原句时态提问。Joe did the dishes.（用 What 询问 Joe 做了什么）\n___",
+      "answers": [
+        "What did Joe do?"
+      ],
+      "why": "did the dishes 是洗碗，提问整个动作后需要用 do 代替。第一个 did 是帮助提问或否定的助动词。表示“做”这件事的第二个动词仍要用原形 do。所以这里写 What did Joe do。",
+      "ref": "2.38"
+    },
+    {
+      "stem": "整句改错。I didn’t wrote the card, but I drew the picture.\n___",
+      "answers": [
+        "I didn't write the card, but I drew the picture.",
+        "I did not write the card, but I drew the picture."
+      ],
+      "why": "只改第一个分句，wrote 要还原为 write，but 后的 drew 是肯定叙述。过去没做某事，用 didn’t 或 did not 加动词原形。先写原形，去掉时态变化，保留原来的宾语。所以这里写 I didn't write the card, but I drew the picture。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "“Did Anna make a cake?” “No. She ___ some bread instead.”",
+      "answers": [
+        "made"
+      ],
+      "why": "No 否定做蛋糕，后半句肯定做了面包，必须写 made。用 Did 问过去的动作，简答保留 did 或 didn’t。若回答完整经历，肯定陈述里的动词仍用过去式。因此选 made。",
+      "ref": "2.37",
+      "options": [
+        "make",
+        "made",
+        "makes"
+      ]
+    },
+    {
+      "stem": "“How did the children ___ (get) home?” “They took the bus.”",
+      "answers": [
+        "get"
+      ],
+      "why": "答句 took 是过去式，问句有 did，不能仿照答句写 got。Did 本身已表示过去，后面的动作词要还原。先确认原形，不能继续写过去式或第三人称单数。所以这里写 get。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "改正两个动词，只填括号内应有的部分。They didn't [sang or danced] yesterday. → ___",
+      "answers": [
+        "sing or dance"
+      ],
+      "why": "同一个 didn’t 管两个并列动作，sang 和 danced 都要还原。过去没做某事，用 didn’t 或 did not 加动词原形。先写原形，去掉时态变化，保留原来的宾语。所以这里写 sing or dance。",
+      "ref": "2.36"
+    }
+  ]
+}

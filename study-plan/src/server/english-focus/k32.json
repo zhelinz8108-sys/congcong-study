@@ -1,0 +1,337 @@
+{
+  "title": "高频易错句型",
+  "guide": [
+    "读前后两句辨清动作先后，再看空后是人、物还是另一个动作。相似的汉语说法常常要用不同的英语结构。",
+    "重点检查主谓一致、助动词后用原形、介词后用动名词。不要套用另一句中的人称或时态。",
+    "改错时先把时间和主语固定住，核对题目限定的是单词、短语还是整句话。"
+  ],
+  "example": "Did the boys make the sign? Yes, they did. 问句已经有 Did，make 不再用过去式。回答用 they 代替 the boys。",
+  "items": [
+    {
+      "stem": "The stage is dark. The boy is afraid ___ go up alone.",
+      "answers": [
+        "to"
+      ],
+      "why": "空后已经给动词原形 go，用 be afraid to do 说明不敢做。afraid 是形容词，前面常有 am、is、are、was 或 were。",
+      "ref": "1.11",
+      "options": [
+        "of",
+        "to",
+        "for"
+      ]
+    },
+    {
+      "stem": "The children enjoy ___ their own stories.",
+      "answers": [
+        "telling"
+      ],
+      "why": "孩子们喜欢讲自己的故事，enjoy 后接动词的 -ing 形式。tell 直接加 ing 写成 telling，不能在 enjoy 后接 to tell。",
+      "ref": "1.17",
+      "options": [
+        "tell",
+        "telling",
+        "to tell"
+      ]
+    },
+    {
+      "stem": "Could you ask Jack ___ the chairs inside?",
+      "answers": [
+        "to carry"
+      ],
+      "why": "ask 后已经给出 Jack，被请求的人后面接 to 加原形。ask 后先放收到请求的人，再接 to 和动词原形。",
+      "ref": "1.21",
+      "options": [
+        "carried",
+        "to carry",
+        "carries"
+      ]
+    },
+    {
+      "stem": "Each of the three bags ___ a name on it.",
+      "answers": [
+        "has"
+      ],
+      "why": "真正主语是 each，后面出现 bags 不能把谓语带成复数。each of us 表示我们每个人。",
+      "ref": "2.25",
+      "options": [
+        "having",
+        "has",
+        "have"
+      ]
+    },
+    {
+      "stem": "Did your uncle ___ the old TV himself?",
+      "answers": [
+        "fix"
+      ],
+      "why": "问句已有 Did，后面用 fix，不能因 uncle 是单数就用 fixes。无论主语是 I、he 还是 they，问过去的动作都可以用 Did。",
+      "ref": "2.35",
+      "options": [
+        "fixes",
+        "fixed",
+        "fix"
+      ]
+    },
+    {
+      "stem": "Two ___ paper are enough for the cards.",
+      "answers": [
+        "pieces of"
+      ],
+      "why": "纸要用量词来数，two 限定 pieces 为复数。paper 表示纸这种材料时不可数。一张是 a piece of paper，多张就把 piece 改成 pieces。",
+      "ref": "3.10",
+      "options": [
+        "piece of",
+        "pieces of",
+        "papers of"
+      ]
+    },
+    {
+      "stem": "The first baby in this village in 2020 ___ born in May.",
+      "answers": [
+        "was"
+      ],
+      "why": "2020 提示过去，主语 baby 是一个人，用 was born。be born in Beijing 表示出生在北京。",
+      "ref": "3.27",
+      "options": [
+        "was",
+        "were",
+        "is"
+      ]
+    },
+    {
+      "stem": "Today is Jane's ___ birthday. She is eleven now.",
+      "answers": [
+        "eleventh"
+      ],
+      "why": "年龄 eleven 说的是十一岁，要表示第十一个生日，必须用序数词 eleventh。前面已有 Jane’s，因此不用再写 the。",
+      "ref": "4.21",
+      "options": [
+        "eleventh",
+        "eleven",
+        "eleven's"
+      ]
+    },
+    {
+      "stem": "The road ___ clean after our work tomorrow.",
+      "answers": [
+        "will be"
+      ],
+      "why": "clean 在这里是状态，要用 will be，will 后不能用 is。用 will 说将来的状态，形容词前要加 be。",
+      "ref": "5.21",
+      "options": [
+        "will is",
+        "will",
+        "will be"
+      ]
+    },
+    {
+      "stem": "The boys ___ the tap now. Look at them!（用 turn off，填三个词）",
+      "answers": [
+        "are turning off"
+      ],
+      "why": "Look 和 now 描述眼前正在做的事，复数主语用 are 再加 turning off。平时常做用一般现在时，说明过去已经做了用过去式，承诺以后做可用 will。",
+      "ref": "6.25"
+    },
+    {
+      "stem": "The bus driver sits ___ the bus. He is inside.",
+      "answers": [
+        "in the front of"
+      ],
+      "why": "后一句的 inside 明确司机在车内。车厢内部前端用 in the front of，若写 in front of 则是站在车外的前方。",
+      "ref": "1.14",
+      "options": [
+        "in front of",
+        "behind",
+        "in the front of"
+      ]
+    },
+    {
+      "stem": "Mum and I ___ at the show yesterday. We were at home.（用缩写填一个词）",
+      "answers": [
+        "weren't"
+      ],
+      "why": "主语包括两个人，过去的地点状态用 were，在家说明并不在演出现场。原句有 was 或 were，直接加 not。",
+      "ref": "1.38"
+    },
+    {
+      "stem": "People call him ___ honest seller.（填冠词）",
+      "answers": [
+        "an"
+      ],
+      "why": "与冠词相邻的是 honest，开头的 h 不发音，听第一个元音。a 和 an 要根据下一个词的起始读音来选。",
+      "ref": "2.02"
+    },
+    {
+      "stem": "What did she ___ after class? She drew a fish.（用 do）",
+      "answers": [
+        "do"
+      ],
+      "why": "问做的事情，did 帮助提问，还需要 do 表示未知的动作。do 表示做某事，过去式是 did。",
+      "ref": "2.38"
+    },
+    {
+      "stem": "“Don't run here,” Miss Gu said. → Miss Gu asked us ___ run there.（补两个词）",
+      "answers": [
+        "not to"
+      ],
+      "why": "转述否定请求用 ask someone not to do，not 放在 to 前。ask someone to do something 表示请某人做某事。",
+      "ref": "3.21"
+    },
+    {
+      "stem": "Who ___ the children to sing last year? Mr Hu did.（用 teach，填一个词）",
+      "answers": [
+        "taught"
+      ],
+      "why": "Who 问教歌的人，直接作主语，保留过去式 taught。想知道谁做了动作，把陈述句中做事的人换成 Who。",
+      "ref": "3.32"
+    },
+    {
+      "stem": "These are my mother's parents. The house belongs to both of them. It is my ___ house.（用 grandparents 的所有格）",
+      "answers": [
+        "grandparents'"
+      ],
+      "why": "房屋归两位长辈，grandparents 本身已经以复数 s 结尾，只加撇号。一位祖辈用 grandparent，两位祖父母合称 grandparents。",
+      "ref": "4.33"
+    },
+    {
+      "stem": "“Shall we start at nine?” “That sounds ___.”",
+      "answers": [
+        "good"
+      ],
+      "why": "sounds 这里说明建议听起来怎么样，后接形容词 good。评价听到的主意常用 sound 加形容词，如 sound great。",
+      "ref": "5.30",
+      "options": [
+        "well done",
+        "good",
+        "to good"
+      ]
+    },
+    {
+      "stem": "We will count the bottles and ___ a note tomorrow.（用 write）",
+      "answers": [
+        "write"
+      ],
+      "why": "and 前后两个动作共用 will，后面要与 count 一样用原形。will 后直接放动词原形。",
+      "ref": "6.24"
+    },
+    {
+      "stem": "My aunt saves paper by ___ on both sides.（用 print）",
+      "answers": [
+        "printing"
+      ],
+      "why": "by 说明节约纸张的方法，print 要改成 printing。by 是介词，后接动词的 -ing 形式说明采取的办法。",
+      "ref": "6.33"
+    },
+    {
+      "stem": "I remember ___ my name on this card last Friday. Look, it's right here.",
+      "answers": [
+        "writing"
+      ],
+      "why": "卡片上已有自己的名字，last Friday 也提示动作发生过。用 remember writing 表示记得写过名字，remember to write 则强调记得要写。",
+      "ref": "1.19",
+      "options": [
+        "writing",
+        "to write",
+        "write"
+      ]
+    },
+    {
+      "stem": "She did well (1) the show and was good (2) singing. 选出依次填入的介词。",
+      "answers": [
+        "in, at"
+      ],
+      "why": "前半是 do well in，后半是 be good at，不能按相同中文意思统一填 at。be good at 说擅长什么，do well in 说在哪方面表现好。",
+      "ref": "1.23",
+      "options": [
+        "on, for",
+        "at, in",
+        "in, at"
+      ]
+    },
+    {
+      "stem": "Our neighbour is old, but he has plenty of money and is very healthy. Which word fits him?",
+      "answers": [
+        "old"
+      ],
+      "why": "年纪大并不能推出没有钱或身体不好，后面的信息明确排除 poor 和 ill。poor 可表示贫穷的，sick 表示生病的，old 表示年老的。",
+      "ref": "2.19",
+      "options": [
+        "old",
+        "ill",
+        "poor"
+      ]
+    },
+    {
+      "stem": "Dad helped me ___ the bag.（用 mend，写一种正确形式）",
+      "answers": [
+        "mend",
+        "to mend"
+      ],
+      "why": "helped 后已有宾语 me，后面可以直接接 mend，也可以写 to mend。help someone do 和 help someone to do 都表示帮助某人做某事。",
+      "ref": "3.25"
+    },
+    {
+      "stem": "The old man fell. We helped him ___ and walked him home.（填一个表示方向的词）",
+      "answers": [
+        "up"
+      ],
+      "why": "先摔倒后送回家，中间一步是把人扶起来，用 help him up。help someone up 表示扶某人起来。",
+      "ref": "5.14"
+    },
+    {
+      "stem": "It's important (1) us (2) keep our city clean. 哪组填法正确？",
+      "answers": [
+        "for, to"
+      ],
+      "why": "It’s important for us to do … 说明做某事对我们很重要。第一个空引出做事的人 us，第二个空用 to 接动词原形 keep。",
+      "ref": "6.22",
+      "options": [
+        "to, for",
+        "for, for",
+        "for, to"
+      ]
+    },
+    {
+      "stem": "The two hats ___ made with old shirts. Look at them now.（填现在时 be 动词）",
+      "answers": [
+        "are"
+      ],
+      "why": "看清主语 two hats 是复数，描述眼前的作品用 are，made 保持不变。从作品说起，用 be made with 引出用到的材料或部件。",
+      "ref": "7.10"
+    },
+    {
+      "stem": "___ beautiful work! The team made it from old paper.",
+      "answers": [
+        "What"
+      ],
+      "why": "work 表示做得漂亮的活儿，按不可数名词处理，不用 a。news（消息）、work（工作）和 paper（纸张）在这些意思下都不可数。",
+      "ref": "7.26",
+      "options": [
+        "What",
+        "How a",
+        "What a"
+      ]
+    },
+    {
+      "stem": "Mum usually reads after dinner. Listen! Now she ___ a song instead.（用 sing，填两词）",
+      "answers": [
+        "is singing"
+      ],
+      "why": "通常做的事与现在的事不同，Listen 指向正在进行的动作，she 配 is。usually、every week 常说习惯，用一般现在时。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "He could ride a bike last year, but he walked to school every day. Which is true?",
+      "answers": [
+        "He knew how to ride."
+      ],
+      "why": "could 说能力，walked 才是上学实际采用的方式。can 常说现在能做什么，could 可说过去的能力。",
+      "ref": "8.30",
+      "options": [
+        "He knew how to ride.",
+        "He could not ride.",
+        "He cycled to school daily."
+      ]
+    }
+  ]
+}

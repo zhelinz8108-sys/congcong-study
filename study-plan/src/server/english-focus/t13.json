@@ -1,0 +1,281 @@
+{
+  "title": "任务型阅读",
+  "guide": [
+    "每题只填空格缺少的部分。从原文连续摘录一到两个英文单词，不改词形，不把题中已有的介词和冠词重复抄进去。",
+    "先在笔记中圈出人、物、地点和时间的提示，再回到材料定位。即使原文和笔记用了不同说法，也要靠同一事件对应。",
+    "遇到时间更新、换地点、临时分工时，分清原安排和新安排。最后把所选词填回笔记读一遍，检查单复数和词性。"
+  ],
+  "example": "“Meet at the school gate at eight.” 笔记里若写 Place: the ___，应填 school gate。前面的 at 和 the 都不用再写。",
+  "items": [
+    {
+      "passage": "Sunday with Grandpa\nGrandpa’s birthday is on Sunday. My sister May will draw a picture of him. My brother Tim and I will make a fruit cake. He will wash the fruit. I will cut it up. Let’s meet in the kitchen at nine. We will put the cake on the dining table before lunch.",
+      "ref": "4.31",
+      "stem": "Gift from May: a ___ of Grandpa.",
+      "answers": [
+        "picture"
+      ],
+      "why": "先找任务人 May，她要 draw a picture of him。笔记已给 a 和 of Grandpa，中间只补表示图画的名词。"
+    },
+    {
+      "passage": "Sunday with Grandpa\nGrandpa’s birthday is on Sunday. My sister May will draw a picture of him. My brother Tim and I will make a fruit cake. He will wash the fruit. I will cut it up. Let’s meet in the kitchen at nine. We will put the cake on the dining table before lunch.",
+      "ref": "4.49",
+      "stem": "Tim’s first job: wash the ___.",
+      "answers": [
+        "fruit"
+      ],
+      "why": "前句介绍哥哥 Tim 和我分工，接下来的 He 指 Tim。他洗水果，我负责切水果，空格前已有 the。"
+    },
+    {
+      "passage": "Sunday with Grandpa\nGrandpa’s birthday is on Sunday. My sister May will draw a picture of him. My brother Tim and I will make a fruit cake. He will wash the fruit. I will cut it up. Let’s meet in the kitchen at nine. We will put the cake on the dining table before lunch.",
+      "ref": "4.44",
+      "stem": "Place to make the cake: the ___.",
+      "answers": [
+        "kitchen"
+      ],
+      "why": "制作前约定在厨房见面，kitchen 是制作地点。dining table 是午餐前摆放成品的位置，别把两个地点混淆。"
+    },
+    {
+      "passage": "A Message for the Drama Club\nThere is no practice in the hall today. It is full of chairs for a meeting. We will read the play in the art room instead. Please bring a pencil. Write your name at the top of your page. We will start at four and finish at five.",
+      "ref": "1.01",
+      "stem": "Today’s practice room: the ___.",
+      "answers": [
+        "art room"
+      ],
+      "why": "hall 所在的第一句有 no，表示今天不用礼堂。instead 引出替代地点，art 和 room 两个词都要保留。"
+    },
+    {
+      "passage": "A Message for the Drama Club\nThere is no practice in the hall today. It is full of chairs for a meeting. We will read the play in the art room instead. Please bring a pencil. Write your name at the top of your page. We will start at four and finish at five.",
+      "ref": "1.16",
+      "stem": "Bring this for writing: a ___.",
+      "answers": [
+        "pencil"
+      ],
+      "why": "题目把要带的物品和书写用途连起来。定位 Please bring a pencil，冠词 a 已经写好，只填物品名称。"
+    },
+    {
+      "passage": "A Message for the Drama Club\nThere is no practice in the hall today. It is full of chairs for a meeting. We will read the play in the art room instead. Please bring a pencil. Write your name at the top of your page. We will start at four and finish at five.",
+      "ref": "6.36",
+      "stem": "End of practice: ___ o’clock.",
+      "answers": [
+        "five"
+      ],
+      "why": "原文 start 对应四点，finish 才对应活动结束。o’clock 已在空后，用原文中的英文数字 five 补全即可。"
+    },
+    {
+      "passage": "From Shirt to Bag\nMy old school shirt was too small. Mum took off the buttons. I put them in a glass jar. We cut two squares from the shirt. Mum made a little bag with them. I drew a boat on the front. Now I keep my pencils in the bag. I will use the buttons to make eyes for toy animals.",
+      "ref": "7.09",
+      "stem": "Old item for the bag: a school ___.",
+      "answers": [
+        "shirt"
+      ],
+      "why": "开头说明 school shirt 太小，后来从它上面剪下两块布。笔记已给 school，要补的是衣物名称 shirt。"
+    },
+    {
+      "passage": "From Shirt to Bag\nMy old school shirt was too small. Mum took off the buttons. I put them in a glass jar. We cut two squares from the shirt. Mum made a little bag with them. I drew a boat on the front. Now I keep my pencils in the bag. I will use the buttons to make eyes for toy animals.",
+      "ref": "7.04",
+      "stem": "Place for the buttons now: a ___.（写出材质和容器）",
+      "answers": [
+        "glass jar"
+      ],
+      "why": "第一处 them 指刚拆下的纽扣，句中写明放入 glass jar。这里要写完整容器名称，不要把后来用来装笔的袋子填进来。"
+    },
+    {
+      "passage": "From Shirt to Bag\nMy old school shirt was too small. Mum took off the buttons. I put them in a glass jar. We cut two squares from the shirt. Mum made a little bag with them. I drew a boat on the front. Now I keep my pencils in the bag. I will use the buttons to make eyes for toy animals.",
+      "ref": "7.38",
+      "stem": "Picture on the front: a ___.",
+      "answers": [
+        "boat"
+      ],
+      "why": "找描写装饰的句子 I drew a boat on the front，画的是船。两个方块说明用料，和图案无关。"
+    },
+    {
+      "passage": "From Shirt to Bag\nMy old school shirt was too small. Mum took off the buttons. I put them in a glass jar. We cut two squares from the shirt. Mum made a little bag with them. I drew a boat on the front. Now I keep my pencils in the bag. I will use the buttons to make eyes for toy animals.",
+      "ref": "7.39",
+      "stem": "Things in the bag now: my ___.",
+      "answers": [
+        "pencils"
+      ],
+      "why": "题目问现在的用途，定位 Now I keep my pencils。注意保留 pencils 的复数词尾，不能误填将来要做的玩具。"
+    },
+    {
+      "passage": "Saturday Helpers\nFirst note, Wednesday. Meet at the park gate at eight on Saturday. Take a brush and some old newspapers. We will clean the seats by the lake.\nLast note, Friday. The gate is under repair（维修）. Meet at the bookshop next to the park. The time is the same. Leave your newspapers at home. We have enough. Please bring your brush and a hat.",
+      "ref": "5.40",
+      "stem": "New meeting place: the ___ beside the park.",
+      "answers": [
+        "bookshop"
+      ],
+      "why": "先读周五的新通知。next to 和笔记里的 beside 都表示在旁边，公园旁的新集合点是书店，不再是公园大门。"
+    },
+    {
+      "passage": "Saturday Helpers\nFirst note, Wednesday. Meet at the park gate at eight on Saturday. Take a brush and some old newspapers. We will clean the seats by the lake.\nLast note, Friday. The gate is under repair（维修）. Meet at the bookshop next to the park. The time is the same. Leave your newspapers at home. We have enough. Please bring your brush and a hat.",
+      "ref": "5.39",
+      "stem": "Time on Saturday: ___ o’clock.",
+      "answers": [
+        "eight"
+      ],
+      "why": "周五只说时间不变，所以要回查周三通知。原定八点仍有效，周五是通知日期，不是活动举行时间。"
+    },
+    {
+      "passage": "Saturday Helpers\nFirst note, Wednesday. Meet at the park gate at eight on Saturday. Take a brush and some old newspapers. We will clean the seats by the lake.\nLast note, Friday. The gate is under repair（维修）. Meet at the bookshop next to the park. The time is the same. Leave your newspapers at home. We have enough. Please bring your brush and a hat.",
+      "ref": "5.43",
+      "stem": "Keep the brush. Bring this new item, too: a ___.",
+      "answers": [
+        "hat"
+      ],
+      "why": "把两份清单对照。刷子一直要带，报纸取消，新增加的是帽子。空格前已有 a，因此只需摘录 hat。"
+    },
+    {
+      "passage": "Saturday Helpers\nFirst note, Wednesday. Meet at the park gate at eight on Saturday. Take a brush and some old newspapers. We will clean the seats by the lake.\nLast note, Friday. The gate is under repair（维修）. Meet at the bookshop next to the park. The time is the same. Leave your newspapers at home. We have enough. Please bring your brush and a hat.",
+      "ref": "5.42",
+      "stem": "Where to work: by the ___.",
+      "answers": [
+        "lake"
+      ],
+      "why": "新通知只改集合位置和所带物品，没有改变擦座椅的地点。旧通知里 by the lake 才是实际劳动的地方。"
+    },
+    {
+      "passage": "A Visit to Uncle Li\nWhen Uncle Li was a boy, his family lived in a village. Each morning he took a boat to school. Years later, he taught art at the same school. In March he retired（退休）. Now he draws pictures of birds at home on Mondays. On Fridays, he takes his pictures to the library and teaches children to draw there.",
+      "ref": "3.08",
+      "stem": "Uncle Li’s childhood home: a ___.",
+      "answers": [
+        "village"
+      ],
+      "why": "childhood 是童年，和原文 When Uncle Li was a boy 对应。问题问小时候的家，不能抄现在上课的图书馆。"
+    },
+    {
+      "passage": "A Visit to Uncle Li\nWhen Uncle Li was a boy, his family lived in a village. Each morning he took a boat to school. Years later, he taught art at the same school. In March he retired（退休）. Now he draws pictures of birds at home on Mondays. On Fridays, he takes his pictures to the library and teaches children to draw there.",
+      "ref": "8.15",
+      "stem": "His way to school as a child: by ___.",
+      "answers": [
+        "boat"
+      ],
+      "why": "原文 took a boat 表示乘船。笔记把表达换为 by 加交通工具，因此不能把 a 一起填入。只写原文里的 boat。"
+    },
+    {
+      "passage": "A Visit to Uncle Li\nWhen Uncle Li was a boy, his family lived in a village. Each morning he took a boat to school. Years later, he taught art at the same school. In March he retired（退休）. Now he draws pictures of birds at home on Mondays. On Fridays, he takes his pictures to the library and teaches children to draw there.",
+      "ref": "3.54",
+      "stem": "His Friday class now: at the ___.",
+      "answers": [
+        "library"
+      ],
+      "why": "区分两种身份和两个时间。退休前他在原来的学校教美术，现在周五带画去图书馆，there 回指 library。"
+    },
+    {
+      "passage": "Three Ways to Say Thank You\nYesterday I left my lunch box on the school bus. A girl took it to our driver, Mr Yang. He found my name inside and called my teacher. My teacher sent me a message. Mum and I met Mr Yang at the bus station after dinner. This morning I gave the girl a thank-you card. Mum gave the driver some apples. I said thank you to my teacher on the phone.",
+      "ref": "2.11",
+      "stem": "Clue inside the lunch box: my ___.",
+      "answers": [
+        "name"
+      ],
+      "why": "先找到司机怎样联系上老师。餐盒里面写有主人的姓名，所以能确认身份。空格前已有 my，只需摘录 name。"
+    },
+    {
+      "passage": "Three Ways to Say Thank You\nYesterday I left my lunch box on the school bus. A girl took it to our driver, Mr Yang. He found my name inside and called my teacher. My teacher sent me a message. Mum and I met Mr Yang at the bus station after dinner. This morning I gave the girl a thank-you card. Mum gave the driver some apples. I said thank you to my teacher on the phone.",
+      "ref": "2.13",
+      "stem": "Place to get the box back: the ___.（写两个词）",
+      "answers": [
+        "bus station"
+      ],
+      "why": "餐盒落在校车上，但晚饭后两人去见司机的地点是车站。两处都有 bus，要保留完整的 bus station。"
+    },
+    {
+      "passage": "Three Ways to Say Thank You\nYesterday I left my lunch box on the school bus. A girl took it to our driver, Mr Yang. He found my name inside and called my teacher. My teacher sent me a message. Mum and I met Mr Yang at the bus station after dinner. This morning I gave the girl a thank-you card. Mum gave the driver some apples. I said thank you to my teacher on the phone.",
+      "ref": "4.30",
+      "stem": "What Mr Yang got from Mum: some ___.",
+      "answers": [
+        "apples"
+      ],
+      "why": "先认出 Mr Yang 就是司机，再回到 Mum gave the driver 这一句。女孩收到感谢卡，司机收到苹果，注意用复数。"
+    },
+    {
+      "passage": "Two Lists for One Trip\nWe will go to Green Farm on Friday. Here are two lists from our teacher.\nFor the whole class. The first bus leaves at nine. Eat breakfast at home. Take a water bottle. We will eat lunch at the farm. Please leave your phones at school.\nFor the garden team. Bring a small notebook, too. On the farm, draw the leaves before lunch. After lunch, ask the farmer about the seeds. Show your work on Monday.\nMei is on the garden team. Bo is on the music team.",
+      "ref": "5.43",
+      "stem": "One thing both Mei and Bo must bring: a ___.（写出两词的物品名）",
+      "answers": [
+        "water bottle"
+      ],
+      "why": "两人都属于全班，所以要找第一份清单里人人须带的物品。水壶是共同要求，小本子则是园艺组的额外要求。"
+    },
+    {
+      "passage": "Two Lists for One Trip\nWe will go to Green Farm on Friday. Here are two lists from our teacher.\nFor the whole class. The first bus leaves at nine. Eat breakfast at home. Take a water bottle. We will eat lunch at the farm. Please leave your phones at school.\nFor the garden team. Bring a small notebook, too. On the farm, draw the leaves before lunch. After lunch, ask the farmer about the seeds. Show your work on Monday.\nMei is on the garden team. Bo is on the music team.",
+      "ref": "3.09",
+      "stem": "Mei’s extra item: a small ___.",
+      "answers": [
+        "notebook"
+      ],
+      "why": "Mei 属于园艺组，第二份清单中的 too 提醒还要带一本小笔记本。题目已经给出 small，只填 notebook。"
+    },
+    {
+      "passage": "Two Lists for One Trip\nWe will go to Green Farm on Friday. Here are two lists from our teacher.\nFor the whole class. The first bus leaves at nine. Eat breakfast at home. Take a water bottle. We will eat lunch at the farm. Please leave your phones at school.\nFor the garden team. Bring a small notebook, too. On the farm, draw the leaves before lunch. After lunch, ask the farmer about the seeds. Show your work on Monday.\nMei is on the garden team. Bo is on the music team.",
+      "ref": "3.55",
+      "stem": "Topic of Mei’s talk with the farmer: the ___.",
+      "answers": [
+        "seeds"
+      ],
+      "why": "午饭前要画叶子，午饭后才问农民种子的事。题目里的 talk with the farmer 指问答环节，摘录复数 seeds。"
+    },
+    {
+      "passage": "Two Lists for One Trip\nWe will go to Green Farm on Friday. Here are two lists from our teacher.\nFor the whole class. The first bus leaves at nine. Eat breakfast at home. Take a water bottle. We will eat lunch at the farm. Please leave your phones at school.\nFor the garden team. Bring a small notebook, too. On the farm, draw the leaves before lunch. After lunch, ask the farmer about the seeds. Show your work on Monday.\nMei is on the garden team. Bo is on the music team.",
+      "ref": "7.18",
+      "stem": "Day to share the work: ___.",
+      "answers": [
+        "Monday"
+      ],
+      "why": "Friday 是去农场的日期，展示作品另有时间。把 share the work 与 Show your work 对应后，应取后面的星期一。"
+    },
+    {
+      "passage": "Two Trains to the Show\nOur school show starts at ten on Sunday. The trip from Hill Town takes us to East Station. From there, a bus takes twenty minutes to reach the school. We need ten more minutes to find our seats.\nTrain A • Arrives at nine fifteen. Bring your lunch or buy bread on the train.\nTrain B • Arrives at nine forty. No food on the train.\nDad said, “We must be in our seats at least five minutes before the show. Let’s go on the early train. I’ll bring some noodles from home.” We took his advice.",
+      "ref": "8.42",
+      "stem": "Place to change from train to bus: ___.（写完整站名）",
+      "answers": [
+        "East Station"
+      ],
+      "why": "第一段先给出火车到达的车站，接着用 From there 引出换乘公交。there 指 East Station，两个词都属于站名。"
+    },
+    {
+      "passage": "Two Trains to the Show\nOur school show starts at ten on Sunday. The trip from Hill Town takes us to East Station. From there, a bus takes twenty minutes to reach the school. We need ten more minutes to find our seats.\nTrain A • Arrives at nine fifteen. Bring your lunch or buy bread on the train.\nTrain B • Arrives at nine forty. No food on the train.\nDad said, “We must be in our seats at least five minutes before the show. Let’s go on the early train. I’ll bring some noodles from home.” We took his advice.",
+      "ref": "8.20",
+      "stem": "Our train arrived at ___.（用两个英文单词）",
+      "answers": [
+        "nine fifteen"
+      ],
+      "why": "要提前五分钟入座，还需坐车二十分钟和找座十分钟，所以最晚九点二十五到站。只有 A 车次合适，照原文写九点十五。"
+    },
+    {
+      "passage": "Two Trains to the Show\nOur school show starts at ten on Sunday. The trip from Hill Town takes us to East Station. From there, a bus takes twenty minutes to reach the school. We need ten more minutes to find our seats.\nTrain A • Arrives at nine fifteen. Bring your lunch or buy bread on the train.\nTrain B • Arrives at nine forty. No food on the train.\nDad said, “We must be in our seats at least five minutes before the show. Let’s go on the early train. I’ll bring some noodles from home.” We took his advice.",
+      "ref": "4.49",
+      "stem": "Food from home for our trip: ___.",
+      "answers": [
+        "noodles"
+      ],
+      "why": "A 车次能买面包只是可选办法，爸爸明确说从家里带面条。最后一句说明大家听取了他的建议，所以摘录 noodles。"
+    },
+    {
+      "passage": "A Different Record\nLast term we counted the bags of paper in our class every Friday. In the first week we filled three big bags. In the second week we filled four small ones. “We used more paper,” I said. Tina shook her head. “How big is each bag?” she asked. We opened the bags and counted the sheets. The three bags held sixty sheets in all. The four bags held only forty. This term we will write down both the number of sheets and the number of children in class each week.",
+      "ref": "6.44",
+      "stem": "Size of the bags in week two: ___.",
+      "answers": [
+        "small"
+      ],
+      "why": "第二周的 four small ones 里，ones 代指纸袋。笔记只问大小，所以取 small，不能把数量 four 一起写进去。"
+    },
+    {
+      "passage": "A Different Record\nLast term we counted the bags of paper in our class every Friday. In the first week we filled three big bags. In the second week we filled four small ones. “We used more paper,” I said. Tina shook her head. “How big is each bag?” she asked. We opened the bags and counted the sheets. The three bags held sixty sheets in all. The four bags held only forty. This term we will write down both the number of sheets and the number of children in class each week.",
+      "ref": "6.03",
+      "stem": "Total sheets in the week with fewer bags: ___.（写英文数字）",
+      "answers": [
+        "sixty"
+      ],
+      "why": "先比较袋数，三个袋子少于四个，再查三个大袋子的总张数。那一周有六十张，不能直接把较少的纸张数四十填进来。"
+    },
+    {
+      "passage": "A Different Record\nLast term we counted the bags of paper in our class every Friday. In the first week we filled three big bags. In the second week we filled four small ones. “We used more paper,” I said. Tina shook her head. “How big is each bag?” she asked. We opened the bags and counted the sheets. The three bags held sixty sheets in all. The four bags held only forty. This term we will write down both the number of sheets and the number of children in class each week.",
+      "ref": "8.39",
+      "stem": "New weekly record: number of sheets and number of ___ in class.",
+      "answers": [
+        "children"
+      ],
+      "why": "结尾把记录项目从袋数改成两项，先写纸张数，再写班级人数。题目已经给出了 number of，空格中只填复数 children。"
+    }
+  ]
+}

@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '1e7b646158418364edc23dcae782ea71aebaea53'
-PROTECTED = 'previous-' + COMMIT + '-52153391550-1'
-OLDER = 'previous-ed84e58ac2401ac2ad88147add6f64ab90db68b1-52147073331-1'
+COMMIT = '3e0334daa45d9f5280ccc6c7dad7447183dd35ea'
+PROTECTED = 'previous-' + COMMIT + '-52180372787-1'
+OLDER = 'previous-1e7b646158418364edc23dcae782ea71aebaea53-52153391550-1'
 # This preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
 FAILED_STAGE = 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1'
@@ -44,9 +44,10 @@ AUTHORING_RELEASES = (
 )
 AUTHORING_DIR = Path('src/音频/1. 完整版：朗读句子和单词')
 AUTHORING_COPIES = frozenset(f'{n:03d}.mp3' for n in range(1, 101) if n != 20)
-# Retired builds with an additional byte-for-byte copy of the compiled
-# continuous track. Never enumerate this independent runtime collection.
+# Only these stripped builds have been reviewed for redundant audio.
+# Never enumerate the independent runtime collection.
 RETIRED_TRACK_COPIES = (
+    'previous-ed84e58ac2401ac2ad88147add6f64ab90db68b1-52147073331-1',
     'previous-ffe62e8cf1c5eebaf0c8b7767b2ec0631f31e57f-52139339495-1',
     'previous-12dde7673f4e05b224f0cef4e51ff8c43648f4d1-52134146888-1',
     'previous-c599444dc2b6a2dedf386c7ece737cde84ffeb39-52124456743-1',
@@ -106,6 +107,8 @@ DUPLICATE_RELEASES = (
 )
 CONTINUOUS_TRACK = Path('content/toefl-listening/6.6/continuous.m4a')
 CONTINUOUS_DIGEST = 'c0ee75fde0a4facd6f3436dea5e39effa8d19d80586b8aa47248307d9a9d89a3'
+RETIRED_CLIP = Path('content/toefl-listening/6.6/clip-20.m4a')
+RETIRED_CLIP_DIGEST = '1efe261e865e79a1358030b9425179cc2e713d04cc88e4d28d5c5cf91c83dde5'
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
 UNMEASURED_UPLOAD_MARGIN = 256 * 1024**2
@@ -118,7 +121,9 @@ ARCHIVE_PREFLIGHT_FLOOR = (4819 + 16) * 1024**2
 # content digests. A partial, changed or missing plan keeps the original floor.
 PLAYBACK_PLAN = "d963c15042a7c5fcfc75b60f4d5b9c4b0ef0027efb0d8bb4a4dcf373e3f1ae4f"
 PLAYBACK_BYTES = 205886974
-MEDIA_PLAN = '839c80a0a8b7b3908a6f347a0165fc27f3bad48ca01b52aa593084eb57e5c7dd'
+BASE_MEDIA_PLAN = '839c80a0a8b7b3908a6f347a0165fc27f3bad48ca01b52aa593084eb57e5c7dd'
+MEDIA_PLAN = '265655a73ce6eba62fbbfedcc1d2cfa082250b840e9c90fbacf24cd7983dbf0a'
+MEDIA_PLANS = (BASE_MEDIA_PLAN, MEDIA_PLAN)
 # Only the files present in the old archives. Never deduct the new MP3s.
 MEDIA_BYTES = 539187949
 # The four historical uploads also included 99 redundant authoring MP3s.
@@ -427,6 +432,13 @@ def inspect_duplicate(paths, device, expected=None, remove=False):
             os.close(descriptor)
 
 
+def stripped_audio_release(directory):
+    if directory.name not in RETIRED_TRACK_COPIES or directory.name in (OLDER, PROTECTED):
+        return False
+    no_links(directory / '.next')
+    return not os.path.lexists(directory / 'node_modules') and os.listdir(directory / '.next') == ['BUILD_ID']
+
+
 def duplicate_plan(live, releases, device, older_release=OLDER):
     older, protected = releases / older_release, releases / PROTECTED
     plans, skipped = [], 0
@@ -463,18 +475,15 @@ def duplicate_plan(live, releases, device, older_release=OLDER):
                 plans.append(index)
         except (OSError, SpaceError):
             pass
-    if older_release in RETIRED_TRACK_COPIES and older_release not in (OLDER, PROTECTED):
-        try:
-            # The caller checks the retired release receipt and inactivity.
-            # Leave all runnable versions, individual clips and links alone.
-            no_links(older / '.next')
-            if not os.path.lexists(older / 'node_modules') and os.listdir(older / '.next') == ['BUILD_ID']:
-                track = inspect_duplicate(tuple(root / CONTINUOUS_TRACK for root in (older, live, protected)), device)
-                if (track['allocated'] and track['sha256'] == CONTINUOUS_DIGEST
-                        and len({info[2:5] for info in track['signatures']}) == 1):
-                    plans.append(track)
-        except (OSError, SpaceError):
-            skipped += 1
+    try:
+        # Check only the continuous track here. The clip is a last resort.
+        if stripped_audio_release(older):
+            track = inspect_duplicate(tuple(root / CONTINUOUS_TRACK for root in (older, live, protected)), device)
+            if (track['allocated'] and track['sha256'] == CONTINUOUS_DIGEST
+                    and len({info[2:5] for info in track['signatures']}) == 1):
+                plans.append(track)
+    except (OSError, SpaceError):
+        skipped += 1
     return sorted(plans, key=lambda row: row['allocated'], reverse=True), skipped
 
 
@@ -695,7 +704,7 @@ def compact_old_indexes(device, available, required):
 
 # Only previously inspected, non-runnable releases with a dedicated tree
 # containing math booklet outputs. Never follow a moved archive to data.
-BOOKLET_BASELINE = '1e7b646158418364edc23dcae782ea71aebaea53'
+BOOKLET_BASELINE = '3e0334daa45d9f5280ccc6c7dad7447183dd35ea'
 BOOKLET_RELEASES = (
     'previous-f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1',
     'previous-edadacfc00aadd295b59007376f78c47a5a051e4-51922727646-1',
@@ -707,6 +716,10 @@ BOOKLET_RELEASES = (
     'previous-12dde7673f4e05b224f0cef4e51ff8c43648f4d1-52134146888-1',
     'previous-c599444dc2b6a2dedf386c7ece737cde84ffeb39-52124456743-1',
     'previous-d6cf437c0509e1cf9032efa161d6d824df024bd3-52057415290-1',
+    'previous-ed84e58ac2401ac2ad88147add6f64ab90db68b1-52147073331-1',
+    'previous-a73773775837fef3546fa4da714055f4c5944685-51870980391-1',
+    'previous-5df675e3870a3dcccdd3e5108dedc1a6739e50e0-51863207270-1',
+    'previous-9a0beac07fc741f55675d4e1b7a310ed84b4affa-50580252926-1',
 )
 BOOKLET_NAME = re.compile(r'math-final-(?:assessment|answers|original|pack|student)(?:-[2-8])?\.encrypted\.json(?:\.gz)?')
 
@@ -840,9 +853,8 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
     metrics = {'duplicateCandidates': len(plans), 'duplicateCandidateMiB': capacity // 1024**2,
                'duplicateSkipped': skipped, 'emptySourceDirectories': len(directories),
                'emptySourceMiB': directory_bytes // 1024**2}
-    if not apply:
-        return metrics
-    if capacity + directory_bytes < target - available() and live == LIVE and releases == RELEASES and backups == BACKUPS:
+    if (apply and capacity + directory_bytes < target - available()
+            and live == LIVE and releases == RELEASES and backups == BACKUPS):
         validate_layout(live, releases, backups)
         saved = compact_old_indexes(device, available, target - capacity - directory_bytes)
         metrics['historicalIndexSavingsMiB'] = saved // 1024**2
@@ -853,6 +865,26 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
                                               target - capacity + 4 * 1024**2, {row['paths'][0] for row in plans})
             metrics['retiredBookletSavingsMiB'] = saved // 1024**2
         validate_layout(live, releases, backups)
+    # Last resort after lossless compression. Use only the one pinned clip
+    # from previously validated, non-runnable releases. Never walk any media tree.
+    if capacity + directory_bytes < target - available():
+        for older in roots:
+            if older.parent != releases:
+                continue
+            try:
+                if not stripped_audio_release(older):
+                    continue
+                paths = tuple(root / RETIRED_CLIP for root in (older, live, releases / PROTECTED))
+                clip = inspect_duplicate(paths, device)
+                if (clip['allocated'] and clip['sha256'] == RETIRED_CLIP_DIGEST
+                        and len({info[2:5] for info in clip['signatures']}) == 1):
+                    plans.append({**clip, 'clipRelease': older.name})
+                    capacity += clip['allocated']
+            except (SpaceError, OSError):
+                metrics['duplicateSkipped'] += 1
+        metrics.update(duplicateCandidates=len(plans), duplicateCandidateMiB=capacity // 1024**2)
+    if not apply:
+        return metrics
     archive_next = False
     if (capacity + directory_bytes < max(0, target - available()) and failed in roots and
             FAILED_STAGE == 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1' and
@@ -882,6 +914,11 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         for path in roots:
             no_links(path)
             require(identity(path.stat())[:5] == root_ids[path], 'Retained release root changed; remaining copies retained')
+        if 'clipRelease' in plan:
+            release = plan['clipRelease']
+            require(validate_layout(live, releases, backups, release) == device
+                    and stripped_audio_release(releases / release),
+                    'Retired audio release changed; remaining copies retained')
         inspect_duplicate(plan['paths'], device, expected=plan, remove=True)
         removed += 1
     if archive_next:
@@ -978,10 +1015,10 @@ def target_for_upload(upload_bytes, largest_file_bytes=None, playback_sha=None):
     require(0 < largest_file_bytes <= upload_bytes, 'Invalid largest checkout file size')
     # rsync writes one temporary replacement at a time beside the seeded files.
     measured = BUILD_HEADROOM + upload_bytes + largest_file_bytes + TRANSFER_HEADROOM
-    if playback_sha in (PLAYBACK_PLAN, MEDIA_PLAN):
+    if playback_sha in (PLAYBACK_PLAN, *MEDIA_PLANS):
         # Only the historic estimate includes the staged tracks. Never subtract
         # from measured bytes. Keep the 16 MiB gap before the second check.
-        verified = MEDIA_BYTES + AUTHORING_BYTES if playback_sha == MEDIA_PLAN else PLAYBACK_BYTES
+        verified = MEDIA_BYTES + AUTHORING_BYTES if playback_sha in MEDIA_PLANS else PLAYBACK_BYTES
         return max(measured + 16 * 1024**2, ARCHIVE_PREFLIGHT_FLOOR - verified)
     return max(measured, ARCHIVE_PREFLIGHT_FLOOR)
 

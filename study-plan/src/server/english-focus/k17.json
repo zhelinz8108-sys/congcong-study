@@ -1,0 +1,298 @@
+{
+  "title": "年份、月份、日期和时间",
+  "guide": [
+    "同一个日期可以先写日再写月，也可以先写月再写日。先认准英文月份，不能把数字的顺序随意交换。",
+    "日期缩写要先看末两位。11、12、13 结尾都加 th，其他再看个位的 1、2、3，分别用 st、nd、rd。",
+    "年份表示时间点，经过的年数是两个年份之差。跨年时还要核对月份和日期是否已经到达。",
+    "half past 是过半小时，a quarter past 是过十五分钟，a quarter to 是离下一个整点差十五分钟。",
+    "推算月份时，起始月不算第一步。先按日历顺序逐月移动，再检查是否跨年。"
+  ],
+  "example": "The show starts at a quarter to nine on 12 March. 日期是三月十二日。to 表示距离九点还有一刻钟，开始时刻是 8:45。",
+  "items": [
+    {
+      "stem": "The first month of a year is ___.（用完整英文）",
+      "answers": [
+        "January"
+      ],
+      "why": "一年从一月开始，首字母记得大写。推算月份时，起始月不算第一步。先按日历顺序逐月移动，再检查是否跨年。所以这里写 January。",
+      "ref": "4.11"
+    },
+    {
+      "stem": "Which is the same date as 2nd May?",
+      "answers": [
+        "May 2nd"
+      ],
+      "why": "May 是五月，2nd 指二日，只交换书写位置。同一个日期可以先写日再写月，也可以先写月再写日。先认准英文月份，不能把数字的顺序随意交换。因此选 May 2nd。",
+      "ref": "4.26",
+      "options": [
+        "February 5th",
+        "May 12th",
+        "May 2nd"
+      ]
+    },
+    {
+      "stem": "Half past seven = ___.（写成数字时刻）",
+      "answers": [
+        "7:30",
+        "07:30"
+      ],
+      "why": "seven 是七点，half 表示过了三十分钟。half past 是过半小时，a quarter past 是过十五分钟，a quarter to 是离下一个整点差十五分钟。所以这里写 7:30。",
+      "ref": "6.36"
+    },
+    {
+      "stem": "把日期中的“1日”写成数字缩写。\n___",
+      "answers": [
+        "1st"
+      ],
+      "why": "one 作序数词是 first，取最后的 st。日期缩写要先看末两位。11、12、13 结尾都加 th，其他再看个位的 1、2、3，分别用 st、nd、rd。所以这里写 1st。",
+      "ref": "4.24"
+    },
+    {
+      "stem": "The month after July is ___.（用完整英文）",
+      "answers": [
+        "August"
+      ],
+      "why": "七月的下一月是八月，不能把 July 和 June 混淆。推算月份时，起始月不算第一步。先按日历顺序逐月移动，再检查是否跨年。所以这里写 August。",
+      "ref": "4.09"
+    },
+    {
+      "stem": "Which year is “two thousand and six”?",
+      "answers": [
+        "2006"
+      ],
+      "why": "先按位拆开 two thousand 和 six。前半是二千，后半是六，合起来是 2006。若是 2060 应听到 sixty，2016 则会听到 sixteen。",
+      "ref": "3.31",
+      "options": [
+        "2060",
+        "2006",
+        "2016"
+      ]
+    },
+    {
+      "stem": "A quarter past three = ___.（写数字时刻）",
+      "answers": [
+        "3:15",
+        "03:15"
+      ],
+      "why": "past 表示已经过了，三点之后加十五分钟。half past 是过半小时，a quarter past 是过十五分钟，a quarter to 是离下一个整点差十五分钟。所以这里写 3:15。",
+      "ref": "6.36"
+    },
+    {
+      "stem": "写出月份。In “October 9th”, the month is ___.（英文）",
+      "answers": [
+        "October"
+      ],
+      "why": "9th 是第九日，月份信息在前面。同一个日期可以先写日再写月，也可以先写月再写日。先认准英文月份，不能把数字的顺序随意交换。所以这里写 October。",
+      "ref": "4.26"
+    },
+    {
+      "stem": "Which date ending is right for the second day?",
+      "answers": [
+        "2nd"
+      ],
+      "why": "second 的最后两位字母是 nd。日期缩写要先看末两位。11、12、13 结尾都加 th，其他再看个位的 1、2、3，分别用 st、nd、rd。因此选 2nd。",
+      "ref": "4.24",
+      "options": [
+        "2nd",
+        "2rd",
+        "2th"
+      ]
+    },
+    {
+      "stem": "The month before December is ___.（用完整英文）",
+      "answers": [
+        "November"
+      ],
+      "why": "before 指前一个月，十二月之前是十一月。推算月份时，起始月不算第一步。先按日历顺序逐月移动，再检查是否跨年。所以这里写 November。",
+      "ref": "4.10"
+    },
+    {
+      "stem": "改正日期缩写。11st June → ___ June.",
+      "answers": [
+        "11th"
+      ],
+      "why": "虽然个位是一，十一不能照搬 1st 的词尾。日期缩写要先看末两位。11、12、13 结尾都加 th，其他再看个位的 1、2、3，分别用 st、nd、rd。所以这里写 11th。",
+      "ref": "4.24"
+    },
+    {
+      "stem": "The train leaves at a quarter to six. 写出数字时刻。\n___",
+      "answers": [
+        "5:45",
+        "05:45"
+      ],
+      "why": "to six 表示尚未到六点，往前推十五分钟。half past 是过半小时，a quarter past 是过十五分钟，a quarter to 是离下一个整点差十五分钟。所以这里写 5:45。",
+      "ref": "6.36"
+    },
+    {
+      "stem": "The first visit was in April. The third was two months later, in ___.（用完整英文）",
+      "answers": [
+        "June"
+      ],
+      "why": "四月向后一步是五月，再走一步是六月。推算月份时，起始月不算第一步。先按日历顺序逐月移动，再检查是否跨年。所以这里写 June。",
+      "ref": "4.12"
+    },
+    {
+      "stem": "A club opened in March 2015. In March 2025 it was ___ years old.（两次日期均为 3 月 1 日）",
+      "answers": [
+        "10",
+        "ten"
+      ],
+      "why": "起止月日完全相同，用二〇二五减去二〇一五。年份表示时间点，经过的年数是两个年份之差。跨年时还要核对月份和日期是否已经到达。所以这里写 10。",
+      "ref": "3.29"
+    },
+    {
+      "stem": "Ivy’s birthday is on the thirteenth of July. Which is right?",
+      "answers": [
+        "13th July"
+      ],
+      "why": "thirteenth 是十三，特殊词尾要保留 th。日期缩写要先看末两位。11、12、13 结尾都加 th，其他再看个位的 1、2、3，分别用 st、nd、rd。因此选 13th July。",
+      "ref": "4.24",
+      "options": [
+        "13th July",
+        "13rd July",
+        "3rd July"
+      ]
+    },
+    {
+      "stem": "The walk starts at 7:50 and lasts twenty minutes. It ends at ___.（数字时刻）",
+      "answers": [
+        "8:10",
+        "08:10"
+      ],
+      "why": "先从七点五十分加十分钟到八点，再加剩余十分钟。half past 是过半小时，a quarter past 是过十五分钟，a quarter to 是离下一个整点差十五分钟。所以这里写 8:10。",
+      "ref": "6.36"
+    },
+    {
+      "stem": "把 16th March 换成月份在前的写法，日期保留缩写。\n___",
+      "answers": [
+        "March 16th"
+      ],
+      "why": "March 表示三月，16th 保留十六日，不必改为其他数字。同一个日期可以先写日再写月，也可以先写月再写日。先认准英文月份，不能把数字的顺序随意交换。所以这里写 March 16th。",
+      "ref": "4.26"
+    },
+    {
+      "stem": "One month after December is ___.（用完整英文）",
+      "answers": [
+        "January"
+      ],
+      "why": "十二月已经是当年的末月，下一步要进入新年。推算月份时，起始月不算第一步。先按日历顺序逐月移动，再检查是否跨年。所以这里写 January。",
+      "ref": "4.11"
+    },
+    {
+      "stem": "Which is the correct form of “the twenty-third”?",
+      "answers": [
+        "23rd"
+      ],
+      "why": "二十三没有落入十一到十三的例外范围，个位三按 third 处理。日期缩写要先看末两位。11、12、13 结尾都加 th，其他再看个位的 1、2、3，分别用 st、nd、rd。因此选 23rd。",
+      "ref": "4.24",
+      "options": [
+        "23th",
+        "23nd",
+        "23rd"
+      ]
+    },
+    {
+      "stem": "We got there at 8:05. The bus came at half past eight. We waited ___ minutes.",
+      "answers": [
+        "25",
+        "twenty-five"
+      ],
+      "why": "先把 half past eight 换成八点三十，再减去八点零五。half past 是过半小时，a quarter past 是过十五分钟，a quarter to 是离下一个整点差十五分钟。所以这里写 25。",
+      "ref": "6.36"
+    },
+    {
+      "stem": "Mia reads “6th July”. Joe writes “June 7th”. 只把 Joe 的日期改对，月份在前。\n___",
+      "answers": [
+        "July 6th"
+      ],
+      "why": "July 是七月，6th 指六日，原来把两个数字的含义弄反了。同一个日期可以先写日再写月，也可以先写月再写日。先认准英文月份，不能把数字的顺序随意交换。所以这里写 July 6th。",
+      "ref": "4.26"
+    },
+    {
+      "stem": "A note on 29 November says, “See you in three days.” The visit is on 2 ___.",
+      "answers": [
+        "December"
+      ],
+      "why": "依次是十一月三十日、十二月一日、十二月二日，注意十一月只有三十天。推算月份时，起始月不算第一步。先按日历顺序逐月移动，再检查是否跨年。所以这里写 December。",
+      "ref": "4.10"
+    },
+    {
+      "stem": "Lin was born on 10 May 2012. How old was she on 9 May 2024?\n___ years old.",
+      "answers": [
+        "11",
+        "eleven"
+      ],
+      "why": "年份相差十二，但离当年生日还差一天，实际已满十一岁。年份表示时间点，经过的年数是两个年份之差。跨年时还要核对月份和日期是否已经到达。所以这里写 11。",
+      "ref": "3.28"
+    },
+    {
+      "stem": "The lesson ends at a quarter past five. It lasts forty minutes. It begins at ___.（数字时刻）",
+      "answers": [
+        "4:35",
+        "04:35"
+      ],
+      "why": "终点是五点十五分，先倒退十五分钟到五点，再退二十五分钟。half past 是过半小时，a quarter past 是过十五分钟，a quarter to 是离下一个整点差十五分钟。所以这里写 4:35。",
+      "ref": "6.36"
+    },
+    {
+      "stem": "选出两个都正确的日期。___",
+      "answers": [
+        "12th May, 22nd May"
+      ],
+      "why": "十二日属于例外，二十二日不属于例外，两者的缩写词尾不同。日期缩写要先看末两位。11、12、13 结尾都加 th，其他再看个位的 1、2、3，分别用 st、nd、rd。因此选 12th May, 22nd May。",
+      "ref": "4.24",
+      "options": [
+        "12nd May, 22nd May",
+        "12th May, 22nd May",
+        "12th May, 22th May"
+      ]
+    },
+    {
+      "stem": "Bo was born on 1 October 2014. How old was he on 1 October 2025?\n___ years old.",
+      "answers": [
+        "11",
+        "eleven"
+      ],
+      "why": "同月同日正好是生日，二〇二五减二〇一四即可，不必再减一。年份表示时间点，经过的年数是两个年份之差。跨年时还要核对月份和日期是否已经到达。所以这里写 11。",
+      "ref": "3.28"
+    },
+    {
+      "stem": "The school show is in November. We start work two months earlier, in ___.（用完整英文）",
+      "answers": [
+        "September"
+      ],
+      "why": "earlier 表示向前数，从十一月先回到十月，再回到九月。推算月份时，起始月不算第一步。先按日历顺序逐月移动，再检查是否跨年。所以这里写 September。",
+      "ref": "4.13"
+    },
+    {
+      "stem": "At 9:40 I left home. I walked ten minutes and waited a quarter of an hour. The bus arrived at ___.（数字时刻）",
+      "answers": [
+        "10:05"
+      ],
+      "why": "把步行和等车合计二十五分钟，加到九点四十分，注意跨过整点。half past 是过半小时，a quarter past 是过十五分钟，a quarter to 是离下一个整点差十五分钟。所以这里写 10:05。",
+      "ref": "6.36"
+    },
+    {
+      "stem": "Which invitation is for 8th June at 7:45?",
+      "answers": [
+        "June 8th, a quarter to eight"
+      ],
+      "why": "先排除八月六日，再把七点四十五换成差一刻八点，时刻和日期都要对。同一个日期可以先写日再写月，也可以先写月再写日。先认准英文月份，不能把数字的顺序随意交换。因此选 June 8th, a quarter to eight。",
+      "ref": "4.26",
+      "options": [
+        "June 8th, a quarter past eight",
+        "August 6th, a quarter to eight",
+        "June 8th, a quarter to eight"
+      ]
+    },
+    {
+      "stem": "A clock is five minutes slow. It shows half past nine. The real time is ___.（数字时刻）",
+      "answers": [
+        "9:35",
+        "09:35"
+      ],
+      "why": "钟慢五分钟，真实时刻要比钟面晚五分钟，九点半再加五分钟。half past 是过半小时，a quarter past 是过十五分钟，a quarter to 是离下一个整点差十五分钟。所以这里写 9:35。",
+      "ref": "6.36"
+    }
+  ]
+}

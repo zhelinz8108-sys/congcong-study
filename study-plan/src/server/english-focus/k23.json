@@ -1,0 +1,255 @@
+{
+  "title": "特殊疑问句与划线提问",
+  "guide": [
+    "先遮住方括号中的信息，试着说出需要回答的是人、物、时间、地点、方式、原因还是数量。",
+    "用 who 问执行动作的人，原来的动词通常保留。问接受动作的人，仍要保留原来的主语并调整语序。",
+    "问整件事时别漏了 do。例如 What did he do? 中 did 标记过去，do 代替未知的动作。"
+  ],
+  "example": "Ben visited May. 问来访的人用 Who visited May? 问被拜访的人用 Who did Ben visit? 判断主语能避免把两个人换位。",
+  "items": [
+    {
+      "stem": "The letter is [under the lamp].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Where is the letter?"
+      ],
+      "why": "问的是 under the lamp。介词短语给出地点，Where 要放在 is 前。把原句中这部分换成 Where，提问时不再把答案本身写回问句。",
+      "ref": "2.39"
+    },
+    {
+      "stem": "The play starts [at nine].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "When does the play start?",
+        "What time does the play start?"
+      ],
+      "why": "问的是 at nine。钟点可用 When 或 What time 来问。第三人称单数的一般现在时用 does 提问，后面的实义动词去掉第三人称单数词尾。",
+      "ref": "3.34"
+    },
+    {
+      "stem": "They saw [a red kite].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "What did they see?"
+      ],
+      "why": "问的是 a red kite。风筝是看到的物品，问物用 What，saw 的原形是 see。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "1.39"
+    },
+    {
+      "stem": "Ben will meet Lin [at the east gate].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Where will Ben meet Lin?"
+      ],
+      "why": "问的是 at the east gate。两人见面的地点是东门，不能用时间词 When。保留将来标志 will，把它放在主语之前，后面仍然用动词原形。",
+      "ref": "6.31"
+    },
+    {
+      "stem": "[Alice] drew a rabbit.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Who drew a rabbit?"
+      ],
+      "why": "问的是 Alice。问画画的人，Who 本身作主语，保留过去式 drew，不加 did。把原句中这部分换成 Who，提问时不再把答案本身写回问句。",
+      "ref": "3.32"
+    },
+    {
+      "stem": "Dad will make [a bird house].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "What will Dad make?"
+      ],
+      "why": "问的是 a bird house。要回答的是作品，问物用 What。保留将来标志 will，把它放在主语之前，后面仍然用动词原形。",
+      "ref": "6.30"
+    },
+    {
+      "stem": "This is [Kitty's] coat.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Whose coat is this?"
+      ],
+      "why": "问的是 Kitty's。Kitty’s 是物主，提问时 Whose 与 coat 要放在一起。把原句中这部分换成 Whose，提问时不再把答案本身写回问句。",
+      "ref": "2.08"
+    },
+    {
+      "stem": "The train ride was [great].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "How was the train ride?"
+      ],
+      "why": "问的是 great。great 是对乘车体验的评价，用 How 问感受。把原句中这部分换成 How，提问时不再把答案本身写回问句。",
+      "ref": "3.38"
+    },
+    {
+      "stem": "The boys went [to the farm].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Where did the boys go?"
+      ],
+      "why": "问的是 to the farm。问去了哪里，用 Where，地点前的 to 也要去掉。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "1.39"
+    },
+    {
+      "stem": "The walk takes [an hour].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "How long does the walk take?"
+      ],
+      "why": "问的是 an hour。一小时表示持续多长时间，How long 要一起放到句首。第三人称单数的一般现在时用 does 提问，后面的实义动词去掉第三人称单数词尾。",
+      "ref": "8.36"
+    },
+    {
+      "stem": "Miss Li taught [the twins].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Who did Miss Li teach?",
+        "Whom did Miss Li teach?"
+      ],
+      "why": "问的是 the twins。问受教的人，Miss Li 仍是主语，taught 的原形是 teach。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "3.33"
+    },
+    {
+      "stem": "[The twins] taught Miss Ma a song.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Who taught Miss Ma a song?"
+      ],
+      "why": "问的是 The twins。问教歌的人，用 Who 直接替换主语，taught 不变。把原句中这部分换成 Who，提问时不再把答案本身写回问句。",
+      "ref": "3.32"
+    },
+    {
+      "stem": "The scientist was born [in Suzhou].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Where was the scientist born?"
+      ],
+      "why": "问的是 in Suzhou。问出生地点，was 移到主语前，born 放在主语后。把原句中这部分换成 Where，提问时不再把答案本身写回问句。",
+      "ref": "3.34"
+    },
+    {
+      "stem": "Grandma was born [in 1960].\n对方括号内的部分提问，保留原人称，写完整问句。（用 When）",
+      "answers": [
+        "When was Grandma born?"
+      ],
+      "why": "问的是 in 1960。年份是时间信息，was born 的问句由 was 提前。把原句中这部分换成 When，提问时不再把答案本身写回问句。",
+      "ref": "3.34"
+    },
+    {
+      "stem": "They learned English [by singing songs].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "How did they learn English?"
+      ],
+      "why": "问的是 by singing songs。by 后面说办法，用 How，不问学了什么。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "3.35"
+    },
+    {
+      "stem": "Liu stayed at home [because his foot hurt].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Why did Liu stay at home?"
+      ],
+      "why": "问的是 because his foot hurt。because 说明原因，Why 问原因。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "3.36"
+    },
+    {
+      "stem": "Amy [did the cleaning] after the party.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "What did Amy do after the party?"
+      ],
+      "why": "问的是 did the cleaning。要问整个动作，第一个 did 帮助提问，还要用原形 do 表示做什么。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "3.41"
+    },
+    {
+      "stem": "The black shoes are [Jim's].\n对方括号内的部分提问，保留原人称，写完整问句。（保留 the black shoes）",
+      "answers": [
+        "Whose are the black shoes?"
+      ],
+      "why": "问的是 Jim's。询问鞋归谁，Whose 作表语，主语是复数，保留 are。把原句中这部分换成 Whose，提问时不再把答案本身写回问句。",
+      "ref": "2.08"
+    },
+    {
+      "stem": "Mum goes to work [by bus].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "How does Mum go to work?"
+      ],
+      "why": "问的是 by bus。问交通方式，用 How，goes 还原成 go。第三人称单数的一般现在时用 does 提问，后面的实义动词去掉第三人称单数词尾。",
+      "ref": "8.36"
+    },
+    {
+      "stem": "The club will open [next Monday].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "When will the club open?"
+      ],
+      "why": "问的是 next Monday。日期回答什么时候，next Monday 整体被 When 替代。保留将来标志 will，把它放在主语之前，后面仍然用动词原形。",
+      "ref": "6.31"
+    },
+    {
+      "stem": "[Jane's father] fixed the watch on Friday.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Who fixed the watch on Friday?"
+      ],
+      "why": "问的是 Jane's father。括号包括整个动作执行者，要问谁修表，不能只问谁的父亲。把原句中这部分换成 Who，提问时不再把答案本身写回问句。",
+      "ref": "3.32"
+    },
+    {
+      "stem": "The teacher helped [the new girl] on Monday.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Who did the teacher help on Monday?",
+        "Whom did the teacher help on Monday?"
+      ],
+      "why": "问的是 the new girl。问的是得到帮助的人，主语仍为 the teacher。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "3.33"
+    },
+    {
+      "stem": "Jo wants to join the club [because she loves plays].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Why does Jo want to join the club?"
+      ],
+      "why": "问的是 because she loves plays。原因由 because 引出，主语 Jo 为第三人称单数。第三人称单数的一般现在时用 does 提问，后面的实义动词去掉第三人称单数词尾。",
+      "ref": "3.36"
+    },
+    {
+      "stem": "Jack paid [twenty yuan] for the book.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "How much did Jack pay for the book?"
+      ],
+      "why": "问的是 twenty yuan。问价钱用 How much，paid 还原为 pay。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "8.36"
+    },
+    {
+      "stem": "The family will [make dumplings] on Sunday.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "What will the family do on Sunday?"
+      ],
+      "why": "问的是 make dumplings。对整件活动提问，除 What 之外还需要动词 do。保留将来标志 will，把它放在主语之前，后面仍然用动词原形。",
+      "ref": "6.31"
+    },
+    {
+      "stem": "The farmer grew [rice] near the lake last year.\n对方括号内的部分提问，按原句顺序保留其余信息，写完整问句。",
+      "answers": [
+        "What did the farmer grow near the lake last year?"
+      ],
+      "why": "问的是 rice。括号只圈出了农作物，near the lake 和 last year 都要保留。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "3.37"
+    },
+    {
+      "stem": "[The little dog] took the letter to Mr Fox.\n对方括号内的部分提问，保留原人称，写完整问句。（用 Who）",
+      "answers": [
+        "Who took the letter to Mr Fox?"
+      ],
+      "why": "问的是 The little dog。把小狗看作故事人物，Who 作主语，took 直接跟在后面。把原句中这部分换成 Who，提问时不再把答案本身写回问句。",
+      "ref": "3.32"
+    },
+    {
+      "stem": "The girls saved water [by using a bowl].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "How did the girls save water?"
+      ],
+      "why": "问的是 by using a bowl。by using 表示办法，问怎样节水用 How。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "3.35"
+    },
+    {
+      "stem": "Aunt Lin will visit [our grandparents] next week.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Who will Aunt Lin visit next week?",
+        "Whom will Aunt Lin visit next week?"
+      ],
+      "why": "问的是 our grandparents。问拜访的对象，保留拜访者 Aunt Lin。保留将来标志 will，把它放在主语之前，后面仍然用动词原形。",
+      "ref": "6.30"
+    },
+    {
+      "stem": "The trip took [forty minutes] last year.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "How long did the trip take last year?"
+      ],
+      "why": "问的是 forty minutes。问行程持续多久用 How long，last year 表示哪一年，不能删掉。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "8.36"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "title": "名词单复数与不可数名词",
+  "guide": [
+    "数量超过一的可数名词要用复数。多数加 s，词尾为 s、x、ch、sh 等常加 es，还要注意特殊拼法。",
+    "特殊复数不一定直接加 s。看到数字、both 或 many 后，先把名词还原为单数，再回忆对应的复数。",
+    "材料本身通常不直接按个计数。用数量加单位词再加 of，数量的变化只体现在单位词上。",
+    "成双的物品要分清有没有 pair。a pair of 作主语按一对算，直接说 trousers 或 shoes 要用复数。",
+    "同一个词可以表示材料，也可以表示一件东西。结合句意判断能不能数，再选择词形和谓语。"
+  ],
+  "example": "Two pieces of paper are on the desk. paper 指纸这种材料，前面用 piece 计数。两张要把 piece 变成 pieces，谓语用 are。",
+  "items": [
+    {
+      "stem": "I have three ___ (book) on my desk.",
+      "answers": [
+        "books"
+      ],
+      "why": "三本书，每本可以单独数，book 直接加 s。数量超过一的可数名词要用复数。多数加 s，词尾为 s、x、ch、sh 等常加 es，还要注意特殊拼法。所以这里写 books。",
+      "ref": "3.01"
+    },
+    {
+      "stem": "There are six ___ under the chair.",
+      "answers": [
+        "boxes"
+      ],
+      "why": "six 表示六个，box 以 x 结尾。数量超过一的可数名词要用复数。多数加 s，词尾为 s、x、ch、sh 等常加 es，还要注意特殊拼法。因此选 boxes。",
+      "ref": "3.01",
+      "options": [
+        "boxs",
+        "box",
+        "boxes"
+      ]
+    },
+    {
+      "stem": "Please give me a ___ of paper.（填“张”）",
+      "answers": [
+        "piece"
+      ],
+      "why": "a 表示一张，of paper 前要有单数计量词。材料本身通常不直接按个计数。用数量加单位词再加 of，数量的变化只体现在单位词上。所以这里写 piece。",
+      "ref": "3.10"
+    },
+    {
+      "stem": "Two ___ (man) are carrying water.",
+      "answers": [
+        "men"
+      ],
+      "why": "man 的 a 要变成 e，表示两名男子。特殊复数不一定直接加 s。看到数字、both 或 many 后，先把名词还原为单数，再回忆对应的复数。所以这里写 men。",
+      "ref": "2.20"
+    },
+    {
+      "stem": "My new trousers ___ blue.",
+      "answers": [
+        "are"
+      ],
+      "why": "句中没有 pair，trousers 按复数处理。成双的物品要分清有没有 pair。a pair of 作主语按一对算，直接说 trousers 或 shoes 要用复数。因此选 are。",
+      "ref": "7.03",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ]
+    },
+    {
+      "stem": "The three ___ (bus) stop near our school.",
+      "answers": [
+        "buses"
+      ],
+      "why": "bus 以 s 结尾，复数要多写 es。数量超过一的可数名词要用复数。多数加 s，词尾为 s、x、ch、sh 等常加 es，还要注意特殊拼法。所以这里写 buses。",
+      "ref": "3.01"
+    },
+    {
+      "stem": "The window is made of ___.",
+      "answers": [
+        "glass"
+      ],
+      "why": "问的是窗的原材料玻璃，不能说一只玻璃杯。同一个词可以表示材料，也可以表示一件东西。结合句意判断能不能数，再选择词形和谓语。因此选 glass。",
+      "ref": "7.01",
+      "options": [
+        "glass",
+        "glasses",
+        "a glass"
+      ]
+    },
+    {
+      "stem": "Both ___ (child) like the game.",
+      "answers": [
+        "children"
+      ],
+      "why": "both 表示两个，child 的复数不是 childs。特殊复数不一定直接加 s。看到数字、both 或 many 后，先把名词还原为单数，再回忆对应的复数。所以这里写 children。",
+      "ref": "2.20"
+    },
+    {
+      "stem": "They planted ten ___ (tree) last March.",
+      "answers": [
+        "trees"
+      ],
+      "why": "tree 能逐棵计数，十棵要用复数。数量超过一的可数名词要用复数。多数加 s，词尾为 s、x、ch、sh 等常加 es，还要注意特殊拼法。所以这里写 trees。",
+      "ref": "3.01"
+    },
+    {
+      "stem": "How ___ water do you need?",
+      "answers": [
+        "much"
+      ],
+      "why": "问水量时 water 本身不可数，不能直接用 many。材料本身通常不直接按个计数。用数量加单位词再加 of，数量的变化只体现在单位词上。因此选 much。",
+      "ref": "3.10",
+      "options": [
+        "much",
+        "many",
+        "a"
+      ]
+    },
+    {
+      "stem": "We saw two ___ (wolf) in the storybook.",
+      "answers": [
+        "wolves"
+      ],
+      "why": "wolf 末尾的 f 变成 v 再加 es。特殊复数不一定直接加 s。看到数字、both 或 many 后，先把名词还原为单数，再回忆对应的复数。所以这里写 wolves。",
+      "ref": "2.20"
+    },
+    {
+      "stem": "That pair of shoes ___ (be) too small now.",
+      "answers": [
+        "is"
+      ],
+      "why": "主语的中心是单数 pair，不能只看紧邻的 shoes。成双的物品要分清有没有 pair。a pair of 作主语按一对算，直接说 trousers 或 shoes 要用复数。所以这里写 is。",
+      "ref": "7.03"
+    },
+    {
+      "stem": "My grandparents are my ___.",
+      "answers": [
+        "heroes"
+      ],
+      "why": "两位长辈都是我的英雄，hero 的复数要加 es。数量超过一的可数名词要用复数。多数加 s，词尾为 s、x、ch、sh 等常加 es，还要注意特殊拼法。因此选 heroes。",
+      "ref": "3.01",
+      "options": [
+        "heros",
+        "hero",
+        "heroes"
+      ]
+    },
+    {
+      "stem": "We need four ___ (piece) of paper for the cards.",
+      "answers": [
+        "pieces"
+      ],
+      "why": "four 数的是张数，paper 保持不变。材料本身通常不直接按个计数。用数量加单位词再加 of，数量的变化只体现在单位词上。所以这里写 pieces。",
+      "ref": "3.10"
+    },
+    {
+      "stem": "I took five ___ at the party.",
+      "answers": [
+        "photos"
+      ],
+      "why": "photo 和 hero 都以 o 结尾，photo 的复数却只加 s。数量超过一的可数名词要用复数。多数加 s，词尾为 s、x、ch、sh 等常加 es，还要注意特殊拼法。因此选 photos。",
+      "ref": "3.01",
+      "options": [
+        "photoes",
+        "photos",
+        "photo"
+      ]
+    },
+    {
+      "stem": "An old photo shows three ___ (ox) on a farm.",
+      "answers": [
+        "oxen"
+      ],
+      "why": "ox 表示公牛，复数形式要在词尾加 en。特殊复数不一定直接加 s。看到数字、both 或 many 后，先把名词还原为单数，再回忆对应的复数。所以这里写 oxen。",
+      "ref": "2.20"
+    },
+    {
+      "stem": "We put three ___ (glass) of milk on the table.",
+      "answers": [
+        "glasses"
+      ],
+      "why": "这里能数的是玻璃杯，glass 以 ss 收尾要加 es。同一个词可以表示材料，也可以表示一件东西。结合句意判断能不能数，再选择词形和谓语。所以这里写 glasses。",
+      "ref": "7.01"
+    },
+    {
+      "stem": "It takes a lot of ___ to make this dress.",
+      "answers": [
+        "cloth"
+      ],
+      "why": "制作衣服所需的布料按材料理解，不能换成几块抹布。材料本身通常不直接按个计数。用数量加单位词再加 of，数量的变化只体现在单位词上。因此选 cloth。",
+      "ref": "6.06",
+      "options": [
+        "cloths",
+        "a cloth",
+        "cloth"
+      ]
+    },
+    {
+      "stem": "How many ___ (pair) of trousers do you have?",
+      "answers": [
+        "pairs"
+      ],
+      "why": "how many 询问有几条，pair 变成复数。成双的物品要分清有没有 pair。a pair of 作主语按一对算，直接说 trousers 或 shoes 要用复数。所以这里写 pairs。",
+      "ref": "7.03"
+    },
+    {
+      "stem": "改正括号里的词。We read two [storys] last night. → ___",
+      "answers": [
+        "stories"
+      ],
+      "why": "story 以辅音字母加 y 结尾，先把 y 改成 i 再加 es。数量超过一的可数名词要用复数。多数加 s，词尾为 s、x、ch、sh 等常加 es，还要注意特殊拼法。所以这里写 stories。",
+      "ref": "3.01"
+    },
+    {
+      "stem": "Two pairs of old trousers ___ (be) in the box yesterday.",
+      "answers": [
+        "were"
+      ],
+      "why": "主语为 two pairs，yesterday 提示过去，复数用 were。成双的物品要分清有没有 pair。a pair of 作主语按一对算，直接说 trousers 或 shoes 要用复数。所以这里写 were。",
+      "ref": "7.03"
+    },
+    {
+      "stem": "There ___ some glass on the floor now. Be careful!",
+      "answers": [
+        "is"
+      ],
+      "why": "碎玻璃在这里指材料，some 后面也可以接不可数名词。同一个词可以表示材料，也可以表示一件东西。结合句意判断能不能数，再选择词形和谓语。因此选 is。",
+      "ref": "7.01",
+      "options": [
+        "is",
+        "are",
+        "were"
+      ]
+    },
+    {
+      "stem": "只改括号内。I need [two papers] for drawing.（两张纸）→ ___",
+      "answers": [
+        "two pieces of paper",
+        "two sheets of paper"
+      ],
+      "why": "画画要两张纸，用 pieces 或 sheets 表示张数，paper 不加 s。材料本身通常不直接按个计数。用数量加单位词再加 of，数量的变化只体现在单位词上。所以这里写 two pieces of paper。",
+      "ref": "6.08"
+    },
+    {
+      "stem": "Two men and three women came. How many ___ (person) came in all?（用常见复数）",
+      "answers": [
+        "people"
+      ],
+      "why": "问总共来了多少人，日常表达 person 的复数用 people。特殊复数不一定直接加 s。看到数字、both 或 many 后，先把名词还原为单数，再回忆对应的复数。所以这里写 people。",
+      "ref": "2.20"
+    },
+    {
+      "stem": "We use both ___ (side) of one sheet of paper.",
+      "answers": [
+        "sides"
+      ],
+      "why": "one 限定一张纸，both 说明这一张纸的两个面。材料本身通常不直接按个计数。用数量加单位词再加 of，数量的变化只体现在单位词上。所以这里写 sides。",
+      "ref": "6.15"
+    },
+    {
+      "stem": "There is one watch in the first box. In the next box there are six ___ (watch).",
+      "answers": [
+        "watches"
+      ],
+      "why": "第二个盒子里有六块表，watch 以 ch 结尾，复数要加 es。数量超过一的可数名词要用复数。多数加 s，词尾为 s、x、ch、sh 等常加 es，还要注意特殊拼法。所以这里写 watches。",
+      "ref": "3.01"
+    },
+    {
+      "stem": "哪一句同时说清数量，主谓也一致？___",
+      "answers": [
+        "A pair of shoes is here."
+      ],
+      "why": "一双用 a pair，鞋子本身写 shoes，谓语跟 pair 保持单数。成双的物品要分清有没有 pair。a pair of 作主语按一对算，直接说 trousers 或 shoes 要用复数。因此选 A pair of shoes is here。",
+      "ref": "7.03",
+      "options": [
+        "A pair of shoes are here.",
+        "A pair of shoes is here.",
+        "A pair of shoe is here."
+      ]
+    },
+    {
+      "stem": "The two cups are made of paper. 改正下句。The [papers] for the cups is white. → ___",
+      "answers": [
+        "paper"
+      ],
+      "why": "这里说做杯子的纸，不是在数杯子，谓语 is 也提示单数。同一个词可以表示材料，也可以表示一件东西。结合句意判断能不能数，再选择词形和谓语。所以这里写 paper。",
+      "ref": "7.01"
+    },
+    {
+      "stem": "There are six bottles of water. We emptied two full bottles. How ___ full bottles are left?（填 many 或 much）",
+      "answers": [
+        "many"
+      ],
+      "why": "问题数的是满瓶的瓶数，即 full bottles，并非直接问水量。材料本身通常不直接按个计数。用数量加单位词再加 of，数量的变化只体现在单位词上。所以这里写 many。",
+      "ref": "3.10"
+    },
+    {
+      "stem": "把 one man 改成 three men，其他地方也作相应变化。One man is at the gate.\n___",
+      "answers": [
+        "Three men are at the gate."
+      ],
+      "why": "one 变 three 后，man 变 men，表示现在位置的 is 随之改成 are。特殊复数不一定直接加 s。看到数字、both 或 many 后，先把名词还原为单数，再回忆对应的复数。所以这里写 Three men are at the gate。",
+      "ref": "2.20"
+    }
+  ]
+}

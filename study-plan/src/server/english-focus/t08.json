@@ -1,0 +1,251 @@
+{
+  "title": "连词成句",
+  "guide": [
+    "先看要求用句号、问号还是感叹号，再确定句子开头。保留原词，不要自己添加或删除。",
+    "把固定搭配先拼好，比如 turn it off、on the way、after school。再找出谁做了什么。",
+    "最后加上时间或地点，读一遍检查每个词都用了一次，尤其不要漏掉冠词和介词。"
+  ],
+  "example": "给出 in / is / the / He / park，写 He is in the park. 先找主语和 be 动词，再把地点短语放在后面。",
+  "items": [
+    {
+      "stem": "把所有词各用一次，以 The 开头、ready 结尾，写完整句子，句末用 .\nare / The / boys / ready",
+      "answers": [
+        "The boys are ready."
+      ],
+      "why": "先组成 The boys 作主语，复数搭配 are，说明状态的 ready 放在最后。还原后是 The boys are ready.",
+      "ref": "1.28"
+    },
+    {
+      "stem": "把所有词各用一次，以 Look 开头、blackboard 结尾，写完整句子，句末用 .\nat / blackboard / the / Look",
+      "answers": [
+        "Look at the blackboard."
+      ],
+      "why": "祈使句以动词 Look 开头，look at 要连在一起，再接看的对象 the blackboard。还原后是 Look at the blackboard.",
+      "ref": "1.15"
+    },
+    {
+      "stem": "把所有词各用一次，以 Put 开头、box 结尾，写完整句子，句末用 .\nPut / the / it / box / in",
+      "answers": [
+        "Put it in the box."
+      ],
+      "why": "用 Put 开头发出指令，先放物品代词 it，再用 in the box 说明放在哪里。还原后是 Put it in the box.",
+      "ref": "2.12"
+    },
+    {
+      "stem": "把所有词各用一次，以 Who 开头、boat 结尾，写完整句子，句末用 ?\nmade / Who / the / boat / paper",
+      "answers": [
+        "Who made the paper boat?"
+      ],
+      "why": "Who 在这里问谁做了这件事，直接跟过去式 made，纸船的材料 paper 放在 boat 前。还原后是 Who made the paper boat?",
+      "ref": "3.32"
+    },
+    {
+      "stem": "把所有词各用一次，以 The 开头、noon 结尾，写完整句子，句末用 .\nbegins / The / show / at / noon",
+      "answers": [
+        "The show begins at noon."
+      ],
+      "why": "The show 作主语，begins 表示开始，时间短语 at noon 在句末。还原后是 The show begins at noon.",
+      "ref": "4.27"
+    },
+    {
+      "stem": "把所有词各用一次，以 We 开头、water 结尾，写完整句子，句末用 .\nWe / will / waste / water / not",
+      "answers": [
+        "We will not waste water."
+      ],
+      "why": "表示将来不做某事，will 与 not 连用，后面接动词原形 waste 和宾语 water。还原后是 We will not waste water.",
+      "ref": "5.25"
+    },
+    {
+      "stem": "把所有词各用一次，以 I 开头、day 结尾，写完整句子，句末用 .\nevery / I / teeth / brush / my / day",
+      "answers": [
+        "I brush my teeth every day."
+      ],
+      "why": "先写动作 brush my teeth，my 修饰 teeth，every day 合在一起表示频率。还原后是 I brush my teeth every day.",
+      "ref": "6.14"
+    },
+    {
+      "stem": "把所有词各用一次，以 What 开头、are 结尾，写完整句子，句末用 !\nthey / What / pictures / lovely / are",
+      "answers": [
+        "What lovely pictures they are!"
+      ],
+      "why": "感叹复数名词 pictures，先写 What lovely pictures，再用 they are 补完整。还原后是 What lovely pictures they are!",
+      "ref": "7.25"
+    },
+    {
+      "stem": "把所有词各用一次，以 Does 开头、game 结尾，写完整句子，句末用 ?\nDoes / she / game / this / like",
+      "answers": [
+        "Does she like this game?"
+      ],
+      "why": "Does 位于句首，先写主语 she，再写动词原形 like，this 修饰 game。还原后是 Does she like this game?",
+      "ref": "8.29"
+    },
+    {
+      "stem": "把所有词各用一次，以 When 开头、end 结尾，写完整句子，句末用 ?\nWhen / end / party / the / will",
+      "answers": [
+        "When will the party end?"
+      ],
+      "why": "先放疑问词 When，再放 will，主语 the party 在 will 与动词原形 end 中间。还原后是 When will the party end?",
+      "ref": "5.28"
+    },
+    {
+      "stem": "把所有词各用一次，以 She 开头、mistakes 结尾，写完整句子，句末用 .\nafraid / mistakes / She / of / is / making",
+      "answers": [
+        "She is afraid of making mistakes."
+      ],
+      "why": "先写 She is afraid，介词 of 后接动名词 making，make mistakes 表示犯错。还原后是 She is afraid of making mistakes.",
+      "ref": "1.12"
+    },
+    {
+      "stem": "把所有词各用一次，以 My 开头、chess 结尾，写完整句子，句末用 .\nplaying / friends / chess / enjoy / My",
+      "answers": [
+        "My friends enjoy playing chess."
+      ],
+      "why": "主语 My friends 是复数，enjoy 后用 playing，下棋时 chess 前不加冠词。还原后是 My friends enjoy playing chess.",
+      "ref": "1.17"
+    },
+    {
+      "stem": "把所有词各用一次，以 He 开头、farmer 结尾，写完整句子，句末用 .\nto / farmer / the / said / sorry / He",
+      "answers": [
+        "He said sorry to the farmer."
+      ],
+      "why": "说对不起要用 said sorry，接收道歉的人放在介词 to 后，不能把 farmer 放到 said 后面。还原后是 He said sorry to the farmer.",
+      "ref": "2.06"
+    },
+    {
+      "stem": "把所有词各用一次，以 Did 开头、glass 结尾，写完整句子，句末用 ?\nyour / break / the / glass / boy / Did",
+      "answers": [
+        "Did the boy break your glass?"
+      ],
+      "why": "一般疑问句用 Did 开头，the boy 作主语，break 已是原形，your 修饰 glass。还原后是 Did the boy break your glass?",
+      "ref": "2.35"
+    },
+    {
+      "stem": "把所有词各用一次，以 Please 开头、library 结尾，写完整句子，句末用 .\nto / her / library / the / take / Please",
+      "answers": [
+        "Please take her to the library."
+      ],
+      "why": "Please 后先放动作 take，宾语 her 紧随其后，再用 to the library 说明去处。还原后是 Please take her to the library.",
+      "ref": "3.23"
+    },
+    {
+      "stem": "把所有词各用一次，以 How 开头、Nanjing 结尾，写完整句子，句末用 ?\nwas / your / visit / to / Nanjing / How",
+      "answers": [
+        "How was your visit to Nanjing?"
+      ],
+      "why": "用 How was 询问体验，your visit 作主语，to Nanjing 说明去哪里参观。还原后是 How was your visit to Nanjing?",
+      "ref": "3.38"
+    },
+    {
+      "stem": "把所有词各用一次，以 Grandpa 开头、quickly 结尾，写完整句子，句末用 .\nthem / blew / quickly / out / Grandpa",
+      "answers": [
+        "Grandpa blew them out quickly."
+      ],
+      "why": "代词 them 夹在 blew 与 out 中间，按题意把表示动作快慢的 quickly 放在句末。还原后是 Grandpa blew them out quickly.",
+      "ref": "4.35"
+    },
+    {
+      "stem": "把所有词各用一次，以 Let's 开头、first 结尾，写完整句子，句末用 .\nup / pick / first / Let's / them",
+      "answers": [
+        "Let's pick them up first."
+      ],
+      "why": "Let’s 后写动词原形，代词 them 放在 pick 和 up 之间，first 交代行动顺序。还原后是 Let's pick them up first.",
+      "ref": "5.11"
+    },
+    {
+      "stem": "把所有词各用一次，以 Is 开头、box 结尾，写完整句子，句末用 ?（先问是不是包）\nIs / box / a / or / a / it / bag",
+      "answers": [
+        "Is it a bag or a box?"
+      ],
+      "why": "选择问句用 Is 开头，再写主语 it，or 连接两个名词短语，按要求先提到包。还原后是 Is it a bag or a box?",
+      "ref": "6.28"
+    },
+    {
+      "stem": "把所有词各用一次，以 How 开头、are 结尾，写完整句子，句末用 !\nthe / How / are / beautiful / flowers",
+      "answers": [
+        "How beautiful the flowers are!"
+      ],
+      "why": "How 后直接跟形容词 beautiful，再放主语 the flowers 和系动词 are，不能写成疑问语序。还原后是 How beautiful the flowers are!",
+      "ref": "7.27"
+    },
+    {
+      "stem": "把所有词各用一次，以 It 开头、question 结尾，写完整句子，句末用 .\nanswer / your / the / to / question / is / turn / It",
+      "answers": [
+        "It is your turn to answer the question."
+      ],
+      "why": "先用 It is your turn 表示轮到你，再接 to answer 表示要做的动作，最后写回答的对象。还原后是 It is your turn to answer the question.",
+      "ref": "1.25"
+    },
+    {
+      "stem": "把所有词各用一次，以 They 开头、yesterday 结尾，写完整句子，句末用 .\nyesterday / not / old / sell / the / bike / They / did",
+      "answers": [
+        "They did not sell the old bike yesterday."
+      ],
+      "why": "否定过去的动作要用 did not 加原形，old 修饰 bike，yesterday 按题意放在最后。还原后是 They did not sell the old bike yesterday.",
+      "ref": "2.36"
+    },
+    {
+      "stem": "把所有词各用一次，以 Thank 开头、phone 结尾，写完整句子，句末用 .\nnew / phone / for / your / showing / you / me / Thank",
+      "answers": [
+        "Thank you for showing me your new phone."
+      ],
+      "why": "Thank you 后接 for，再用 showing 表示感谢的动作，先写接收人 me 再写物品。还原后是 Thank you for showing me your new phone.",
+      "ref": "3.22"
+    },
+    {
+      "stem": "把所有词各用一次，以 What 开头、game 结尾，写完整句子，句末用 ?\ngame / the / you / did / after / do / What",
+      "answers": [
+        "What did you do after the game?"
+      ],
+      "why": "第一个动词 did 帮助提问，主语 you 后面还要放主要动词 do，最后写 after the game。还原后是 What did you do after the game?",
+      "ref": "3.41"
+    },
+    {
+      "stem": "把所有词各用一次，以 I 开头、childhood 结尾，写完整句子，句末用 .\nwith / about / I / Grandma / childhood / her / chatted",
+      "answers": [
+        "I chatted with Grandma about her childhood."
+      ],
+      "why": "先写主语和过去式 chatted，with 引出聊天对象 Grandma，about 后面才是聊天的话题。还原后是 I chatted with Grandma about her childhood.",
+      "ref": "4.32"
+    },
+    {
+      "stem": "把所有词各用一次，以 Where 开头、tomorrow 结尾，写完整句子，句末用 ?\nmeet / children / you / the / tomorrow / will / other / Where",
+      "answers": [
+        "Where will you meet the other children tomorrow?"
+      ],
+      "why": "先用 Where 问地点，接 will 和主语 you，再写动作和宾语，把 tomorrow 放在最后。还原后是 Where will you meet the other children tomorrow?",
+      "ref": "5.28"
+    },
+    {
+      "stem": "把所有词各用一次，以 Please 开头、leave 结尾，写完整句子，句末用 .\nturn / off / it / you / leave / before / Please",
+      "answers": [
+        "Please turn it off before you leave."
+      ],
+      "why": "turn it off 的代词在中间，before 引出离开的时间，后面用 you leave 的陈述语序。还原后是 Please turn it off before you leave.",
+      "ref": "6.11"
+    },
+    {
+      "stem": "把所有词各用一次，以 We 开头、sides 结尾，写完整句子，句末用 .\nusing / sides / save / paper / We / by / both",
+      "answers": [
+        "We save paper by using both sides."
+      ],
+      "why": "先说明结果 save paper，再由 by 引出方法 using both sides，both 后要用复数。还原后是 We save paper by using both sides.",
+      "ref": "6.33"
+    },
+    {
+      "stem": "把所有词各用一次，以 The 开头、ten 结尾，写完整句子，句末用 .\nchildren / got / ten / The / off / the / train / at",
+      "answers": [
+        "The children got off the train at ten."
+      ],
+      "why": "The children 是主语，got off 表示过去下车的动作，接交通工具后用 at ten 交代时间。还原后是 The children got off the train at ten.",
+      "ref": "7.16"
+    },
+    {
+      "stem": "把所有词各用一次，以 How 开头、model 结尾，写完整句子，句末用 ?\nyou / time / the / did / much / model / spend / How / on",
+      "answers": [
+        "How much time did you spend on the model?"
+      ],
+      "why": "time 是不可数名词，How much time 要作为整体放在句首，did 后先写主语再接 spend 和 on。还原后是 How much time did you spend on the model?",
+      "ref": "8.14"
+    }
+  ]
+}

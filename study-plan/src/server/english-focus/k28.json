@@ -1,0 +1,401 @@
+{
+  "title": "并列句与连接词",
+  "guide": [
+    "先分别读空前和空后的内容。两件都发生用 and，二选一用 or，出现反差用 but。",
+    "分清原因和结果。because 后常说原因，so 后常说结果，同一个简单的因果关系选其中一种表达。",
+    "看到时间先后，先把两件事排出顺序。A before B 先 A，A after B 则先 B。"
+  ],
+  "example": "I ran fast, but I missed the bus. 虽然跑得快还是没赶上，用 but。I missed the bus, so I walked. 没赶上车才步行，用 so。",
+  "items": [
+    {
+      "stem": "Would you like tea ___ milk? Choose one.",
+      "answers": [
+        "or"
+      ],
+      "why": "要求二选一，不能将两种饮料都算在内。or 连接可供选择的项目。遇到选择问句，回答具体的一项。",
+      "ref": "6.28",
+      "options": [
+        "and",
+        "but",
+        "or"
+      ]
+    },
+    {
+      "stem": "Min was afraid, ___ she still went on stage.",
+      "answers": [
+        "but"
+      ],
+      "why": "前面写害怕，后面却坚持登台，意思转折。but 引出与前面不同或出乎意料的情况。so 表示结果，不能用来表达转折。",
+      "ref": "1.46",
+      "options": [
+        "so",
+        "but",
+        "or"
+      ]
+    },
+    {
+      "stem": "We will pick up litter ___ put it in a bag.",
+      "answers": [
+        "and"
+      ],
+      "why": "两件事都要做，先捡垃圾再装袋。and 连接两个都成立的内容。读完后检查两边能不能放在同一层意思里。",
+      "ref": "5.20",
+      "options": [
+        "but",
+        "or",
+        "and"
+      ]
+    },
+    {
+      "stem": "He took a coat ___ it was cold.",
+      "answers": [
+        "because"
+      ],
+      "why": "后面解释带外套的原因。because 引出原因。试着用“因为……”回答为什么，能讲通就说明方向正确。",
+      "ref": "3.36",
+      "options": [
+        "so",
+        "but",
+        "because"
+      ]
+    },
+    {
+      "stem": "The cup fell, ___ it broke.",
+      "answers": [
+        "so"
+      ],
+      "why": "杯子先掉落，后面的破损是结果。so 放在结果前。因为前面的事发生，才有后面的结果，不能把原因和结果交换。",
+      "ref": "1.46",
+      "options": [
+        "so",
+        "because",
+        "or"
+      ]
+    },
+    {
+      "stem": "I lived on a farm ___ I was a kid.",
+      "answers": [
+        "when"
+      ],
+      "why": "小时候是住在农场的时间背景。when 引出时间背景，可以理解成“当……的时候”，不表示原因或选择。",
+      "ref": "8.31",
+      "options": [
+        "or",
+        "when",
+        "so"
+      ]
+    },
+    {
+      "stem": "Is the show on Monday ___ Tuesday? Tell me which day.",
+      "answers": [
+        "or"
+      ],
+      "why": "后半句说明只问两天中的哪一天。or 连接可供选择的项目。遇到选择问句，回答具体的一项。",
+      "ref": "6.28",
+      "options": [
+        "so",
+        "or",
+        "and"
+      ]
+    },
+    {
+      "stem": "We need paper ___ glue to make a kite. Bring both.",
+      "answers": [
+        "and"
+      ],
+      "why": "both 说明两样材料缺一不可。and 连接两个都成立的内容。读完后检查两边能不能放在同一层意思里。",
+      "ref": "6.24",
+      "options": [
+        "and",
+        "but",
+        "or"
+      ]
+    },
+    {
+      "stem": "It was sunny, ___ the wind was very cold.",
+      "answers": [
+        "but"
+      ],
+      "why": "晴天和很冷的风形成反差。but 引出与前面不同或出乎意料的情况。so 表示结果，不能用来表达转折。",
+      "ref": "1.46",
+      "options": [
+        "or",
+        "but",
+        "because"
+      ]
+    },
+    {
+      "stem": "Why did the bus stop? ___ a duck was on the road.",
+      "answers": [
+        "Because"
+      ],
+      "why": "why 需要直接交代停车原因。because 引出原因。试着用“因为……”回答为什么，能讲通就说明方向正确。",
+      "ref": "3.36",
+      "options": [
+        "Because",
+        "So",
+        "But"
+      ]
+    },
+    {
+      "stem": "Wash your hands ___ you eat. Clean hands come first.",
+      "answers": [
+        "before"
+      ],
+      "why": "手要先洗，吃饭的时间在后。A before B 表示先发生 A，再发生 B。先把两件事按时间排好再选。",
+      "ref": "3.42",
+      "options": [
+        "so",
+        "before",
+        "after"
+      ]
+    },
+    {
+      "stem": "The play ended at ten. We left at ten past ten, ___ the play ended.",
+      "answers": [
+        "after"
+      ],
+      "why": "离开比结束晚了十分钟。A after B 表示 B 在前，A 在后。注意句子先提到的动作不一定先发生。",
+      "ref": "3.42",
+      "options": [
+        "because",
+        "before",
+        "after"
+      ]
+    },
+    {
+      "stem": "Which box is for glass, the green one ___ the grey one?",
+      "answers": [
+        "or"
+      ],
+      "why": "which box 要求只选一个箱子。or 连接可供选择的项目。遇到选择问句，回答具体的一项。",
+      "ref": "6.28",
+      "options": [
+        "or",
+        "but",
+        "because"
+      ]
+    },
+    {
+      "stem": "I tried three times, ___ I still could not open it.",
+      "answers": [
+        "but"
+      ],
+      "why": "反复尝试与仍未成功相对。but 引出与前面不同或出乎意料的情况。so 表示结果，不能用来表达转折。",
+      "ref": "1.46",
+      "options": [
+        "so",
+        "or",
+        "but"
+      ]
+    },
+    {
+      "stem": "Grandma taught me this song ___ I was six.",
+      "answers": [
+        "when"
+      ],
+      "why": "六岁说明学歌的时间。when 引出时间背景，可以理解成“当……的时候”，不表示原因或选择。",
+      "ref": "8.31",
+      "options": [
+        "or",
+        "when",
+        "so"
+      ]
+    },
+    {
+      "stem": "I didn't buy it ___ I had no money with me.",
+      "answers": [
+        "because"
+      ],
+      "why": "没有带钱解释了没买的原因。because 引出原因。试着用“因为……”回答为什么，能讲通就说明方向正确。",
+      "ref": "3.36",
+      "options": [
+        "so",
+        "because",
+        "and"
+      ]
+    },
+    {
+      "stem": "Dad usually cycles, ___ today he is walking.",
+      "answers": [
+        "but"
+      ],
+      "why": "平常和今天用不同的出行方式，形成对比。but 引出与前面不同或出乎意料的情况。so 表示结果，不能用来表达转折。",
+      "ref": "8.24",
+      "options": [
+        "or",
+        "because",
+        "but"
+      ]
+    },
+    {
+      "stem": "The lights were off, ___ we could not see the map.",
+      "answers": [
+        "so"
+      ],
+      "why": "看不见地图是灯熄灭后的结果。so 放在结果前。因为前面的事发生，才有后面的结果，不能把原因和结果交换。",
+      "ref": "1.46",
+      "options": [
+        "or",
+        "so",
+        "because"
+      ]
+    },
+    {
+      "stem": "Let's use both sides ___ save paper. We can do both.",
+      "answers": [
+        "and"
+      ],
+      "why": "倡议要同时做到两件事，save 和 use 并列。and 连接两个都成立的内容。读完后检查两边能不能放在同一层意思里。",
+      "ref": "6.27",
+      "options": [
+        "and",
+        "or",
+        "but"
+      ]
+    },
+    {
+      "stem": "Sam put the books on the shelf ___ he finished reading them.",
+      "answers": [
+        "after"
+      ],
+      "why": "先读完再把书放回去，完成阅读在前。A after B 表示 B 在前，A 在后。注意句子先提到的动作不一定先发生。",
+      "ref": "3.42",
+      "options": [
+        "or",
+        "but",
+        "after"
+      ]
+    },
+    {
+      "stem": "Mum missed the bus ___ she left the house too late.（后半句说原因）",
+      "answers": [
+        "because"
+      ],
+      "why": "出门太晚是错过公交的原因，不能颠倒因果。because 引出原因。试着用“因为……”回答为什么，能讲通就说明方向正确。",
+      "ref": "3.36",
+      "options": [
+        "but",
+        "so",
+        "because"
+      ]
+    },
+    {
+      "stem": "We got to the shop on time, ___ the shop did not open that day.",
+      "answers": [
+        "but"
+      ],
+      "why": "人准时到，店却没开，准时不能导致店不开。but 引出与前面不同或出乎意料的情况。so 表示结果，不能用来表达转折。",
+      "ref": "1.46",
+      "options": [
+        "but",
+        "because",
+        "so"
+      ]
+    },
+    {
+      "stem": "The teacher said, “Choose one job. Will you water the flowers ___ clean the desks?”",
+      "answers": [
+        "or"
+      ],
+      "why": "前面限制只挑一项任务，两个动词在 will 后二选一。or 连接可供选择的项目。遇到选择问句，回答具体的一项。",
+      "ref": "6.28",
+      "options": [
+        "and",
+        "or",
+        "so"
+      ]
+    },
+    {
+      "stem": "Jo will draw the map ___ Tara will write the names. They plan to work together.",
+      "answers": [
+        "and"
+      ],
+      "why": "两人各做一件事，共同完成同一张图。and 连接两个都成立的内容。读完后检查两边能不能放在同一层意思里。",
+      "ref": "6.24",
+      "options": [
+        "and",
+        "or",
+        "because"
+      ]
+    },
+    {
+      "stem": "He checked the date twice ___ he bought the ticket. He wanted to be sure first.",
+      "answers": [
+        "before"
+      ],
+      "why": "要先确认日期再买，检查在买票之前。A before B 表示先发生 A，再发生 B。先把两件事按时间排好再选。",
+      "ref": "3.42",
+      "options": [
+        "after",
+        "before",
+        "or"
+      ]
+    },
+    {
+      "stem": "Look at the little boy in this old photo. That was Dad ___ he was three.",
+      "answers": [
+        "when"
+      ],
+      "why": "照片中爸爸三岁，后半句交代拍照时的年龄。when 引出时间背景，可以理解成“当……的时候”，不表示原因或选择。",
+      "ref": "8.31",
+      "options": [
+        "when",
+        "but",
+        "because"
+      ]
+    },
+    {
+      "stem": "I had no pencil with me, ___ I borrowed one from my sister.",
+      "answers": [
+        "so"
+      ],
+      "why": "没带铅笔是原因，借一支是后续行动。so 放在结果前。因为前面的事发生，才有后面的结果，不能把原因和结果交换。",
+      "ref": "1.46",
+      "options": [
+        "so",
+        "or",
+        "because"
+      ]
+    },
+    {
+      "stem": "We used the back of the poster ___ the front was full.（填表示原因的词）",
+      "answers": [
+        "because"
+      ],
+      "why": "正面写满了导致换到背面，原因在后面。because 引出原因。试着用“因为……”回答为什么，能讲通就说明方向正确。",
+      "ref": "3.36",
+      "options": [
+        "but",
+        "so",
+        "because"
+      ]
+    },
+    {
+      "stem": "Mum will bring a cake ___ make some tea, but she won't stay for dinner.",
+      "answers": [
+        "and"
+      ],
+      "why": "带蛋糕和沏茶都是计划，后面的 but 才引出不留下吃饭的转折。and 连接两个都成立的内容。读完后检查两边能不能放在同一层意思里。",
+      "ref": "6.24",
+      "options": [
+        "and",
+        "so",
+        "because"
+      ]
+    },
+    {
+      "stem": "The box looked heavy, ___ it was empty. We carried it with one hand.",
+      "answers": [
+        "but"
+      ],
+      "why": "外表很重，实际却是空的，用一只手能拿动也印证了反差。but 引出与前面不同或出乎意料的情况。so 表示结果，不能用来表达转折。",
+      "ref": "1.46",
+      "options": [
+        "because",
+        "so",
+        "but"
+      ]
+    }
+  ]
+}

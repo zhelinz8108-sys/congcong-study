@@ -1,0 +1,294 @@
+{
+  "title": "不规则动词过去式",
+  "guide": [
+    "不规则动词不直接加 ed。先根据动作和方向认出原形，再提取它的过去式。",
+    "物品交易中先认清买、卖、得到这几个不同动作，再用各自的过去式。不能只按中文读音猜拼写。",
+    "注意动作落在谁身上。give、teach、tell 等动词后常接人，改为过去式后仍要保留接受者。",
+    "不规则变化有时只换中间的元音，有时整个词形都变。用过去时间核实后再写完整单词。",
+    "前后都是已发生的事，先把故事中的动作按顺序找出来，再逐个检查过去式，不能只改第一个。"
+  ],
+  "example": "We bought a cake and brought it home. 买下看 buy → bought，带到某处看 bring → brought。第二个过去式多一个 r。",
+  "items": [
+    {
+      "stem": "We ___ (go) to the lake yesterday.",
+      "answers": [
+        "went"
+      ],
+      "why": "go 是去，过去式整个换成 went。不规则动词不直接加 ed。先根据动作和方向认出原形，再提取它的过去式。所以这里写 went。",
+      "ref": "1.32"
+    },
+    {
+      "stem": "I ___ a blue bird just now.",
+      "answers": [
+        "saw"
+      ],
+      "why": "see 表示看见，和 say 说话是两个词。不规则变化有时只换中间的元音，有时整个词形都变。用过去时间核实后再写完整单词。因此选 saw。",
+      "ref": "1.35",
+      "options": [
+        "sayed",
+        "saw",
+        "seed"
+      ]
+    },
+    {
+      "stem": "The boys ___ (sell) ten flowers last week.",
+      "answers": [
+        "sold"
+      ],
+      "why": "sell 表示卖出，过去式结尾变成 old。物品交易中先认清买、卖、得到这几个不同动作，再用各自的过去式。不能只按中文读音猜拼写。所以这里写 sold。",
+      "ref": "1.33"
+    },
+    {
+      "stem": "Grandpa ___ (give) me a gift last night.",
+      "answers": [
+        "gave"
+      ],
+      "why": "me 是收到礼物的人，give 中的 i 要换成 a。注意动作落在谁身上。give、teach、tell 等动词后常接人，改为过去式后仍要保留接受者。所以这里写 gave。",
+      "ref": "1.34"
+    },
+    {
+      "stem": "A visitor ___ here last Monday.",
+      "answers": [
+        "came"
+      ],
+      "why": "come 表示来，come 的 o 在过去式中变成 a。不规则动词不直接加 ed。先根据动作和方向认出原形，再提取它的过去式。因此选 came。",
+      "ref": "1.32",
+      "options": [
+        "came",
+        "comed",
+        "comes"
+      ]
+    },
+    {
+      "stem": "The little boy ___ (eat) a pear after lunch yesterday.",
+      "answers": [
+        "ate"
+      ],
+      "why": "eat 的过去式用了同样三个字母，但 a 要放在最前。不规则变化有时只换中间的元音，有时整个词形都变。用过去时间核实后再写完整单词。所以这里写 ate。",
+      "ref": "1.35"
+    },
+    {
+      "stem": "We ___ (get) home at ten yesterday.",
+      "answers": [
+        "got"
+      ],
+      "why": "get home 表示到家，过去式中 e 换成 o。物品交易中先认清买、卖、得到这几个不同动作，再用各自的过去式。不能只按中文读音猜拼写。所以这里写 got。",
+      "ref": "1.33"
+    },
+    {
+      "stem": "Mrs Wang ___ us music last year.",
+      "answers": [
+        "taught"
+      ],
+      "why": "teach 是教，过去式用 aught，thought 来自 think。注意动作落在谁身上。give、teach、tell 等动词后常接人，改为过去式后仍要保留接受者。因此选 taught。",
+      "ref": "1.34",
+      "options": [
+        "teached",
+        "thought",
+        "taught"
+      ]
+    },
+    {
+      "stem": "They ___ (take) a train to Beijing last month.",
+      "answers": [
+        "took"
+      ],
+      "why": "乘车用 take，过去式有两个 o。不规则动词不直接加 ed。先根据动作和方向认出原形，再提取它的过去式。所以这里写 took。",
+      "ref": "1.32"
+    },
+    {
+      "stem": "The tree ___ (grow) fast last summer.",
+      "answers": [
+        "grew"
+      ],
+      "why": "grow 的 ow 变成 ew，表示树已长高。不规则变化有时只换中间的元音，有时整个词形都变。用过去时间核实后再写完整单词。所以这里写 grew。",
+      "ref": "1.35"
+    },
+    {
+      "stem": "There was no cake at home. Mum ___ one for twenty yuan yesterday.",
+      "answers": [
+        "bought"
+      ],
+      "why": "付二十元买一个，原形是 buy，不能多写 r。物品交易中先认清买、卖、得到这几个不同动作，再用各自的过去式。不能只按中文读音猜拼写。因此选 bought。",
+      "ref": "4.38",
+      "options": [
+        "brought",
+        "buyed",
+        "bought"
+      ]
+    },
+    {
+      "stem": "Grandpa made a kite at home and ___ (bring) it to school yesterday.",
+      "answers": [
+        "brought"
+      ],
+      "why": "把已做好的风筝带来，bring 变为带 r 的 brought。不规则动词不直接加 ed。先根据动作和方向认出原形，再提取它的过去式。所以这里写 brought。",
+      "ref": "4.38"
+    },
+    {
+      "stem": "I ___ (draw) a map of the farm last night.",
+      "answers": [
+        "drew"
+      ],
+      "why": "draw 是画，过去式将 aw 改为 ew。不规则变化有时只换中间的元音，有时整个词形都变。用过去时间核实后再写完整单词。所以这里写 drew。",
+      "ref": "4.37"
+    },
+    {
+      "stem": "“I know the way,” the boy ___ yesterday.",
+      "answers": [
+        "said"
+      ],
+      "why": "“I know the way” 是原话，后面没有被告知的人。引述原话用 say，yesterday 提醒用其过去式 said。told 后通常要交代告诉了谁。",
+      "ref": "3.44",
+      "options": [
+        "told",
+        "said",
+        "sayed"
+      ]
+    },
+    {
+      "stem": "She ___ (tell) me the story last Friday.",
+      "answers": [
+        "told"
+      ],
+      "why": "me 是听故事的人，tell 的过去式用 old 收尾。注意动作落在谁身上。give、teach、tell 等动词后常接人，改为过去式后仍要保留接受者。所以这里写 told。",
+      "ref": "3.44"
+    },
+    {
+      "stem": "I looked for my key and ___ (find) it under the chair.",
+      "answers": [
+        "found"
+      ],
+      "why": "先寻找再找到，find 的过去式拼作 found。物品交易中先认清买、卖、得到这几个不同动作，再用各自的过去式。不能只按中文读音猜拼写。所以这里写 found。",
+      "ref": "2.11"
+    },
+    {
+      "stem": "改正括号里的词。He [sweeped] the hall last night. → ___",
+      "answers": [
+        "swept"
+      ],
+      "why": "sweep 变为过去式时 ee 缩成 e，再以 pt 结尾。不规则变化有时只换中间的元音，有时整个词形都变。用过去时间核实后再写完整单词。所以这里写 swept。",
+      "ref": "5.06"
+    },
+    {
+      "stem": "A girl ___ the ball to me a moment ago.",
+      "answers": [
+        "threw"
+      ],
+      "why": "throw 末尾的 ow 改为 ew，表示把球扔过来。不规则变化有时只换中间的元音，有时整个词形都变。用过去时间核实后再写完整单词。因此选 threw。",
+      "ref": "5.08",
+      "options": [
+        "threw",
+        "thrown",
+        "throwed"
+      ]
+    },
+    {
+      "stem": "We put the books away and ___ (do) our homework last night.",
+      "answers": [
+        "did"
+      ],
+      "why": "put 过去式不变，do homework 的 do 要写过去式 did。前后都是已发生的事，先把故事中的动作按顺序找出来，再逐个检查过去式，不能只改第一个。所以这里写 did。",
+      "ref": "8.27"
+    },
+    {
+      "stem": "The plate ___ (break) when it hit the floor.",
+      "answers": [
+        "broke"
+      ],
+      "why": "落地时盘子碎了，break 的过去式中间是 o。不规则变化有时只换中间的元音，有时整个词形都变。用过去时间核实后再写完整单词。所以这里写 broke。",
+      "ref": "2.14"
+    },
+    {
+      "stem": "I sat down, opened my notebook and ___ (write) three words.",
+      "answers": [
+        "wrote"
+      ],
+      "why": "sat 和 opened 表明是回忆，write 的 i 变成 o。前后都是已发生的事，先把故事中的动作按顺序找出来，再逐个检查过去式，不能只改第一个。所以这里写 wrote。",
+      "ref": "8.27"
+    },
+    {
+      "stem": "“Did you read it?” “Yes, I ___ it on the bus yesterday.”",
+      "answers": [
+        "read"
+      ],
+      "why": "答句里的 read 读作 /red/，拼写仍然是 read。不规则变化有时只换中间的元音，有时整个词形都变。用过去时间核实后再写完整单词。因此选 read。",
+      "ref": "8.32",
+      "options": [
+        "red",
+        "read",
+        "readed"
+      ]
+    },
+    {
+      "stem": "She made a hat, put it on and ___ (run) out of the house.",
+      "answers": [
+        "ran"
+      ],
+      "why": "made 表明过去，run 的元音 u 改成 a。前后都是已发生的事，先把故事中的动作按顺序找出来，再逐个检查过去式，不能只改第一个。所以这里写 ran。",
+      "ref": "8.27"
+    },
+    {
+      "stem": "“Who won the game last night?” “My uncle ___ (win) it.”",
+      "answers": [
+        "won"
+      ],
+      "why": "赢得比赛用 win，过去式的元音是 o。不规则动词不直接加 ed。先根据动作和方向认出原形，再提取它的过去式。所以这里写 won。",
+      "ref": "8.17"
+    },
+    {
+      "stem": "I bought a postcard and ___ (send) it to my friend last Sunday.",
+      "answers": [
+        "sent"
+      ],
+      "why": "第一步买明信片，第二步寄出，send 的 d 换成 t。前后都是已发生的事，先把故事中的动作按顺序找出来，再逐个检查过去式，不能只改第一个。所以这里写 sent。",
+      "ref": "8.27"
+    },
+    {
+      "stem": "My book ___ off the desk just now.",
+      "answers": [
+        "fell"
+      ],
+      "why": "从桌面掉下来用 fall 的过去式 fell，felt 表示感觉。不规则变化有时只换中间的元音，有时整个词形都变。用过去时间核实后再写完整单词。因此选 fell。",
+      "ref": "5.13",
+      "options": [
+        "felt",
+        "falled",
+        "fell"
+      ]
+    },
+    {
+      "stem": "用 yesterday 改写。They make paper flowers and sell them.\n___",
+      "answers": [
+        "They made paper flowers and sold them yesterday.",
+        "Yesterday they made paper flowers and sold them."
+      ],
+      "why": "两个动作都发生在昨天，make 变 made，sell 变 sold。前后都是已发生的事，先把故事中的动作按顺序找出来，再逐个检查过去式，不能只改第一个。所以这里写 They made paper flowers and sold them yesterday。",
+      "ref": "8.27"
+    },
+    {
+      "stem": "The door was heavy. I ___ (hold) it open for Grandma.",
+      "answers": [
+        "held"
+      ],
+      "why": "帮奶奶扶住门，hold 的 o 要变成 e。不规则动词不直接加 ed。先根据动作和方向认出原形，再提取它的过去式。所以这里写 held。",
+      "ref": "4.39"
+    },
+    {
+      "stem": "The dog saw me and ___ (sleep) by my chair all afternoon yesterday.",
+      "answers": [
+        "slept"
+      ],
+      "why": "sleep 的过去式把 ee 缩成 e，结尾变成 pt。前后都是已发生的事，先把故事中的动作按顺序找出来，再逐个检查过去式，不能只改第一个。所以这里写 slept。",
+      "ref": "8.27"
+    },
+    {
+      "stem": "“Did you buy this bag?” “No. My friend ___ (make) it and gave it to me.”",
+      "answers": [
+        "made"
+      ],
+      "why": "先制作再赠送，gave 是时间线索，make 变成 made。前后都是已发生的事，先把故事中的动作按顺序找出来，再逐个检查过去式，不能只改第一个。所以这里写 made。",
+      "ref": "8.27"
+    }
+  ]
+}

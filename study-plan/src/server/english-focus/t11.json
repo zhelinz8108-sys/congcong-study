@@ -1,0 +1,431 @@
+{
+  "title": "完形填空",
+  "guide": [
+    "先不看选项，读首尾句，判断故事发生在什么时候、人物想做什么。",
+    "把各空前后的主语、介词、时间词圈出来。先排除语法不通的选项，再把剩下的放回故事。",
+    "每次只填题目指定的一空。其他空暂时留白；遇到代词替换成原物，遇到数量画一条简短的时间线。"
+  ],
+  "example": "We had two bags. I filled one. The other was empty. 从 two 和 one 推出还剩另一只，理解 The other 的指向。",
+  "items": [
+    {
+      "stem": "第 1 空",
+      "ref": "1.11",
+      "answers": [
+        "afraid"
+      ],
+      "why": "空后有 of，后文需要练习多次才能上台说话。be afraid of doing 表示害怕做某事，ready 后通常接 for 或 to。",
+      "options": [
+        "ready",
+        "happy",
+        "afraid"
+      ],
+      "passage": "A Small Part\nYesterday our teacher gave me a part in a play. I only had to say “Run!” I was (1) ___ of speaking in front of so many people. My friend asked me to practise (2) ___ her. We tried five times. On stage I saw her smile. I said my word loudly and the other children ran. “You did a good (3) ___!” she said."
+    },
+    {
+      "stem": "第 2 空",
+      "ref": "1.09",
+      "answers": [
+        "with"
+      ],
+      "why": "联系下一句的 We tried，朋友陪我一起练习。和某人一起用 with，from 表示来源，under 表示在下方。",
+      "options": [
+        "with",
+        "under",
+        "from"
+      ],
+      "passage": "A Small Part\nYesterday our teacher gave me a part in a play. I only had to say “Run!” I was (1) ___ of speaking in front of so many people. My friend asked me to practise (2) ___ her. We tried five times. On stage I saw her smile. I said my word loudly and the other children ran. “You did a good (3) ___!” she said."
+    },
+    {
+      "stem": "第 3 空",
+      "ref": "5.36",
+      "answers": [
+        "job"
+      ],
+      "why": "台词说出口，同伴们按要求跑起来，朋友此时是在称赞演出成功。do a good job 表示做得好，不能按中文逐词换成 word。",
+      "options": [
+        "try",
+        "word",
+        "job"
+      ],
+      "passage": "A Small Part\nYesterday our teacher gave me a part in a play. I only had to say “Run!” I was (1) ___ of speaking in front of so many people. My friend asked me to practise (2) ___ her. We tried five times. On stage I saw her smile. I said my word loudly and the other children ran. “You did a good (3) ___!” she said."
+    },
+    {
+      "stem": "第 1 空",
+      "ref": "6.15",
+      "answers": [
+        "back"
+      ],
+      "why": "that side 提醒这里要找纸的一面。地图正面已有内容，可以画画的是背面，on the back 表示在背面。",
+      "options": [
+        "back",
+        "box",
+        "bag"
+      ],
+      "passage": "Paper Boats\nWe had two old maps. One was clean on the (1) ___, so I used that side for a picture. The other had writing on both sides. My brother made it (2) ___ a boat. We put the boat in a bowl of water. It went down after five minutes, (3) ___ we had a good time."
+    },
+    {
+      "stem": "第 2 空",
+      "ref": "7.13",
+      "answers": [
+        "into"
+      ],
+      "why": "先有旧地图，后做出纸船，成品在后，用 make A into B。made of 或 made from 通常先说成品，再介绍原料。",
+      "options": [
+        "of",
+        "into",
+        "from"
+      ],
+      "passage": "Paper Boats\nWe had two old maps. One was clean on the (1) ___, so I used that side for a picture. The other had writing on both sides. My brother made it (2) ___ a boat. We put the boat in a bowl of water. It went down after five minutes, (3) ___ we had a good time."
+    },
+    {
+      "stem": "第 3 空",
+      "ref": "1.46",
+      "answers": [
+        "but"
+      ],
+      "why": "船沉了通常令人失望，后面却说玩得很开心。两层意思形成转折，应选 but。because 会把开心误说成下沉的原因。",
+      "options": [
+        "but",
+        "or",
+        "because"
+      ],
+      "passage": "Paper Boats\nWe had two old maps. One was clean on the (1) ___, so I used that side for a picture. The other had writing on both sides. My brother made it (2) ___ a boat. We put the boat in a bowl of water. It went down after five minutes, (3) ___ we had a good time."
+    },
+    {
+      "stem": "第 1 空",
+      "ref": "1.30",
+      "answers": [
+        "take"
+      ],
+      "why": "last week 讲旧习惯，Now 开始写目前的日常做法。主语 we 配动词原形 take，taking 单独使用不能作这里的谓语。",
+      "options": [
+        "taking",
+        "took",
+        "take"
+      ],
+      "passage": "A New Job for the Bell\nOur class eats lunch at twelve. Last week we often took too much rice. A lot of it went into the bin. Now we (1) ___ a little first. After ten minutes, our teacher rings a bell. We can get (2) ___ rice then. This Friday we will (3) ___ the rice in the bin and write down the number of bowls. We hope to (4) ___ less food."
+    },
+    {
+      "stem": "第 2 空",
+      "ref": "6.41",
+      "answers": [
+        "more"
+      ],
+      "why": "第一轮先少取，需要时听铃再添饭，因此用 more 表示更多。rice 在这里不可数，many 和 fewer 不能直接修饰它。",
+      "options": [
+        "many",
+        "fewer",
+        "more"
+      ],
+      "passage": "A New Job for the Bell\nOur class eats lunch at twelve. Last week we often took too much rice. A lot of it went into the bin. Now we (1) ___ a little first. After ten minutes, our teacher rings a bell. We can get (2) ___ rice then. This Friday we will (3) ___ the rice in the bin and write down the number of bowls. We hope to (4) ___ less food."
+    },
+    {
+      "stem": "第 3 空",
+      "ref": "6.24",
+      "answers": [
+        "check"
+      ],
+      "why": "This Friday 和 will 表示将来的计划。will 后接动词原形，check 和后面的 write down 并列，都不加词尾。",
+      "options": [
+        "checks",
+        "check",
+        "checked"
+      ],
+      "passage": "A New Job for the Bell\nOur class eats lunch at twelve. Last week we often took too much rice. A lot of it went into the bin. Now we (1) ___ a little first. After ten minutes, our teacher rings a bell. We can get (2) ___ rice then. This Friday we will (3) ___ the rice in the bin and write down the number of bowls. We hope to (4) ___ less food."
+    },
+    {
+      "stem": "第 4 空",
+      "ref": "6.03",
+      "answers": [
+        "waste"
+      ],
+      "why": "前文针对饭菜被扔进垃圾桶的问题，检查剩饭量是为减少浪费。waste less food 能概括目标，文中没有购买或做饭数量的安排。",
+      "options": [
+        "waste",
+        "cook",
+        "buy"
+      ],
+      "passage": "A New Job for the Bell\nOur class eats lunch at twelve. Last week we often took too much rice. A lot of it went into the bin. Now we (1) ___ a little first. After ten minutes, our teacher rings a bell. We can get (2) ___ rice then. This Friday we will (3) ___ the rice in the bin and write down the number of bowls. We hope to (4) ___ less food."
+    },
+    {
+      "stem": "第 1 空",
+      "ref": "1.28",
+      "answers": [
+        "were"
+      ],
+      "why": "主语 both boxes 指两只盒子，需用复数。故事由 put、made 和 asked 等过去的动作组成，因此用过去式 were。",
+      "options": [
+        "were",
+        "was",
+        "is"
+      ],
+      "passage": "The Wrong Box\nThe twins put their gifts on the table. Tom made a box for Grandma and Sam made one for Grandpa. Both boxes (1) ___ green. “Which is (2) ___?” Grandma asked. Tom looked at the boxes. One had flowers. The other had none. He knew his brother drew flowers on all his work. Tom gave her the box (3) ___ flowers. Grandma opened it and found her name inside."
+    },
+    {
+      "stem": "第 2 空",
+      "ref": "2.08",
+      "answers": [
+        "mine"
+      ],
+      "why": "奶奶问哪一个是她的，空后没有 box，要用能独立代替 my box 的 mine。my 要接名词，me 是宾格。",
+      "options": [
+        "my",
+        "mine",
+        "me"
+      ],
+      "passage": "The Wrong Box\nThe twins put their gifts on the table. Tom made a box for Grandma and Sam made one for Grandpa. Both boxes (1) ___ green. “Which is (2) ___?” Grandma asked. Tom looked at the boxes. One had flowers. The other had none. He knew his brother drew flowers on all his work. Tom gave her the box (3) ___ flowers. Grandma opened it and found her name inside."
+    },
+    {
+      "stem": "第 3 空",
+      "ref": "4.49",
+      "answers": [
+        "without"
+      ],
+      "why": "先理清 his brother 指的是谁。Sam 的作品都有花，他送给爷爷。Tom 送给奶奶的应是没有花的那只，without 表示没有。",
+      "options": [
+        "for",
+        "with",
+        "without"
+      ],
+      "passage": "The Wrong Box\nThe twins put their gifts on the table. Tom made a box for Grandma and Sam made one for Grandpa. Both boxes (1) ___ green. “Which is (2) ___?” Grandma asked. Tom looked at the boxes. One had flowers. The other had none. He knew his brother drew flowers on all his work. Tom gave her the box (3) ___ flowers. Grandma opened it and found her name inside."
+    },
+    {
+      "stem": "第 1 空",
+      "ref": "2.11",
+      "answers": [
+        "look"
+      ],
+      "why": "空后有 for，地点还没有找到。look for 表示寻找，talk 是谈话，read 是阅读，都不能表示寻找停车位。",
+      "options": [
+        "read",
+        "look",
+        "talk"
+      ],
+      "passage": "A Better Way\nMy uncle once rode his bike to work. It took forty minutes. Then he bought a car. “Now I can save time!” he said. But he often had to (1) ___ for a place to park. He spent fifty minutes (2) ___ to work by car. Last month a new bus started near his home. It takes half an hour. He chose the fastest way. Now his trip takes thirty minutes. He goes by (3) ___."
+    },
+    {
+      "stem": "第 2 空",
+      "ref": "8.14",
+      "answers": [
+        "getting"
+      ],
+      "why": "spend 加时间再加动词的 ing 形式，表示花时间做某事。get 末尾先双写 t 再加 ing，得到 getting。",
+      "options": [
+        "get",
+        "got",
+        "getting"
+      ],
+      "passage": "A Better Way\nMy uncle once rode his bike to work. It took forty minutes. Then he bought a car. “Now I can save time!” he said. But he often had to (1) ___ for a place to park. He spent fifty minutes (2) ___ to work by car. Last month a new bus started near his home. It takes half an hour. He chose the fastest way. Now his trip takes thirty minutes. He goes by (3) ___."
+    },
+    {
+      "stem": "第 3 空",
+      "ref": "8.15",
+      "answers": [
+        "bus"
+      ],
+      "why": "先后比较三种方式。骑车四十分钟，开车五十分钟，新公交半小时。他选择了用时最短的一种，且现在只用三十分钟，所以填 bus。",
+      "options": [
+        "car",
+        "bike",
+        "bus"
+      ],
+      "passage": "A Better Way\nMy uncle once rode his bike to work. It took forty minutes. Then he bought a car. “Now I can save time!” he said. But he often had to (1) ___ for a place to park. He spent fifty minutes (2) ___ to work by car. Last month a new bus started near his home. It takes half an hour. He chose the fastest way. Now his trip takes thirty minutes. He goes by (3) ___."
+    },
+    {
+      "stem": "第 1 空",
+      "ref": "2.05",
+      "answers": [
+        "told"
+      ],
+      "why": "空后先出现听故事的人 them，再出现故事。tell somebody a story 是给某人讲故事，过去式用 told。say 后不能这样直接接听者。",
+      "options": [
+        "told",
+        "spoke",
+        "said"
+      ],
+      "passage": "A Name on the Wall\nMany years ago, Miss Sun taught in a village. The children had no books of their own. She (1) ___ them one story each day. They drew pictures of the stories. Later she put the pictures together and (2) ___ a big book. Today her pupils are parents. They still (3) ___ the stories to their children. Her name is on the library wall."
+    },
+    {
+      "stem": "第 2 空",
+      "ref": "3.43",
+      "answers": [
+        "made"
+      ],
+      "why": "put 和空格中的动作由 and 连接，都属于老师当年做的事。put 的过去式外形不变，第二个动词 make 要改为 made。",
+      "options": [
+        "make",
+        "makes",
+        "made"
+      ],
+      "passage": "A Name on the Wall\nMany years ago, Miss Sun taught in a village. The children had no books of their own. She (1) ___ them one story each day. They drew pictures of the stories. Later she put the pictures together and (2) ___ a big book. Today her pupils are parents. They still (3) ___ the stories to their children. Her name is on the library wall."
+    },
+    {
+      "stem": "第 3 空",
+      "ref": "3.54",
+      "answers": [
+        "tell"
+      ],
+      "why": "Today 把叙述切换到现在，still 表示习惯一直保留。主语 They 是复数，因此用 tell，不受上一句过去动作影响。",
+      "options": [
+        "tell",
+        "told",
+        "tells"
+      ],
+      "passage": "A Name on the Wall\nMany years ago, Miss Sun taught in a village. The children had no books of their own. She (1) ___ them one story each day. They drew pictures of the stories. Later she put the pictures together and (2) ___ a big book. Today her pupils are parents. They still (3) ___ the stories to their children. Her name is on the library wall."
+    },
+    {
+      "stem": "第 1 空",
+      "ref": "2.25",
+      "answers": [
+        "got"
+      ],
+      "why": "On Saturday 和 cleaned 说明是在回顾过去。each of our two teams 表示每队都领到五只，get 的过去式是 got。",
+      "options": [
+        "getting",
+        "get",
+        "got"
+      ],
+      "passage": "The Eleven Bags\nOn Saturday we cleaned the park. Each of our two teams (1) ___ five empty bags. At the gate a boy gave us one more. The red team filled six bags, (2) ___ the blue team filled four. One bag was still (3) ___. We kept it. “Next time we will (4) ___ it,” I said."
+    },
+    {
+      "stem": "第 2 空",
+      "ref": "8.27",
+      "answers": [
+        "and"
+      ],
+      "why": "红队和蓝队完成的数量都是已经发生的事实，两件事并列，用 and。or 表示选择，because 会把蓝队数量当成红队结果的原因。",
+      "options": [
+        "or",
+        "and",
+        "because"
+      ],
+      "passage": "The Eleven Bags\nOn Saturday we cleaned the park. Each of our two teams (1) ___ five empty bags. At the gate a boy gave us one more. The red team filled six bags, (2) ___ the blue team filled four. One bag was still (3) ___. We kept it. “Next time we will (4) ___ it,” I said."
+    },
+    {
+      "stem": "第 3 空",
+      "ref": "5.47",
+      "answers": [
+        "empty"
+      ],
+      "why": "两队原有十只空袋，另得一只，共十一只。六加四只装满十只，剩下的一只未用，结合 kept it 选 empty。",
+      "options": [
+        "full",
+        "dirty",
+        "empty"
+      ],
+      "passage": "The Eleven Bags\nOn Saturday we cleaned the park. Each of our two teams (1) ___ five empty bags. At the gate a boy gave us one more. The red team filled six bags, (2) ___ the blue team filled four. One bag was still (3) ___. We kept it. “Next time we will (4) ___ it,” I said."
+    },
+    {
+      "stem": "第 4 空",
+      "ref": "6.07",
+      "answers": [
+        "use"
+      ],
+      "why": "说话人保留未装垃圾的袋子，打算下次使用。will 后接动词原形 use。句中虽然有 Next time，却不能把动词写成过去式或 -ing 形式。",
+      "options": [
+        "use",
+        "using",
+        "used"
+      ],
+      "passage": "The Eleven Bags\nOn Saturday we cleaned the park. Each of our two teams (1) ___ five empty bags. At the gate a boy gave us one more. The red team filled six bags, (2) ___ the blue team filled four. One bag was still (3) ___. We kept it. “Next time we will (4) ___ it,” I said."
+    },
+    {
+      "stem": "第 1 空",
+      "ref": "1.47",
+      "answers": [
+        "it"
+      ],
+      "why": "写下留言后，能放到书桌上的是前面的 a card，单数物品用 it 回指。her 指女性，him 指男性，都不合情境。",
+      "options": [
+        "her",
+        "him",
+        "it"
+      ],
+      "passage": "A Call at Seven\nYesterday I came home at six. My brother Bob was in the kitchen. “Please tell Dad to call me at seven,” Mum said on the phone. I wrote her message on a card and put (1) ___ on Dad's desk. At seven Dad came in. “I called Mum at half past six,” he said. “She wanted her red book. Bob took it to her ten minutes (2) ___.” I looked at the clock. “So she got the book (3) ___ seven!” Dad smiled."
+    },
+    {
+      "stem": "第 2 空",
+      "ref": "8.40",
+      "answers": [
+        "later"
+      ],
+      "why": "先以六点半通话为基准，接着说十分钟后送书，用 ten minutes later。tomorrow 和 now 都不能接在这个时长后说明相对先后。",
+      "options": [
+        "tomorrow",
+        "now",
+        "later"
+      ],
+      "passage": "A Call at Seven\nYesterday I came home at six. My brother Bob was in the kitchen. “Please tell Dad to call me at seven,” Mum said on the phone. I wrote her message on a card and put (1) ___ on Dad's desk. At seven Dad came in. “I called Mum at half past six,” he said. “She wanted her red book. Bob took it to her ten minutes (2) ___.” I looked at the clock. “So she got the book (3) ___ seven!” Dad smiled."
+    },
+    {
+      "stem": "第 3 空",
+      "ref": "8.40",
+      "answers": [
+        "before"
+      ],
+      "why": "六点半再过十分钟是六点四十。比较六点四十和原定七点可知书已经提前送到，故用 before 表示早于。",
+      "options": [
+        "before",
+        "at",
+        "after"
+      ],
+      "passage": "A Call at Seven\nYesterday I came home at six. My brother Bob was in the kitchen. “Please tell Dad to call me at seven,” Mum said on the phone. I wrote her message on a card and put (1) ___ on Dad's desk. At seven Dad came in. “I called Mum at half past six,” he said. “She wanted her red book. Bob took it to her ten minutes (2) ___.” I looked at the clock. “So she got the book (3) ___ seven!” Dad smiled."
+    },
+    {
+      "stem": "第 1 空",
+      "ref": "8.15",
+      "answers": [
+        "on"
+      ],
+      "why": "句中没有交通工具名称，foot 提示步行的固定搭配 on foot。by 后通常直接跟 bus 或 bike，不能照搬到 foot。",
+      "options": [
+        "on",
+        "by",
+        "with"
+      ],
+      "passage": "An Honest Report\nOn Monday we asked twenty children, “Do you want to walk to school tomorrow?” Twelve said yes. It rained on Tuesday and only six came (1) ___ foot. “Children don't like walking,” said Ben. “Wait,” I said. “We asked one question on Monday and (2) ___ something different on Tuesday.” We wrote two lines. Twelve (3) ___ to walk, but only six did so in the rain. Next week we (4) ___ again on a dry day."
+    },
+    {
+      "stem": "第 2 空",
+      "ref": "8.39",
+      "answers": [
+        "counted"
+      ],
+      "why": "周一是询问意愿，周二是统计实际步行人数。两个动作都在过去，和 asked 并列，用 counted，不能用将来时。",
+      "options": [
+        "will count",
+        "counted",
+        "count"
+      ],
+      "passage": "An Honest Report\nOn Monday we asked twenty children, “Do you want to walk to school tomorrow?” Twelve said yes. It rained on Tuesday and only six came (1) ___ foot. “Children don't like walking,” said Ben. “Wait,” I said. “We asked one question on Monday and (2) ___ something different on Tuesday.” We wrote two lines. Twelve (3) ___ to walk, but only six did so in the rain. Next week we (4) ___ again on a dry day."
+    },
+    {
+      "stem": "第 3 空",
+      "ref": "2.28",
+      "answers": [
+        "wanted"
+      ],
+      "why": "周一有十二人表示愿意步行，wanted to 表示意愿。后半句才说明实际完成的人数，不能推断大家都必须走路或忘记走路。",
+      "options": [
+        "forgot",
+        "wanted",
+        "had"
+      ],
+      "passage": "An Honest Report\nOn Monday we asked twenty children, “Do you want to walk to school tomorrow?” Twelve said yes. It rained on Tuesday and only six came (1) ___ foot. “Children don't like walking,” said Ben. “Wait,” I said. “We asked one question on Monday and (2) ___ something different on Tuesday.” We wrote two lines. Twelve (3) ___ to walk, but only six did so in the rain. Next week we (4) ___ again on a dry day."
+    },
+    {
+      "stem": "第 4 空",
+      "ref": "8.41",
+      "answers": [
+        "will count"
+      ],
+      "why": "Next week 表明准备再做一次记录，用 will 加原形。晴天重测能判断下雨是否影响结果，避免只凭一天就下结论。",
+      "options": [
+        "will count",
+        "counting",
+        "counted"
+      ],
+      "passage": "An Honest Report\nOn Monday we asked twenty children, “Do you want to walk to school tomorrow?” Twelve said yes. It rained on Tuesday and only six came (1) ___ foot. “Children don't like walking,” said Ben. “Wait,” I said. “We asked one question on Monday and (2) ___ something different on Tuesday.” We wrote two lines. Twelve (3) ___ to walk, but only six did so in the rain. Next week we (4) ___ again on a dry day."
+    }
+  ]
+}

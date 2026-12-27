@@ -1,0 +1,401 @@
+{
+  "title": "单项选择",
+  "guide": [
+    "先遮住选项读句子，试着用自己的话说出空格需要表达什么。再看三个选项的共同点和区别。",
+    "时间、主语、介词、答语都能帮助排除干扰项。遇到对话，请先弄清是谁在说话。",
+    "选好后把词放回原句检查完整意思。看到 but、now、still、instead 时，要特别留意前后信息的变化。"
+  ],
+  "example": "Is Ben in the club? Yes, he is. 提问用 Is，答语也要用 is，不能因为课文多在谈过去就改用 was。",
+  "items": [
+    {
+      "stem": "Rita likes to ___ the piano before dinner.（英式拼写）",
+      "answers": [
+        "practise"
+      ],
+      "why": "like to 后面接动词原形，英式动词写 practise。英式英语用 practise 表示练习这个动作，用 practice 表示练习这件事。",
+      "ref": "1.16",
+      "options": [
+        "practice",
+        "practised",
+        "practise"
+      ]
+    },
+    {
+      "stem": "Last Sunday our class ___ to a new theatre.",
+      "answers": [
+        "went"
+      ],
+      "why": "明确是上个星期日，go 要用过去式 went。come → came 表示来到说话人所在处，go → went 表示去了别处，take → took 可以表示把东西带走。",
+      "ref": "1.32",
+      "options": [
+        "went",
+        "goes",
+        "go"
+      ]
+    },
+    {
+      "stem": "Ann gave me ___ orange after the run.",
+      "answers": [
+        "an"
+      ],
+      "why": "orange 是单数且以元音开头，不定冠词要用 an。a 和 an 要根据下一个词的起始读音来选。",
+      "ref": "2.02",
+      "options": [
+        "a",
+        "two",
+        "an"
+      ]
+    },
+    {
+      "stem": "___ lunch box is on my seat? “Tom's.”",
+      "answers": [
+        "Whose"
+      ],
+      "why": "答语 Tom’s 表示物主，Whose 修饰 lunch box。whose 问所属，可以说 Whose book is this? 或 Whose is this book? 换成多本书，把 is、this 一起改成 are、these。",
+      "ref": "2.08",
+      "options": [
+        "Where",
+        "Who",
+        "Whose"
+      ]
+    },
+    {
+      "stem": "My ___ are the two doctors in the photo.",
+      "answers": [
+        "heroes"
+      ],
+      "why": "后面的 are 和 two doctors 都说明这里有两位英雄。一位英雄是 a hero，多位英雄用 heroes，词尾加 es。",
+      "ref": "3.01",
+      "options": [
+        "hero",
+        "heros",
+        "heroes"
+      ]
+    },
+    {
+      "stem": "Jo was born in 2013. She turned ten in ___.",
+      "answers": [
+        "2023"
+      ],
+      "why": "在出生年份上加十年，生日当年是二〇二三年。pass away 是委婉地说去世，过去式 passed away 相当于 died。",
+      "ref": "3.28",
+      "options": [
+        "2023",
+        "2010",
+        "2022"
+      ]
+    },
+    {
+      "stem": "Today is the ___ day of our visit. Eight days are over.",
+      "answers": [
+        "ninth"
+      ],
+      "why": "已经过了八天，今天是第九天，nine 要去 e 再加 th。nine 表示九个，ninth 表示第九。",
+      "ref": "4.01",
+      "options": [
+        "nineth",
+        "ninth",
+        "nine"
+      ]
+    },
+    {
+      "stem": "The film starts ___ half past five on Friday.",
+      "answers": [
+        "at"
+      ],
+      "why": "空格紧邻明确钟点 half past five，星期五已有 on。年份和月份前用 in，如 in 2024、in April。",
+      "ref": "4.27",
+      "options": [
+        "on",
+        "in",
+        "at"
+      ]
+    },
+    {
+      "stem": "“Will your cousins come at noon?” “Yes, ___.”",
+      "answers": [
+        "they will"
+      ],
+      "why": "cousins 是复数，代词用 they，简答保留 will。把陈述句的 will 提到主语前，句末加问号。",
+      "ref": "5.27",
+      "options": [
+        "they will",
+        "they come",
+        "they do"
+      ]
+    },
+    {
+      "stem": "It takes me ___ hour to make this paper bird.",
+      "answers": [
+        "an"
+      ],
+      "why": "hour 的 h 不发音，开头是元音，所以用 an。hour 开头的 h 不发音，读音以元音开头，前面用 an。",
+      "ref": "6.35",
+      "options": [
+        "two",
+        "a",
+        "an"
+      ]
+    },
+    {
+      "stem": "We finished ___ the poster at six, just before the show.",
+      "answers": [
+        "making"
+      ],
+      "why": "finish 后用动名词，make 去 e 加 ing。begin 表示开始，过去式是 began。",
+      "ref": "1.18",
+      "options": [
+        "make",
+        "making",
+        "to make"
+      ]
+    },
+    {
+      "stem": "“Who goes next?” “___ turn after Lily.”",
+      "answers": [
+        "It's my"
+      ],
+      "why": "turn 前需要物主代词，轮到我用 It’s my turn。It's my turn to speak. 表示轮到我发言。",
+      "ref": "1.25",
+      "options": [
+        "It's my",
+        "It's me",
+        "I'm my"
+      ]
+    },
+    {
+      "stem": "The cup is broken. “You ___ tell your mum,” said Sue.（给建议）",
+      "answers": [
+        "should"
+      ],
+      "why": "题目要建议对方做一件事，should 后接原形 tell。should 表示应该，后面接动词原形。",
+      "ref": "2.26",
+      "options": [
+        "were",
+        "should",
+        "are"
+      ]
+    },
+    {
+      "stem": "“___ did you find the owner?” “By asking the teacher.”",
+      "answers": [
+        "How"
+      ],
+      "why": "By asking the teacher 说寻找失主的方法。what to do 询问该做什么，what 已经是 do 的宾语。",
+      "ref": "2.27",
+      "options": [
+        "Whose",
+        "When",
+        "How"
+      ]
+    },
+    {
+      "stem": "Both boys ___ born in July, but on different days.",
+      "answers": [
+        "were"
+      ],
+      "why": "both boys 为复数，出生用过去的 were born。be born in Beijing 表示出生在北京。",
+      "ref": "3.27",
+      "options": [
+        "were",
+        "was",
+        "did"
+      ]
+    },
+    {
+      "stem": "Mr Liu ___ us a funny story about a cow yesterday.",
+      "answers": [
+        "told"
+      ],
+      "why": "直接跟听的人 us 和故事，需要 tell 的过去式 told。say 后先放说出的内容，要加听者时用 to。",
+      "ref": "2.05",
+      "options": [
+        "told",
+        "said",
+        "talked"
+      ]
+    },
+    {
+      "stem": "We will be in Nanjing ___ the morning of 1 October.",
+      "answers": [
+        "on"
+      ],
+      "why": "of 1 October 把普通的早晨限制到具体一天，应选 on。泛指早晨、下午或晚上，常说 in the morning、in the afternoon、in the evening。",
+      "ref": "4.28",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ]
+    },
+    {
+      "stem": "The room is clean. Please keep it ___.",
+      "answers": [
+        "tidy"
+      ],
+      "why": "keep it 后说明房间要保持的状态，用形容词 tidy。tidy the room 表示整理房间，把书和衣物放回该放的地方。",
+      "ref": "4.17",
+      "options": [
+        "to tidy",
+        "tidy",
+        "tidies"
+      ]
+    },
+    {
+      "stem": "We did ___ cleaning after the class party.",
+      "answers": [
+        "some"
+      ],
+      "why": "做些清洁工作说 do some cleaning，cleaning 在此不可数。cleaning 在 do some cleaning 里指清洁工作，do 要随时间变化。",
+      "ref": "5.15",
+      "options": [
+        "a",
+        "some",
+        "many"
+      ]
+    },
+    {
+      "stem": "“The path is dirty.” “I ___ clean it after lunch. I promise.”",
+      "answers": [
+        "will"
+      ],
+      "why": "I promise 表示承诺，after lunch 说明之后要采取行动。should 表示应该怎样做，shouldn't 表示不应该。",
+      "ref": "5.26",
+      "options": [
+        "will",
+        "am",
+        "did"
+      ]
+    },
+    {
+      "stem": "“Do you and your brother walk to school?” “Yes, ___ of us do.”",
+      "answers": [
+        "both"
+      ],
+      "why": "两人都走路，后面用复数 do，one 与 each 都要配 does。both 可直接接复数名词，如 both bags。",
+      "ref": "6.16",
+      "options": [
+        "each",
+        "both",
+        "one"
+      ]
+    },
+    {
+      "stem": "“We can use these boxes again.” “What ___ can we reuse?”",
+      "answers": [
+        "else"
+      ],
+      "why": "要继续追问还有什么可以再用，What 后直接接 else。What else will you do 是问还会做什么。",
+      "ref": "6.34",
+      "options": [
+        "else",
+        "other",
+        "others"
+      ]
+    },
+    {
+      "stem": "This pair of trousers ___ too long for me, but those two pairs fit.",
+      "answers": [
+        "is"
+      ],
+      "why": "第一个主语的核心是单数 pair，后半句的 two pairs 不影响它。trousers 指裤子，形式是复数。",
+      "ref": "7.03",
+      "options": [
+        "is",
+        "have",
+        "are"
+      ]
+    },
+    {
+      "stem": "The spoon is made ___ wood. You can still see the wood.",
+      "answers": [
+        "of"
+      ],
+      "why": "成品仍看得出木头这种材料，选 made of。要说明成品的材质，常用 be made of。",
+      "ref": "7.11",
+      "options": [
+        "of",
+        "at",
+        "by"
+      ]
+    },
+    {
+      "stem": "The bin is full. Please put the bottles in the bag. Don't throw ___ on the grass.",
+      "answers": [
+        "them"
+      ],
+      "why": "代词指前面的复数 bottles，作 throw 的宾语要用 them。pick up 是捡起，throw away 是扔掉。",
+      "ref": "7.14",
+      "options": [
+        "they",
+        "them",
+        "it"
+      ]
+    },
+    {
+      "stem": "“Look at the model train!” “___ interesting model it is!”",
+      "answers": [
+        "What an"
+      ],
+      "why": "感叹单数名词 model，interesting 开头是元音，要用 an。找出被夸的名词。",
+      "ref": "7.24",
+      "options": [
+        "What a",
+        "How an",
+        "What an"
+      ]
+    },
+    {
+      "stem": "One of the girls ___ an email to her friend every Friday.",
+      "answers": [
+        "writes"
+      ],
+      "why": "主语核心为 one，every Friday 说明习惯，write 要加 s。把受访人的 I 换成 he 或 she 后，现在的习惯要用第三人称单数形式。",
+      "ref": "8.22",
+      "options": [
+        "writing",
+        "writes",
+        "write"
+      ]
+    },
+    {
+      "stem": "“Where is Leo?” “He ___ at the gate just now. I can't see him now.”",
+      "answers": [
+        "was"
+      ],
+      "why": "问现在的位置，回答却先说明刚才在哪里，just now 决定用过去式。today 可以指今天已经结束的事，也可以指今天正在做的事。",
+      "ref": "8.25",
+      "options": [
+        "will be",
+        "is",
+        "was"
+      ]
+    },
+    {
+      "stem": "“___ did the ride take?” “Only twelve minutes. It cost six yuan.”",
+      "answers": [
+        "How long"
+      ],
+      "why": "take 在这里搭配时间，十二分钟直接回答时长，金额是额外信息。How did you ...? 问过去用什么办法，后接原形。",
+      "ref": "8.36",
+      "options": [
+        "How many",
+        "How long",
+        "How much"
+      ]
+    },
+    {
+      "stem": "In the past, Dad often ___ books from the library. Now he reads them online.",
+      "answers": [
+        "borrowed"
+      ],
+      "why": "often 只表示频率，in the past 说明当时的习惯在过去。先介绍采访对象，再选同一个话题各写过去和现在的情况。",
+      "ref": "8.43",
+      "options": [
+        "borrows",
+        "will borrow",
+        "borrowed"
+      ]
+    }
+  ]
+}

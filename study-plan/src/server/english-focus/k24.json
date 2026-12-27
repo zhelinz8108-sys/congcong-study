@@ -1,0 +1,276 @@
+{
+  "title": "There be 句型与时态",
+  "guide": [
+    "说某处有某物，先找 there 后要介绍的东西。一个人、一件物品或不可数名词用 is，复数用 are。",
+    "回忆过去时，把 is 和 are 分别换成 was 和 were。用 will 表示将来，单复数都用 will be。",
+    "变问句时把 be 或 will 提前。a pair of 看 pair 的数量，two pairs 则是复数。"
+  ],
+  "example": "There was a park here. 这里曾经有一座公园。Were there any trees? 问过去有没有树，trees 是复数，用 Were。",
+  "items": [
+    {
+      "stem": "用 There be 句型，按现在的情况填一个词。\nThere ___ a bell on the desk.",
+      "answers": [
+        "is"
+      ],
+      "why": "这里要说明现在是否存在某人或某物。读到 on the desk，先确定时间和地点。a bell 在这里按单数或不可数处理，用 is。",
+      "ref": "1.29"
+    },
+    {
+      "stem": "用 There be 句型，按现在的情况填一个词。\nThere ___ three ducks in the pond.",
+      "answers": [
+        "are"
+      ],
+      "why": "这里要说明现在是否存在某人或某物。读到 in the pond，先确定时间和地点。three ducks 在这里按复数处理，用 are。",
+      "ref": "1.29"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\nThere ___ a puppet behind the door yesterday.",
+      "answers": [
+        "was"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 behind the door yesterday，先确定时间和地点。a puppet 在这里按单数或不可数处理，用 was。",
+      "ref": "1.29"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\nThere ___ two posters on the wall last Friday.",
+      "answers": [
+        "were"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 on the wall last Friday，先确定时间和地点。two posters 在这里按复数处理，用 were。",
+      "ref": "1.29",
+      "options": [
+        "was",
+        "were",
+        "are"
+      ]
+    },
+    {
+      "stem": "用 There be 句型，按现在的情况填一个词。\nThere ___ a lot of paper in the box.",
+      "answers": [
+        "is"
+      ],
+      "why": "这里要说明现在是否存在某人或某物。读到 in the box，先确定时间和地点。a lot of paper 在这里按单数或不可数处理，用 is。",
+      "ref": "1.29"
+    },
+    {
+      "stem": "用 There be 句型，按现在的情况填一个词。\nThere ___ some chairs near the stage.",
+      "answers": [
+        "are"
+      ],
+      "why": "这里要说明现在是否存在某人或某物。读到 near the stage，先确定时间和地点。some chairs 在这里按复数处理，用 are。",
+      "ref": "1.29"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\nThere ___ a village here long ago.",
+      "answers": [
+        "was"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 here long ago，先确定时间和地点。a village 在这里按单数或不可数处理，用 was。",
+      "ref": "1.29"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\nThere ___ some children at the gate this morning at eight.",
+      "answers": [
+        "were"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 at the gate this morning at eight，先确定时间和地点。some children 在这里按复数处理，用 were。",
+      "ref": "1.29"
+    },
+    {
+      "stem": "用 There be 句型，按现在的情况填一个词。\nThere ___ a glass of milk on the table.",
+      "answers": [
+        "is"
+      ],
+      "why": "这里要说明现在是否存在某人或某物。读到 on the table，先确定时间和地点。a glass of milk 在这里按单数或不可数处理，用 is。",
+      "ref": "1.29"
+    },
+    {
+      "stem": "用 There be 句型，按现在的情况填一个词。\nThere ___ four pairs of shoes under the bed.",
+      "answers": [
+        "are"
+      ],
+      "why": "这里要说明现在是否存在某人或某物。读到 under the bed，先确定时间和地点。four pairs of shoes 在这里按复数处理，用 are。",
+      "ref": "1.29"
+    },
+    {
+      "stem": "用 will 表示将来，补全 There be 句型，填两个词。\nThere ___ a new play at school tomorrow.",
+      "answers": [
+        "will be"
+      ],
+      "why": "这里要说明将来是否存在某人或某物。读到 at school tomorrow，先确定时间和地点。将来会有要写 will be，不可写 will have。",
+      "ref": "5.21",
+      "options": [
+        "will be",
+        "will",
+        "is going"
+      ]
+    },
+    {
+      "stem": "用 will 表示将来，补全 There be 句型，填两个词。\nThere ___ two games in the hall next week.",
+      "answers": [
+        "will be"
+      ],
+      "why": "这里要说明将来是否存在某人或某物。读到 in the hall next week，先确定时间和地点。将来会有要写 will be，不可写 will have。",
+      "ref": "5.21"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\nThere ___ a little water in the bottle a moment ago.",
+      "answers": [
+        "was"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 in the bottle a moment ago，先确定时间和地点。a little water 在这里按单数或不可数处理，用 was。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\nThere ___ three pieces of wood in the bag yesterday.",
+      "answers": [
+        "were"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 in the bag yesterday，先确定时间和地点。three pieces of wood 在这里按复数处理，用 were。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\nThere ___ no lights in our street in 1980.",
+      "answers": [
+        "were"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 in our street in 1980，先确定时间和地点。no lights 在这里按复数处理，用 were。",
+      "ref": "7.20",
+      "options": [
+        "are",
+        "was",
+        "were"
+      ]
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\nThere ___ no food in that room last night.",
+      "answers": [
+        "was"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 in that room last night，先确定时间和地点。no food 在这里按单数或不可数处理，用 was。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "用 There be 句型，按现在的情况填一个词。\nThere ___ a pair of trousers on the chair now.",
+      "answers": [
+        "is"
+      ],
+      "why": "这里要说明现在是否存在某人或某物。读到 on the chair now，先确定时间和地点。a pair of trousers 在这里按单数或不可数处理，用 is。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "用 There be 句型，按现在的情况填一个词。\nThere ___ some old glass in the green bin now.",
+      "answers": [
+        "is"
+      ],
+      "why": "这里要说明现在是否存在某人或某物。读到 in the green bin now，先确定时间和地点。some old glass 在这里按单数或不可数处理，用 is。",
+      "ref": "7.20",
+      "options": [
+        "was",
+        "is",
+        "were"
+      ]
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\nThere ___ two glasses of water on the shelf just now.",
+      "answers": [
+        "were"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 on the shelf just now，先确定时间和地点。two glasses of water 在这里按复数处理，用 were。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\nThere ___ a lot of rubbish beside the river last year.",
+      "answers": [
+        "was"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 beside the river last year，先确定时间和地点。a lot of rubbish 在这里按单数或不可数处理，用 was。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "There was a bird in the tree then.\n将上面的句子改成一般疑问句，保留原时态及地点、时间信息，写完整问句。",
+      "answers": [
+        "Was there a bird in the tree then?"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 in the tree then，先确定时间和地点。a bird 在这里按单数或不可数处理，用 was。疑问句要把 Was 提到 there 前面。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\n___ there any stars in the sky last night?",
+      "answers": [
+        "Were"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 in the sky last night，先确定时间和地点。any stars 在这里按复数处理，用 were。疑问句要把 Were 提到 there 前面。",
+      "ref": "7.20",
+      "options": [
+        "Were",
+        "Have",
+        "Was"
+      ]
+    },
+    {
+      "stem": "用 will 表示将来，补全 There be 句型，填一个词。\n___ there be a meeting in the library this afternoon?",
+      "answers": [
+        "Will"
+      ],
+      "why": "这里要说明将来是否存在某人或某物。读到 in the library this afternoon，先确定时间和地点。将来会有要写 will be，不可写 will have。疑问句要把 Will 提到 there 前面。",
+      "ref": "5.21"
+    },
+    {
+      "stem": "There is some money in the box now.\n将上面的句子改成一般疑问句，保留原时态及地点、时间信息，写完整问句。",
+      "answers": [
+        "Is there any money in the box now?"
+      ],
+      "why": "money 表示钱，是不可数名词，所以用单数 is。把 Is 提到 there 前面，再把陈述句中的 some 换成 any，地点和时间照写。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\n___ there a lot of people on the bus at that time?",
+      "answers": [
+        "Were"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 on the bus at that time，先确定时间和地点。a lot of people 在这里按复数处理，用 were。疑问句要把 Were 提到 there 前面。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "用 There be 句型，按现在的情况填一个词。\n___ there any old boxes on the truck now?",
+      "answers": [
+        "Are"
+      ],
+      "why": "这里要说明现在是否存在某人或某物。读到 on the truck now，先确定时间和地点。any old boxes 在这里按复数处理，用 are。疑问句要把 Are 提到 there 前面。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "There will be an art show in this city next month.\n将上面的句子改成一般疑问句，保留原时态及地点、时间信息，写完整问句。",
+      "answers": [
+        "Will there be an art show in this city next month?"
+      ],
+      "why": "这里要说明将来是否存在某人或某物。读到 in this city next month，先确定时间和地点。将来会有要写 will be，不可写 will have。疑问句要把 Will 提到 there 前面。",
+      "ref": "5.21"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\n___ there a recycling centre in the town five years ago?",
+      "answers": [
+        "Was"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 in the town five years ago，先确定时间和地点。a recycling centre 在这里按单数或不可数处理，用 was。疑问句要把 Was 提到 there 前面。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "用 There be 句型，按过去的情况填一个词。\n___ there any leaves on the tree last winter?",
+      "answers": [
+        "Were"
+      ],
+      "why": "这里要说明过去是否存在某人或某物。读到 on the tree last winter，先确定时间和地点。any leaves 在这里按复数处理，用 were。疑问句要把 Were 提到 there 前面。",
+      "ref": "7.20"
+    },
+    {
+      "stem": "There will be enough paper for the class tomorrow.\n将上面的句子改成一般疑问句，保留原时态及地点、时间信息，写完整问句。",
+      "answers": [
+        "Will there be enough paper for the class tomorrow?"
+      ],
+      "why": "先找到表示将来的 will，把 Will 移到 there 前面，be 仍在 there 后面。enough 已表示足够，不用再加 any。",
+      "ref": "5.21"
+    }
+  ]
+}

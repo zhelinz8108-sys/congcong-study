@@ -183,3 +183,31 @@ assert.doesNotMatch((await get(examPath + "/30?review=1", false)).text, /data-wr
 assert.equal((await fetch(writtenMedia + "sprint-answers.pdf", { method:"HEAD" })).status, 401);
 assert.doesNotMatch((await get(examPath + "/40?review=1", false)).text, /data-written-key=|参考范文/);
 console.log("Written exams verified: 30 papers, paired solutions and printable PDFs.");
+
+const focusPath = `/subjects/${subject}/english/focus`;
+for (const [letter, size] of [["t",16], ["k",32]]) {
+  const home = await get(focusPath + "?tab=" + letter);
+  assert.equal(home.response.status,200);
+  assert.equal((home.text.match(/data-focus-entry="/g) || []).length,size);
+  for (let i = 1; i <= size; i++) {
+    const id = letter + String(i).padStart(2,"0");
+    assert.ok(home.text.includes(`href="${focusPath}/${id}"`));
+    const page = await get(focusPath + "/" + id);
+    assert.equal(page.response.status,200);
+    assert.ok(page.text.includes(`data-focus-start="${id}"`));
+  }
+}
+for (const code of ["t01","t16"]) {
+  for (let i = 1; i <= 30; i++) {
+    const url = base + "/api/english/focus/audio/" + code + "-" + i + ".mp3";
+    const req = await fetch(url,{ headers: { ...headers, Range:"bytes=0-15" }, signal:AbortSignal.timeout(8000) });
+    assert.equal(req.status,206);
+    assert.equal((await req.arrayBuffer()).byteLength,16);
+    if (i===1) assert.equal((await fetch(url,{ method:"HEAD", signal:AbortSignal.timeout(8000) })).status,401);
+  }
+}
+for (const rsc of [false,true]) {
+  const guest = await get(focusPath+"/t16",false,rsc);
+  assert.ok(!guest.text.includes("data-focus-start") && !guest.text.includes("/api/english/focus/audio/"));
+}
+console.log("English focus verified: 48 modules, 60 audio ranges, anonymous access protected, no answers submitted.");

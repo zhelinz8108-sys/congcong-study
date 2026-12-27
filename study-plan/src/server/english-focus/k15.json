@@ -1,0 +1,303 @@
+{
+  "title": "介词 in、on、at",
+  "guide": [
+    "年、月、季节等较长时间范围前通常用 in，具体到某一天用 on，钟点前用 at。",
+    "泛指上午、下午或晚上用 in。说明是哪一天的上午、下午或晚上时，改用 on。",
+    "固定表达要完整记住。正午、夜里等常用 at，this、last、next、every 直接限定时间时通常不再加介词。",
+    "先看位置关系。in 强调在范围内部，on 强调在表面，at 常把地点看成一个具体的点。",
+    "日期即使以月份开头，只要具体到几号，整个日期前就用 on。只说某年、某年代或某月时通常用 in。"
+  ],
+  "example": "I read in the morning. I read at six on Sunday morning. 泛指早上用 in，具体到星期日早晨用 on，六点这一时刻用 at。",
+  "items": [
+    {
+      "stem": "Our class starts ___ eight.（填 in、on 或 at）",
+      "answers": [
+        "at"
+      ],
+      "why": "eight 这里表示八点，是明确的时刻。年、月、季节等较长时间范围前通常用 in，具体到某一天用 on，钟点前用 at。所以这里写 at。",
+      "ref": "4.27"
+    },
+    {
+      "stem": "I was born ___ 2014.",
+      "answers": [
+        "in"
+      ],
+      "why": "2014 只交代出生年份，没有具体到日期。年、月、季节等较长时间范围前通常用 in，具体到某一天用 on，钟点前用 at。因此选 in。",
+      "ref": "4.27",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ]
+    },
+    {
+      "stem": "We play chess ___ Fridays.（填时间介词）",
+      "answers": [
+        "on"
+      ],
+      "why": "Fridays 指每个星期五，要按星期几处理。年、月、季节等较长时间范围前通常用 in，具体到某一天用 on，钟点前用 at。所以这里写 on。",
+      "ref": "4.27"
+    },
+    {
+      "stem": "I often write ___ the afternoon.（填时间介词）",
+      "answers": [
+        "in"
+      ],
+      "why": "只说明通常的下午，没有说明是哪一天。泛指上午、下午或晚上用 in。说明是哪一天的上午、下午或晚上时，改用 on。所以这里写 in。",
+      "ref": "4.28"
+    },
+    {
+      "stem": "There is a map ___ the wall.（贴在墙面）",
+      "answers": [
+        "on"
+      ],
+      "why": "地图与墙面接触，这里强调表面。先看位置关系。in 强调在范围内部，on 强调在表面，at 常把地点看成一个具体的点。因此选 on。",
+      "ref": "1.14",
+      "options": [
+        "at",
+        "in",
+        "on"
+      ]
+    },
+    {
+      "stem": "The flowers open ___ spring.（填时间介词）",
+      "answers": [
+        "in"
+      ],
+      "why": "spring 指整个春季，是一个时间范围。年、月、季节等较长时间范围前通常用 in，具体到某一天用 on，钟点前用 at。所以这里写 in。",
+      "ref": "4.27"
+    },
+    {
+      "stem": "The sun is high ___ noon.（填时间介词）",
+      "answers": [
+        "at"
+      ],
+      "why": "noon 表示正午，英语中说 at noon。固定表达要完整记住。正午、夜里等常用 at，this、last、next、every 直接限定时间时通常不再加介词。所以这里写 at。",
+      "ref": "1.40"
+    },
+    {
+      "stem": "We met ___ Saturday morning.",
+      "answers": [
+        "on"
+      ],
+      "why": "Saturday 限定了具体哪一个早晨。泛指上午、下午或晚上用 in。说明是哪一天的上午、下午或晚上时，改用 on。因此选 on。",
+      "ref": "4.28",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ]
+    },
+    {
+      "stem": "The apple is ___ the box.（在盒子里面）",
+      "answers": [
+        "in"
+      ],
+      "why": "题目强调内部，盒子就是边界。先看位置关系。in 强调在范围内部，on 强调在表面，at 常把地点看成一个具体的点。所以这里写 in。",
+      "ref": "1.14"
+    },
+    {
+      "stem": "The party is ___ 9 October.（填时间介词）",
+      "answers": [
+        "on"
+      ],
+      "why": "数字九说明十月里的某一天，不能只看 October。日期即使以月份开头，只要具体到几号，整个日期前就用 on。只说某年、某年代或某月时通常用 in。所以这里写 on。",
+      "ref": "3.29"
+    },
+    {
+      "stem": "We will meet ___ the morning of 2 June.（填时间介词）",
+      "answers": [
+        "on"
+      ],
+      "why": "of 2 June 在后面限定具体日期，不能看到 morning 就急着填 in。泛指上午、下午或晚上用 in。说明是哪一天的上午、下午或晚上时，改用 on。所以这里写 on。",
+      "ref": "4.28"
+    },
+    {
+      "stem": "He visits us ___ every Sunday.",
+      "answers": [
+        "不填"
+      ],
+      "why": "every 已经限定 Sunday，前面不用额外的时间介词。固定表达要完整记住。正午、夜里等常用 at，this、last、next、every 直接限定时间时通常不再加介词。因此选 不填。",
+      "ref": "1.40",
+      "options": [
+        "in",
+        "不填",
+        "on"
+      ]
+    },
+    {
+      "stem": "Grandma moved here ___ the 1980s.（填时间介词）",
+      "answers": [
+        "in"
+      ],
+      "why": "the 1980s 表示二十世纪八十年代，范围比一年还长。日期即使以月份开头，只要具体到几号，整个日期前就用 on。只说某年、某年代或某月时通常用 in。所以这里写 in。",
+      "ref": "3.29"
+    },
+    {
+      "stem": "Please wait ___ the bus stop.（选 in、on 或 at）",
+      "answers": [
+        "at"
+      ],
+      "why": "把公交站当作等候时的会合点来表达。先看位置关系。in 强调在范围内部，on 强调在表面，at 常把地点看成一个具体的点。所以这里写 at。",
+      "ref": "1.14"
+    },
+    {
+      "stem": "改正括号里的词。The show starts [in] Friday evening. → ___",
+      "answers": [
+        "on"
+      ],
+      "why": "Friday 指定一个具体的晚上，不能照搬 in the evening。泛指上午、下午或晚上用 in。说明是哪一天的上午、下午或晚上时，改用 on。所以这里写 on。",
+      "ref": "4.28"
+    },
+    {
+      "stem": "Our birthdays are both ___ November, but on different days.",
+      "answers": [
+        "in"
+      ],
+      "why": "这里只说两人生日同月，没有共同的具体日子。年、月、季节等较长时间范围前通常用 in，具体到某一天用 on，钟点前用 at。因此选 in。",
+      "ref": "4.27",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ]
+    },
+    {
+      "stem": "My little brother is afraid of going out ___ night.（填时间介词）",
+      "answers": [
+        "at"
+      ],
+      "why": "泛指夜里习惯使用 at night，不能套用 in the evening。固定表达要完整记住。正午、夜里等常用 at，this、last、next、every 直接限定时间时通常不再加介词。所以这里写 at。",
+      "ref": "1.40"
+    },
+    {
+      "stem": "用一个介词补全。The teacher stood ___ front of the class.（在全班面前）",
+      "answers": [
+        "in"
+      ],
+      "why": "所需短语是 in front of，front 和 of 已经给出。先看位置关系。in 强调在范围内部，on 强调在表面，at 常把地点看成一个具体的点。所以这里写 in。",
+      "ref": "1.14"
+    },
+    {
+      "stem": "The lights go off ___ half past eight.",
+      "answers": [
+        "at"
+      ],
+      "why": "half past eight 虽然有多个词，整体只表示八点半这一时刻。年、月、季节等较长时间范围前通常用 in，具体到某一天用 on，钟点前用 at。因此选 at。",
+      "ref": "4.27",
+      "options": [
+        "on",
+        "in",
+        "at"
+      ]
+    },
+    {
+      "stem": "We left for Nanjing ___ May 21st, 2025.（填时间介词）",
+      "answers": [
+        "on"
+      ],
+      "why": "即使月份位于开头，21st 仍表明是具体日期。日期即使以月份开头，只要具体到几号，整个日期前就用 on。只说某年、某年代或某月时通常用 in。所以这里写 on。",
+      "ref": "3.29"
+    },
+    {
+      "stem": "选一组。The shop opened ① ___ 2020 and now opens ② ___ seven each day.",
+      "answers": [
+        "in, at"
+      ],
+      "why": "前面讲开店的年份，后面讲每天营业的时刻。年、月、季节等较长时间范围前通常用 in，具体到某一天用 on，钟点前用 at。因此选 in, at。",
+      "ref": "4.27",
+      "options": [
+        "in, at",
+        "on, in",
+        "at, on"
+      ]
+    },
+    {
+      "stem": "The story began ___ a cold morning in March.（填时间介词）",
+      "answers": [
+        "on"
+      ],
+      "why": "这里是三月里某一个寒冷的早晨，不是泛指每天上午。泛指上午、下午或晚上用 in。说明是哪一天的上午、下午或晚上时，改用 on。所以这里写 on。",
+      "ref": "4.28"
+    },
+    {
+      "stem": "只删去一个多余单词，写出完整句。I met him on last Tuesday.\n___",
+      "answers": [
+        "I met him last Tuesday."
+      ],
+      "why": "星期前面本可用 on，但 last 已经对 Tuesday 作了时间限定。固定表达要完整记住。正午、夜里等常用 at，this、last、next、every 直接限定时间时通常不再加介词。所以这里写 I met him last Tuesday。",
+      "ref": "1.40"
+    },
+    {
+      "stem": "The toys are ___ the box, not inside it.（放在盒子顶面）",
+      "answers": [
+        "on"
+      ],
+      "why": "not inside 排除内部，题意指定物品放在顶面。先看位置关系。in 强调在范围内部，on 强调在表面，at 常把地点看成一个具体的点。所以这里写 on。",
+      "ref": "1.14"
+    },
+    {
+      "stem": "The lesson finishes ___ a quarter to five on Monday.（填时间介词）",
+      "answers": [
+        "at"
+      ],
+      "why": "a quarter to five 表示四点四十五分，Monday 前已有 on。年、月、季节等较长时间范围前通常用 in，具体到某一天用 on，钟点前用 at。所以这里写 at。",
+      "ref": "4.27"
+    },
+    {
+      "stem": "Which is correct? ___",
+      "answers": [
+        "on the evening of 1 May"
+      ],
+      "why": "先读到末尾的 1 May，才知道 evening 受特定日期限定。泛指上午、下午或晚上用 in。说明是哪一天的上午、下午或晚上时，改用 on。因此选 on the evening of 1 May。",
+      "ref": "4.28",
+      "options": [
+        "in the evening of 1 May",
+        "on the evening of 1 May",
+        "at the evening of 1 May"
+      ]
+    },
+    {
+      "stem": "生日原在十月，现在定为十月八日聚会。把 in October 改为“在十月八日”，用 8th October。\n___",
+      "answers": [
+        "on 8th October"
+      ],
+      "why": "缩小范围到某一天后，不仅要添加 8th，介词也得跟着改。日期即使以月份开头，只要具体到几号，整个日期前就用 on。只说某年、某年代或某月时通常用 in。所以这里写 on 8th October。",
+      "ref": "3.29"
+    },
+    {
+      "stem": "We played outside ___ winter, even on cold days.（填时间介词）",
+      "answers": [
+        "in"
+      ],
+      "why": "even 后的 on 修饰 days，空格只管季节 winter。年、月、季节等较长时间范围前通常用 in，具体到某一天用 on，钟点前用 at。所以这里写 in。",
+      "ref": "4.27"
+    },
+    {
+      "stem": "“Where is the little ball?” “It’s ___ my pocket.”（在口袋里）",
+      "answers": [
+        "in"
+      ],
+      "why": "球被口袋包围，表达的是处在它的内部。先看位置关系。in 强调在范围内部，on 强调在表面，at 常把地点看成一个具体的点。因此选 in。",
+      "ref": "1.14",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ]
+    },
+    {
+      "stem": "选出正确的一组。I read ① ___ the morning but went swimming ② ___ the afternoon of 3 July.",
+      "answers": [
+        "in, on"
+      ],
+      "why": "前半句上午没有日期修饰，后半句下午有明确的七月三日。泛指上午、下午或晚上用 in。说明是哪一天的上午、下午或晚上时，改用 on。因此选 in, on。",
+      "ref": "4.28",
+      "options": [
+        "in, on",
+        "on, in",
+        "at, on"
+      ]
+    }
+  ]
+}

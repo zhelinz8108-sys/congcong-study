@@ -142,6 +142,12 @@ export function EnglishLinks({ id }: { id: string }) {
         </svg>
       </Link>
       <FinalExams id={id} />
+      <Link href={`/subjects/${id}/english/focus`} className={s.breakthrough} prefetch={false}>
+        <Image src="/english-knowledge/11.webp" width={820} height={512} alt="" unoptimized />
+        <strong>专项突破</strong>
+        <small>16 个题型 · 32 个知识点</small>
+        <span>选专项练习 <span aria-hidden="true">→</span></span>
+      </Link>
       <Link href={`/subjects/${id}/english/term-review`} className={s.termReview} aria-label="六上英语期末总复习" prefetch={false}>
         <Image src="/english-term/reading.webp" width={2021} height={778} alt="" unoptimized />
         <strong>六上英语期末总复习</strong>

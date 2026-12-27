@@ -1,0 +1,502 @@
+{
+  "title": "看图写话",
+  "guide": [
+    "先按题目找图中的人、物、动作，再圈出 yesterday、now 或 tomorrow。写画面中正在发生的事用 am、is 或 are 加动词的 -ing 形式，回忆昨天发生的事用过去式。",
+    "看清题目让谁说话。代入图中人物就用 I 或 we，介绍别人再用 he、she 或 they。写完每句话，试着在图上指出你写的细节。",
+    "两幅图先找共同点，再按要求写经过或比较。写变化可用 Then … 和 Now …，写制作步骤可用 First、Next、Finally。只有题目允许想象时再补原因、心情或计划。",
+    "范文只是一种写法。写完先按三个要点检查内容，再读一遍，检查人称、动词形式、句首大写和末尾标点。"
+  ],
+  "example": "图中男孩正在擦桌子，明天还要帮忙。He is cleaning the desk. He will help again tomorrow. 第一处写眼前动作，第二处用 will 加原形写计划。",
+  "items": [
+    {
+      "stem": "假设这双鞋是你的，奖牌（medal）是你昨天跑步得到的。用 3 句写出鞋的颜色、你如何努力和结果。",
+      "ref": "1.08",
+      "answers": [
+        "My shoes are red. I tried my best in the race yesterday. I got a medal."
+      ],
+      "why": "先看到一双红鞋，shoes 是复数，介绍现在的颜色要用 are。再把时间转到昨天，试着把“我尽力了”整块写成 I tried my best，物主代词跟 I 对应。最后写拿到一枚奖牌，用 got，不能把实物名称单独列作一句。",
+      "rubric": [
+        "写对鞋的颜色与复数",
+        "用第一人称写出昨天的努力",
+        "写清得到的物品"
+      ],
+      "images": [
+        "/english-knowledge/word-1.webp"
+      ]
+    },
+    {
+      "stem": "你在学校捡到了图中的钱包（wallet）和钥匙。用 3 句写一张英文招领条，介绍两样东西，再分别询问失主。",
+      "ref": "2.08",
+      "answers": [
+        "I found a red wallet and a key at school. Whose wallet is this? Whose key is this?"
+      ],
+      "why": "招领条要让人能认出东西，所以先写 at school 和红色这个特征。捡到的事已经发生，find 要变为 found。接着分别举起一件物品询问归属，两个问句都是 Whose 加单数名词，后面用 is this，别把 whose 写成 who's。",
+      "rubric": [
+        "首句写明地点和两样失物",
+        "问清钱包的主人",
+        "用另一个问句询问钥匙的主人"
+      ],
+      "images": [
+        "/english-knowledge/word-2.webp"
+      ]
+    },
+    {
+      "stem": "你是小小研究员。用 2 句介绍你要研究图中的哪种植物部位和准备使用的工具。提示词有 leaf（叶子）、microscope（显微镜）。",
+      "ref": "3.06",
+      "answers": [
+        "I will study this green leaf. I will use a microscope to look at it."
+      ],
+      "why": "把左边的工具和右边的研究对象配成一组。首句的 study 直接接研究对象，this 后面放单数 leaf。第二句说清为什么使用显微镜，use … to look at … 表示用它观察，句末的 it 指叶片。两处 will 后都要保留动词原形。",
+      "rubric": [
+        "选定图中的绿色叶片",
+        "说明工具和用途",
+        "用将来时表达两项打算"
+      ],
+      "images": [
+        "/english-knowledge/word-3.webp"
+      ]
+    },
+    {
+      "stem": "假设这是昨天的家庭晚餐。用 2 句分别写你看到的红灯笼（lantern）和你与家人吃的包子（buns）。",
+      "ref": "4.40",
+      "answers": [
+        "I saw a red lantern yesterday. My family and I ate some buns together."
+      ],
+      "why": "从图中各挑一个适合“看见”和“吃”的物品。昨天的两个动作都已结束，see 要写成 saw，eat 要写成 ate。一个灯笼前加 a，画面里有几个包子，用 some buns。第二句把家人和自己并列作主语，自己用 I。",
+      "rubric": [
+        "描述灯笼颜色",
+        "写出与家人分享的食物",
+        "两个动作都回到昨天"
+      ],
+      "images": [
+        "/english-knowledge/word-4.webp"
+      ]
+    },
+    {
+      "stem": "图中这个塑料瓶是空的，旁边正是收它的回收桶。用 3 句提醒同学，先说瓶子在哪里，再告诉他怎样处理，后两句用 it。",
+      "ref": "5.11",
+      "answers": [
+        "There is a plastic bottle next to the bin. Pick it up, please. Put it in the bin."
+      ],
+      "why": "图上瓶子还在桶旁，第一句用 next to 说清起点，末句再用 in 说去向。提醒同学行动时，以动词原形开头。bottle 是单数，所以两次用 it 代替，尤其注意 pick 和 up 中间夹着 it，不能写 pick up it。",
+      "rubric": [
+        "交代瓶子和桶的相对位置",
+        "捡起的表达中代词位置正确",
+        "写出最后放入何处"
+      ],
+      "images": [
+        "/english-knowledge/word-5.webp"
+      ]
+    },
+    {
+      "stem": "这辆自行车是你的。用 3 句先介绍车篮（basket）里有什么，再写平时骑车上学、雨天步行上学这两种习惯。",
+      "ref": "6.17",
+      "answers": [
+        "There are flowers in the basket of my bike. I usually go to school by bike. On rainy days I go to school on foot."
+      ],
+      "why": "先用图上的花帮助读者认出这辆车，flowers 是复数，所以用 There are。后两句都写上学习惯，usually 和 On rainy days 点明两种情况。骑车可写 by bike，中间不加 my，步行是固定搭配 on foot，别用 by foot。",
+      "rubric": [
+        "写出篮中的花",
+        "说清平日的交通方式",
+        "说清雨天的交通方式"
+      ],
+      "images": [
+        "/english-knowledge/word-6.webp"
+      ]
+    },
+    {
+      "stem": "你用一个旧罐子（tin）做成了图中作品。用 3 句向参观者介绍你用了什么、画了什么和它现在的用途。提示词有 pencil holder（笔筒）。",
+      "ref": "7.38",
+      "answers": [
+        "I made this pencil holder with an old tin. I painted white flowers on it. My coloured pencils are in it now."
+      ],
+      "why": "前两句倒回制作过程，make 的过去式是 made，paint 加 ed。old 开头是元音音素，所以一个旧罐子写 an old tin。最后看成品，图中放着多支彩笔，主语是复数，用 are。on it 写表面图案，in it 写里面的物品。",
+      "rubric": [
+        "交代旧材料",
+        "描述罐身图案",
+        "写出彩笔现在放在哪里"
+      ],
+      "images": [
+        "/english-knowledge/word-7.webp"
+      ]
+    },
+    {
+      "stem": "假设这是爷爷的相机（camera）和两张老照片。用 3 句介绍相机、爷爷很久以前拍照的事和照片里的桥。",
+      "ref": "8.21",
+      "answers": [
+        "This is my grandpa's camera. He took these two photos long ago. I can see a bridge in the photos."
+      ],
+      "why": "说谁的相机，用 grandpa's 表示所属。眼下展示相机用 is，long ago 把拍照带回过去，take photos 要变成 took photos。最后回到你眼前看得见的景物，用 can see。写“两张”时，要同时照顾 these 和 photos 的复数。",
+      "rubric": [
+        "说清相机归属",
+        "写出两张照片和过去的拍照动作",
+        "点出照片里的桥"
+      ],
+      "images": [
+        "/english-knowledge/word-8.webp"
+      ]
+    },
+    {
+      "stem": "把图中的两个孩子想象成正在分享一本故事书（storybook）。用 3 句写他们正在做什么、书的颜色和旁边的小动物。",
+      "ref": "2.07",
+      "answers": [
+        "Two children are reading a storybook together. The book is red. There is a little bird on the books."
+      ],
+      "why": "先写最重要的动作。两个孩子是 two children，children 已是复数，后面用 are reading。介绍同一本书时把 a storybook 换成 The book。小鸟站在旁边叠起的几本书上，介词用 on，单数 bird 决定用 There is。",
+      "rubric": [
+        "两人共读一个动作写完整",
+        "描述书的颜色",
+        "写到小鸟与书的位置关系"
+      ],
+      "images": [
+        "/english-term/cover.webp"
+      ]
+    },
+    {
+      "stem": "用 3 句介绍图中男孩手里举着的卡片（card）、桌上的两张水果卡和一张动物卡。",
+      "ref": "1.15",
+      "answers": [
+        "The boy is holding a card with a boat on it. I can see an apple on one card and a pear on another. There is a cat on a third card."
+      ],
+      "why": "先分清手里和桌面，男孩举着的那张画着小船，用 is holding 写正在做的事。说自己看见了什么，用 can see 加物品，苹果前写 an，梨前写 a。最后另一张卡片上是猫，on a third card 可以避免误写成桌上有一只真猫。",
+      "rubric": [
+        "说对手中卡片上的图案",
+        "桌面两种水果齐全",
+        "写清动物且三个句子完整"
+      ],
+      "images": [
+        "/english-knowledge/11.webp"
+      ]
+    },
+    {
+      "stem": "你是图中冲线的女孩。回忆昨天的比赛，用 4 句写一次遇到困难仍跑到终点的经历。可以想象困难，要写到同学的反应。提示词有 cheer（喝彩）。",
+      "ref": "1.48",
+      "answers": [
+        "I had a race yesterday. I was tired, but I kept running. I finished the race. My classmates cheered for me."
+      ],
+      "why": "先看后方同学的手势，再看女孩已经冲线，就能安排结尾。中间需要一个困难，范文用 tired 表示身体状态，用 but 引出坚持。keep 的过去式是 kept，后接 running，要双写 n。写跑完全程就符合图意，不必猜具体成绩或名次。",
+      "rubric": [
+        "用昨天的时间交代比赛",
+        "写出困难和坚持的做法",
+        "写出结果和同学的反应"
+      ],
+      "images": [
+        "/english-knowledge/1.webp"
+      ]
+    },
+    {
+      "stem": "设想你是图中的男孩，可以想象你怎样找到了失主。按“放学回家途中捡到钱包（wallet）—寻找失主—找到女孩—归还”用 4 句讲昨天的故事。",
+      "ref": "2.11",
+      "answers": [
+        "I found a red wallet on my way home yesterday. I looked for its owner. With my teacher's help, I found the owner, a girl in my class. I gave it back to her."
+      ],
+      "why": "开头的 my 跟着讲故事的 I，home 前不加 to。looked for 只表示寻找的过程，后面用 found 补上结果，还可以想象老师怎样提供了帮助。收尾的 gave 是 give 的过去式，it 指钱包，her 指女孩，读一遍检查还物的方向是否清楚。",
+      "rubric": [
+        "写明回家途中和失物",
+        "把寻找和找到分开表达",
+        "交代归还对象且过去式正确"
+      ],
+      "images": [
+        "/english-knowledge/2.webp"
+      ]
+    },
+    {
+      "stem": "把图中大人设定为你的老师，孩子是你。用 4 句回忆科学课，写出观察对象、老师的帮助、你看到了什么和一句当面对老师的感谢。可想象观察结果。提示词有 microscope（显微镜）。",
+      "ref": "3.25",
+      "answers": [
+        "We studied leaves in science class yesterday. My teacher helped me use a microscope. I saw little lines on a leaf. Thank you for helping me!"
+      ],
+      "why": "先用图上的叶片确定观察对象，研究多片叶子用 leaves，专看一片就换成 a leaf。讲老师提供了帮助，用 helped me use，随后 saw 表示实际看到的结果。最后转向老师本人说话，Thank you for 后的动词要变成 helping。",
+      "rubric": [
+        "交代科学课观察的对象",
+        "说明老师帮了什么以及观察结果",
+        "结尾直接感谢老师"
+      ],
+      "images": [
+        "/english-knowledge/3.webp"
+      ]
+    },
+    {
+      "stem": "假设这是昨晚的家庭聚会。用 4 句写一段照片说明，提到人数、月亮或灯笼、一起做的一件事和大家的反应。可以想象笑声的缘由。",
+      "ref": "4.51",
+      "answers": [
+        "Five people in my family had dinner together last night. The moon was bright. I told a funny story at the table. Everyone laughed."
+      ],
+      "why": "先按左右两边和中间数出五人，再用月亮补充昨晚的环境。last night 把整段放进过去，月亮是单数，写 was bright。用 told a funny story 给笑声找个合理原因，最后以 laughed 表现心情。单凭月亮不能断定是哪一个节日。",
+      "rubric": [
+        "人数与夜景符合画面",
+        "写出一家人共同活动的细节",
+        "反应具体且和前文有关"
+      ],
+      "images": [
+        "/english-knowledge/4.webp"
+      ]
+    },
+    {
+      "stem": "你是图中女孩。用 4 句给同伴介绍现在的地点和两人的分工，再说一说接下来你们会怎样处理这袋垃圾。可用 hold（拿着）。",
+      "ref": "5.20",
+      "answers": [
+        "We are by the river. The boy is picking up a bottle. I am holding a bag for him. We will take the bag away and put the rubbish in the right bins."
+      ],
+      "why": "按“在哪里、他在做什么、我在做什么、接下来怎样”安排。男孩是一个人，动作用 is picking，我拿袋子用 am holding。最后换成两人一起的打算，will 后面并列 take 和 put，两个动词都用原形。图中只有一个桶，后续可再找合适的桶分类投放。",
+      "rubric": [
+        "说清河边位置",
+        "用不同动作写出两人的分工",
+        "用 will 写合理的下一步"
+      ],
+      "images": [
+        "/english-knowledge/5.webp"
+      ]
+    },
+    {
+      "stem": "假设你和朋友正骑车去公园。用 4 句描述出行方式和路边两处风景，最后用 by 加动作说明怎样节能。",
+      "ref": "6.33",
+      "answers": [
+        "My friend and I are riding our bikes to the park. There are flowers by the road. I can see blue water and green hills. We can save energy by riding bikes."
+      ],
+      "why": "从人物写到景物再说选择这种出行方式的好处。两个人一起骑，主语后用 are，bike 用复数。留心 by 的两种用法，by the road 表示在路边，by riding bikes 表示通过骑车这种办法。ride 写成 riding 时先去掉末尾不发音的 e。",
+      "rubric": [
+        "用第一人称复数说出目的地和交通方式",
+        "写出两处可见景物",
+        "用 by 加动词的 -ing 形式说明节能办法"
+      ],
+      "images": [
+        "/english-knowledge/6.webp"
+      ]
+    },
+    {
+      "stem": "你是正在画画的女孩。用 4 句介绍桌上的两件旧物新作品，先写罐子（tin）变成了什么和正在画的图案，再写另一个塑料瓶的用途和外观。",
+      "ref": "7.13",
+      "answers": [
+        "I turned an old tin into a pencil holder. I am painting flowers on it now. I used a plastic bottle to grow a plant. It has a cat's face on it."
+      ],
+      "why": "看清两件作品各有哪种图案。先用 turned … into … 说罐子已经成了笔筒，再用 am painting 写此刻还在加花。另起一句点出 plastic bottle，末句的 It 就能指回瓶子。用 has 写现在仍能看见的猫脸，别把它写到笔筒上。",
+      "rubric": [
+        "说明旧罐子的变化",
+        "写对正在画的图案",
+        "写出塑料瓶的用途及猫脸装饰"
+      ],
+      "images": [
+        "/english-knowledge/7.webp"
+      ]
+    },
+    {
+      "stem": "男孩手里的旧照和眼前是同一处地方。用 4 句介绍他在做什么，再比较旧照中的桥和现在的景物，写一个保留的地方和一个变化。",
+      "ref": "8.43",
+      "answers": [
+        "The boy is looking at an old photo. There was a bridge over the river. The bridge is still there today. Now there are tall buildings behind it."
+      ],
+      "why": "旧照里和眼前都能看到桥，不能写成过去没有桥。第二句用 There was 写旧照中一座桥，第三句用 still 表示今天还在。新的高楼是复数，所以末句用 are，behind it 里的 it 指那座桥。这样同一处地点就有了清楚的比较。",
+      "rubric": [
+        "写到手里的旧照",
+        "桥的相同点明确",
+        "对照今昔写出一个可见变化"
+      ],
+      "images": [
+        "/english-knowledge/8.webp"
+      ]
+    },
+    {
+      "stem": "图中女孩戴着耳机（headphones）。假设她在听英语歌。用 4 句写她在听什么、在看什么、那只鸟的位置和她看起来怎样。",
+      "ref": "1.15",
+      "answers": [
+        "The girl is listening to an English song. She is looking at a little bird. The bird is in the tree. She looks happy."
+      ],
+      "why": "先从耳机想象听的内容，再沿着女孩的目光找到鸟。听歌是 listen to，朝某处看是 look at，两个动作都不能漏掉介词。小鸟停在枝头，用 in the tree。最后一句的 looks 后接 happy，表示看起来开心，和前面的“看向”用法不同。",
+      "rubric": [
+        "正确区分听和看的对象",
+        "写准小鸟所在位置",
+        "用表情说明心情"
+      ],
+      "images": [
+        "/english-knowledge/9.webp"
+      ]
+    },
+    {
+      "stem": "这幅画是一则奇妙故事的开头。用 4 句写你昨天翻书后的经历，写到水和纸船，再想象你做了什么。可用 flow（流动）。",
+      "ref": "2.49",
+      "answers": [
+        "I opened a book yesterday. Water flowed out of it. A little paper boat came out with the water. I quickly put a bowl under the boat."
+      ],
+      "why": "先看水流方向，从书里向外就写 out of，it 紧接上句指书。水是不可数名词，前面不加 a，纸船能数，用 a little paper boat。opened 和 flowed 是规则过去式，come 要换成 came，最后用过去式与原形相同的 put 完成自己的反应。",
+      "rubric": [
+        "以昨天翻书开始",
+        "水和纸船都参与事件",
+        "写出自己合理的反应并保持叙事时态"
+      ],
+      "images": [
+        "/english-knowledge/10.webp"
+      ]
+    },
+    {
+      "stem": "假设第一幅图是朋友的比赛用品和她想得到的奖牌，第二幅图是她想象中冲线的场面。用 5 句赛前寄语，写目标、两条具体建议和鼓励，要用一次 Why not …? 提示词有 medal（奖牌）。",
+      "ref": "1.27",
+      "answers": [
+        "You want to win a medal. Why not practise running with me after school? Wear your red shoes on race day. Don't be afraid. Try your best and finish the race!"
+      ],
+      "why": "先认清这是赛前寄语，冲线画面是愿望，不能写成已经获奖。第一条建议用 Why not 加原形 practise，继续说练习跑步时要接 running。第二条从红鞋出发给赛日提醒。最后用 your 跟听话的朋友对应，鼓励她尽力跑完。",
+      "rubric": [
+        "点出奖牌和比赛目标",
+        "两条可行的建议中有 Why not 问句",
+        "用第二人称鼓励朋友跑到终点"
+      ],
+      "images": [
+        "/english-knowledge/word-1.webp",
+        "/english-knowledge/1.webp"
+      ]
+    },
+    {
+      "stem": "女孩想写一段感谢留言。用她的口吻写 5 句，交代昨天丢失的两样东西、男孩归还了什么、现在还在找什么和对他的感谢。设定男孩只找到了钱包（wallet）。",
+      "ref": "2.13",
+      "answers": [
+        "I lost my red wallet and my key yesterday. You found my wallet. You gave it back to me. I am still looking for my key. Thank you for your help!"
+      ],
+      "why": "两幅图的信息不完全一样，先列出两件失物，再锁定第二幅图里交还的只有钱包。留言是写给男孩的，所以用 You 讲他的行为，gave it back to me 中 it 只指钱包。钥匙还没找回，用 still 和 am looking for 写出仍在进行的动作。",
+      "rubric": [
+        "交代钱包和钥匙都丢了",
+        "说清已找回和仍在找的不同物品",
+        "用第一人称向男孩致谢"
+      ],
+      "images": [
+        "/english-knowledge/word-2.webp",
+        "/english-knowledge/2.webp"
+      ]
+    },
+    {
+      "stem": "假设你想弄清一片叶子上细小的线条（lines）是什么样，第一幅图是你选的工具，第二幅图是上课的场景。用 5 句按困难、办法、观察结果和感受写实验小记。提示词有 microscope（显微镜）。",
+      "ref": "3.55",
+      "answers": [
+        "I could not see the little lines on a leaf well. I took it to my science teacher. My teacher helped me use a microscope. Then I saw many thin lines. I was very excited."
+      ],
+      "why": "开头要强调当时看不清叶子上的线条，could not see … well 才能引出后面的办法。把工具放进老师帮助自己的动作里，再用 Then 和 saw 说明确实有了发现。末句主语是感到兴奋的人，写 I was very excited，注意过去的状态用 was。",
+      "rubric": [
+        "写清肉眼观察的困难",
+        "交代选择的工具及老师的作用",
+        "给出具体观察结果和感受"
+      ],
+      "images": [
+        "/english-knowledge/word-3.webp",
+        "/english-knowledge/3.webp"
+      ]
+    },
+    {
+      "stem": "设定你昨天帮忙准备家宴，左图是你准备的两样东西，右图是晚餐。用 5 句写出准备、开饭、席间的一件趣事和家人的反应。可用 lantern（灯笼）、buns（包子）。",
+      "ref": "4.52",
+      "answers": [
+        "Yesterday I put up a red lantern. Then I made some buns with Mum. At night we had dinner together. Grandpa made a funny face. We all laughed!"
+      ],
+      "why": "第一幅图提示准备工作，挂灯笼可写 put up，做包子用 made。由 Then 到 At night，读者能看懂聚会的顺序。后两句允许根据大家的笑脸想象一件有趣的小事，关键是说明谁做了什么，为什么大家笑了。made a funny face 是“做了个鬼脸”，made 也是 make 的过去式。",
+      "rubric": [
+        "准备时写到灯笼和包子",
+        "按先后写出全家聚餐",
+        "写清趣事与家人的反应"
+      ],
+      "images": [
+        "/english-knowledge/word-4.webp",
+        "/english-knowledge/4.webp"
+      ]
+    },
+    {
+      "stem": "你负责明天的河边清洁活动。参考两幅图，用 5 句通知组员，写清上午九点在公园门口集合、袋子由谁带、两人如何分工和捡到的空瓶放在哪里。",
+      "ref": "5.43",
+      "answers": [
+        "We will meet at the park gate at nine tomorrow morning. I will bring a big bag. Amy will hold it open. Ben will pick up the empty bottles. We will put them in the right bin."
+      ],
+      "why": "先把九点和公园门口都放进集合句，地点和钟点前各用一次 at。再用名字安排分工，Amy 和 Ben 虽是单数，will 后也不加 s。中间 it 指前面一个袋子，末句 them 指多个空瓶。第一幅图可帮助确定最终去处，不能写成留在桶边。",
+      "rubric": [
+        "集合时间地点齐全",
+        "带袋子的人和两人的任务明确",
+        "交代空瓶去处并用将来时安排活动"
+      ],
+      "images": [
+        "/english-knowledge/word-5.webp",
+        "/english-knowledge/5.webp"
+      ]
+    },
+    {
+      "stem": "假设图中自行车是你的，右图是你和同伴上周的出行。用 5 句介绍这辆车、上周怎样去湖边、途中看到的景物和下周的绿色出行打算，说明理由。",
+      "ref": "6.43",
+      "answers": [
+        "My bike has a basket of flowers. Last week my friend and I rode to the lake. We saw green hills on the way. Next week we will go to the park by bike too. We can save energy this way."
+      ],
+      "why": "首句从花篮认出自己的车，主语 My bike 是单数，用 has。上周已经骑过、看过，分别用 rode 和 saw。下周是另一趟行程，时间词放句首，will 后用 go。最后 this way 指前面的骑车出行，把计划和节能的理由接在一起。",
+      "rubric": [
+        "车的细节和途中景物来自图中",
+        "上周出行与下周计划时态分明",
+        "说明出行方式的环保好处"
+      ],
+      "images": [
+        "/english-knowledge/word-6.webp",
+        "/english-knowledge/6.webp"
+      ]
+    },
+    {
+      "stem": "两幅图给出了两种笔筒。用 5 句为同学写制作说明，说明怎样用一个干净、安全的旧罐子（tin）做花朵笔筒、怎样使用，再比较两个作品的花朵颜色。",
+      "ref": "7.37",
+      "answers": [
+        "First, find a clean old tin. Next, paint some flowers on it. Then put your coloured pencils in it. The girl painted red flowers on her tin. The flowers on the other tin are white."
+      ],
+      "why": "前三句是给同学的操作说明，按顺序直接用动词原形开头。画在罐身上用 on，装进罐子里用 in。第四句回顾女孩做过的事，用 painted。最后一句主语是 flowers，中间虽有单数 tin，真正决定动词形式的是复数 flowers，所以用 are。",
+      "rubric": [
+        "制作顺序清楚",
+        "写出用途",
+        "对比两种花色且颜色符合图片"
+      ],
+      "images": [
+        "/english-term/tense.webp",
+        "/english-knowledge/word-7.webp"
+      ]
+    },
+    {
+      "stem": "设定爷爷当年去河边拍照走了 40 分钟，今天男孩骑车去同一处用了 15 分钟。结合图中相机、照片和桥，用 5 句比较两次行程，算出相差多久，再写一句眼前所见。提示词有 less（少）。",
+      "ref": "8.42",
+      "answers": [
+        "Grandpa took a photo of this bridge with his camera long ago. He walked for forty minutes to get here. Today the boy rode here in fifteen minutes. His trip took twenty-five minutes less. He can see tall buildings behind the bridge now."
+      ],
+      "why": "先由相机和旧照写出爷爷拍摄的对象，再把步行四十分钟与骑车十五分钟分别交代清楚。两次行程都已经结束，即使有 Today 也能用 rode。相差二十五分钟要写 less 说明用时少了。最后回到眼前，用 can see 描述桥后的楼房。",
+      "rubric": [
+        "交代旧照、地点和拍照人",
+        "两次出行的方式、时长和相差分钟数都准确",
+        "写出桥边眼前所见"
+      ],
+      "images": [
+        "/english-knowledge/word-8.webp",
+        "/english-knowledge/8.webp"
+      ]
+    },
+    {
+      "stem": "只看第一幅拼图的右下角和第二幅图。假设这是上月爷爷的生日和昨晚的家宴。用 5 句比较两次相聚，写出两种不同的活动、共同的感受和下次陪爷爷的打算。",
+      "ref": "4.46",
+      "answers": [
+        "Last month we had a birthday party for Grandpa. We helped him blow out the candles. Last night we had dinner under the moon. We were happy both times. I will play Chinese chess with him next Sunday."
+      ],
+      "why": "先用 Last month 和 Last night 分开回忆，生日图中的蜡烛和家宴中的月亮正好提供两个区别。helped him 后接动作原形 blow，别把两个词都变成过去式。用 both times 概括共同感受。下次计划要具体到活动，play Chinese chess 中间不用 the。",
+      "rubric": [
+        "选对两次活动并区分时间",
+        "写出生日特有活动和聚餐细节",
+        "写共同感受及下次计划"
+      ],
+      "images": [
+        "/english-term/autumn.webp",
+        "/english-knowledge/4.webp"
+      ]
+    },
+    {
+      "stem": "图中两位同学在讨论环保项目。假设你在现场，用 5 句写一次汇报，从拼图中选三种不同的环保行动，分给三个小组，最后说明全班的目标。",
+      "ref": "6.48",
+      "answers": [
+        "We are talking about the Earth. Group One will pick up rubbish in the park. Group Two will turn off the tap before brushing their teeth. Group Three will make pencil holders with old boxes. We want to take care of the Earth together."
+      ],
+      "why": "先根据地球仪点明讨论主题。拼图里的捡垃圾、刷牙时关水、旧盒再用能对应三项任务。写分工时让各组都用 will 加原形，提到刷牙前关水，before 后面可以用 brushing，their 指第二组的同学。最后把三项做法收回到同一个保护地球的目标。",
+      "rubric": [
+        "从地球仪引出讨论主题",
+        "正确选出三项环保行动并分组",
+        "各组用将来时写任务并点明共同目标"
+      ],
+      "images": [
+        "/english-term/winter.webp",
+        "/english-knowledge/12.webp"
+      ]
+    }
+  ]
+}

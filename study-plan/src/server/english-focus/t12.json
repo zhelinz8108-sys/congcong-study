@@ -1,0 +1,432 @@
+{
+  "title": "阅读理解",
+  "guide": [
+    "先读题，再读标题和正文。圈出题目中的人名、时间、地点，回到原文找出能直接支持答案的那一句。",
+    "读到 but、instead、at last 时，分清原先的计划和最后的行动。通知有更新时，只修改通知中明确变动的内容。",
+    "碰到 he、it、them，把可能指代的对象代回原句，检查单复数和意思。算时间时，把步行和等待也标在线上。",
+    "推断题要同时满足题干给出的条件。选项中的 every、only、never 语气很强，碰到一个相反事例就要重新考虑。"
+  ],
+  "example": "“We planned to go by car. Dad took the train instead.” 问爸爸实际乘什么，先定位 Dad，再看 instead 后表达的变化。原计划坐汽车，实际坐火车。",
+  "items": [
+    {
+      "passage": "Two Places for Amy\nSchool Show • Friday\n4:00–4:15  A song in the music room\n4:20–4:40  A play in the hall\n4:50–5:00  Photos in the garden\nIt takes five minutes to walk from the music room to the hall. Amy sings in the first show. She wants to see the whole play, too.",
+      "ref": "1.01",
+      "stem": "Where should Amy go first?",
+      "answers": [
+        "The music room."
+      ],
+      "why": "先定位 Amy sings，再对照活动表，唱歌安排在四点的音乐教室。礼堂是下一场戏剧的地点，花园则是最后拍照的地方。",
+      "options": [
+        "The music room.",
+        "The hall.",
+        "The garden."
+      ]
+    },
+    {
+      "passage": "Two Places for Amy\nSchool Show • Friday\n4:00–4:15  A song in the music room\n4:20–4:40  A play in the hall\n4:50–5:00  Photos in the garden\nIt takes five minutes to walk from the music room to the hall. Amy sings in the first show. She wants to see the whole play, too.",
+      "ref": "1.03",
+      "stem": "When does the play end?",
+      "answers": [
+        "At 4:40."
+      ],
+      "why": "play 对应礼堂一行。时间段左端四点二十是开始，右端四点四十才是结束。五点结束的是拍照活动。",
+      "options": [
+        "At 4:20.",
+        "At 5:00.",
+        "At 4:40."
+      ]
+    },
+    {
+      "passage": "Two Places for Amy\nSchool Show • Friday\n4:00–4:15  A song in the music room\n4:20–4:40  A play in the hall\n4:50–5:00  Photos in the garden\nIt takes five minutes to walk from the music room to the hall. Amy sings in the first show. She wants to see the whole play, too.",
+      "ref": "5.18",
+      "stem": "Can Amy see the whole play after her song?",
+      "answers": [
+        "Yes, if she leaves at 4:15."
+      ],
+      "why": "歌曲四点十五结束，加上走路五分钟，恰好赶上四点二十开场。如果到四点二十才离开，就会错过前五分钟。",
+      "options": [
+        "No, she needs ten minutes to walk there.",
+        "Yes, if she leaves at 4:15.",
+        "Yes, if she leaves at 4:20."
+      ]
+    },
+    {
+      "passage": "The Blue Button\nI lost a blue button on my walk home. Mum opened a box. It was full of old buttons, but there was no blue one. “Try a red one,” she said. I put it on my coat. Ben came in. “Why is your coat like our flag?” he asked. He drew five small yellow stars on a card and gave it to me.",
+      "ref": "7.04",
+      "stem": "What did the writer lose?",
+      "answers": [
+        "A blue button."
+      ],
+      "why": "第一句说明丢掉的是一颗蓝纽扣。红色是妈妈后来建议换上的纽扣颜色，黄色则用于Ben 画的小星星。",
+      "options": [
+        "A red coat.",
+        "A blue button.",
+        "A yellow card."
+      ]
+    },
+    {
+      "passage": "The Blue Button\nI lost a blue button on my walk home. Mum opened a box. It was full of old buttons, but there was no blue one. “Try a red one,” she said. I put it on my coat. Ben came in. “Why is your coat like our flag?” he asked. He drew five small yellow stars on a card and gave it to me.",
+      "ref": "4.06",
+      "stem": "What does “a red one” mean here?",
+      "answers": [
+        "A red button."
+      ],
+      "why": "前文说盒里有许多旧纽扣，却没有蓝纽扣。把 button 代入 a red one，正好解释妈妈建议用红色替代品。",
+      "options": [
+        "A red button.",
+        "A red box.",
+        "A red flag."
+      ]
+    },
+    {
+      "passage": "The Blue Button\nI lost a blue button on my walk home. Mum opened a box. It was full of old buttons, but there was no blue one. “Try a red one,” she said. I put it on my coat. Ben came in. “Why is your coat like our flag?” he asked. He drew five small yellow stars on a card and gave it to me.",
+      "ref": "1.47",
+      "stem": "What did Ben give the writer at the end?",
+      "answers": [
+        "A card with five stars."
+      ],
+      "why": "追踪最后一句两个动作 drew 和 gave。Ben 在一张卡片上画五颗星，随后把它送给叙述者，所以 it 指这张卡片。",
+      "options": [
+        "A box of buttons.",
+        "A coat with one star.",
+        "A card with five stars."
+      ]
+    },
+    {
+      "passage": "A Small Shop\nMy uncle sells fruit. One day a girl bought two apples for six yuan in all. She gave him ten yuan. He gave her five yuan back. The girl counted the money at the door. She went back to my uncle and put one yuan on his desk. “I think this is yours,” she said. “Thank you,” he said. “You can count very well!”",
+      "ref": "2.17",
+      "stem": "Who sold the girl two apples?",
+      "answers": [
+        "The writer’s uncle."
+      ],
+      "why": "首句说叔叔经营水果店，女孩是买主。后文的 she gave him ten yuan 也表明收十元货款的人是卖家。",
+      "options": [
+        "The girl.",
+        "The writer.",
+        "The writer’s uncle."
+      ]
+    },
+    {
+      "passage": "A Small Shop\nMy uncle sells fruit. One day a girl bought two apples for six yuan in all. She gave him ten yuan. He gave her five yuan back. The girl counted the money at the door. She went back to my uncle and put one yuan on his desk. “I think this is yours,” she said. “Thank you,” he said. “You can count very well!”",
+      "ref": "8.10",
+      "stem": "How much change should the girl get?",
+      "answers": [
+        "Four yuan."
+      ],
+      "why": "两只苹果共六元，女孩给十元，应找回十减六等于四元。题目问应该找回多少，五元是叔叔实际多找的金额。",
+      "options": [
+        "Five yuan.",
+        "Four yuan.",
+        "Six yuan."
+      ]
+    },
+    {
+      "passage": "A Small Shop\nMy uncle sells fruit. One day a girl bought two apples for six yuan in all. She gave him ten yuan. He gave her five yuan back. The girl counted the money at the door. She went back to my uncle and put one yuan on his desk. “I think this is yours,” she said. “Thank you,” he said. “You can count very well!”",
+      "ref": "2.43",
+      "stem": "Why did she put one yuan on the desk?",
+      "answers": [
+        "She got too much change."
+      ],
+      "why": "应找四元，实际找了五元，差额是一元。她数过零钱后才返回去，且说这钱属于叔叔，说明她在主动归还多找的钱。",
+      "options": [
+        "She got too much change.",
+        "She wanted a third apple.",
+        "She dropped her money at the door."
+      ]
+    },
+    {
+      "passage": "A Small Shop\nMy uncle sells fruit. One day a girl bought two apples for six yuan in all. She gave him ten yuan. He gave her five yuan back. The girl counted the money at the door. She went back to my uncle and put one yuan on his desk. “I think this is yours,” she said. “Thank you,” he said. “You can count very well!”",
+      "ref": "2.48",
+      "stem": "What is the best last line for the writer’s diary?",
+      "answers": [
+        "The girl gave back the extra money. Honesty matters."
+      ],
+      "why": "女孩把多的一元还给叔叔，既写清经过又能引出诚实的道理。叔叔是卖水果的人，女孩也没有把五元全部带走。",
+      "options": [
+        "My uncle bought some fruit for the girl.",
+        "The girl took all five yuan home.",
+        "The girl gave back the extra money. Honesty matters."
+      ]
+    },
+    {
+      "passage": "New Plan for Saturday\nMonday’s poster. Meet by the river at 8:30. Walk north and pick up litter. Bring gloves and two bags. Finish at 10:00.\nFriday’s message. The path is wet. Meet at the school gate instead. We will clean the playground and plant trees behind the library. Come half an hour later. Our club has enough bags now. Bring only the gloves. We still finish at the same time.",
+      "ref": "5.40",
+      "stem": "Where and when will the group meet now?",
+      "answers": [
+        "At the school gate at 9:00."
+      ],
+      "why": "把新通知里的地点和时间分开更新。instead 将河边改为校门，half an hour later 把八点半改为九点，两项要同时改。",
+      "options": [
+        "By the river at 9:00.",
+        "At the school gate at 9:00.",
+        "At the school gate at 8:30."
+      ]
+    },
+    {
+      "passage": "New Plan for Saturday\nMonday’s poster. Meet by the river at 8:30. Walk north and pick up litter. Bring gloves and two bags. Finish at 10:00.\nFriday’s message. The path is wet. Meet at the school gate instead. We will clean the playground and plant trees behind the library. Come half an hour later. Our club has enough bags now. Bring only the gloves. We still finish at the same time.",
+      "ref": "5.43",
+      "stem": "What should Ivy take from home?",
+      "answers": [
+        "Just her gloves."
+      ],
+      "why": "周一海报要求手套和两个袋子，但周五说俱乐部已有足够的袋子。only 限定现在只需自带手套。",
+      "options": [
+        "Just her gloves.",
+        "Two bags and gloves.",
+        "Two bags only."
+      ]
+    },
+    {
+      "passage": "New Plan for Saturday\nMonday’s poster. Meet by the river at 8:30. Walk north and pick up litter. Bring gloves and two bags. Finish at 10:00.\nFriday’s message. The path is wet. Meet at the school gate instead. We will clean the playground and plant trees behind the library. Come half an hour later. Our club has enough bags now. Bring only the gloves. We still finish at the same time.",
+      "ref": "6.36",
+      "stem": "How long will the new activity last?",
+      "answers": [
+        "One hour."
+      ],
+      "why": "九点开始，最后一句说明结束时间不变，仍为上午十点。两者相差一小时，不能继续按原先八点半计算。",
+      "options": [
+        "Half an hour.",
+        "One hour.",
+        "An hour and a half."
+      ]
+    },
+    {
+      "passage": "Two Meals\nOn Wednesday our class cooked for our grandparents. We started at ten. Ben cut up the vegetables. Amy made the noodles. I put six bowls on the table. Grandma came in at twelve with seven boxes of rice. “But we made lunch for you!” we cried. She smiled. “And I made lunch for all six of you and me!” We ate the noodles at school. Grandma took us home by bus, and we had the rice for dinner.",
+      "ref": "4.44",
+      "stem": "Who made the food for the evening meal?",
+      "answers": [
+        "Grandma."
+      ],
+      "why": "结尾说明晚上吃的是米饭，再回到中间查找米饭的来源。七盒饭由奶奶带来，Amy 做的是中午吃的面条。",
+      "options": [
+        "Grandma.",
+        "Amy.",
+        "Ben."
+      ]
+    },
+    {
+      "passage": "Two Meals\nOn Wednesday our class cooked for our grandparents. We started at ten. Ben cut up the vegetables. Amy made the noodles. I put six bowls on the table. Grandma came in at twelve with seven boxes of rice. “But we made lunch for you!” we cried. She smiled. “And I made lunch for all six of you and me!” We ate the noodles at school. Grandma took us home by bus, and we had the rice for dinner.",
+      "ref": "4.49",
+      "stem": "Who does “all six of you” mean?",
+      "answers": [
+        "The six children."
+      ],
+      "why": "奶奶是引号内的说话人。她把 all six of you 和 me 分开列出，六个孩子再加上奶奶，才刚好需要七盒饭。",
+      "options": [
+        "The children and Grandma together.",
+        "Seven grandparents.",
+        "The six children."
+      ]
+    },
+    {
+      "passage": "Two Meals\nOn Wednesday our class cooked for our grandparents. We started at ten. Ben cut up the vegetables. Amy made the noodles. I put six bowls on the table. Grandma came in at twelve with seven boxes of rice. “But we made lunch for you!” we cried. She smiled. “And I made lunch for all six of you and me!” We ate the noodles at school. Grandma took us home by bus, and we had the rice for dinner.",
+      "ref": "4.52",
+      "stem": "Which happened first?",
+      "answers": [
+        "The writer put bowls on the table."
+      ],
+      "why": "顺着十点开始准备、十二点奶奶进来、吃完面条坐车回家的顺序，摆碗发生在奶奶进来之前，是三项中最早的一件事。",
+      "options": [
+        "The writer put bowls on the table.",
+        "Grandma came to school with rice.",
+        "The children took a bus home."
+      ]
+    },
+    {
+      "passage": "Two Meals\nOn Wednesday our class cooked for our grandparents. We started at ten. Ben cut up the vegetables. Amy made the noodles. I put six bowls on the table. Grandma came in at twelve with seven boxes of rice. “But we made lunch for you!” we cried. She smiled. “And I made lunch for all six of you and me!” We ate the noodles at school. Grandma took us home by bus, and we had the rice for dinner.",
+      "ref": "6.03",
+      "stem": "Why is the title “Two Meals” a good one?",
+      "answers": [
+        "They ate both lunches, one at noon and one later."
+      ],
+      "why": "中午本来有两份不同的午餐。孩子们中午吃面，晚上再吃米饭，前后两餐都用上了，没有重复做同一种食物的情节。",
+      "options": [
+        "They spent two days at school.",
+        "They cooked the same food twice.",
+        "They ate both lunches, one at noon and one later."
+      ]
+    },
+    {
+      "passage": "At the Old Station\nGrandpa showed me two tickets. The small yellow one was for the slow train in 1995. The white one was for last Sunday’s fast train. “I took the same road to the station on both days,” he said. “In 1995 I walked there in twenty minutes. The train took an hour. Last Sunday I went by bike in ten minutes. I waited twenty minutes at the station. The train took half an hour.” He had no wait in 1995.",
+      "ref": "8.15",
+      "stem": "What did Grandpa do on both trips?",
+      "answers": [
+        "He went to the same station by the same road."
+      ],
+      "why": "both 要求找两次共同的细节。爷爷明确说两次都沿同一条路去车站，步行改成了骑车，票的颜色也不同。",
+      "options": [
+        "He rode a bike to the station.",
+        "He went to the same station by the same road.",
+        "He used a yellow ticket."
+      ]
+    },
+    {
+      "passage": "At the Old Station\nGrandpa showed me two tickets. The small yellow one was for the slow train in 1995. The white one was for last Sunday’s fast train. “I took the same road to the station on both days,” he said. “In 1995 I walked there in twenty minutes. The train took an hour. Last Sunday I went by bike in ten minutes. I waited twenty minutes at the station. The train took half an hour.” He had no wait in 1995.",
+      "ref": "8.20",
+      "stem": "How many minutes did the whole trip take last Sunday?",
+      "answers": [
+        "Sixty."
+      ],
+      "why": "按实际行程相加，骑车十分钟、候车二十分钟、乘车三十分钟，共六十分钟。只加骑车和乘车会漏掉等待时间。",
+      "options": [
+        "Forty.",
+        "Sixty.",
+        "Fifty."
+      ]
+    },
+    {
+      "passage": "At the Old Station\nGrandpa showed me two tickets. The small yellow one was for the slow train in 1995. The white one was for last Sunday’s fast train. “I took the same road to the station on both days,” he said. “In 1995 I walked there in twenty minutes. The train took an hour. Last Sunday I went by bike in ten minutes. I waited twenty minutes at the station. The train took half an hour.” He had no wait in 1995.",
+      "ref": "8.42",
+      "stem": "The train ride was 30 minutes shorter. How much time did he save on the whole trip?",
+      "answers": [
+        "Twenty minutes."
+      ],
+      "why": "旧行程是步行二十分钟加一小时且无需等车，共八十分钟。新行程共六十分钟，节省二十分钟，和单独比较乘车时间不同。",
+      "options": [
+        "Twenty minutes.",
+        "Thirty minutes.",
+        "Ten minutes."
+      ]
+    },
+    {
+      "passage": "Two Plants and a Window\nThe children wanted to find out how light helps a plant grow. They planted the same kind of beans in two cups. Cup A went by the window. Cup B went in a big dark box. They gave A two small cups of water each day. B got one. Seven days later A was green. B was yellow. “Now we know it was the light,” said Lin. “Wait,” said Sue. She took out two more cups. “Let’s try that again. This time we need to write down two things before we start.”",
+      "ref": "3.09",
+      "stem": "What was the same in the first try?",
+      "answers": [
+        "The kind of bean."
+      ],
+      "why": "逐项核对。两杯种的是同种豆子，A 在窗边，B 在暗箱，光照不同。每日浇水量也是两杯和一杯，并不相等。",
+      "options": [
+        "The water each day.",
+        "The light near the cups.",
+        "The kind of bean."
+      ]
+    },
+    {
+      "passage": "Two Plants and a Window\nThe children wanted to find out how light helps a plant grow. They planted the same kind of beans in two cups. Cup A went by the window. Cup B went in a big dark box. They gave A two small cups of water each day. B got one. Seven days later A was green. B was yellow. “Now we know it was the light,” said Lin. “Wait,” said Sue. She took out two more cups. “Let’s try that again. This time we need to write down two things before we start.”",
+      "ref": "3.55",
+      "stem": "Why did Sue say “Wait”?",
+      "answers": [
+        "Both light and water were different."
+      ],
+      "why": "Lin 只把结果归于光照，但水量也同时改变。Sue 提议再试一次，说明还需排除水量的影响，不能只凭一次结果下结论。",
+      "options": [
+        "Both plants were yellow.",
+        "Lin forgot to plant a bean in B.",
+        "Both light and water were different."
+      ]
+    },
+    {
+      "passage": "Two Plants and a Window\nThe children wanted to find out how light helps a plant grow. They planted the same kind of beans in two cups. Cup A went by the window. Cup B went in a big dark box. They gave A two small cups of water each day. B got one. Seven days later A was green. B was yellow. “Now we know it was the light,” said Lin. “Wait,” said Sue. She took out two more cups. “Let’s try that again. This time we need to write down two things before we start.”",
+      "ref": "8.39",
+      "stem": "Which plan best answers the question about light?",
+      "answers": [
+        "Use equal water. Put one cup in light and one in the dark."
+      ],
+      "why": "研究光照要使两杯的豆子和水量一致，只改变明暗。第二项改变的是水量，第三项换了豆种，都不能回答光照这个问题。",
+      "options": [
+        "Give A more water. Put both in the dark.",
+        "Use equal water. Put one cup in light and one in the dark.",
+        "Use different beans. Put both by the window."
+      ]
+    },
+    {
+      "passage": "The Second Picture\nFor our school book we needed a picture of Miss Luo with her first class. She began to teach in May 1999. In 2000 she moved to Green School. We found three photos.\nA • A teacher and ten girls under a tree. On the back: “Green School, our first day.”\nB • Ten girls under a tree. On the back: “My first class, June 1999.”\nC • A teacher and ten girls. No date.\n“Look!” said Mum. She showed us a page from her old diary. On 1 June 1999 she wrote, “Today Miss Luo took a photo of us under a tree. Then Dad took another one. This time she sat with us in front of a white wall.” Only C showed a wall.",
+      "ref": "3.51",
+      "stem": "Why can’t the children use B for their school book?",
+      "answers": [
+        "It has no teacher in it."
+      ],
+      "why": "先读选图条件，照片里要有老师和第一个班的孩子。B 的时间和班级都合适，但画面只有十个女孩，缺少老师本人。",
+      "options": [
+        "It has no teacher in it.",
+        "It is from Green School.",
+        "It shows a different month from the diary."
+      ]
+    },
+    {
+      "passage": "The Second Picture\nFor our school book we needed a picture of Miss Luo with her first class. She began to teach in May 1999. In 2000 she moved to Green School. We found three photos.\nA • A teacher and ten girls under a tree. On the back: “Green School, our first day.”\nB • Ten girls under a tree. On the back: “My first class, June 1999.”\nC • A teacher and ten girls. No date.\n“Look!” said Mum. She showed us a page from her old diary. On 1 June 1999 she wrote, “Today Miss Luo took a photo of us under a tree. Then Dad took another one. This time she sat with us in front of a white wall.” Only C showed a wall.",
+      "ref": "3.56",
+      "stem": "Who sat in front of the wall with the girls?",
+      "answers": [
+        "Miss Luo."
+      ],
+      "why": "日记里第一张照片是罗老师给孩子们拍的，第二张换成爸爸拍。she 承接 Miss Luo，说明第二张她也坐进了画面。",
+      "options": [
+        "The writer’s mum’s dad.",
+        "A teacher from Green School in 2000.",
+        "Miss Luo."
+      ]
+    },
+    {
+      "passage": "The Second Picture\nFor our school book we needed a picture of Miss Luo with her first class. She began to teach in May 1999. In 2000 she moved to Green School. We found three photos.\nA • A teacher and ten girls under a tree. On the back: “Green School, our first day.”\nB • Ten girls under a tree. On the back: “My first class, June 1999.”\nC • A teacher and ten girls. No date.\n“Look!” said Mum. She showed us a page from her old diary. On 1 June 1999 she wrote, “Today Miss Luo took a photo of us under a tree. Then Dad took another one. This time she sat with us in front of a white wall.” Only C showed a wall.",
+      "ref": "3.52",
+      "stem": "How can the team put a date on photo C?",
+      "answers": [
+        "Use the diary date and the white wall."
+      ],
+      "why": "C 自己没有日期，日记却写明六月一日拍第二张时背景为白墙。把日期和独有的墙同时核对，比只看相似的人数更可靠。",
+      "options": [
+        "Use the tree and the ten girls.",
+        "Use the diary date and the white wall.",
+        "Use the first day at Green School."
+      ]
+    },
+    {
+      "passage": "The Second Picture\nFor our school book we needed a picture of Miss Luo with her first class. She began to teach in May 1999. In 2000 she moved to Green School. We found three photos.\nA • A teacher and ten girls under a tree. On the back: “Green School, our first day.”\nB • Ten girls under a tree. On the back: “My first class, June 1999.”\nC • A teacher and ten girls. No date.\n“Look!” said Mum. She showed us a page from her old diary. On 1 June 1999 she wrote, “Today Miss Luo took a photo of us under a tree. Then Dad took another one. This time she sat with us in front of a white wall.” Only C showed a wall.",
+      "ref": "3.54",
+      "stem": "Why is “the first day” on photo A not enough?",
+      "answers": [
+        "She was a teacher before she came to Green School."
+      ],
+      "why": "她一九九九年五月就开始教书，二〇〇〇年才调到绿校。照片 A 的第一天只对应新校，不能说明那是教学生涯的第一班。",
+      "options": [
+        "She was a teacher before she came to Green School.",
+        "She started teaching after 2000.",
+        "She never worked at Green School."
+      ]
+    },
+    {
+      "passage": "Whose Idea Worked?\nOn Monday our class tried two ways to use less paper. Group Red had ten children. They used both sides of every sheet. Group Blue had five children. They shared one sheet between two children when they could. By Friday Red used twenty sheets and Blue used fifteen. “Blue used five fewer. Blue wins!” said Bo. “But we don’t have the same number of children,” said May. Each child did the same work. Our teacher asked, “How much paper did each child use on average（平均）? Next week, let’s change places. Red can try sharing and Blue can try using both sides.”",
+      "ref": "6.44",
+      "stem": "Why does Blue look better at first?",
+      "answers": [
+        "It used fewer sheets in all."
+      ],
+      "why": "Bo 直接比较总张数。蓝组用了十五张，红组用了二十张，所以蓝组总量少五张。材料同时说明每个孩子做的任务相同。",
+      "options": [
+        "It did less work per child.",
+        "It used fewer sheets in all.",
+        "It had more children."
+      ]
+    },
+    {
+      "passage": "Whose Idea Worked?\nOn Monday our class tried two ways to use less paper. Group Red had ten children. They used both sides of every sheet. Group Blue had five children. They shared one sheet between two children when they could. By Friday Red used twenty sheets and Blue used fifteen. “Blue used five fewer. Blue wins!” said Bo. “But we don’t have the same number of children,” said May. Each child did the same work. Our teacher asked, “How much paper did each child use on average（平均）? Next week, let’s change places. Red can try sharing and Blue can try using both sides.”",
+      "ref": "6.44",
+      "stem": "Which is true about the paper per child?",
+      "answers": [
+        "Red used one sheet less per child."
+      ],
+      "why": "红组二十张除以十人，平均两张。蓝组十五张除以五人，平均三张。按每人用量比较，红组反而少用一张。",
+      "options": [
+        "Red used one sheet less per child.",
+        "Blue used one sheet less per child.",
+        "Both groups used two sheets per child."
+      ]
+    },
+    {
+      "passage": "Whose Idea Worked?\nOn Monday our class tried two ways to use less paper. Group Red had ten children. They used both sides of every sheet. Group Blue had five children. They shared one sheet between two children when they could. By Friday Red used twenty sheets and Blue used fifteen. “Blue used five fewer. Blue wins!” said Bo. “But we don’t have the same number of children,” said May. Each child did the same work. Our teacher asked, “How much paper did each child use on average（平均）? Next week, let’s change places. Red can try sharing and Blue can try using both sides.”",
+      "ref": "8.41",
+      "stem": "What can next week’s change help the class find out?",
+      "answers": [
+        "How each group does with the other idea."
+      ],
+      "why": "下周两组互换做法，可比较同一组先后采用两种办法的结果。只知道小组总量无法断言哪位孩子从不用纸，也不能解释班级人数。",
+      "options": [
+        "Which child never uses paper.",
+        "Why the class has fifteen children.",
+        "How each group does with the other idea."
+      ]
+    }
+  ]
+}

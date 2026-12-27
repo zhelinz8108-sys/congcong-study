@@ -4,6 +4,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { catalogue } from "@/lib/english-term/detail/catalogue";
 import { itemCount, letter, type Assessment, type EnglishPaper, type ExamSection, type Explanation } from "@/lib/english-finals";
+import { examTargets } from "@/lib/english-focus";
 import { writing } from "./writing";
 import { listeningPictures } from "./pictures";
 import sprint from "./sprint.json";
@@ -116,7 +117,9 @@ export function assess(number: number, responses: string[]): Assessment {
     const correct = entry.answers.some(answer => questions[index].options.length
       ? given === answer : normal(given) === normal(answer));
     if (correct) score += questions[index].points;
-    return { ...entry, correct };
+    const [unit, point] = entry.point.split(".").map(Number);
+    const category = catalogue[unit - 1].points[point - 1].category;
+    return { ...entry, correct, ...(!correct ? { focus: examTargets(number, index + 1, entry.point, category, questions[index].stem) } : {}) };
   });
   return { marks, score, ...solution };
 }

@@ -1,0 +1,411 @@
+{
+  "title": "英语作文",
+  "guide": [
+    "动笔前先圈出收件人、时间、必写细节和词数。把要求变成几个小问题，每个问题先用一句话回答，再用一个动作或例子把意思说具体。",
+    "记事写清事情起因、做法和结果。介绍人物时用事实说明品质。写通知时，检查同学看完能否知道何时到哪里、带什么、做什么。",
+    "把表示时间的词和动词连起来检查。过去发生的事看动词过去式，介绍现在的习惯注意第三人称单数，写打算用 will 加原形。换时间时用 now、next time 等提示读者。",
+    "按正文统计词数，称呼、落款和题目不计入。范文可有多种写法，先按三个要点自评，再检查拼写、大小写和句子之间的联系。"
+  ],
+  "example": "把 I love Grandma. 写得更具体。I visited Grandma on Sunday. I washed the dishes and played Chinese chess with her. She smiled. 两个行动和一个反应，让读者看得见这份关心。",
+  "items": [
+    {
+      "stem": "英语戏剧社招新，你想加入。写一段不少于 30 词的英文自我介绍，说明自己喜欢什么、会做什么、愿意为下次演出做什么。",
+      "ref": "1.04",
+      "answers": [
+        "Hello, I am Lily. I want to join the school drama club. I enjoy reading stories. I can sing and dance too. I will sing a song for the little animals in our next play."
+      ],
+      "why": "开头直接说申请哪个社团，join 后跟社团名称。接着分清爱好和能力，enjoy 后写 reading，can 后的 sing 和 dance 都用原形。最后把会唱歌这项本领和下次戏剧演出联系起来，让社员知道你能做什么。",
+      "rubric": [
+        "说明想加入的社团",
+        "用一项本领支持申请",
+        "为下一次演出提出具体计划"
+      ]
+    },
+    {
+      "stem": "你昨天借用同学 Tom 的尺子时不小心弄断了它。给他写一段不少于 30 词的道歉留言，说明经过、心情和补救办法。",
+      "ref": "2.06",
+      "answers": [
+        "Tom, I am sorry. I used your ruler in art class yesterday. I put it on my chair and sat on it. I broke it. I feel bad about it. I will give you a new ruler tomorrow."
+      ],
+      "why": "留言直接写给 Tom，尺子用 your ruler。按放下尺子、坐到尺子上、尺子断了的顺序交代经过，过去式依次是 put、sat 和 broke。现在的歉意用 feel，明天的补救用 will give。写出具体办法，才能让对方知道接下来会怎样。",
+      "rubric": [
+        "向 Tom 直接道歉",
+        "说明昨天尺子怎样坏了",
+        "给出明确可行的补救办法"
+      ]
+    },
+    {
+      "stem": "以“我身边的英雄”为主题写一段不少于 30 词的介绍。可以写家人、同学或老师，用一件小事解释你为什么敬佩这个人。",
+      "ref": "3.01",
+      "answers": [
+        "My sister is my hero. Last Sunday a little boy could not find his mother. My sister stayed with him and asked a policeman for help. The boy found his mother at last. My sister is kind and helpful."
+      ],
+      "why": "选一个你熟悉的人，一件能看出品质的小事就够了。首句和末句都是现在对姐姐的评价，中间用 Last Sunday 转入过去。stayed 和 asked 是姐姐做的两件事，最后换成男孩作主语写结果，避免读者分不清是谁找到了妈妈。",
+      "rubric": [
+        "交代人物和自己的关系",
+        "用具体行动表现人物品质",
+        "写出自己敬佩的理由"
+      ]
+    },
+    {
+      "stem": "明天是奶奶的第 70 个生日。用不少于 30 词写一段英文贺卡正文，要有生日祝福、感谢和明天打算为她做的一件事。",
+      "ref": "4.31",
+      "answers": [
+        "Happy seventieth birthday, Grandma! Thank you for telling me stories every night. I love the story about the little rabbit. Tomorrow I will make you a cake and read a new story to you. I wish you a long and happy life!"
+      ],
+      "why": "写第七十个生日时，seventy 要先去掉 y 再加 ieth。感谢奶奶讲故事，用 Thank you for telling me stories。再挑出最喜欢的小兔故事，内容更亲切。明天换你读给她听，read a story to you 里的 you 就是收卡片的奶奶。",
+      "rubric": [
+        "写对生日次数并送上祝福",
+        "说清为什么感谢奶奶",
+        "给出一项明天的行动"
+      ]
+    },
+    {
+      "stem": "图书角总有书本散落、废纸留在桌上的情况。写一则不少于 30 词的英文提醒，安排两项整理动作、一个禁止事项和一句共同倡议。",
+      "ref": "5.33",
+      "answers": [
+        "Please put the books in order after reading. Pick up the waste paper and put it in the bin. Do not leave your bags on the floor. Let's keep our reading corner clean and tidy together!"
+      ],
+      "why": "提醒贴给大家看，直接用动词原形开头即可。先安排好书，再处理纸，paper 在这里指废纸的总称，后面用 it。禁止事项用 Do not 加原形，最后 Let's 后也要用原形。keep 后面的 clean 和 tidy 说明希望图书角保持的状态。",
+      "rubric": [
+        "针对书本和废纸各有做法",
+        "用否定祈使句提醒",
+        "用一句话邀请大家行动"
+      ]
+    },
+    {
+      "stem": "为班级“节水一日”写一段不少于 30 词的分享。说说早上刷牙、白天洗手和放学回家时，你怎样节约用水。",
+      "ref": "6.14",
+      "answers": [
+        "In the morning I turn off the tap and brush my teeth. At school I use a little water to wash my hands. After school I use the water from washing vegetables to water our flowers. I want to save water every day."
+      ],
+      "why": "从早晨写到放学，按时间顺序就能防止遗漏。主语一直是 I，刷自己的牙用 my teeth，关水龙头用 turn off the tap。最后一项里，前一个 water 指水，后一个 water 表示给花浇水。同一个词在句子里可以发挥不同作用。",
+      "rubric": [
+        "三个时段都有合适的行动",
+        "写对刷牙和关水的短语",
+        "说明行动的共同目的"
+      ]
+    },
+    {
+      "stem": "班级手工展上，一位同学用旧袜子和两颗纽扣做了一只小兔子玩偶（toy rabbit）。写不少于 30 词的英文点评，介绍材料、细节和用途，用一句 What 开头的感叹句称赞它。",
+      "ref": "7.24",
+      "answers": [
+        "What a lovely toy rabbit! My classmate made it with an old sock and two buttons. The buttons are its eyes. It has two long ears. We can use it in our English play about animals."
+      ],
+      "why": "先用 What 加 a、形容词和单数名词表示惊喜。制作已经完成，make 变成 made，材料放在 with 后面。两颗纽扣作眼睛，主语复数用 are。再补充在动物剧里使用的想法，能让参观者明白你喜欢这个作品的原因。",
+      "rubric": [
+        "材料和数量符合题意",
+        "介绍一个外观细节和用途",
+        "正确使用 What 感叹句"
+      ]
+    },
+    {
+      "stem": "翻开小时候的照片，选一种本领，写写自己五岁时能做或不能做的事与现在的变化。不少于 30 词，要有一个现在能做的具体例子。",
+      "ref": "8.31",
+      "answers": [
+        "When I was five, I could not swim. I was afraid of water. My father taught me to swim last summer. Now I can swim across the small pool at school. I enjoy swimming with my friends."
+      ],
+      "why": "先用 When I was five 设定过去的时间，能力写 could not swim。中间用一件具体经历解释转变，taught me to swim 表示教我游泳。现在能够游过小泳池，用 can 表达能力。结尾如果写喜欢游泳，enjoy 后用 swimming，注意双写 m。",
+      "rubric": [
+        "明确写到五岁时的情况",
+        "今昔围绕同一种本领",
+        "举例证明现在的进步"
+      ]
+    },
+    {
+      "stem": "班级准备一次小演出。用不少于 30 词介绍节目单，写清三位同学出场的先后顺序和各自的节目，至少用一次“轮到某人”的说法。",
+      "ref": "1.25",
+      "answers": [
+        "We will have a show in our classroom on Friday. First, Jack will play the piano. Next, it will be Lucy's turn. She will dance for us. Finally, Ben will tell a funny story about a hungry monkey."
+      ],
+      "why": "节目单重在顺序，把三位同学和节目一一配好再写。First、Next 和 Finally 便于听众跟上安排。说轮到露西，用 Lucy's turn，表示她的出场机会。演出还没发生，所以每个 will 后都保持原形，包括 it will be 里的 be。",
+      "rubric": [
+        "说明演出的场合",
+        "三个人和三个节目顺序清楚",
+        "用 turn 写对轮到谁"
+      ]
+    },
+    {
+      "stem": "妈妈今天晚回家。给她写一段不少于 30 词的留言，告诉她你已经做完哪两件家务、爸爸此刻在做什么，并请她回来后休息。",
+      "ref": "4.43",
+      "answers": [
+        "Mum, I cleaned the table and washed the dishes after school. Dad is cooking fish in the kitchen now. There is some hot tea for you on the table. Please sit down and have a rest at home."
+      ],
+      "why": "这是写给妈妈看的留言，开头可直接称呼 Mum。放学后已做完的两件事用 cleaned 和 washed。爸爸此刻还在忙，用 is cooking。端给妈妈的茶用 some hot tea，不可数名词配 is。最后请妈妈休息，动词 sit 和 have 用原形。",
+      "rubric": [
+        "两项家务已经做完",
+        "准确交代爸爸此刻的动作",
+        "直接对妈妈说一句关心的话"
+      ]
+    },
+    {
+      "stem": "好友想在班上讲英语故事，又担心说错。写一封鼓励他的英文短信，正文不少于 50 词。先表示理解，给两条不同的练习建议，再约好何时一起试讲。",
+      "ref": "1.12",
+      "answers": [
+        "I know you love the story about the snail. I was afraid of making mistakes too. Why not read the story to your little brother first? You can also draw pictures and put them in order. Look at them and tell the story again. Let's practise together in the library after school today."
+      ],
+      "why": "先说自己也曾担心犯错，让朋友感到被理解。介词 of 后面用 making。试着讲给弟弟听和画图排序解决的是两个不同问题，建议要分开写。Why not 后接原形 read。最后约在今天放学后去图书馆试讲，邀请才有落实的时间。",
+      "rubric": [
+        "回应害怕犯错的心情",
+        "两条练习建议具体且不同",
+        "约好共同练习的时间"
+      ]
+    },
+    {
+      "stem": "星期二 10 月 13 日，晴。你发现自己把同桌的练习本带回了家，第二天才要用。写当天的英文日记，正文不少于 50 词。记下犹豫、你当天采取的行动、同桌的回应和心情变化。",
+      "ref": "2.47",
+      "answers": [
+        "Tuesday, 13 October   Sunny\nI found my deskmate's exercise book in my bag after school. I felt bad. At first I wanted to wait until tomorrow. But I did not want her to worry about it all night. I called her and told her the truth. I took it to her home. She thanked me and I felt much better."
+      ],
+      "why": "日记先单列星期、日期和天气。接着按“发现、犹豫、联系、归还”展开，想等到明天再说只是打算，真正发生的是当天打电话、还本子，用 called、told 和 took。最后把 felt bad 和 felt much better 对照起来，能读出诚实面对后的变化。",
+      "rubric": [
+        "日记开头写对星期、日期、天气",
+        "说明犹豫和当天解决问题的经过",
+        "交代同桌回应和自己的心情变化"
+      ]
+    },
+    {
+      "stem": "为英语角写一段不少于 50 词的袁隆平人物介绍。使用资料卡中的事实，写明身份、出生年份、研究成果和影响，再写一件你能学习他做的事。",
+      "ref": "3.51",
+      "answers": [
+        "Yuan Longping was a great Chinese scientist. He was born in 1930. He did studies on rice and worked hard in the fields. He helped develop hybrid rice. People call him the Father of Hybrid Rice. His work helps feed many people today. I will learn from him and watch the rice plants on our school farm every week."
+      ],
+      "why": "先把资料按身份、出生、工作和影响排序。出生年份前用 in，人物是一个人，写 was born。研究水稻用 did studies on rice。转到今天的影响时，主语 His work 作一个整体，动词用 helps。结尾选每周观察稻苗这样能在学校实践的行动。",
+      "rubric": [
+        "资料中的人物和事实准确",
+        "过去的研究与今天的影响分明",
+        "结尾有能实践的行动"
+      ],
+      "passage": "资料卡\n袁隆平，1930 年出生，中国科学家。他在田间研究水稻，参与培育杂交水稻（hybrid rice），被称为“杂交水稻之父”。他的工作帮助养活了许多人。"
+    },
+    {
+      "stem": "邀请在苏州的朋友 Sam 到你家做客。正文不少于 50 词。写明聚会在 11 月 8 日星期日下午三点、聚会的原因、两项活动，再请对方答复能否来。",
+      "ref": "4.27",
+      "answers": [
+        "Would you like to come to my home for my birthday party? It is on Sunday, 8 November. We will start at three in the afternoon. We will make little cakes in the kitchen and play games in the garden. Please bring your favourite game. Can you come? Please let me know soon."
+      ],
+      "why": "邀请先让 Sam 知道为什么来、去哪里。具体某一天用 on，钟点前用 at，泛指在下午用 in the afternoon。两项活动共用一个 will，make 和 play 都用原形。最后提出能否来并请他尽快回复，才能让邀请者知道怎样安排聚会。",
+      "rubric": [
+        "日期、星期、时间和地点都齐全",
+        "说明聚会原因及两项活动",
+        "有邀请和请求答复的语句"
+      ]
+    },
+    {
+      "stem": "你是清洁小组组长。用不少于 50 词发布周六活动通知。原定八点在校门口集合清扫街道，若下雨改到九点在教室整理书本。提醒同学带好合适的物品。",
+      "ref": "5.41",
+      "answers": [
+        "Our group will do some cleaning this Saturday. Please meet at the school gate at eight in the morning. We will sweep the street near our school. Bring your gloves, please. On a rainy day, we will meet in our classroom at nine instead. We will put the books in order there. Please be on time."
+      ],
+      "why": "通知中有两套安排，先把原定集合点、时间和任务写完，再用 On a rainy day 引出变动。instead 提醒大家雨天执行后一个方案。sweep 放在 will 后，用原形。最后 there 指新地点教室，别让读者误以为还要在街道上整理书本。",
+      "rubric": [
+        "晴天方案的时间地点任务都正确",
+        "雨天变动的三点都明确",
+        "提醒携带合适的用品"
+      ]
+    },
+    {
+      "stem": "班级准备开展“熄灯一小时”活动，周五晚上 8 点开始。写一份不少于 50 词的英文倡议，算出结束时间，提出两项不用电灯也能安全完成的活动，说明节能目的。",
+      "ref": "6.36",
+      "answers": [
+        "Let's save energy together this Friday evening. We will turn off the lights at home from eight to nine. Please sit with your family in the living room. You can tell funny stories and sing your favourite songs together. We can have fun for an hour and save energy too. Will you join us?"
+      ],
+      "why": "先算八点再过一小时是九点，用 from eight to nine 交代完整时段。讲故事和唱歌都可以坐着完成，不需要在黑暗中走动。hour 开头的 h 不发音，前面要写 an。最后用 Will you join us 邀请大家参加，与开头的倡议呼应。",
+      "rubric": [
+        "起止时刻相差一小时",
+        "两项活动适合在黑暗中安全进行",
+        "说明关灯目的并邀请大家参加"
+      ]
+    },
+    {
+      "stem": "校报征集“我家的旧物”故事。用不少于 50 词写一件旧衣服怎样有了新用途，交代原来的主人、改造原因、至少两个制作动作和现在的使用场景。",
+      "ref": "7.21",
+      "answers": [
+        "This blue shirt was my dad's. It was too small for him. Mum and I turned it into a bag last Sunday. First, Mum cut off the two sleeves. Then she made the bag and I painted a big fish on it. Now I take it to the market and put fruit in it. We use fewer plastic bags."
+      ],
+      "why": "开头的 my dad's 表示爸爸的衬衫。用 too small 解释为什么不再穿。先后动作选 cut、made 和 painted，注意 cut 的过去式外形不变。Now 之后转成日常使用，take 和 put 都用原形。写到少用塑料袋，旧衣新用的好处就具体了。",
+      "rubric": [
+        "说明衣物原主和改造理由",
+        "两个制作动作有先后顺序",
+        "写出目前使用的场景和好处"
+      ],
+      "passage": "可选词语有 sleeve（袖子）、cut off（剪下）、cloth bag（布袋）。"
+    },
+    {
+      "stem": "采访爷爷后写一段不少于 50 词的英文介绍。爷爷年轻时给住在北京的朋友写信，一个月写两次。现在他们每周日用手机聊天。比较两种方式，再写出爷爷保留的一项旧习惯。",
+      "ref": "8.08",
+      "answers": [
+        "When Grandpa was young, he wrote letters to his friend in Beijing twice a month. Now they chat on their smartphones every Sunday. They can see each other and talk about their gardens. But Grandpa still writes a letter to his friend on his birthday every year. He likes drawing a little flower on the paper."
+      ],
+      "why": "过去经常写信也属于过去的习惯，首句用 wrote，频率是 twice a month。现在两个人聊天，主语 they 后用 chat。保留下来的习惯换回爷爷一人作主语，still 后用 writes。把生日信作为特别的例子，前后内容就不会互相矛盾。",
+      "rubric": [
+        "年轻时的对象、方式、次数准确",
+        "现在的工具和时间准确",
+        "写出一项仍然保留的习惯"
+      ]
+    },
+    {
+      "stem": "写一封不少于 50 词的感谢信正文。上周五学校农场的王老师教你们种菜。按顺序写两个学到的步骤、你遇到的一个困难、老师的帮助和你接下来的打算。",
+      "ref": "3.22",
+      "answers": [
+        "Thank you for teaching us to grow vegetables on the school farm last Friday. First, we made small holes in the ground. Next, we put seeds in them. I could not carry the big bucket of water. You gave me a small one and helped me water the vegetables. I will take care of our plants every morning."
+      ],
+      "why": "第一句写给老师本人，用 Thank you for teaching us，后接 to grow vegetables 说明所学内容。种子放到前面提到的几个小坑里，用 them。盛水的大桶太重，换成 a small one 时 one 指一个桶。感谢信结尾再写自己会怎样照料菜苗。",
+      "rubric": [
+        "直接向王老师表达感谢",
+        "种菜的步骤和遇到的困难具体",
+        "写明帮助和今后打算"
+      ],
+      "passage": "可选词语有 seed（种子）、hole（坑）、bucket（水桶）。"
+    },
+    {
+      "stem": "校广播站要介绍慢跑捡垃圾（plogging）。写不少于 50 词的英文招募稿，解释这种运动，说明本周日的集合时间地点、要带的物品和一条安全提醒，最后邀请同学加入。",
+      "ref": "5.16",
+      "answers": [
+        "Do you like running? Come and try plogging with us! We run slowly and pick up rubbish at the same time. We will meet at the park gate at seven this Sunday morning. Please bring a bag and a pair of gloves. Do not pick up broken glass. Ask an adult for help. Will you join us?"
+      ],
+      "why": "广播开头用问句吸引同学，再用 at the same time 讲清这项活动有跑步和捡垃圾两个部分。时间和地点都放进集合句。手套一双用 a pair of gloves。遇到碎玻璃先提醒不要捡，再给出请大人帮忙的办法，听众才知道怎么做。",
+      "rubric": [
+        "清楚解释两项同时进行的活动",
+        "写全周日集合安排和用品",
+        "有具体安全提醒和邀请"
+      ]
+    },
+    {
+      "stem": "校刊征集“台上的一分钟”。你在昨天的戏剧表演中突然忘了台词（lines），一位伙伴帮你接着演完。请用不少于 60 词写出角色、困难、伙伴的具体帮助、表演结果和你学到的道理。",
+      "ref": "1.48",
+      "answers": [
+        "I played a little snail in our school play yesterday. I knew my lines well at home. But I saw so many people in front of me and forgot my first line. My friend played a bird. She sang the first two words of my song. I remembered my lines and sang with her. We finished the play together. Now I know a little help can make a big difference."
+      ],
+      "why": "用在家记得和上台忘记形成转折，写清观众多带来的紧张。played 后直接写扮演的角色。伙伴唱出开头两个词，比只写“她帮了我”更能说明怎样接着演。经历用 saw、forgot、sang 等过去式。最后用 Now I know 写今天得到的启发。",
+      "rubric": [
+        "交代角色及忘记台词的时刻",
+        "帮助的方法能让演出继续",
+        "写出表演结果和学到的道理"
+      ]
+    },
+    {
+      "stem": "小店里，店主把你付的 20 元看成了 50 元。书价 15 元，他给了你 35 元找零（change）。写一则不少于 60 词的英文小故事，算清正确找零和要退回的钱，写出你的选择、店主的反应和道理。可用 shopkeeper（店主）、by mistake（弄错了）。",
+      "ref": "2.48",
+      "answers": [
+        "I bought a book for fifteen yuan at a small shop yesterday. I gave the shopkeeper twenty yuan. He gave me thirty-five yuan in change by mistake. I looked at the money again. I only needed five yuan in change. I went back and gave him thirty yuan. He smiled and thanked me. I felt happy on my way home. We should always be honest."
+      ],
+      "why": "先算清账，二十减十五应找五元，实际拿到三十五元，所以要退回三十元。动作的方向很重要，先是店主给我，再是我退给店主，代词分别用 me 和 him。叙事部分用 bought、gave 和 went，最后用 should 加原形 be 总结遇到类似情况时的做法。",
+      "rubric": [
+        "付出的钱、书价和找零数字无误",
+        "写出退回的金额与店主的反应",
+        "经过和道理的时态恰当"
+      ]
+    },
+    {
+      "stem": "根据观察记录写一段不少于 60 词的英文科学角汇报。比较两株豆苗（bean plants）在两次测量中的变化，算出各长高多少，写出哪株长得更多，再提出下一次观察的打算。",
+      "ref": "3.09",
+      "answers": [
+        "We watched two bean plants in our classroom last week. On Monday Plant A was ten centimetres tall and Plant B was eight centimetres tall. On Friday Plant A was thirteen centimetres tall and Plant B was twelve centimetres tall. Plant A grew three centimetres. Plant B grew four centimetres. Plant B grew more. We will watch both plants again next week and write down their heights."
+      ],
+      "why": "阅读记录时先沿着同一株豆苗比较周一和周五。甲长高三厘米，乙长高四厘米。周五甲依旧更高，但这几天长得更多的是乙，写 grew more。介绍测量时的高度用 was，说明增长用 grew。记录没写光照或水量，下一步只安排继续观察。",
+      "rubric": [
+        "两株豆苗的初始和最后高度准确",
+        "增长量和比较结果正确",
+        "提出下一步观察行动且不臆测原因"
+      ],
+      "passage": "观察记录（单位为厘米，centimetres）\nPlant A　周一 10，周五 13\nPlant B　周一 8，周五 12"
+    },
+    {
+      "stem": "给英国笔友写一封正文不少于 60 词的邮件，介绍重阳节（the Double Ninth Festival）的农历日期。比较去年和今年陪伴祖父母的安排，今年爷爷不方便爬山，请安排两件适合在家做的事并说明原因。",
+      "ref": "4.15",
+      "answers": [
+        "The Double Ninth Festival is on the ninth day of the ninth lunar month. Last year I climbed a hill with my grandparents. This year Grandpa cannot walk very far. I will go to my grandparents' house and stay with them all day. We will play Chinese chess and look at old family photos. Grandpa can sit in his favourite chair and tell us stories about the photos."
+      ],
+      "why": "先说农历九月初九，两个第九都写 ninth，月份前加 lunar。去年爬山用 climbed，今年安排用 will。祖父母两人的家用 grandparents' house，撇号放在复数 s 后面。选下棋和看照片，再写爷爷可以坐着参与，才能说明调整活动的理由。",
+      "rubric": [
+        "写对农历日期与节日名称",
+        "去年和今年的活动时态清楚",
+        "两件新活动符合爷爷的情况且有理由"
+      ]
+    },
+    {
+      "stem": "周一午饭后，教学楼前的垃圾桶满了，旁边还有香蕉皮。一位同学险些滑倒。给值日小组写一份不少于 60 词的英文情况说明，复述事情和当时的处理，再提出两条预防建议和自己明天的承诺。",
+      "ref": "5.47",
+      "answers": [
+        "After lunch on Monday, the bin in front of our school building was full. There was a banana skin on the ground. A boy almost fell down. I picked the banana skin up and put it in another bin. We should check the bins before lunch. We should also put a second bin there. I will check the ground near the bins tomorrow."
+      ],
+      "why": "时间和地点放在开头，接着用 was full 点出问题。almost fell down 表示差点摔倒，所以不要写成已经摔伤。捡起的是香蕉皮，名词可放在 picked 和 up 中间，换成代词 it 也要留在中间。两条日常建议用 should，个人明天的承诺改用 will，读者便能分清两种意思。",
+      "rubric": [
+        "写清地点、危险以及当天怎样处理",
+        "两条建议针对垃圾桶或地面安全",
+        "用将来时承诺自己会做的事"
+      ]
+    },
+    {
+      "stem": "根据班级用纸记录写不少于 60 词的环保小报告。说明两周的实际用量、第二周的新做法、少用了几张和下周打算。只说记录能说明的结果。",
+      "ref": "6.44",
+      "answers": [
+        "Our class used eighty pieces of paper two weeks ago. Last week we started to write on both sides of each piece of paper. We used fifty pieces that week. We used thirty fewer pieces of paper last week. That was a good start for our class. Next week we will put a box for old paper near the door. We can draw on the clean side of old letters."
+      ],
+      "why": "把第一周和第二周分别放进 two weeks ago 与 last week。纸按张数要借助 pieces，八十减五十得三十，少用三十张可以写 thirty fewer pieces。记录只说明这一周的结果，不足以说每周都会节省同样多。结尾把打算和再次用纸联系起来。",
+      "rubric": [
+        "写对两周的用纸数量及差值",
+        "说清从哪周开始使用纸的两面",
+        "结论限于两周并给出新行动"
+      ],
+      "passage": "班级记录\n两周前用了 80 张纸。上周从周一开始用纸的两面，整周用了 50 张纸。\n提示词有 fewer（数量更少的）。"
+    },
+    {
+      "stem": "以一张旧纸的口吻写“我的新旅程”，不少于 60 词。按路线卡写自己怎样从学校到回收站（recycling centre），怎样变成新纸，以及现在能用来做什么。用一句感叹句收尾。",
+      "ref": "7.07",
+      "answers": [
+        "I was a piece of old paper in a school. A girl put me in a bin for paper. A truck took me and my friends to a recycling centre. There a big machine cut us into small pieces. Workers added water and made new paper from us. Now I am a page in a storybook. Children read my story every day. What a wonderful trip!"
+      ],
+      "why": "把旧纸当成说话的人，单独被放入纸箱时用 me，和同伴一起进入机器后就用 us。运输用 took，切成小片用 cut，做成新纸用 made。最后用 Now 回到今天的故事书书页，感叹一次有趣的旅程，trip 是单数可数名词，要加 a。",
+      "rubric": [
+        "始终用旧纸的第一人称讲述",
+        "交代从学校到重新制成纸的顺序",
+        "写出新用途并用感叹句收尾"
+      ],
+      "passage": "路线卡\n学校的废纸回收箱 → 卡车 → 回收站 → 机器剪碎 → 工人加水重新制成纸 → 新去处由你想象。"
+    },
+    {
+      "stem": "爸爸两次去南京看望外婆，请用不少于 60 词写一段英文采访报告。根据记录比较交通方式、单程用时和票价，算出省了多少时间、多花多少钱，并按爸爸的需要说明他的选择。",
+      "ref": "8.42",
+      "answers": [
+        "Dad went to Nanjing to see Grandma twice. Last year he went by bus. It took three hours and the ticket was sixty yuan. This year he took a high-speed train. It took one hour and the ticket was ninety yuan. He saved two hours and paid thirty yuan more this time. He likes the train. Now he can spend more time with Grandma."
+      ],
+      "why": "沿着每次出行记录，把交通方式、用时和票价放在一起写，再比较同类数字。三小时减一小时省两小时，九十减六十多付三十元。took 描述花的时间，paid 描述付的钱。爸爸想多陪外婆，所以最后用 spend more time with Grandma 解释选择。",
+      "rubric": [
+        "两次方式、时长、票价都写准",
+        "省时与多花的钱分别算清",
+        "结合爸爸的需要说明选择"
+      ],
+      "passage": "单程记录\n去年乘大巴，3 小时，60 元。\n今年坐高铁，1 小时，90 元。\n爸爸最想多留些时间陪外婆。"
+    },
+    {
+      "stem": "读班级阅读调查卡。用不少于 60 词给校刊写一段英文报道，写明调查时间、人数和两组结果，比较人数，说说这一次记录能否代表每一天，并设计下一次调查问题。",
+      "ref": "8.41",
+      "answers": [
+        "We asked twenty children about their reading after school last Friday. Twelve children read paper books. Eight children read e-books. Four more children read paper books than e-books that day. But this was only one day. Do they always read the same kind of book? We do not know. Next week we will ask each child, \"How often do you read e-books at home?\""
+      ],
+      "why": "先把十二和八相加，正好是二十，接着相减得到相差四人。动词 read 写过去和现在时拼写相同，靠 last Friday 和 that day 说明记录的时间。一次结果不能代表平时，下一次用 How often 问频率，就能更清楚地了解阅读习惯。",
+      "rubric": [
+        "调查对象、时间、人数准确",
+        "比较两组且不把一次记录当成习惯",
+        "下一次的问题能调查平时的习惯"
+      ],
+      "passage": "调查卡\n只记录上周五放学后的情况，每人只选一项。全班 20 人，看纸质书（paper books）的 12 人，看电子书的 8 人。"
+    },
+    {
+      "stem": "学校计划办一场环保班会，你负责旧物交换角。用不少于 60 词写一份英文方案，安排时间地点、两类物品和两名同学的分工。提醒大家诚实说明物品的问题，再用一个例子说明交换的好处。",
+      "ref": "7.39",
+      "answers": [
+        "We will have a swap corner in our classroom at two on Friday afternoon. Please bring old books or toys. Amy will put the books in order. Jack will look after the toys. Tell your friends about any problems first. For example, show them the broken wheel on your toy car. An old book for you can be a new story for a friend. Let's give old things a new life!"
+      ],
+      "why": "先让同学知道去哪儿、几点去、能带什么，再用两个名字分别安排书和玩具。诚实提醒需要具体，写出玩具车的轮子坏了要先给对方看。末尾用一本旧书能给朋友带来新故事这个例子说明交换的用处，再用 Let's 加动词原形作倡议。",
+      "rubric": [
+        "时间地点、两类物品和两项分工清晰",
+        "有具体的诚实提醒",
+        "用例子说明旧物交换的好处"
+      ],
+      "passage": "可选词语有 swap corner（交换角）、wheel（车轮）、problem（问题）。"
+    }
+  ]
+}

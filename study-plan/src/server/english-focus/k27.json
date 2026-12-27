@@ -1,0 +1,251 @@
+{
+  "title": "同义句转换",
+  "guide": [
+    "先读懂原句中的人、动作、时间和地点。改写要保留这些关键信息，不能让两个人交换位置。",
+    "看已给的开头和空格后的词，决定换短语、换语序还是改变提问方式。特别注意介词是否已经给出。",
+    "填完后把新句译回中文。检查原句是否承诺了时间、说明了方向，或区分计划与已经发生的事。"
+  ],
+  "example": "We walked there. → We went there on foot. walked 表示步行，换成 went 后用 on foot 交代方式，过去时保留在 went 上。",
+  "items": [
+    {
+      "stem": "改用 foot，补两个词。　Lucy walks to school. → Lucy goes to school ___.",
+      "answers": [
+        "on foot"
+      ],
+      "why": "walks 说明步行，换成 goes 后用 on foot 补回方式。walk to school 和 go to school on foot 表示同一种出行方式。",
+      "ref": "6.17"
+    },
+    {
+      "stem": "改用动词 take 的过去式。　Tim went by bus. → Tim ___ a bus.",
+      "answers": [
+        "took"
+      ],
+      "why": "went 表示过去，改用 take a bus 也要保留过去时，take 的过去式是 took。空后已有 a bus，只填 took。",
+      "ref": "8.15"
+    },
+    {
+      "stem": "用 back 和 home 补全。　Dad returned home. → Dad came ___.",
+      "answers": [
+        "back home"
+      ],
+      "why": "回家可用 came back home，不加 to。home 跟在 come、go、get 后直接表示方向，不加 to。",
+      "ref": "8.16"
+    },
+    {
+      "stem": "用 try 表达同样的鼓励。　Have a go! → Give it ___!（填两个词）",
+      "answers": [
+        "a try"
+      ],
+      "why": "give it a try 中 try 是名词，前面有 a。try 可以作动词，也可以作名词。",
+      "ref": "1.09"
+    },
+    {
+      "stem": "用 Why 开头，补两个词。　Let's take a photo. → ___ take a photo?",
+      "answers": [
+        "Why not"
+      ],
+      "why": "提建议用 Why not，后接动词原形 take。Why not 加动词原形，与 Why don't you 加动词原形都可以提出建议。",
+      "ref": "1.26"
+    },
+    {
+      "stem": "用一个介词改写。　Kim gave me a card. → Kim gave a card ___ me.",
+      "answers": [
+        "to"
+      ],
+      "why": "卡片由 Kim 交给我，将礼物提前后，用 to 引出接收者。give someone something 可以把收礼人放在前面，如 give Mum flowers。",
+      "ref": "4.30"
+    },
+    {
+      "stem": "用一个介词改写。　We made Dad a kite. → We made a kite ___ Dad.",
+      "answers": [
+        "for"
+      ],
+      "why": "做风筝是为了爸爸，make 结构里物品提前后用 for。make someone a card 和 make a card for someone 都表示为某人做贺卡。",
+      "ref": "4.31"
+    },
+    {
+      "stem": "按原句的数量补两个词。　I need two sheets of paper. → I need two ___ paper.（用 piece）",
+      "answers": [
+        "pieces of"
+      ],
+      "why": "two 修饰纸的量词，要写成 pieces，后接 of 引出纸。paper 表示纸这种材料时不可数。",
+      "ref": "3.10"
+    },
+    {
+      "stem": "改用 best，补两个词。　The boys tried very hard. → The boys tried ___.",
+      "answers": [
+        "their best"
+      ],
+      "why": "tried very hard 说男孩们很努力。改成 try one’s best 时，主语 the boys 是复数，要用 their，前面的 tried 已保留过去时。",
+      "ref": "1.08"
+    },
+    {
+      "stem": "改用 well，补两个词。　She is good at running. → She does ___ running.",
+      "answers": [
+        "well in"
+      ],
+      "why": "原句说擅长跑步，改成动词 does 后用副词 well 和介词 in。be good at 说擅长什么，do well in 说在哪方面表现好。",
+      "ref": "1.23"
+    },
+    {
+      "stem": "用 way，补三个词。　Jane met me as she went home. → Jane met me on ___.",
+      "answers": [
+        "her way home"
+      ],
+      "why": "回家的人是 Jane，on one’s way 中要用 her。home 在这里表示方向，可以直接说 on her way home，不能在 home 前加 to。",
+      "ref": "2.09"
+    },
+    {
+      "stem": "用 age，补四个词。　He started school when he was six. → He started school ___ six.",
+      "answers": [
+        "at the age of"
+      ],
+      "why": "when he was six 的意思是他六岁时，可用 at the age of 加具体岁数来表达。空后已有 six，补全前面四个词。",
+      "ref": "3.17"
+    },
+    {
+      "stem": "用 help 改写，补一个动词。　Mum and I cleaned the room together. → Mum helped me ___ the room.",
+      "answers": [
+        "clean"
+      ],
+      "why": "helped 已经表示过去，限定只填一个词，所以用 clean。help someone do 和 help someone to do 都表示帮助某人做某事。",
+      "ref": "3.25"
+    },
+    {
+      "stem": "换成收信人的角度，用 get 的过去式。　We sent a letter to Bill. It arrived. → Bill ___ a letter from us.",
+      "answers": [
+        "got"
+      ],
+      "why": "信已送达，原句从寄件人出发用 sent … to Bill。现在从收件人 Bill 出发，用 got … from us，注意 get 要改成过去式。",
+      "ref": "3.26"
+    },
+    {
+      "stem": "换成卖方角度，填一个过去式。　I bought a bike from Jim. → Jim ___ a bike to me.",
+      "answers": [
+        "sold"
+      ],
+      "why": "Jim 是卖主，动作应从 bought 换成 sold。sell a bike to Tom 表示把自行车卖给汤姆。",
+      "ref": "2.17"
+    },
+    {
+      "stem": "用 How 改写，补两个词。　What was the show like? → ___ the show?",
+      "answers": [
+        "How was"
+      ],
+      "why": "What was … like? 询问演出怎么样，改用 How 提问就去掉 like。演出是单数，原句谈过去，故 be 动词仍然用 was。",
+      "ref": "3.38"
+    },
+    {
+      "stem": "用 will 改写，补两个词。　Our class is going to plant trees. → Our class ___ trees.",
+      "answers": [
+        "will plant"
+      ],
+      "why": "原句表达将来的计划，换用 will，去掉 is 和 going to。be going to 可以说事先已有的打算。",
+      "ref": "5.22"
+    },
+    {
+      "stem": "用缩写补一个词。　They will not drop litter. → They ___ drop litter.",
+      "answers": [
+        "won't"
+      ],
+      "why": "will not 的缩写要变换拼写，用 won’t。will not 缩写为 won't，拼写时记住 w 后是 o，n 后是撇号和 t。",
+      "ref": "5.25"
+    },
+    {
+      "stem": "用 plogging，补两个词。　They jogged and picked up litter. → They ___.",
+      "answers": [
+        "went plogging"
+      ],
+      "why": "慢跑时捡垃圾可以概括为 go plogging。原句的 jogged 和 picked 都是过去式，所以 go 变为 went，plogging 不变。",
+      "ref": "5.16"
+    },
+    {
+      "stem": "用一个动词改写。　We can use these bags again. → We can ___ these bags.",
+      "answers": [
+        "reuse"
+      ],
+      "why": "use again 表示把同样的东西再用一次，can 后用原形。reuse 指把同一物品再利用，可以换成 use … again。",
+      "ref": "6.07"
+    },
+    {
+      "stem": "用 How 改写，补三个词。　What a nice clock it is! → How ___ is!（用 the clock）",
+      "answers": [
+        "nice the clock"
+      ],
+      "why": "改用 How 后先放形容词 nice，再把 the clock 作为主语。同一个物品可以用两种句式来夸。",
+      "ref": "7.29"
+    },
+    {
+      "stem": "改成 What 引导，补四个词。　How lovely the little house is! → What ___ it is!",
+      "answers": [
+        "a lovely little house"
+      ],
+      "why": "中心词 house 可数且是单数，lovely 以辅音开头，用 a 并保留 little。同一个物品可以用两种句式来夸。",
+      "ref": "7.29"
+    },
+    {
+      "stem": "用 by，补两个词。　We ride bikes to save energy. → We save energy ___ bikes.",
+      "answers": [
+        "by riding"
+      ],
+      "why": "改写后要补充节能的办法，介词 by 后接 ride 的动名词。by 是介词，后接动词的 -ing 形式说明采取的办法。",
+      "ref": "6.33"
+    },
+    {
+      "stem": "用 it 代替 the light，写三个词。　Turn off the light. → ___.",
+      "answers": [
+        "Turn it off"
+      ],
+      "why": "light 是单数，代词 it 放在 turn 与 off 之间。名词作宾语时可以说 turn off the fan 或 turn the fan off。",
+      "ref": "6.11"
+    },
+    {
+      "stem": "用 them 改写，补三个词。　Sue blew out the candles. → Sue ___.",
+      "answers": [
+        "blew them out"
+      ],
+      "why": "candles 是复数，them 必须放在中间，过去式 blew 不变。blow out the candles 是吹灭蜡烛，也可以说 blow the candles out。",
+      "ref": "4.35"
+    },
+    {
+      "stem": "用 both 改写，补两个词。　Use the front and the back of the paper. → Use ___ of the paper.",
+      "answers": [
+        "both sides"
+      ],
+      "why": "正面和背面合起来是两面，both 后写名词复数。side 指一个面。正面是 the front，背面是 the back。",
+      "ref": "6.15"
+    },
+    {
+      "stem": "用 turn 变换句式，补五个词。　Dad made a boat from an old box. → Dad ___ a boat.（保留 the old box）",
+      "answers": [
+        "turned the old box into"
+      ],
+      "why": "made 表明已经完成。把旧盒子变成小船，先写过去式 turned，再用 into 引出成品。turn A into B 中，A 是原物，B 是成品。",
+      "ref": "7.13"
+    },
+    {
+      "stem": "换用 spent，补三个词。　It took her ten minutes to draw it. → She spent ___ it.",
+      "answers": [
+        "ten minutes drawing"
+      ],
+      "why": "原句说她花十分钟画画，换成以人作主语，用 spent 加时长再加动词的 -ing 形式，写成 ten minutes drawing，后面的 it 是画的对象。",
+      "ref": "8.14"
+    },
+    {
+      "stem": "用 How 提问同样的车费，补两个词。　What did you pay for the ride? → ___ did you pay for the ride?",
+      "answers": [
+        "How much"
+      ],
+      "why": "pay for the ride 说明付的是车费，题目问具体金额，用 How much。只用 How 容易理解成在询问付款的方式。",
+      "ref": "8.36"
+    },
+    {
+      "stem": "按同一段路程改写，填两个英文单词。　It takes me half an hour to walk to school. → I walk to school in ___.",
+      "answers": [
+        "thirty minutes"
+      ],
+      "why": "一小时有六十分钟，half an hour 就是三十分钟。先写数词 thirty，再看单位，三十超过一，所以 minute 加 s。",
+      "ref": "8.42"
+    }
+  ]
+}

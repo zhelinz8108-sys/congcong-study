@@ -1,0 +1,251 @@
+{
+  "title": "一般疑问句与简答",
+  "guide": [
+    "问整件事是否成立，先看原句有没有 be 或情态动词。可以直接提到句首的动词不需要再借助 do。",
+    "问一般现在时的动作要按主语选 Do 或 Does，过去的动作统一用 Did，别忘了把主要动词还原。",
+    "简答先用 Yes 或 No，接人称代词，再呼应问句开头的动词。人名和物品名也要换成恰当的代词。"
+  ],
+  "example": "Did Tim bring two boxes? No, he didn’t. Did 问过去动作，简答时用 he 代替 Tim，否定用 didn’t。",
+  "items": [
+    {
+      "stem": "The coat is for Jack.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Is the coat for Jack?"
+      ],
+      "why": "主语是 The coat，先看 is 表示的现在时单数。把原句中的 is 提到 The coat 前，剩下的 for Jack 保持原顺序，不能再加 Do。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "The singers are in the hall.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Are the singers in the hall?"
+      ],
+      "why": "主语是 The singers，先看 are 表示的现在时。把原句中的 are 提到 The singers 前，剩下的 in the hall 保持原顺序，不能再加 Do。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "The bus will stop here.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Will the bus stop here?"
+      ],
+      "why": "主语是 The bus，先看 will 表示的将来的安排。把原句中的 will 提到 The bus 前，剩下的 stop here 保持原顺序，不能再加 Do。",
+      "ref": "5.25"
+    },
+    {
+      "stem": "Lily can make a paper hat.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Can Lily make a paper hat?"
+      ],
+      "why": "主语是 Lily，先看 can 表示的现在的能力。把原句中的 can 提到 Lily 前，剩下的 make a paper hat 保持原顺序，不能再加 Do。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "The tree has green leaves in May.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Does the tree have green leaves in May?"
+      ],
+      "why": "主语是 The tree，先看 has 表示的一般现在时第三人称单数。用 Does 开头，把主语放在它后面，再接动词原形 have。不能同时用两个表示时态的词。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "The children walk to school each day.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Do the children walk to school each day?"
+      ],
+      "why": "主语是 The children，先看 walk 表示的一般现在时。用 Do 开头，把主语放在它后面，再接动词原形 walk。不能同时用两个表示时态的词。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "The club was open last week.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Was the club open last week?"
+      ],
+      "why": "主语是 The club，先看 was 表示的过去时单数。把原句中的 was 提到 The club 前，剩下的 open last week 保持原顺序，不能再加 Do。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "Did Anna find the key?\n用人称代词作肯定简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "Yes, she did."
+      ],
+      "why": "主语是 Anna，先看 found 表示的一般过去时。简答用 she 代替 Anna，并沿用句首的 did。肯定回答不重复后面的整段内容，最后两个词不能缩写。",
+      "ref": "2.37"
+    },
+    {
+      "stem": "Were the cups on the shelf?\n用人称代词作否定（用缩写）简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "No, they weren't."
+      ],
+      "why": "主语是 The cups，先看 were 表示的过去时。题目要求否定，先用 No，再用 they 代替 The cups，最后用 weren't 呼应句首的 Were。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "Can the girl spell her name?\n用人称代词作肯定简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "Yes, she can."
+      ],
+      "why": "主语是 The girl，先看 can 表示的现在的能力。简答用 she 代替 The girl，并沿用句首的 can。肯定回答不重复后面的整段内容，最后两个词不能缩写。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "Mr Wu sold his old bike last Monday.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Did Mr Wu sell his old bike last Monday?"
+      ],
+      "why": "主语是 Mr Wu，先看 sold 表示的一般过去时。用 Did 开头，把主语放在它后面，再接动词原形 sell。不能同时用两个表示时态的词。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "Hua did her homework in the library.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Did Hua do her homework in the library?"
+      ],
+      "why": "主语是 Hua，先看 did 表示的一般过去时。用 Did 开头，把主语放在它后面，再接动词原形 do。不能同时用两个表示时态的词。",
+      "ref": "2.38"
+    },
+    {
+      "stem": "The old house had a red gate.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Did the old house have a red gate?"
+      ],
+      "why": "主语是 The old house，先看 had 表示的一般过去时。用 Did 开头，把主语放在它后面，再接动词原形 have。不能同时用两个表示时态的词。",
+      "ref": "2.32"
+    },
+    {
+      "stem": "Peter does the cleaning every Tuesday.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Does Peter do the cleaning every Tuesday?"
+      ],
+      "why": "主语是 Peter，先看 does 表示的一般现在时第三人称单数。用 Does 开头，把主语放在它后面，再接动词原形 do。不能同时用两个表示时态的词。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "Does the robot help at the farm?\n用人称代词作否定（用缩写）简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "No, it doesn't."
+      ],
+      "why": "主语是 The robot，先看 helps 表示的一般现在时第三人称单数。题目要求否定，先用 No，再用 it 代替 The robot，最后用 doesn't 呼应句首的 Does。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "Will the girls take part in the game?\n用人称代词作否定（用缩写）简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "No, they won't."
+      ],
+      "why": "主语是 The girls，先看 will 表示的将来的安排。题目要求否定，先用 No，再用 they 代替 The girls，最后用 won't 呼应句首的 Will。",
+      "ref": "5.27"
+    },
+    {
+      "stem": "The artist drew a train for us.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Did the artist draw a train for us?"
+      ],
+      "why": "主语是 The artist，先看 drew 表示的一般过去时。用 Did 开头，把主语放在它后面，再接动词原形 draw。不能同时用两个表示时态的词。",
+      "ref": "2.37"
+    },
+    {
+      "stem": "Was Grandpa happy with the scarf?\n用人称代词作肯定简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "Yes, he was."
+      ],
+      "why": "主语是 Grandpa，先看 was 表示的过去时单数。简答用 he 代替 Grandpa，并沿用句首的 was。肯定回答不重复后面的整段内容，最后两个词不能缩写。",
+      "ref": "4.50"
+    },
+    {
+      "stem": "Did the two boys leave at half past seven?\n用人称代词作否定（用缩写）简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "No, they didn't."
+      ],
+      "why": "主语是 The two boys，先看 left 表示的一般过去时。题目要求否定，先用 No，再用 they 代替 The two boys，最后用 didn't 呼应句首的 Did。",
+      "ref": "8.28"
+    },
+    {
+      "stem": "Does Alice carry a cloth bag every day?\n用人称代词作肯定简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "Yes, she does."
+      ],
+      "why": "主语是 Alice，先看 carries 表示的一般现在时第三人称单数。简答用 she 代替 Alice，并沿用句首的 does。肯定回答不重复后面的整段内容，最后两个词不能缩写。",
+      "ref": "8.23"
+    },
+    {
+      "stem": "The school will collect and reuse old cards.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Will the school collect and reuse old cards?"
+      ],
+      "why": "主语是 The school，先看 will 表示的将来的安排。把原句中的 will 提到 The school 前，剩下的 collect and reuse old cards 保持原顺序，不能再加 Do。",
+      "ref": "6.24"
+    },
+    {
+      "stem": "The boy at the back is reading a letter now.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Is the boy at the back reading a letter now?"
+      ],
+      "why": "主语是 The boy at the back，先看 is 表示的现在时单数。把原句中的 is 提到 The boy at the back 前，剩下的 reading a letter now 保持原顺序，不能再加 Do。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "The books under the desk were wet last night.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Were the books under the desk wet last night?"
+      ],
+      "why": "主语是 The books under the desk，先看 were 表示的过去时。把原句中的 were 提到 The books under the desk 前，剩下的 wet last night 保持原顺序，不能再加 Do。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "The little boy in the play took the last apple.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Did the little boy in the play take the last apple?"
+      ],
+      "why": "主语是 The little boy in the play，先看 took 表示的一般过去时。用 Did 开头，把主语放在它后面，再接动词原形 take。不能同时用两个表示时态的词。",
+      "ref": "8.28"
+    },
+    {
+      "stem": "Was the woman with two boxes the owner of the shop?\n用人称代词作否定（用缩写）简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "No, she wasn't."
+      ],
+      "why": "主语是 The woman with two boxes，先看 was 表示的过去时单数。题目要求否定，先用 No，再用 she 代替 The woman with two boxes，最后用 wasn't 呼应句首的 Was。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "Could Grandpa swim at the age of five?\n用人称代词作肯定简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "Yes, he could."
+      ],
+      "why": "主语是 Grandpa，先看 could 表示的过去的能力。简答用 he 代替 Grandpa，并沿用句首的 could。肯定回答不重复后面的整段内容，最后两个词不能缩写。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "The green team will use both sides of each sheet.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Will the green team use both sides of each sheet?"
+      ],
+      "why": "主语是 The green team，先看 will 表示的将来的安排。把原句中的 will 提到 The green team 前，剩下的 use both sides of each sheet 保持原顺序，不能再加 Do。",
+      "ref": "6.23"
+    },
+    {
+      "stem": "Did the children eat all the rice at lunch?\n用人称代词作肯定简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "Yes, they did."
+      ],
+      "why": "主语是 The children，先看 ate 表示的一般过去时。简答用 they 代替 The children，并沿用句首的 did。肯定回答不重复后面的整段内容，最后两个词不能缩写。",
+      "ref": "2.37"
+    },
+    {
+      "stem": "The two new students practise English before class.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Do the two new students practise English before class?"
+      ],
+      "why": "主语是 The two new students，先看 practise 表示的一般现在时。用 Do 开头，把主语放在它后面，再接动词原形 practise。不能同时用两个表示时态的词。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "Did Mrs Ma bring the old photo from home?\n用人称代词作否定（用缩写）简短回答，写出含 Yes 或 No 的完整答句。",
+      "answers": [
+        "No, she didn't."
+      ],
+      "why": "主语是 Mrs Ma，先看 brought 表示的一般过去时。题目要求否定，先用 No，再用 she 代替 Mrs Ma，最后用 didn't 呼应句首的 Did。",
+      "ref": "8.28"
+    }
+  ]
+}

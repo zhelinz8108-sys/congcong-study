@@ -1,0 +1,351 @@
+{
+  "title": "补全对话",
+  "guide": [
+    "先分清是谁在问、谁在答。看到名字或代词时，把它换成真实人物再读一遍。",
+    "先读空后一句，分辨对方回答的是时间、地点、人物、频率还是原因。再回到前句核对话题。",
+    "听到邀请、建议、道歉或感谢，想一想下句话要接受、拒绝还是致谢。填好后分角色读一遍。"
+  ],
+  "example": "— How long did you wait? — Ten minutes. 问的是等了多久。若回答 Twice a week，问题就要改问 How often。",
+  "items": [
+    {
+      "stem": "Jo: I can't do this dance.\nLin: ___\nJo: OK, just one more try.",
+      "ref": "1.09",
+      "answers": [
+        "Let's try it together."
+      ],
+      "why": "从 just one more try 看出 Jo 接受了再试一次的建议。Let’s 包含说话人，能表达愿意陪同练习；另外两句都没有邀请。",
+      "options": [
+        "The show is over.",
+        "I'm glad you like it.",
+        "Let's try it together."
+      ]
+    },
+    {
+      "stem": "Ann: This little book is for you, Grandpa.\nGrandpa: ___\nAnn: My sister and I made it.",
+      "ref": "4.49",
+      "answers": [
+        "I love it! Who made it?"
+      ],
+      "why": "先看答语中的 My sister and I，这是人物信息。Who made it 追问制作者，既回应送礼，也自然引出了姐妹俩一起制作的回答。",
+      "options": [
+        "Thank you. How much was it?",
+        "What time is it?",
+        "I love it! Who made it?"
+      ]
+    },
+    {
+      "stem": "Tom: Is this your blue watch?\nLou: No, mine is black.\nTom: ___\nLou: It's Helen's.",
+      "ref": "2.08",
+      "answers": [
+        "Whose watch is this, then?"
+      ],
+      "why": "Helen’s 省去后面的 watch，回答物品的主人。Lou 已经说自己的手表是黑色，再问颜色就无法接上关于海伦的回答。",
+      "options": [
+        "Is Helen here?",
+        "Whose watch is this, then?",
+        "What colour is yours?"
+      ]
+    },
+    {
+      "stem": "Q: ___\nA: In a small village near Wuxi.\nQ: And when did she leave it?",
+      "ref": "3.34",
+      "answers": [
+        "Where was she born?"
+      ],
+      "why": "答句是地点，先排除 When。下一问说她后来离开了这个村子，因此上文是在追问过去的出生地，不是在问现在的住址。",
+      "options": [
+        "Where was she born?",
+        "When was she born?",
+        "Where does she live now?"
+      ]
+    },
+    {
+      "stem": "Ben: I want to help, too. ___\nMei: Of course. Put your name here and take a bag.",
+      "ref": "5.34",
+      "answers": [
+        "Can I join your group?"
+      ],
+      "why": "先判断人物意图。Ben 想亲自帮忙，对方又让他登记名字并拿袋子，所以是申请加入，不能选请对方代做的问句。",
+      "options": [
+        "Can I join your group?",
+        "Are you going home?",
+        "Can you clean it for me?"
+      ]
+    },
+    {
+      "stem": "Tim: I'll put up our green poster.\nEva: ___\nTim: Beside the school gate.",
+      "ref": "6.31",
+      "answers": [
+        "Where will you put it?"
+      ],
+      "why": "Beside 表示在旁边，后面跟地点 school gate。承接前面的 I’ll，用 Where will you 询问张贴地点，不能误问制作时间。",
+      "options": [
+        "What colour is it?",
+        "Where will you put it?",
+        "When did you make it?"
+      ]
+    },
+    {
+      "stem": "Su: Look! My old trousers are a schoolbag now.\nLee: ___\nSu: Thanks. I can carry my books in it.",
+      "ref": "7.34",
+      "answers": [
+        "What a clever idea!"
+      ],
+      "why": "前句展示旧物新用的创意，下句先道谢再说用途，中间需要一句赞美。idea 是可数名词单数，前面用 What a clever。",
+      "options": [
+        "No, I don't.",
+        "What a clever idea!",
+        "What did you lose?"
+      ]
+    },
+    {
+      "stem": "Jay: How often did you write to your friend?\nMum: ___\nJay: That's about fifty letters a year!",
+      "ref": "8.41",
+      "answers": [
+        "Once a week."
+      ],
+      "why": "一年约五十二周，每周一封才与后句约五十封吻合。How often 问频率，for a week 表示时长，a week ago 表示过去时间。",
+      "options": [
+        "For a week.",
+        "Once a week.",
+        "A week ago."
+      ]
+    },
+    {
+      "stem": "Amy: I just had my turn. Ben, you're next.\nBen: ___\nAmy: Yes, go on. We're ready to listen.",
+      "ref": "1.25",
+      "answers": [
+        "Is it my turn to speak?"
+      ],
+      "why": "you’re next 与 go on 都提示轮到 Ben 发言。Yes 后接鼓励继续的话，能回答确认轮次的一般疑问句，而 Who 要求回答人名。",
+      "options": [
+        "Is it my turn to speak?",
+        "Who spoke first?",
+        "Can I go home now?"
+      ]
+    },
+    {
+      "stem": "Q: How can we save water at home?\nA: ___\nQ: Good. I'll do that with my cup and toothbrush.",
+      "ref": "6.32",
+      "answers": [
+        "Turn off the tap when you brush your teeth."
+      ],
+      "why": "不能只看三项是否环保。问句限定节水，下一句还给出杯子和牙刷，只有刷牙时关水龙头同时满足两个条件。",
+      "options": [
+        "We can walk to school.",
+        "Turn off the tap when you brush your teeth.",
+        "Take less rice at lunch."
+      ]
+    },
+    {
+      "stem": "Jill: I used your pencil and broke it. ___\nRay: That's all right. We can use my other one.",
+      "ref": "2.06",
+      "answers": [
+        "I'm sorry about that."
+      ],
+      "why": "Jill 是弄坏东西的人，应该先道歉。Ray 说没关系并提出用另一支，恰好是在回应歉意。注意分清谁说哪一句。",
+      "options": [
+        "That's a good idea.",
+        "I'm glad to hear that.",
+        "I'm sorry about that."
+      ]
+    },
+    {
+      "stem": "Grandma: My birthday is on Friday this year.\nKim: I know the day of the week. ___\nGrandma: The fourth of July.",
+      "ref": "4.25",
+      "answers": [
+        "What's the date?"
+      ],
+      "why": "Kim 已知星期五，还没知道的是几月几日。The fourth of July 是具体日期，与 date 对应，不能用询问年龄的句子衔接。",
+      "options": [
+        "What's the date?",
+        "What day is it?",
+        "How old will you be?"
+      ]
+    },
+    {
+      "stem": "Nina: Did Dr Li teach in Suzhou or Nanjing?\nRob: ___\nNina: In both cities! For how many years?",
+      "ref": "3.39",
+      "answers": [
+        "First in Suzhou and then in Nanjing."
+      ],
+      "why": "先抓住追问里的 both cities，说明上句提到两地都教过。First 和 then 把两段经历串起来，单答 Yes 也没有交代地点。",
+      "options": [
+        "First in Suzhou and then in Nanjing.",
+        "Only in Suzhou.",
+        "Yes, she did."
+      ]
+    },
+    {
+      "stem": "Girl: Did you use a phone to take this photo?\nDad: ___\nGirl: Oh! So that's your old camera in the bag.",
+      "ref": "8.28",
+      "answers": [
+        "No. I used the camera in that bag."
+      ],
+      "why": "问题限定这张旧照片的工具。下句明确提到包里的旧相机，答句应先否定手机，再说清相机在哪里。经常拍照不等于用手机拍了这一张。",
+      "options": [
+        "No. My friend sent me a letter.",
+        "No. I used the camera in that bag.",
+        "Yes. I often take photos now."
+      ]
+    },
+    {
+      "stem": "Lan: Will you check all the windows at five?\nTom: ___\nLan: All right. I'll check them myself. See you at six.",
+      "ref": "6.29",
+      "answers": [
+        "Sorry, I have a class until six."
+      ],
+      "why": "Lan 决定自己查窗户并约六点再见，反推 Tom 五点没空。until six 正好交代冲突结束的时间，承诺代办与下文矛盾。",
+      "options": [
+        "Sorry, I have a class until six.",
+        "Yes, I will. Leave them to me.",
+        "I checked them last week."
+      ]
+    },
+    {
+      "stem": "A: Shall we throw this box away?\nB: ___\nA: Right. We can put a soft shirt inside. The cat will love it.",
+      "ref": "7.33",
+      "answers": [
+        "Let's make a bed for our cat."
+      ],
+      "why": "inside 说明要保留盒子内部空间，soft shirt 能当垫子，cat 是使用者。三个线索共同说明要做猫窝，不能把盒子裁散。",
+      "options": [
+        "We can cut it into little cards.",
+        "Let's make a bed for our cat.",
+        "Let's take it to the paper bin."
+      ]
+    },
+    {
+      "stem": "Dan: I always speak too fast on stage.\nLin: ___\nDan: Good! I'll draw a little line in each place.",
+      "ref": "1.27",
+      "answers": [
+        "Why not stop for a moment between ideas?"
+      ],
+      "why": "Dan 的问题是语速过快，下文准备画线做标记，表明建议应与停顿位置有关。Why not 后用动词原形 stop 提出具体办法。",
+      "options": [
+        "Why not learn a new song?",
+        "Can you say it faster?",
+        "Why not stop for a moment between ideas?"
+      ]
+    },
+    {
+      "stem": "Max: Can we meet at the gate at eight?\nYu: ___\nMax: Half past eight is fine. I'll wait at the same gate.",
+      "ref": "5.39",
+      "answers": [
+        "My bus comes at eight twenty. How about ten minutes later?"
+      ],
+      "why": "最后保留地点，改变了时间。八点二十再过十分钟是八点半，能解释 Max 的答复。单纯换地点或同意八点都接不上。",
+      "options": [
+        "Good. I'll be there at eight.",
+        "Let's change the gate.",
+        "My bus comes at eight twenty. How about ten minutes later?"
+      ]
+    },
+    {
+      "stem": "A: Now I can grow rice in a little pot. ___\nB: You're welcome. Remember to give it water.",
+      "ref": "3.22",
+      "answers": [
+        "Thank you for showing me how."
+      ],
+      "why": "You’re welcome 用来回应感谢，说明对方教过种植方法。for 是介词，后面用 showing。请求看花盆并不会自然引出这句答语。",
+      "options": [
+        "I can't help you now.",
+        "Thank you for showing me how.",
+        "Please show me your pot."
+      ]
+    },
+    {
+      "stem": "Kit: I found a wallet. A boy wants it, but he can't tell me what's inside.\nJay: ___\nKit: OK. Let's take it there together.",
+      "ref": "1.26",
+      "answers": [
+        "Why not take it to the school office?"
+      ],
+      "why": "钱包的主人还没有确认，直接交给男孩缺少依据。there 必须回指一个地点，school office 提供了安全的处理地点，且能接上同行的提议。",
+      "options": [
+        "Give it to him at once.",
+        "Why not take it to the school office?",
+        "Let's open it and keep the money."
+      ]
+    },
+    {
+      "stem": "按“多久一次”补全两个词。\nA: ___ do you call your grandparents?\nB: Every other day. It takes about ten minutes.",
+      "ref": "8.41",
+      "answers": [
+        "How often"
+      ],
+      "why": "回答里同时有频率和时长。Every other day 表示每隔一天，ten minutes 表示一次通话时长。题干指定问频率，因此填 How often。"
+    },
+    {
+      "stem": "补一个疑问词。\nA: ___ did you leave so early?\nB: To catch the first bus. The next one was an hour later.",
+      "ref": "3.36",
+      "answers": [
+        "Why"
+      ],
+      "why": "To catch the first bus 是目的，并非离开的具体时间。把它改说成“因为要赶头班车”就能判断，这是用 Why 引出的提问。"
+    },
+    {
+      "stem": "按生日祝福补两个词。\nA: It's also New Year's Day, but this cake is for your tenth birthday. ___!\nB: Thank you. Let's cut it now.",
+      "ref": "4.16",
+      "answers": [
+        "Happy birthday"
+      ],
+      "why": "同一天既是元旦又是生日。but 后说明蛋糕为十岁生日准备，问的是生日祝福。用 Happy birthday，不填节日祝福或年龄。"
+    },
+    {
+      "stem": "补一个疑问词，问动作的执行者。\nA: ___ will carry the bags?\nB: Kim will. I'll carry the water.",
+      "ref": "6.30",
+      "answers": [
+        "Who"
+      ],
+      "why": "Kim will 后面省略 carry the bags，回答执行者。Who 自己作主语，后面已有 will，不再加入 do 或第二个主语。"
+    },
+    {
+      "stem": "补两个词，用 why 提建议。\nA: I don't know my first line.\nB: ___ put a picture by the door?\nA: That may help. I can draw a tree.",
+      "ref": "1.26",
+      "answers": [
+        "Why not"
+      ],
+      "why": "B 在提出门边放图的办法，问句中 put 已是原形。用 Why not 加动词原形就能提出建议，不能再填一个主语或多加 to。"
+    },
+    {
+      "stem": "补两个词，问从哪里找到的。\nA: ___ you find the key?\nB: Under a chair. I found it after class.",
+      "ref": "2.39",
+      "answers": [
+        "Where did"
+      ],
+      "why": "先按地点 under a chair 确定 Where。后句的 found 和 after class 表明是已完成的动作，问句使用 did，后面已有原形 find。"
+    },
+    {
+      "stem": "补一个地点介词。\nA: Shall we meet at the gate?\nB: No, wait ___ the library and the hall.\nA: Good. I know the path in the middle.",
+      "ref": "5.43",
+      "answers": [
+        "between"
+      ],
+      "why": "题目给出两处建筑，and 连接两个参照物，in the middle 又强调中间的小路。between A and B 表示在两者之间。"
+    },
+    {
+      "stem": "按“它是什么做的”用一般现在时补两个词，不缩写。\nA: ___ it made of?\nB: Wood. I made it with my father last week.",
+      "ref": "7.11",
+      "answers": [
+        "What is"
+      ],
+      "why": "答句既有材料也有时间和同伴。问题指定询问材料，使用 What is it made of。it 作单数主语，be 动词用 is。"
+    },
+    {
+      "stem": "补两个词，问路程所用时间。\nA: ___ did it take to get there by train?\nB: Two hours. We went twice last year.",
+      "ref": "8.36",
+      "answers": [
+        "How long"
+      ],
+      "why": "Two hours 表示时长，twice 表示次数。题中 take 提示询问花了多长时间，所以用 How long，不能把末尾的次数误当频率。"
+    },
+    {
+      "stem": "补完整的否定简答，使用缩写。\nA: Did the boys keep the money?\nB: ___. They took it to the teacher at once.",
+      "ref": "2.37",
+      "answers": [
+        "No, they didn't"
+      ],
+      "why": "男孩们马上把钱交给老师，说明没有留下。Did 提问用 did 作答，the boys 用 they 指代，否定缩写是 didn’t，写全 No, they didn’t。"
+    }
+  ]
+}

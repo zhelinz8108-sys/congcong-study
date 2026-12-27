@@ -1,0 +1,306 @@
+{
+  "title": "四种时态混合辨析",
+  "guide": [
+    "平时反复做的事用一般现在时。把时间词与本句动作配对，再检查第三人称单数。",
+    "真正发生在眼前的动作用 am、is、are 加动词的 -ing 形式。看清动作主体，别漏掉 be。",
+    "已经结束的事用一般过去时。just now 表示刚才，和表示此刻的 now 不同。",
+    "将来的计划可以用 will 加原形。如果说的是将来的状态，原形要用 be。",
+    "有多个时间时要分段判断。划清叙述的时间边界，再决定空格这一处的词形。"
+  ],
+  "example": "I often walk here. Look! I am riding a bike today. often 提示通常的做法，Look 提醒关注眼前的变化，不能因主语没变就沿用原来的时态。",
+  "items": [
+    {
+      "stem": "May ___ her aunt every Friday.（现在的习惯）",
+      "answers": [
+        "visits"
+      ],
+      "why": "every Friday 提示每周重复，May 是人名。平时反复做的事用一般现在时。把时间词与本句动作配对，再检查第三人称单数。因此选 visits。",
+      "ref": "8.24",
+      "options": [
+        "visited",
+        "is visiting",
+        "visits"
+      ]
+    },
+    {
+      "stem": "Look out of the window! It ___ (rain) now.",
+      "answers": [
+        "is raining"
+      ],
+      "why": "邀请你看窗外，雨此刻正在下。真正发生在眼前的动作用 am、is、are 加动词的 -ing 形式。看清动作主体，别漏掉 be。所以这里写 is raining。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "Ben ___ (leave) the room just now.",
+      "answers": [
+        "left"
+      ],
+      "why": "刚才已经离开，leave 的过去式是不规则的 left。已经结束的事用一般过去时。just now 表示刚才，和表示此刻的 now 不同。所以这里写 left。",
+      "ref": "8.25"
+    },
+    {
+      "stem": "My cousin ___ fourteen next year.",
+      "answers": [
+        "will be"
+      ],
+      "why": "明年才十四岁，这里缺表示年龄的结构。将来的计划可以用 will 加原形。如果说的是将来的状态，原形要用 be。因此选 will be。",
+      "ref": "5.23",
+      "options": [
+        "was",
+        "will be",
+        "has"
+      ]
+    },
+    {
+      "stem": "We often ___ (clean) the playground after lunch.",
+      "answers": [
+        "clean"
+      ],
+      "why": "often 提示经常，主语 we 后用原形。平时反复做的事用一般现在时。把时间词与本句动作配对，再检查第三人称单数。所以这里写 clean。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "Last week Dad ___ a kite.",
+      "answers": [
+        "bought"
+      ],
+      "why": "买风筝发生在上周，buy 的过去式是 bought。已经结束的事用一般过去时。just now 表示刚才，和表示此刻的 now 不同。因此选 bought。",
+      "ref": "8.25",
+      "options": [
+        "bought",
+        "buys",
+        "will buy"
+      ]
+    },
+    {
+      "stem": "Be quiet! Ann ___ (talk) to Grandpa on the phone right now.",
+      "answers": [
+        "is talking"
+      ],
+      "why": "请安静是因为 Ann 此刻正在通话。真正发生在眼前的动作用 am、is、are 加动词的 -ing 形式。看清动作主体，别漏掉 be。所以这里写 is talking。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "Tomorrow I ___ (show) you my new bike.（用 will）",
+      "answers": [
+        "will show",
+        "'ll show"
+      ],
+      "why": "明天才展示，show 放在 will 后不变形。将来的计划可以用 will 加原形。如果说的是将来的状态，原形要用 be。所以这里写 will show。",
+      "ref": "5.23"
+    },
+    {
+      "stem": "Three days ago the little bird ___ in a box.",
+      "answers": [
+        "was"
+      ],
+      "why": "three days ago 指过去，bird 是单数。已经结束的事用一般过去时。just now 表示刚才，和表示此刻的 now 不同。因此选 was。",
+      "ref": "8.25",
+      "options": [
+        "was",
+        "is",
+        "will be"
+      ]
+    },
+    {
+      "stem": "“What are you doing?” “We ___ (make) a poster.”",
+      "answers": [
+        "are making",
+        "'re making"
+      ],
+      "why": "问此刻做什么，make 要先去掉末尾的 e。真正发生在眼前的动作用 am、is、are 加动词的 -ing 形式。看清动作主体，别漏掉 be。所以这里写 are making。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "Mum is cooking now, but Dad usually ___ (cook) on Sundays.",
+      "answers": [
+        "cooks"
+      ],
+      "why": "空格由 usually 和 on Sundays 限定，Dad 一人做饭。平时反复做的事用一般现在时。把时间词与本句动作配对，再检查第三人称单数。所以这里写 cooks。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "“Is Leo here now?” “No. He ___ home ten minutes ago.”",
+      "answers": [
+        "went"
+      ],
+      "why": "问现在的位置，回答用十分钟前的动作来解释。已经结束的事用一般过去时。just now 表示刚才，和表示此刻的 now 不同。因此选 went。",
+      "ref": "8.25",
+      "options": [
+        "goes",
+        "will go",
+        "went"
+      ]
+    },
+    {
+      "stem": "The twins play here every day. Listen! They ___ (sing) now.",
+      "answers": [
+        "are singing",
+        "'re singing"
+      ],
+      "why": "主语虽然没变，第二句强调现在听到的声音。真正发生在眼前的动作用 am、is、are 加动词的 -ing 形式。看清动作主体，别漏掉 be。所以这里写 are singing。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "Last year we stayed at home. Next year we ___ (travel) by train.（用 will）",
+      "answers": [
+        "will travel",
+        "'ll travel"
+      ],
+      "why": "两个 year 前的限定词不同，填的是下一年的出行计划。将来的计划可以用 will 加原形。如果说的是将来的状态，原形要用 be。所以这里写 will travel。",
+      "ref": "5.23"
+    },
+    {
+      "stem": "I usually get up at seven. Today I ___ (get) up at six. It’s noon now.",
+      "answers": [
+        "got"
+      ],
+      "why": "说话时已经中午，今天六点起床是已完成的动作。已经结束的事用一般过去时。just now 表示刚才，和表示此刻的 now 不同。所以这里写 got。",
+      "ref": "8.25"
+    },
+    {
+      "stem": "Mr Li ___ us English every Monday. He is resting now.",
+      "answers": [
+        "teaches"
+      ],
+      "why": "now 只说明后一件事，教英语是固定安排。平时反复做的事用一般现在时。把时间词与本句动作配对，再检查第三人称单数。因此选 teaches。",
+      "ref": "8.24",
+      "options": [
+        "teach",
+        "teaches",
+        "is teaching"
+      ]
+    },
+    {
+      "stem": "Once we had a small shop. Now we usually ___ (sell) fruit online.",
+      "answers": [
+        "sell"
+      ],
+      "why": "had 描述从前，如今经常上网卖水果，we 后用原形。有多个时间时要分段判断。划清叙述的时间边界，再决定空格这一处的词形。所以这里写 sell。",
+      "ref": "6.25"
+    },
+    {
+      "stem": "改正括号部分。Listen! My sister [plays] the piano right now. → ___",
+      "answers": [
+        "is playing"
+      ],
+      "why": "此刻能听到琴声，不能只写表示习惯的 plays。真正发生在眼前的动作用 am、is、are 加动词的 -ing 形式。看清动作主体，别漏掉 be。所以这里写 is playing。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "“Did Li help yesterday?” “No, but he ___ tomorrow.”（用 will）",
+      "answers": [
+        "will help"
+      ],
+      "why": "昨天没帮忙，but 后改讲明天会做的事。将来的计划可以用 will 加原形。如果说的是将来的状态，原形要用 be。因此选 will help。",
+      "ref": "5.23",
+      "options": [
+        "helped",
+        "helps",
+        "will help"
+      ]
+    },
+    {
+      "stem": "Tom was a driver. These days he ___ (work) at a school every weekday.",
+      "answers": [
+        "works"
+      ],
+      "why": "was 表明以前的身份，these days 和 every weekday 说目前的日常，主语为 he。有多个时间时要分段判断。划清叙述的时间边界，再决定空格这一处的词形。所以这里写 works。",
+      "ref": "6.25"
+    },
+    {
+      "stem": "Yesterday I took the bus. Today I am walking. Tomorrow I ___ (ride) a bike.（用 will）",
+      "answers": [
+        "will ride",
+        "'ll ride"
+      ],
+      "why": "三天三种方式，最后一天尚未到来，应写 will 加 ride。有多个时间时要分段判断。划清叙述的时间边界，再决定空格这一处的词形。所以这里写 will ride。",
+      "ref": "6.25"
+    },
+    {
+      "stem": "A diary on Tuesday says, “Yesterday we ___ a paper boat.”",
+      "answers": [
+        "made"
+      ],
+      "why": "以星期二为基准，yesterday 是星期一，make 要变为 made。已经结束的事用一般过去时。just now 表示刚才，和表示此刻的 now 不同。因此选 made。",
+      "ref": "8.25",
+      "options": [
+        "made",
+        "make",
+        "are making"
+      ]
+    },
+    {
+      "stem": "Dad wrote letters long ago. Now he ___ (send) emails every evening. He is writing one at the moment.",
+      "answers": [
+        "sends"
+      ],
+      "why": "中间一句是目前反复发生的习惯，不受最后一句进行时影响。平时反复做的事用一般现在时。把时间词与本句动作配对，再检查第三人称单数。所以这里写 sends。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "“Does Mo read here on Saturdays?” “Yes, but look! Today she ___ (draw) a cat.”",
+      "answers": [
+        "is drawing",
+        "'s drawing"
+      ],
+      "why": "look 指向眼前，通常读书这件事并不能决定今天此刻做什么。真正发生在眼前的动作用 am、is、are 加动词的 -ing 形式。看清动作主体，别漏掉 be。所以这里写 is drawing。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "“Will you wash the cups?” “No need. I ___ (wash) them after breakfast this morning.” （说话时是下午四点）",
+      "answers": [
+        "washed"
+      ],
+      "why": "提问说将来，回答说早餐后已经洗过，下午回顾过去，wash 直接加 ed。有多个时间时要分段判断。划清叙述的时间边界，再决定空格这一处的词形。所以这里写 washed。",
+      "ref": "6.25"
+    },
+    {
+      "stem": "It was cold last week. It is warm today. It ___ hot tomorrow.（用 will）",
+      "answers": [
+        "will be"
+      ],
+      "why": "谈明天气温，hot 不能直接跟 will。将来的计划可以用 will 加原形。如果说的是将来的状态，原形要用 be。因此选 will be。",
+      "ref": "5.23",
+      "options": [
+        "was",
+        "will be",
+        "is being"
+      ]
+    },
+    {
+      "stem": "“Where is the red pen?” “I ___ (see) it by your bag just now, but it isn’t there now.”",
+      "answers": [
+        "saw"
+      ],
+      "why": "现状是笔不在，空格却写刚才看见它的经历，see 要变 saw。已经结束的事用一般过去时。just now 表示刚才，和表示此刻的 now 不同。所以这里写 saw。",
+      "ref": "8.25"
+    },
+    {
+      "stem": "“Who ___ (feed) the cat every day now?” “My sister does. I fed it last year.”",
+      "answers": [
+        "feeds"
+      ],
+      "why": "问现在每天谁喂猫，does 提示单数，去年喂猫的是另一个人。平时反复做的事用一般现在时。把时间词与本句动作配对，再检查第三人称单数。所以这里写 feeds。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "I usually sit by the door. At this very moment I ___ (sit) by the window.\n按提示补齐动作。",
+      "answers": [
+        "am sitting",
+        "'m sitting"
+      ],
+      "why": "at this very moment 强调现在，sit 先双写 t 再加 ing。真正发生在眼前的动作用 am、is、are 加动词的 -ing 形式。看清动作主体，别漏掉 be。所以这里写 am sitting。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "把整句改写为昨晚发生的事。Sam is reading a book now.（用 last night）\n___",
+      "answers": [
+        "Sam read a book last night.",
+        "Last night Sam read a book."
+      ],
+      "why": "去掉进行时的 is，read 的过去式仍写 read，但读作 /red/。有多个时间时要分段判断。划清叙述的时间边界，再决定空格这一处的词形。所以这里写 Sam read a book last night。",
+      "ref": "6.25"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "title": "完成句子",
+  "guide": [
+    "对照中英文已给出的词，先找真正缺少的意思。前面有助动词、后面有介词时，空里不必重复。",
+    "按提示填入整个短语，用空格分开。缩写词算一个单词。注意名词单复数、动词时态和人称代词。",
+    "完成后读完整英语句子，数一下单词数，再确认没有漏掉中文里的否定、时间或数量。"
+  ],
+  "example": "我昨天去图书馆了。I ___ to the library yesterday. 填 went。to 已经给出，yesterday 决定要写过去式。",
+  "items": [
+    {
+      "stem": "我想加入这个戏剧社。（填 1 个英文单词）\nI want to ___ the drama club.",
+      "answers": [
+        "join"
+      ],
+      "why": "社团是组织，加入时直接用 join，前面有 to，不能写成 joined。join the drama club 表示加入戏剧社，成为成员。",
+      "ref": "1.04"
+    },
+    {
+      "stem": "演这只猫对我来说很难。（用 difficult）（填 1 个英文单词）\nIt's ___ for me to play the cat.",
+      "answers": [
+        "difficult"
+      ],
+      "why": "It's 后面要填形容难度的词，for me 说明对谁难，后面给出具体任务。difficult 表示困难的。",
+      "ref": "1.07"
+    },
+    {
+      "stem": "别怕那只狗。（用 afraid）（填 2 个英文单词）\nDon't be ___ the dog.",
+      "answers": [
+        "afraid of"
+      ],
+      "why": "be 已给出，害怕某物用 afraid of，介词 of 后直接跟狗。afraid 是形容词，前面常有 am、is、are、was 或 were。",
+      "ref": "1.11"
+    },
+    {
+      "stem": "他说了一个谎。（用 tell）（填 1 个英文单词）\nHe ___ a lie.",
+      "answers": [
+        "told"
+      ],
+      "why": "说谎可用 tell a lie，已经发生时把 tell 写成 told。truth 表示真相，tell the truth 是说实话，truth 前用 the。",
+      "ref": "2.03"
+    },
+    {
+      "stem": "我想向她道歉。（用 sorry）（填 2 个英文单词）\nI want to say ___ her.",
+      "answers": [
+        "sorry to"
+      ],
+      "why": "say 后接 sorry，道歉对象由 to 引出，her 是宾格。say sorry to a friend 是向朋友道歉。",
+      "ref": "2.06"
+    },
+    {
+      "stem": "汤姆只用了一张纸。（用 piece）（填 2 个英文单词）\nTom used only one ___ paper.",
+      "answers": [
+        "piece of"
+      ],
+      "why": "one 后的量词用单数，介词 of 把量词和纸连接起来。paper 表示纸这种材料时不可数。",
+      "ref": "3.10"
+    },
+    {
+      "stem": "请带我去农场。（用 take）（填 2 个英文单词）\nPlease ___ to the farm.",
+      "answers": [
+        "take me"
+      ],
+      "why": "Please 后用原形，带我去要用人称代词宾格 me。take someone to a place 表示带某人去某地。",
+      "ref": "3.23"
+    },
+    {
+      "stem": "蛋糕上有八支蜡烛。（填 1 个英文单词）\nThere are eight ___ on the cake.",
+      "answers": [
+        "candles"
+      ],
+      "why": "eight 是八，超过一支时 candle 变复数加 s。一支蜡烛是 a candle，多支用 candles。",
+      "ref": "4.05"
+    },
+    {
+      "stem": "请捡起那个盒子。（用 pick）（填 2 个英文单词）\nPlease ___ that box.",
+      "answers": [
+        "pick up"
+      ],
+      "why": "祈使句用原形。盒子是名词，已放在空格之后，两词可连用。摘花用 pick flowers，捡地上的东西用 pick up。",
+      "ref": "5.11"
+    },
+    {
+      "stem": "我通常步行回家。（用 foot）（填 2 个英文单词）\nI usually go home ___.",
+      "answers": [
+        "on foot"
+      ],
+      "why": "go home 的方向已经给出，步行这个方式用 on foot。walk to school 和 go to school on foot 表示同一种出行方式。",
+      "ref": "6.17"
+    },
+    {
+      "stem": "上周我们尽了最大努力。（用 try）（填 2 个英文单词）\nWe ___ best last week.",
+      "answers": [
+        "tried our"
+      ],
+      "why": "过去时间 last week 要用 tried，主语 We 对应物主代词 our。",
+      "ref": "1.08"
+    },
+    {
+      "stem": "我妹妹喜欢听音乐。（用 enjoy）（填 2 个英文单词）\nMy sister ___ to music.",
+      "answers": [
+        "enjoys listening"
+      ],
+      "why": "第三人称单数加 s，enjoy 后面用动名词，listen to 的 to 已经给出。",
+      "ref": "1.17"
+    },
+    {
+      "stem": "今天在上学路上，他遇到了林老师。（填 3 个英文单词）\nHe met Miss Lin on ___ school today.",
+      "answers": [
+        "his way to"
+      ],
+      "why": "主语 he 要换成 his，on 后补 way，地点 school 前用 to。",
+      "ref": "2.10"
+    },
+    {
+      "stem": "昨天她弄坏了我的尺子。（用 break）（填 1 个英文单词）\nShe ___ my ruler yesterday.",
+      "answers": [
+        "broke"
+      ],
+      "why": "弄坏的时间是昨天，break 是不规则动词，过去式 broke。break 表示弄坏或破裂，过去式是 broke。",
+      "ref": "2.14"
+    },
+    {
+      "stem": "他们昨天买花了吗？（用 buy 和 flowers）（填 2 个英文单词）\nDid they ___ yesterday?",
+      "answers": [
+        "buy flowers"
+      ],
+      "why": "前面有 Did，buy 保持原形，泛指花用复数 flowers。无论主语是 I、he 还是 they，问过去的动作都可以用 Did。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "他的梦想终于实现了。（用 come）（填 2 个英文单词）\nHis dream finally ___.",
+      "answers": [
+        "came true"
+      ],
+      "why": "以梦想作主语，come true 表示实现，已经实现要把 come 改成 came。",
+      "ref": "3.05"
+    },
+    {
+      "stem": "那位农民从未放弃。（用过去时和 give）（填 2 个英文单词）\nThe farmer never ___.",
+      "answers": [
+        "gave up"
+      ],
+      "why": "never 本身表示否定，不另添 didn't，过去式写 gave，保留短语中的 up。",
+      "ref": "3.18"
+    },
+    {
+      "stem": "这是她的第二十个生日。（填 1 个英文单词）\nThis is her ___ birthday.",
+      "answers": [
+        "twentieth"
+      ],
+      "why": "第几个生日用序数词，twenty 要变 y 为 ie，再加 th。从二十到九十，整十数变序数词时，把末尾的 y 换成 ieth。",
+      "ref": "4.22"
+    },
+    {
+      "stem": "周六谁能照顾这个孩子？（用 care）（填 3 个英文单词）\nWho can ___ the child on Saturday?",
+      "answers": [
+        "take care of"
+      ],
+      "why": "can 后直接用原形，take care of 后接被照顾的人。take care of them 就是 look after them，表示照顾他们。",
+      "ref": "4.34"
+    },
+    {
+      "stem": "爸爸昨天扫了厨房地板。（填 1 个英文单词）\nDad ___ the kitchen floor yesterday.",
+      "answers": [
+        "swept"
+      ],
+      "why": "看见地板确定是 sweep，时间是昨天，用不规则过去式 swept。用扫帚扫地说 sweep the floor，扫掉树叶说 sweep away the leaves。",
+      "ref": "5.06"
+    },
+    {
+      "stem": "明天我们会收集瓶子并数一数。（用 collect 和 count）（填 4 个英文单词）\nWe'll ___ them tomorrow.",
+      "answers": [
+        "collect bottles and count"
+      ],
+      "why": "will 已含在 We'll 中，collect 和 count 并列，都用原形，后面的 them 说明前面 bottles 用复数。",
+      "ref": "5.20"
+    },
+    {
+      "stem": "他们不会把这些玩具扔掉。（用缩写和 throw）（填 3 个英文单词）\nThey ___ these toys.",
+      "answers": [
+        "won't throw away"
+      ],
+      "why": "将来的否定缩写是 won't，后接动词原形，throw away 后面已给出物品。",
+      "ref": "5.25"
+    },
+    {
+      "stem": "不用水时请关掉水龙头。（用 off）（填 2 个英文单词）\nPlease ___ the tap when you don't need water.",
+      "answers": [
+        "turn off"
+      ],
+      "why": "前面是 Please，引出祈使句，关掉用 turn off，宾语是后面的 tap。",
+      "ref": "6.11"
+    },
+    {
+      "stem": "她明天会参加活动吗？（用 take part）（填 3 个英文单词）\nWill she ___ the activity tomorrow?",
+      "answers": [
+        "take part in"
+      ],
+      "why": "句首已经有 Will，take 保持原形，参加具体活动用 take part in。",
+      "ref": "6.23"
+    },
+    {
+      "stem": "我们通过步行来节约能源。（用 by）（填 2 个英文单词）\nWe save energy ___.",
+      "answers": [
+        "by walking"
+      ],
+      "why": "by 说明采取的办法，后面要接 walking，这里不用表示目的的 to walk。",
+      "ref": "6.33"
+    },
+    {
+      "stem": "爷爷把旧箱子改成了一张桌子。（用 turn）（填 5 个英文单词）\nGrandpa ___ a table.（保留 the old box）",
+      "answers": [
+        "turned the old box into"
+      ],
+      "why": "原料先写，成品后写，旧箱子放在 turned 和 into 中间。动作已经完成，turn 加 ed。",
+      "ref": "7.13"
+    },
+    {
+      "stem": "昨天他们在公园站下了公交车。（用 get）（填 2 个英文单词）\nThey ___ the bus at Park Stop yesterday.",
+      "answers": [
+        "got off"
+      ],
+      "why": "下车说 get off，yesterday 表示过去，get 的过去式是 got。",
+      "ref": "7.16"
+    },
+    {
+      "stem": "这个孩子跑得多快呀！（用 How 和 fast）（填 2 个英文单词）\n___ the child runs!",
+      "answers": [
+        "How fast"
+      ],
+      "why": "感叹副词 fast，直接用 How 引导，the child runs 的语序已经正确。",
+      "ref": "7.28"
+    },
+    {
+      "stem": "我为这本书付了二十元。（用 pay，金额用英文）（填 4 个英文单词）\nI ___ this book.",
+      "answers": [
+        "paid twenty yuan for"
+      ],
+      "why": "过去付款用 paid，金额放在动词后面，介词 for 再引出购买的物品。pay 后可以先放金额，再用 for 引出买到的东西。",
+      "ref": "8.10"
+    },
+    {
+      "stem": "他昨天花了两个小时做模型。（用 spend）（填 4 个英文单词）\nHe ___ a model yesterday.",
+      "answers": [
+        "spent two hours making"
+      ],
+      "why": "主语是人，昨天用 spent，时间超过一小时要写 hours，后面的制作动作用 making。",
+      "ref": "8.14"
+    }
+  ]
+}

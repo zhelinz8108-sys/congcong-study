@@ -1,0 +1,259 @@
+{
+  "title": "句型转换",
+  "guide": [
+    "先看要求，决定改否定、一般疑问、特殊疑问还是同义句。方括号标出要问的信息，其他内容一般保留。",
+    "找出时态由谁表示。若借了 did 或 does，后面的实义动词要还原。若本身有 be 或 will，直接调整位置。",
+    "写出整句再核对大小写、词序、时间和地点。人称按要求保留，不能把题目未圈出的信息也改掉。"
+  ],
+  "example": "Liu found a key by the river. 问地点用 Where did Liu find a key? 问谁找到的用 Who found a key by the river? 两句中 found 的处理不同。",
+  "items": [
+    {
+      "stem": "The scarf is on the bed.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The scarf isn't on the bed.",
+        "The scarf is not on the bed."
+      ],
+      "why": "主语是 The scarf，先看 is 表示的现在时单数。直接在 is 后加 not，缩写成 isn't，原句后面的 on the bed 仍要保留，无须再加 do 或 did。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "Tina will sing [in the music room].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Where will Tina sing?"
+      ],
+      "why": "问的是 in the music room。提问演唱的地点，介词 in 要和后面的地点一起去掉。保留将来标志 will，把它放在主语之前，后面仍然用动词原形。",
+      "ref": "6.31"
+    },
+    {
+      "stem": "We will visit the new park on Saturday.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Will we visit the new park on Saturday?"
+      ],
+      "why": "主语是 We，先看 will 表示的将来的安排。把原句中的 will 提到 We 前，剩下的 visit the new park on Saturday 保持原顺序，不能再加 Do。",
+      "ref": "5.25"
+    },
+    {
+      "stem": "Ben will carry [two chairs].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "What will Ben carry?"
+      ],
+      "why": "问的是 two chairs。问整个物品，使用 What，不能只问数量。保留将来标志 will，把它放在主语之前，后面仍然用动词原形。",
+      "ref": "6.30"
+    },
+    {
+      "stem": "He was in the school team last year.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "He wasn't in the school team last year.",
+        "He was not in the school team last year."
+      ],
+      "why": "主语是 He，先看 was 表示的过去时单数。直接在 was 后加 not，缩写成 wasn't，原句后面的 in the school team last year 仍要保留，无须再加 do 或 did。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "It is a clever plan.（改成 What 开头的完整感叹句，保留 it is）\n写出完整句子。",
+      "answers": [
+        "What a clever plan it is!"
+      ],
+      "why": "感叹中心是一个计划，plan 可数且单数，clever 以辅音开头，所以先写 What a，再接 clever plan，最后保留 it is。",
+      "ref": "7.29"
+    },
+    {
+      "stem": "Lily made a little boat.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Did Lily make a little boat?"
+      ],
+      "why": "主语是 Lily，先看 made 表示的一般过去时。用 Did 开头，把主语放在它后面，再接动词原形 make。不能同时用两个表示时态的词。",
+      "ref": "2.35"
+    },
+    {
+      "stem": "This is [Ben's] pencil case.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Whose pencil case is this?"
+      ],
+      "why": "问的是 Ben's。问物主用 Whose，后面连着 pencil case。把原句中这部分换成 Whose，提问时不再把答案本身写回问句。",
+      "ref": "2.08"
+    },
+    {
+      "stem": "The children run in the park every morning.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Do the children run in the park every morning?"
+      ],
+      "why": "主语是 The children，先看 run 表示的一般现在时。用 Do 开头，把主语放在它后面，再接动词原形 run。不能同时用两个表示时态的词。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "[Miss Hu] found the lost umbrella.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Who found the lost umbrella?"
+      ],
+      "why": "问的是 Miss Hu。问动作的执行者，Who 后面保留 found，不另加 did。把原句中这部分换成 Who，提问时不再把答案本身写回问句。",
+      "ref": "3.32"
+    },
+    {
+      "stem": "My sister did the cooking yesterday.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "My sister didn't do the cooking yesterday.",
+        "My sister did not do the cooking yesterday."
+      ],
+      "why": "主语是 My sister，先看 did 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，did 要还原成 do。",
+      "ref": "2.38"
+    },
+    {
+      "stem": "The toys are lovely.（改成 How 开头的完整感叹句，保留主语）\n写出完整句子。",
+      "answers": [
+        "How lovely the toys are!"
+      ],
+      "why": "直接突出形容词 lovely，句首用 How，后面仍用 the toys are 的陈述语序，不能交换 are 和 the toys。",
+      "ref": "7.29"
+    },
+    {
+      "stem": "Grandpa goes fishing on Fridays.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Does Grandpa go fishing on Fridays?"
+      ],
+      "why": "主语是 Grandpa，先看 goes 表示的一般现在时第三人称单数。用 Does 开头，把主语放在它后面，再接动词原形 go。不能同时用两个表示时态的词。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "Fang spent [thirty minutes] on her poster.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "How long did Fang spend on her poster?"
+      ],
+      "why": "问的是 thirty minutes。提问时长而非金额，用 How long，spent 变成 spend。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "8.36"
+    },
+    {
+      "stem": "The driver saw the first sign.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The driver didn't see the first sign.",
+        "The driver did not see the first sign."
+      ],
+      "why": "主语是 The driver，先看 saw 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，saw 要还原成 see。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "Jim [read a book] in the park last Sunday.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "What did Jim do in the park last Sunday?"
+      ],
+      "why": "问的是 read a book。对整个动作提问，用 What 和动词原形 do 代替 read a book。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "3.41"
+    },
+    {
+      "stem": "The farmers will sell the rice in town.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Will the farmers sell the rice in town?"
+      ],
+      "why": "主语是 The farmers，先看 will 表示的将来的安排。把原句中的 will 提到 The farmers 前，剩下的 sell the rice in town 保持原顺序，不能再加 Do。",
+      "ref": "5.27"
+    },
+    {
+      "stem": "Aunt May gave us a camera.（将 a camera 紧接在 gave 后改写）\n写出完整句子。",
+      "answers": [
+        "Aunt May gave a camera to us."
+      ],
+      "why": "先放送出的物品时，再由 to 引出收礼人 us，注意过去式 gave 不变，而且介词后要用宾格。",
+      "ref": "4.30"
+    },
+    {
+      "stem": "The boys had breakfast before the game.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Did the boys have breakfast before the game?"
+      ],
+      "why": "主语是 The boys，先看 had 表示的一般过去时。用 Did 开头，把主语放在它后面，再接动词原形 have。不能同时用两个表示时态的词。",
+      "ref": "8.28"
+    },
+    {
+      "stem": "Mrs Green called [the little boy] after school.\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Who did Mrs Green call after school?",
+        "Whom did Mrs Green call after school?"
+      ],
+      "why": "问的是 the little boy。受话人是小男孩，提问后仍保留打电话的 Mrs Green。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "3.33"
+    },
+    {
+      "stem": "The man by the gate teaches us English.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The man by the gate doesn't teach us English.",
+        "The man by the gate does not teach us English."
+      ],
+      "why": "主语是 The man by the gate，先看 teaches 表示的一般现在时第三人称单数。否定时在主语后放 doesn't，它已经表示时态，teaches 要还原成 teach。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "They made the desk clean [by washing it with water].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "How did they make the desk clean?"
+      ],
+      "why": "问的是 by washing it with water。by 后面说明清洁方法，回答怎样做要用 How。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "3.35"
+    },
+    {
+      "stem": "The girl on the right does the dishes after dinner.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Does the girl on the right do the dishes after dinner?"
+      ],
+      "why": "主语是 The girl on the right，先看 does 表示的一般现在时第三人称单数。用 Does 开头，把主语放在它后面，再接动词原形 do。不能同时用两个表示时态的词。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "The children are going to plant flowers here.（改用 will，保留地点）\n写出完整句子。",
+      "answers": [
+        "The children will plant flowers here."
+      ],
+      "why": "把 are going to 这一整组换成 will，仍然表示将来要做的事，plant 用原形，最后的 here 不能漏。",
+      "ref": "5.22"
+    },
+    {
+      "stem": "The two boxes on the truck were empty at noon.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The two boxes on the truck weren't empty at noon.",
+        "The two boxes on the truck were not empty at noon."
+      ],
+      "why": "主语是 The two boxes on the truck，先看 were 表示的过去时。直接在 were 后加 not，缩写成 weren't，原句后面的 empty at noon 仍要保留，无须再加 do 或 did。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "The boys came back [because it was cold].\n对方括号内的部分提问，保留原人称，写完整问句。",
+      "answers": [
+        "Why did the boys come back?"
+      ],
+      "why": "问的是 because it was cold。问回来的原因，用 Why，came 还原成 come。用 did 表示过去，主语放在 did 后，主要动词改回原形，提问的内容不再重复。",
+      "ref": "3.36"
+    },
+    {
+      "stem": "My little brother could ride a bike at four.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "My little brother couldn't ride a bike at four.",
+        "My little brother could not ride a bike at four."
+      ],
+      "why": "主语是 My little brother，先看 could 表示的过去的能力。直接在 could 后加 not，缩写成 couldn't，原句后面的 ride a bike at four 仍要保留，无须再加 do 或 did。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "The writer was born [in 1979].\n对方括号内的部分提问，保留原人称，写完整问句。（用 When）",
+      "answers": [
+        "When was the writer born?"
+      ],
+      "why": "问的是 in 1979。问出生年份，用 When，将 was 移到主语前面。把原句中这部分换成 When，提问时不再把答案本身写回问句。",
+      "ref": "3.34"
+    },
+    {
+      "stem": "The team will wash and reuse the cups.\n改为一般疑问句，保留原人称，写整句。",
+      "answers": [
+        "Will the team wash and reuse the cups?"
+      ],
+      "why": "主语是 The team，先看 will 表示的将来的安排。把原句中的 will 提到 The team 前，剩下的 wash and reuse the cups 保持原顺序，不能再加 Do。",
+      "ref": "6.24"
+    },
+    {
+      "stem": "The girls went to the museum on foot.（用 walk 改写，保留时间含义）\n写出完整句子。",
+      "answers": [
+        "The girls walked to the museum."
+      ],
+      "why": "went 说明过去，on foot 交代步行，合起来用过去式 walked 表达。地点前的 to 要保留，不再写 on foot。",
+      "ref": "6.17"
+    }
+  ]
+}

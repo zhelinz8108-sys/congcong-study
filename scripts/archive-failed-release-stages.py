@@ -128,7 +128,9 @@ MEDIA_FOLDERS = (
     'content/chinese-six/sealed/pages/sentences', 'content/chinese-six/sealed/pages/writing',
     'content/toefl-temp/audio',
 )
-MEDIA_PLAN = '839c80a0a8b7b3908a6f347a0165fc27f3bad48ca01b52aa593084eb57e5c7dd'
+BASE_MEDIA_PLAN = '839c80a0a8b7b3908a6f347a0165fc27f3bad48ca01b52aa593084eb57e5c7dd'
+MEDIA_PLAN = '265655a73ce6eba62fbbfedcc1d2cfa082250b840e9c90fbacf24cd7983dbf0a'
+MEDIA_PLANS = (BASE_MEDIA_PLAN, MEDIA_PLAN)
 
 
 # These archives predate the final exam and TOEFL practice MP3s. Verify the
@@ -141,19 +143,19 @@ def code_bytes(manifest, playback_sha=None):
     total = sum(metadata[3] for name, metadata in manifest.items()
                if not any(part.startswith(('.env', '.next')) or part in ('.data', 'node_modules') for part in name.split('/'))
                and not name.endswith('.private.json') and not any(name == prefix or name.startswith(prefix + '/') for prefix in excluded))
-    if playback_sha in (PLAYBACK_PLAN, MEDIA_PLAN):
+    if playback_sha in (PLAYBACK_PLAN, *MEDIA_PLANS):
         tracks = {name: manifest[name][3:5] for name in PLAYBACK_NAMES if name in manifest}
-        if playback_sha == MEDIA_PLAN:
+        if playback_sha in MEDIA_PLANS:
             for name in sorted(manifest):
                 if name.rpartition('/')[0] in MEDIA_FOLDERS:
                     tracks[name] = manifest[name][3:5]
-        expected = ARCHIVE_MEDIA_PLAN if playback_sha == MEDIA_PLAN else PLAYBACK_PLAN
+        expected = ARCHIVE_MEDIA_PLAN if playback_sha in MEDIA_PLANS else PLAYBACK_PLAN
         if hashlib.sha256(json.dumps(tracks).encode()).hexdigest() == expected:
             # Match release_payload: a historical authoring copy already
             # represented by a verified public track is not another upload.
             # Leave changed or missing pairs and the distinct 020 recording alone.
             redundant = 0
-            if playback_sha == MEDIA_PLAN:
+            if playback_sha in MEDIA_PLANS:
                 for i in range(1, 101):
                     if i == 20:
                         continue
@@ -370,7 +372,7 @@ def preserve_failed_preflight(releases, data):
 # Only these two obsolete, already stripped source trees retain the same
 # offline recordings. seed-release-upload.py excludes this exact directory.
 # The digest covers every Git filename, byte length and file SHA-256.
-OFFLINE_BASELINE = '1e7b646158418364edc23dcae782ea71aebaea53-52153391550-1'
+OFFLINE_BASELINE = '3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1'
 OFFLINE_RELEASES = ('9a0beac07fc741f55675d4e1b7a310ed84b4affa-50580252926-1',
                     '5df675e3870a3dcccdd3e5108dedc1a6739e50e0-51863207270-1')
 OFFLINE_PATH = Path('src/音频/100个句子记完2000个中考单词-配套音频')

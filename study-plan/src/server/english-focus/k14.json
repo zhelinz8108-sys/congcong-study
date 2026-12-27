@@ -1,0 +1,303 @@
+{
+  "title": "冠词 a、an、the",
+  "guide": [
+    "第一次提到一个可数事物，先听紧跟冠词的词。辅音音素前用 a，元音音素前用 an。",
+    "发音和拼写有时不一致。hour 和 honest 的 h 不发音，useful 的开头则有辅音 /j/。",
+    "双方都知道或前文已经出现的特定事物常用 the。泛指水、纸等材料时，通常不用冠词。",
+    "表示进行棋类或球类运动时，项目名称前通常不加冠词。比较一下乐器名称前常用的 the。",
+    "说排在第几个，序数词前通常用 the。已有 my、his、our 等表所属的词时，不再叠加冠词。"
+  ],
+  "example": "I found an old bag. The bag was empty. 初次介绍一个旧包，看 old 的开头发音用 an。再次提到同一个包时用 the。",
+  "items": [
+    {
+      "stem": "I saw ___ elephant for the first time.（填 a 或 an）",
+      "answers": [
+        "an"
+      ],
+      "why": "elephant 以元音音素开头，意思是一头大象。第一次提到一个可数事物，先听紧跟冠词的词。辅音音素前用 a，元音音素前用 an。所以这里写 an。",
+      "ref": "2.02"
+    },
+    {
+      "stem": "This is ___ yellow bag.",
+      "answers": [
+        "a"
+      ],
+      "why": "yellow 的 y 在词首读辅音，先听 yellow 而非 bag。第一次提到一个可数事物，先听紧跟冠词的词。辅音音素前用 a，元音音素前用 an。因此选 a。",
+      "ref": "2.02",
+      "options": [
+        "an",
+        "two",
+        "a"
+      ]
+    },
+    {
+      "stem": "He is ___ honest boy.（填 a 或 an）",
+      "answers": [
+        "an"
+      ],
+      "why": "honest 的第一个实际发音是元音，不要看到 h 就选 a。发音和拼写有时不一致。hour 和 honest 的 h 不发音，useful 的开头则有辅音 /j/。所以这里写 an。",
+      "ref": "6.35"
+    },
+    {
+      "stem": "I bought a pen. ___ pen is blue.（填冠词）",
+      "answers": [
+        "The"
+      ],
+      "why": "第二句说的仍是刚买的那一支笔。双方都知道或前文已经出现的特定事物常用 the。泛指水、纸等材料时，通常不用冠词。所以这里写 The。",
+      "ref": "6.09"
+    },
+    {
+      "stem": "We play ___ Chinese chess every Friday.（选择冠词）",
+      "answers": [
+        "不填"
+      ],
+      "why": "Chinese chess 是中国象棋，play 后直接接棋类名称。表示进行棋类或球类运动时，项目名称前通常不加冠词。比较一下乐器名称前常用的 the。因此选 不填。",
+      "ref": "4.42",
+      "options": [
+        "the",
+        "不填",
+        "an"
+      ]
+    },
+    {
+      "stem": "She wants to be ___ teacher.（填 a 或 an）",
+      "answers": [
+        "a"
+      ],
+      "why": "teacher 表示一种职业，开头是辅音音素。第一次提到一个可数事物，先听紧跟冠词的词。辅音音素前用 a，元音音素前用 an。所以这里写 a。",
+      "ref": "2.02"
+    },
+    {
+      "stem": "Ben is ___ first pupil to arrive today.（填冠词）",
+      "answers": [
+        "the"
+      ],
+      "why": "first 表示今天到达的顺序，前面没有物主代词。说排在第几个，序数词前通常用 the。已有 my、his、our 等表所属的词时，不再叠加冠词。所以这里写 the。",
+      "ref": "4.29"
+    },
+    {
+      "stem": "It took me ___ hour to finish.",
+      "answers": [
+        "an"
+      ],
+      "why": "hour 指一个小时，发音与 our 相同。发音和拼写有时不一致。hour 和 honest 的 h 不发音，useful 的开头则有辅音 /j/。因此选 an。",
+      "ref": "6.35",
+      "options": [
+        "an",
+        "a",
+        "two"
+      ]
+    },
+    {
+      "stem": "There is some soup here. Please try ___ soup.（填冠词）",
+      "answers": [
+        "the"
+      ],
+      "why": "已经指出眼前这份汤，第二句要特指。双方都知道或前文已经出现的特定事物常用 the。泛指水、纸等材料时，通常不用冠词。所以这里写 the。",
+      "ref": "6.09"
+    },
+    {
+      "stem": "What ___ interesting idea!（填 a 或 an）",
+      "answers": [
+        "an"
+      ],
+      "why": "idea 是单数，紧跟空格的 interesting 也以元音开头。第一次提到一个可数事物，先听紧跟冠词的词。辅音音素前用 a，元音音素前用 an。所以这里写 an。",
+      "ref": "2.02"
+    },
+    {
+      "stem": "What ___ beautiful apple!",
+      "answers": [
+        "a"
+      ],
+      "why": "虽然 apple 以元音开头，直接跟在空格后的是 beautiful。第一次提到一个可数事物，先听紧跟冠词的词。辅音音素前用 a，元音音素前用 an。因此选 a。",
+      "ref": "2.02",
+      "options": [
+        "a",
+        "an",
+        "不填"
+      ]
+    },
+    {
+      "stem": "Paper is ___ useful material.（填 a 或 an）",
+      "answers": [
+        "a"
+      ],
+      "why": "useful 的开头和 you 相似，先发辅音。发音和拼写有时不一致。hour 和 honest 的 h 不发音，useful 的开头则有辅音 /j/。所以这里写 a。",
+      "ref": "6.35"
+    },
+    {
+      "stem": "Lily plays ___ piano after school.（填冠词）",
+      "answers": [
+        "the"
+      ],
+      "why": "piano 是乐器，英语课内说弹钢琴使用 play the piano。表示进行棋类或球类运动时，项目名称前通常不加冠词。比较一下乐器名称前常用的 the。所以这里写 the。",
+      "ref": "4.42"
+    },
+    {
+      "stem": "选择合适的说法。It is ___ birthday.",
+      "answers": [
+        "my tenth"
+      ],
+      "why": "my 已经说明是谁的生日，tenth 前不用再放 the。说排在第几个，序数词前通常用 the。已有 my、his、our 等表所属的词时，不再叠加冠词。因此选 my tenth。",
+      "ref": "4.29",
+      "options": [
+        "the my tenth",
+        "my the tenth",
+        "my tenth"
+      ]
+    },
+    {
+      "stem": "Which water? “Please give me ___ water in this cup.”（填冠词）",
+      "answers": [
+        "the"
+      ],
+      "why": "in this cup 限定这杯水，不能笼统理解成任何水。双方都知道或前文已经出现的特定事物常用 the。泛指水、纸等材料时，通常不用冠词。所以这里写 the。",
+      "ref": "6.09"
+    },
+    {
+      "stem": "Mum wrote ___ email to me.（填 a 或 an）",
+      "answers": [
+        "an"
+      ],
+      "why": "email 指一封电子邮件，开头的 e 读长元音。第一次提到一个可数事物，先听紧跟冠词的词。辅音音素前用 a，元音音素前用 an。所以这里写 an。",
+      "ref": "2.02"
+    },
+    {
+      "stem": "Dad bought ___ new umbrella this morning.",
+      "answers": [
+        "a"
+      ],
+      "why": "umbrella 前插入了 new，冠词紧挨着 n 的发音。第一次提到一个可数事物，先听紧跟冠词的词。辅音音素前用 a，元音音素前用 an。因此选 a。",
+      "ref": "2.02",
+      "options": [
+        "an",
+        "a",
+        "不填"
+      ]
+    },
+    {
+      "stem": "改正括号里的词。The trip took [a] hour and a half. → ___",
+      "answers": [
+        "an"
+      ],
+      "why": "一个半小时里第一个冠词修饰 hour，half 前的 a 保持不变。发音和拼写有时不一致。hour 和 honest 的 h 不发音，useful 的开头则有辅音 /j/。所以这里写 an。",
+      "ref": "6.35"
+    },
+    {
+      "stem": "Grandpa has a dog and a cat. ___ cat sleeps on his chair.（填冠词）",
+      "answers": [
+        "The"
+      ],
+      "why": "第二句指爷爷养的那只猫，前一句给出了明确对象。双方都知道或前文已经出现的特定事物常用 the。泛指水、纸等材料时，通常不用冠词。所以这里写 The。",
+      "ref": "6.09"
+    },
+    {
+      "stem": "改错，删去一个多余的单词。The boys play the football here.（指踢足球）请写完整句。\n___",
+      "answers": [
+        "The boys play football here."
+      ],
+      "why": "句首 The 限定男孩们，要删掉的是 football 前面的 the。表示进行棋类或球类运动时，项目名称前通常不加冠词。比较一下乐器名称前常用的 the。所以这里写 The boys play football here。",
+      "ref": "4.42"
+    },
+    {
+      "stem": "“Was it ___ honest mistake?” “Yes. He didn’t know the answer.”",
+      "answers": [
+        "an"
+      ],
+      "why": "一个无心的错误用 honest 修饰 mistake，冠词跟着 honest 的实际发音选。发音和拼写有时不一致。hour 和 honest 的 h 不发音，useful 的开头则有辅音 /j/。因此选 an。",
+      "ref": "6.35",
+      "options": [
+        "a",
+        "不填",
+        "an"
+      ]
+    },
+    {
+      "stem": "Mrs Li gave me a box. I opened ___ box and found a card.（填冠词）",
+      "answers": [
+        "the"
+      ],
+      "why": "动作者从老师换成我，盒子却仍是前面给的那一个。双方都知道或前文已经出现的特定事物常用 the。泛指水、纸等材料时，通常不用冠词。所以这里写 the。",
+      "ref": "6.09"
+    },
+    {
+      "stem": "只改括号里的词。It was [an] one-day trip. → ___",
+      "answers": [
+        "a"
+      ],
+      "why": "one 的开头是辅音 /w/，拼写的 o 不能决定冠词。第一次提到一个可数事物，先听紧跟冠词的词。辅音音素前用 a，元音音素前用 an。所以这里写 a。",
+      "ref": "2.02"
+    },
+    {
+      "stem": "填冠词。Our classroom is on ___ third floor.",
+      "answers": [
+        "the"
+      ],
+      "why": "Our 修饰 classroom，third 修饰 floor，两个名词的限定词不能混用。说排在第几个，序数词前通常用 the。已有 my、his、our 等表所属的词时，不再叠加冠词。所以这里写 the。",
+      "ref": "4.29"
+    },
+    {
+      "stem": "在字母前选冠词。There is ___ “m” in the word “dream”.（表达一个）",
+      "answers": [
+        "an"
+      ],
+      "why": "字母 m 的读音是 /em/，第一个音素是元音。第一次提到一个可数事物，先听紧跟冠词的词。辅音音素前用 a，元音音素前用 an。因此选 an。",
+      "ref": "2.02",
+      "options": [
+        "an",
+        "a",
+        "the"
+      ]
+    },
+    {
+      "stem": "选出正确的一组。We play ① ___ basketball and practise ② ___ piano.",
+      "answers": [
+        "不填, the"
+      ],
+      "why": "basketball 是球类项目，piano 是乐器，两处处理不同。表示进行棋类或球类运动时，项目名称前通常不加冠词。比较一下乐器名称前常用的 the。因此选 不填, the。",
+      "ref": "4.42",
+      "options": [
+        "the, 不填",
+        "不填, the",
+        "the, the"
+      ]
+    },
+    {
+      "stem": "选最合适的一组。① ___ water is important to us. Don’t waste ② ___ water in this bottle.",
+      "answers": [
+        "不填, the"
+      ],
+      "why": "第一句泛指水，第二句限定瓶里的水，不能把 water 当作可数个体。双方都知道或前文已经出现的特定事物常用 the。泛指水、纸等材料时，通常不用冠词。因此选 不填, the。",
+      "ref": "6.09",
+      "options": [
+        "the, a",
+        "an, the",
+        "不填, the"
+      ]
+    },
+    {
+      "stem": "将 an old bag 中的 old 换成 useful，只写改好的短语。\n___",
+      "answers": [
+        "a useful bag"
+      ],
+      "why": "old 的开头是元音，换成 useful 后冠词也要跟着变化。发音和拼写有时不一致。hour 和 honest 的 h 不发音，useful 的开头则有辅音 /j/。所以这里写 a useful bag。",
+      "ref": "6.35"
+    },
+    {
+      "stem": "改正括号内的部分。This is [the our second] visit to Suzhou. → ___",
+      "answers": [
+        "our second"
+      ],
+      "why": "our 已经指明是谁的第二次参观，保留 our 和 second 即可。说排在第几个，序数词前通常用 the。已有 my、his、our 等表所属的词时，不再叠加冠词。所以这里写 our second。",
+      "ref": "4.29"
+    },
+    {
+      "stem": "“What is it?” “It’s ___ old radio. My uncle gave it to me.”（填 a 或 an）",
+      "answers": [
+        "an"
+      ],
+      "why": "radio 本身以辅音开头，但中间的 old 改变了要听的第一个音。第一次提到一个可数事物，先听紧跟冠词的词。辅音音素前用 a，元音音素前用 an。所以这里写 an。",
+      "ref": "2.02"
+    }
+  ]
+}

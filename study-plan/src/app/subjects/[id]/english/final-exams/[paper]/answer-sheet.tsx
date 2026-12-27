@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { bands as listeningBands, criteria, examRevision, letter, skillFor as listeningSkillFor, skills as listeningSkills,
   sprintBands, sprintSkills, writtenBands, writtenPdf, writtenSkillFor, writtenSkills, writingGuide, type ListeningPaper,
   type Assessment, type EnglishPaper, type Explanation, type Prompt } from "@/lib/english-finals";
+import { examTargets, focusTitle } from "@/lib/english-focus";
 import { blank, score, useAttempt, PreviousAttempt } from "../progress";
 import s from "../exams.module.css";
 
@@ -58,8 +59,8 @@ function Gap({ id, value, disabled, set }: {
   </span>;
 }
 
-function Item({ question: q, response, set, mark, base, disabled, matching, written }: {
-  question: Prompt; response: string; set: (text: string) => void; mark?: Explanation;
+function Item({ paperNumber, question: q, response, set, mark, base, disabled, matching, written }: {
+  paperNumber: number; question: Prompt; response: string; set: (text: string) => void; mark?: Explanation;
   base: string; disabled: boolean; matching: boolean; written: boolean;
 }) {
   const group = "question-" + q.id;
@@ -88,6 +89,11 @@ function Item({ question: q, response, set, mark, base, disabled, matching, writ
       <p>参考答案　{written && q.options.length > 0 ? letter(q.options.indexOf(mark.answers[0])) + ". " : ""}{mark.answers.join(" / ")}</p>
       {mark.script && <p className={s.text} lang="en">{mark.script}</p>}
       <p>{mark.why}</p>
+      {!mark.correct && <nav className={s.focusLinks} aria-label="专项突破">
+        {(mark.focus ?? examTargets(paperNumber, q.id, mark.point, "", q.stem)).map(id =>
+          <Link prefetch={false} href={base + "/focus/" + id + "?point=" + mark.point} key={id}>
+            练习 · {focusTitle(id)} →</Link>)}
+      </nav>}
       <Topic point={mark.point} base={base} label={mark.lesson} />
       {mark.related && <div><Topic point={mark.related.point} base={base} label={mark.related.lesson} /></div>}
     </div>}
@@ -213,7 +219,7 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
             <p key={entry}><b>{letter(i)}.</b> {entry}</p>)}</div>}
           {report?.scripts[index] && <div className={s.transcript}><strong>听力原文</strong><p lang="en">{report.scripts[index]}</p></div>}
           {(listening || index !== gapSection || report) && section.questions.map(q =>
-            <Item key={q.id} question={q} response={answers[q.id - 1]} set={value => answer(q.id, value)}
+            <Item key={q.id} paperNumber={paper.number} question={q} response={answers[q.id - 1]} set={value => answer(q.id, value)}
               mark={report?.marks[q.id - 1]} base={base} disabled={blocked} matching={section.bank.length > 0} written={!listening} />)}
         </section>)}
     </div>)}
@@ -245,6 +251,7 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
           <h3>参考范文</h3>
           <p className={s.passage} lang="en">{report.model}</p>
           <p>{report.tip}</p>
+          <Link prefetch={false} href={base + "/focus/t15"}>作文专项练习 →</Link>
           <Topic point={report.point} base={base} label="回看写作方法" />
         </div>}
       </section>

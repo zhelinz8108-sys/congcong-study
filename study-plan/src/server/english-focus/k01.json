@@ -1,0 +1,302 @@
+{
+  "title": "一般现在时",
+  "guide": [
+    "描述习惯或事实时，I、you 和复数主语后用动词原形。先圈出主语，再选词形。",
+    "一个人或一件事作主语时，常用动词的第三人称单数形式。不要只看离动词最近的名词。",
+    "问平时做不做某事，一般用 Do 或 Does 开头。助动词已经与主语配对，后面用动词原形。",
+    "否定动作时用 don’t 或 doesn’t 加原形，不能在助动词和后面的动词上都加 s。",
+    "说明现在的身份或状态，用 am、is、are。I 配 am，单数第三人称配 is，you 或复数配 are。",
+    "先分清现在的习惯和过去的经历。即使上一句写的是过去，谈如今的习惯也要换回一般现在时。"
+  ],
+  "example": "Ann walks to school. Does she walk home, too? 第一处 walks 直接说明习惯。提问时 does 已跟着主语变化，后面还原为 walk。",
+  "items": [
+    {
+      "stem": "I ___ (help) Dad cook on Sundays.",
+      "answers": [
+        "help"
+      ],
+      "why": "on Sundays 说每个星期日，做事的人是我。描述习惯或事实时，I、you 和复数主语后用动词原形。先圈出主语，再选词形。所以这里写 help。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "Mia ___ a notebook for new words.",
+      "answers": [
+        "keeps"
+      ],
+      "why": "Mia 一个人长期这样做，keep 表示保留。一个人或一件事作主语时，常用动词的第三人称单数形式。不要只看离动词最近的名词。因此选 keeps。",
+      "ref": "8.22",
+      "options": [
+        "keep",
+        "keeps",
+        "keeping"
+      ]
+    },
+    {
+      "stem": "My little cousins ___ (be) both good at chess.",
+      "answers": [
+        "are"
+      ],
+      "why": "cousins 末尾的 s 和 both 都表明有两个孩子。说明现在的身份或状态，用 am、is、are。I 配 am，单数第三人称配 is，you 或复数配 are。所以这里写 are。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "___ you sing in the school play every year?",
+      "answers": [
+        "Do"
+      ],
+      "why": "sing 是具体动作，主语是 you。问平时做不做某事，一般用 Do 或 Does 开头。助动词已经与主语配对，后面用动词原形。因此选 Do。",
+      "ref": "8.29",
+      "options": [
+        "Do",
+        "Does",
+        "Are"
+      ]
+    },
+    {
+      "stem": "Our bus usually ___ (come) at eight.",
+      "answers": [
+        "comes"
+      ],
+      "why": "发车有固定时间，our 修饰的是一辆车。一个人或一件事作主语时，常用动词的第三人称单数形式。不要只看离动词最近的名词。所以这里写 comes。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "They ___ buy new bags every week.（填缩写）",
+      "answers": [
+        "don't"
+      ],
+      "why": "they 指几个人，buy 前缺否定助动词。否定动作时用 don’t 或 doesn’t 加原形，不能在助动词和后面的动词上都加 s。因此选 don't。",
+      "ref": "8.29",
+      "options": [
+        "doesn't",
+        "aren't",
+        "don't"
+      ]
+    },
+    {
+      "stem": "Liu and I often ___ (read) stories after lunch.",
+      "answers": [
+        "read"
+      ],
+      "why": "两个人共同阅读，and 连接两个主语。描述习惯或事实时，I、you 和复数主语后用动词原形。先圈出主语，再选词形。所以这里写 read。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "I ___ (be) ready for class every morning.",
+      "answers": [
+        "am"
+      ],
+      "why": "ready 是形容词，表示我每天早晨的状态。说明现在的身份或状态，用 am、is、are。I 配 am，单数第三人称配 is，you 或复数配 are。所以这里写 am。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "Does your aunt ___ (work) from home on Fridays?",
+      "answers": [
+        "work"
+      ],
+      "why": "问阿姨每周五是否在家办公，注意 Does。问平时做不做某事，一般用 Do 或 Does 开头。助动词已经与主语配对，后面用动词原形。所以这里写 work。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "A good friend ___ to you.",
+      "answers": [
+        "listens"
+      ],
+      "why": "泛指一个好朋友，核心名词 friend 是单数。一个人或一件事作主语时，常用动词的第三人称单数形式。不要只看离动词最近的名词。因此选 listens。",
+      "ref": "8.22",
+      "options": [
+        "listen",
+        "listening",
+        "listens"
+      ]
+    },
+    {
+      "stem": "Each of the boys ___ a part in our show.",
+      "answers": [
+        "has"
+      ],
+      "why": "each 表示每一个，boys 在 of 后面。一个人或一件事作主语时，常用动词的第三人称单数形式。不要只看离动词最近的名词。因此选 has。",
+      "ref": "2.25",
+      "options": [
+        "have",
+        "has",
+        "are"
+      ]
+    },
+    {
+      "stem": "My brother and his friend ___ (take) turns at the door every day.",
+      "answers": [
+        "take"
+      ],
+      "why": "弟弟和朋友轮流值日，合起来可换成 they。描述习惯或事实时，I、you 和复数主语后用动词原形。先圈出主语，再选词形。所以这里写 take。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "How often ___ (do) your mum call Grandma?",
+      "answers": [
+        "does"
+      ],
+      "why": "问妈妈打电话的频率，mum 可换成 she。问平时做不做某事，一般用 Do 或 Does 开头。助动词已经与主语配对，后面用动词原形。所以这里写 does。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "改正括号里的词。He doesn’t [takes] the bus on sunny days. → ___",
+      "answers": [
+        "take"
+      ],
+      "why": "句中已经有 doesn’t，错误在 takes 重复变化。否定动作时用 don’t 或 doesn’t 加原形，不能在助动词和后面的动词上都加 s。所以这里写 take。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "The pictures in this book ___ from our art room.",
+      "answers": [
+        "are"
+      ],
+      "why": "in this book 只说明图在哪里，主语是 pictures。说明现在的身份或状态，用 am、is、are。I 配 am，单数第三人称配 is，you 或复数配 are。因此选 are。",
+      "ref": "1.28",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ]
+    },
+    {
+      "stem": "That woman with two bags always ___ (bring) us books.",
+      "answers": [
+        "brings"
+      ],
+      "why": "with two bags 描述一位女士，主语仍是 woman。一个人或一件事作主语时，常用动词的第三人称单数形式。不要只看离动词最近的名词。所以这里写 brings。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "You and Jack ___ the same hobby.",
+      "answers": [
+        "have"
+      ],
+      "why": "You and Jack 合起来相当于你们两人。描述习惯或事实时，I、you 和复数主语后用动词原形。先圈出主语，再选词形。因此选 have。",
+      "ref": "8.22",
+      "options": [
+        "has",
+        "have",
+        "is"
+      ]
+    },
+    {
+      "stem": "“Do the girls make these cards every week?” “Yes, they ___.”",
+      "answers": [
+        "do"
+      ],
+      "why": "问句用 Do 提问，简答要呼应，不能换成 are。问平时做不做某事，一般用 Do 或 Does 开头。助动词已经与主语配对，后面用动词原形。所以这里写 do。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "One of my pencils ___ (be) too short now.",
+      "answers": [
+        "is"
+      ],
+      "why": "这里说其中的一支，one 决定单数。说明现在的身份或状态，用 am、is、are。I 配 am，单数第三人称配 is，you 或复数配 are。所以这里写 is。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "We walk there. We ___ (not drive) to the park on Sundays.",
+      "answers": [
+        "don't drive",
+        "do not drive"
+      ],
+      "why": "步行和开车相对，主语 we 要用复数形式的助动词。否定动作时用 don’t 或 doesn’t 加原形，不能在助动词和后面的动词上都加 s。所以这里写 don't drive。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "I walked to school last year. These days I ___ (ride) a bike every morning.",
+      "answers": [
+        "ride"
+      ],
+      "why": "last year 只管前一句，these days 和 every morning 指现在的习惯。先分清现在的习惯和过去的经历。即使上一句写的是过去，谈如今的习惯也要换回一般现在时。所以这里写 ride。",
+      "ref": "1.30"
+    },
+    {
+      "stem": "The boy behind my friends ___ the way. He goes there every day.",
+      "answers": [
+        "knows"
+      ],
+      "why": "每天经过这里，认路的是 boy 一个人。一个人或一件事作主语时，常用动词的第三人称单数形式。不要只看离动词最近的名词。因此选 knows。",
+      "ref": "8.22",
+      "options": [
+        "know",
+        "knew",
+        "knows"
+      ]
+    },
+    {
+      "stem": "只把句子改成否定句。Jane eats meat at school.\n___",
+      "answers": [
+        "Jane doesn't eat meat at school.",
+        "Jane does not eat meat at school."
+      ],
+      "why": "Jane 是一人，eats 的单数标记要转到 does 上。否定动作时用 don’t 或 doesn’t 加原形，不能在助动词和后面的动词上都加 s。所以这里写 Jane doesn't eat meat at school。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "只改为一般疑问句。The children feed the birds on Fridays.\n___",
+      "answers": [
+        "Do the children feed the birds on Fridays?"
+      ],
+      "why": "children 是复数，提问后 feed 保持原形。问平时做不做某事，一般用 Do 或 Does 开头。助动词已经与主语配对，后面用动词原形。所以这里写 Do the children feed the birds on Fridays。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "The first of these two trains ___ (leave) at seven every day.",
+      "answers": [
+        "leaves"
+      ],
+      "why": "the first 指两班车里的第一班，不按 trains 选复数。一个人或一件事作主语时，常用动词的第三人称单数形式。不要只看离动词最近的名词。所以这里写 leaves。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "Mum walks to the shop, but Dad and I ___ (go) by bus most days.",
+      "answers": [
+        "go"
+      ],
+      "why": "but 后换成爸爸和我，不能照搬 walks 的词尾。描述习惯或事实时，I、you 和复数主语后用动词原形。先圈出主语，再选词形。所以这里写 go。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "“Where does your sister live?” “She ___ near the river.”",
+      "answers": [
+        "lives"
+      ],
+      "why": "只看答句，主语 she 后没有助动词，live 需加 s。一个人或一件事作主语时，常用动词的第三人称单数形式。不要只看离动词最近的名词。因此选 lives。",
+      "ref": "8.22",
+      "options": [
+        "lives",
+        "live",
+        "living"
+      ]
+    },
+    {
+      "stem": "Long ago people wrote letters. Now my uncle ___ (send) an email every week.",
+      "answers": [
+        "sends"
+      ],
+      "why": "从 long ago 切到 now，每周发邮件的是叔叔一人。先分清现在的习惯和过去的经历。即使上一句写的是过去，谈如今的习惯也要换回一般现在时。所以这里写 sends。",
+      "ref": "1.30"
+    },
+    {
+      "stem": "My grandparents ___ (be) always happy when I come home.",
+      "answers": [
+        "are"
+      ],
+      "why": "when 后的 I 属于另一部分，主句说祖父母两人的心情。说明现在的身份或状态，用 am、is、are。I 配 am，单数第三人称配 is，you 或复数配 are。所以这里写 are。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "用括号提示补全。Ann likes pears, but her two sisters ___ (not like) them.",
+      "answers": [
+        "don't like",
+        "do not like"
+      ],
+      "why": "转折后主语变成两位姐妹，第二个 like 要否定。否定动作时用 don’t 或 doesn’t 加原形，不能在助动词和后面的动词上都加 s。所以这里写 don't like。",
+      "ref": "8.29"
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "title": "语音辨析",
+  "guide": [
+    "先听完整句，再单独读目标词。比较声音时先听开头，再听元音和结尾，不能只比相同字母。",
+    "过去式 -ed 的读音看原形的最后一个音。/t/ 或 /d/ 后加 /ɪd/，其余清辅音后读 /t/，元音和其余浊辅音后读 /d/。",
+    "这里按常见英式发音判断。停顿要保留完整意思，把时间、地点、原因当作一个个小组来读。"
+  ],
+  "example": "They looked and smiled. look 最后是清辅音 /k/，所以 looked 读 /t/ 结尾。smile 的尾音是 /l/，所以 smiled 读 /d/ 结尾。",
+  "items": [
+    {
+      "stem": "听例句。哪一个动词的 -ed 要单独读一拍？",
+      "answers": [
+        "waited"
+      ],
+      "why": "wait 以 /t/ 收尾，waited 末尾加 /ɪd/，多出一拍。laugh 和 look 的尾音分别是 /f/、/k/，加 -ed 只读 /t/。",
+      "ref": "1.44",
+      "options": [
+        "waited",
+        "looked",
+        "laughed"
+      ],
+      "audio": "We waited, looked at the picture and laughed."
+    },
+    {
+      "stem": "哪个词的 -ed 与 played 的词尾读音相同？",
+      "answers": [
+        "showed"
+      ],
+      "why": "play 和 show 都以元音收尾，后面的 -ed 读 /d/。wash 尾音是 /ʃ/，visited 中的 -ed 要多读一拍。",
+      "ref": "1.43",
+      "options": [
+        "showed",
+        "washed",
+        "visited"
+      ],
+      "audio": "We played outside and showed Mum our new kite."
+    },
+    {
+      "stem": "请找出 -ed 读 /t/ 的词。",
+      "answers": [
+        "picked"
+      ],
+      "why": "先去掉 -ed，听 pick 的尾音 /k/。它是清辅音，所以 picked 的词尾读 /t/。painted 多一拍，called 则以 /d/ 收尾。",
+      "ref": "1.42",
+      "options": [
+        "picked",
+        "painted",
+        "called"
+      ],
+      "audio": "I picked up the brush and painted the gate."
+    },
+    {
+      "stem": "听句中的两个长元音。哪组字母在两个词中都发 /iː/？",
+      "answers": [
+        "green 和 feet 中的 ee"
+      ],
+      "why": "green 与 feet 中的 ee 都是长元音 /iː/。red、ten 中的 e 读 /e/，fish、sit 中的 i 读短元音 /ɪ/。",
+      "ref": "1.45",
+      "options": [
+        "red 和 ten 中的 e",
+        "fish 和 sit 中的 i",
+        "green 和 feet 中的 ee"
+      ],
+      "audio": "I have green shoes on my feet."
+    },
+    {
+      "stem": "哪个词和 bread 中的 ea 同音？",
+      "answers": [
+        "head"
+      ],
+      "why": "bread 和 head 的 ea 都发 /e/，声音短，嘴比读 /iː/ 时张得大些。tea 和 meat 的 ea 都发长音 /iː/。",
+      "ref": "2.40",
+      "options": [
+        "tea",
+        "head",
+        "meat"
+      ],
+      "audio": "I put a bag of bread on my head."
+    },
+    {
+      "stem": "哪一项和 farm 中 ar 的英式读音相同？",
+      "answers": [
+        "star"
+      ],
+      "why": "按常见英式发音，farm 和 star 中的 ar 都读 /ɑː/。warm 受前面 w 的影响，元音与 small 相近，读 /ɔː/。",
+      "ref": "3.47",
+      "options": [
+        "small",
+        "star",
+        "warm"
+      ],
+      "audio": "We saw a star above the farm."
+    },
+    {
+      "stem": "听句末的 teacher。哪一个词的结尾 er 也这样读？",
+      "answers": [
+        "farmer"
+      ],
+      "why": "teacher 和 farmer 的重音都在前面，末尾的 er 轻读为 /ə/。term 和单独重读的 her 里 er 是长音 /ɜː/。",
+      "ref": "4.47",
+      "options": [
+        "farmer",
+        "her（重读）",
+        "term"
+      ],
+      "audio": "The little farmer waved to the teacher."
+    },
+    {
+      "stem": "bird 中的 ir 和哪个词中的 ir 同音？",
+      "answers": [
+        "shirt"
+      ],
+      "why": "bird 和 shirt 中的 ir 都在重读音节里，英式发音为 /ɜː/。fire 和 tired 虽然也写着 ir，元音却不同。",
+      "ref": "5.37",
+      "options": [
+        "tired",
+        "fire",
+        "shirt"
+      ],
+      "audio": "A bird landed on my shirt."
+    },
+    {
+      "stem": "听句子，车子丢了哪一个部件？选出带长元音 /iː/ 的词。",
+      "answers": [
+        "wheel"
+      ],
+      "why": "wheel 的 ee 发 /iː/，意思是车轮。开头的 Will 是短音 /ɪ/，well 的元音则是 /e/，不能只认首尾辅音。",
+      "ref": "5.38",
+      "options": [
+        "will",
+        "wheel",
+        "well"
+      ],
+      "audio": "Will you help me find the missing wheel?"
+    },
+    {
+      "stem": "哪个词与 turn 中 ur 的元音相同？",
+      "answers": [
+        "nurse"
+      ],
+      "why": "turn 和 nurse 中的 ur 都读长音 /ɜː/。bus 的元音是 /ʌ/，put 的元音是 /ʊ/。注意比较声音，不能只看字母 u。",
+      "ref": "7.30",
+      "options": [
+        "nurse",
+        "bus",
+        "put"
+      ],
+      "audio": "Turn left and ask the nurse."
+    },
+    {
+      "stem": "根据词尾发音，哪一个词与另外两个不同？",
+      "answers": [
+        "opened"
+      ],
+      "why": "open 末尾是浊辅音 /n/，所以 opened 以 /d/ 收尾。help 和 dance 的尾音为 /p/、/s/，后接 -ed 都读 /t/。",
+      "ref": "2.41",
+      "options": [
+        "danced",
+        "opened",
+        "helped"
+      ],
+      "audio": "We opened the door, helped Dad and danced together."
+    },
+    {
+      "stem": "哪一对动词变成过去式后都多了一个音节？",
+      "answers": [
+        "shout 和 end"
+      ],
+      "why": "shout 的最后一个音是 /t/，end 的最后一个音是 /d/，都要加 /ɪd/。另两组中的 play 和 ask 变成过去式时都不多一拍。",
+      "ref": "2.42",
+      "options": [
+        "need 和 play",
+        "ask 和 start",
+        "shout 和 end"
+      ],
+      "audio": "The children shouted when the game ended."
+    },
+    {
+      "stem": "听句中三个含 ea 的词。哪一个的元音不同？",
+      "answers": [
+        "great"
+      ],
+      "why": "eat 与 peaches 中的 ea 读 /iː/，great 中的 ea 却是 /eɪ/，与 day 的元音相同。三词的 ea 不能一概读成长音。",
+      "ref": "2.40",
+      "options": [
+        "eat",
+        "peaches",
+        "great"
+      ],
+      "audio": "It was great to eat those peaches."
+    },
+    {
+      "stem": "请听开头辅音。哪个词含 /p/，而且与 dark 押韵？",
+      "answers": [
+        "park"
+      ],
+      "why": "park 与 dark 的后半部分同为 /ɑːk/，开头分别是 /p/ 和 /d/。part 开头虽对，最后一个音却是 /t/，不押韵。",
+      "ref": "3.50",
+      "options": [
+        "part",
+        "park",
+        "dark"
+      ],
+      "audio": "The park looks dark after eight."
+    },
+    {
+      "stem": "听例句。哪个词中的 or 与 short 同音？",
+      "answers": [
+        "sport"
+      ],
+      "why": "short 和 sport 中的 or 在英式发音里读 /ɔː/。word 和 work 中 or 前有 w，这两词的元音都读 /ɜː/。",
+      "ref": "6.39",
+      "options": [
+        "word",
+        "work",
+        "sport"
+      ],
+      "audio": "Sport is the last word on this short list."
+    },
+    {
+      "stem": "从例句里找出和 burn 的元音相同、表示“疼”的单词，写原形。",
+      "answers": [
+        "hurt"
+      ],
+      "why": "burn 中的 ur 读 /ɜː/，hurt 中的 ur 也发这个音。题目问“疼”而非“烧伤”。问句有 Does，空中应写原形 hurt。",
+      "ref": "7.31",
+      "audio": "Does your hand hurt after that little burn?"
+    },
+    {
+      "stem": "按句中的时间线索，哪个词和这里的 read 完全同音？",
+      "answers": [
+        "red"
+      ],
+      "why": "Yesterday 表明事情已经发生，read 作过去式读 /red/。red 也只有一个音节。ready 虽以相似的声音开头，却多一拍。",
+      "ref": "3.48",
+      "options": [
+        "red",
+        "ride",
+        "ready"
+      ],
+      "audio": "Yesterday I read a story about a red fox."
+    },
+    {
+      "stem": "哪个问句里，末尾的 for 通常要强读？",
+      "answers": [
+        "Who are these flowers for?"
+      ],
+      "why": "for 放在句末，后面没有紧跟宾语，通常强读 /fɔː/。在 for a minute 和 for me 中间，普通语速下它常常轻读。",
+      "ref": "6.40",
+      "options": [
+        "Can you wait for a minute?",
+        "Who are these flowers for?",
+        "Do you have a bag for me?"
+      ],
+      "audio": "I bought some flowers. Who are these flowers for?"
+    },
+    {
+      "stem": "哪一组两个词的重读元音相同？",
+      "answers": [
+        "girl 和 purple"
+      ],
+      "why": "girl 里的 ir 和 purple 里的 ur 都可以读 /ɜː/。first 与 fine 的元音不同，third 的 ir 与 three 的 ee 也不同。",
+      "ref": "5.37",
+      "options": [
+        "first 和 fine",
+        "third 和 three",
+        "girl 和 purple"
+      ],
+      "audio": "The girl in purple came third."
+    },
+    {
+      "stem": "听例句中的数字。哪个词和数字里的长元音相同？",
+      "answers": [
+        "tree"
+      ],
+      "why": "数字 three 中的 ee 发长音 /iː/，tree 也含这个音。bread 的 ea 读 /e/，fish 中的 i 是短音 /ɪ/。",
+      "ref": "1.45",
+      "options": [
+        "fish",
+        "tree",
+        "bread"
+      ],
+      "audio": "We planted three trees by the river."
+    },
+    {
+      "stem": "比较三个动词的 -ed。先听轻的 /t/，再找出读 /d/ 的那一个。",
+      "answers": [
+        "stayed"
+      ],
+      "why": "miss 和 stop 的尾音分别是 /s/、/p/，加 -ed 时都是 /t/。stay 末尾是元音 /eɪ/，所以 stayed 结尾读 /d/。",
+      "ref": "2.41",
+      "options": [
+        "stayed",
+        "stopped",
+        "missed"
+      ],
+      "audio": "We missed the bus, stopped at a shop and stayed there."
+    },
+    {
+      "stem": "句中有三个过去式。哪一个比原形多了一个音节？",
+      "answers": [
+        "collected"
+      ],
+      "why": "collect 以 /t/ 结尾，collected 的 -ed 读 /ɪd/。carry 本来就有两拍，变为 carried 后仍为两拍，拼写变化不等于多一拍。",
+      "ref": "2.42",
+      "options": [
+        "collected",
+        "cleaned",
+        "carried"
+      ],
+      "audio": "We collected leaves, cleaned the path and carried the bags home."
+    },
+    {
+      "stem": "听句子，结合 did 判断，空缺词的发音怎样写？Did you ___ the email last night? 选音标。",
+      "answers": [
+        "/riːd/"
+      ],
+      "why": "过去的时间由 Did 表示，后面的 read 保持原形，读 /riːd/。没有 did 的肯定句里，表示昨晚读了才会读成 /red/。",
+      "ref": "8.32",
+      "options": [
+        "/red/",
+        "/riːd/",
+        "/riːdz/"
+      ],
+      "audio": "Did you read the email last night?"
+    },
+    {
+      "stem": "读到转折处稍停，哪种分组最清楚？",
+      "answers": [
+        "I tried to help / but I broke the cup."
+      ],
+      "why": "前半句写想帮忙，but 引出相反的结果。在 but 前换一口气最合适。不要把 to help 拆开，也不要在 broke 和宾语之间停顿。",
+      "ref": "8.33",
+      "options": [
+        "I tried to / help but I broke the cup.",
+        "I tried to help but I broke / the cup.",
+        "I tried to help / but I broke the cup."
+      ],
+      "audio": "I tried to help, but I broke the cup."
+    },
+    {
+      "stem": "听例句，选出能完整保留地点短语、在时间短语前停顿的读法。",
+      "answers": [
+        "We met at the school gate / at eight."
+      ],
+      "why": "地点是 at the school gate，school 和 gate 合起来指校门。接下来 at eight 才是时间，适合在第二个 at 前稍停。",
+      "ref": "8.34",
+      "options": [
+        "We met at the school / gate at eight.",
+        "We met at / the school gate at eight.",
+        "We met at the school gate / at eight."
+      ],
+      "audio": "We met at the school gate at eight."
+    },
+    {
+      "stem": "听句末的 dinner，哪个单词最后一个音节的元音和它相同？",
+      "answers": [
+        "water"
+      ],
+      "why": "常见英式读法中 dinner 与 water 的最后一个音节都不重读，末尾的 er 都读 /ə/。thirteen 末尾是长音，birthday 末尾是 /eɪ/。",
+      "ref": "4.47",
+      "options": [
+        "water",
+        "thirteen",
+        "birthday"
+      ],
+      "audio": "My sister brought water for dinner."
+    },
+    {
+      "stem": "句中的 or 和 work，哪一个与 four 中的元音相同？按常见英式读法，or 单独重读。",
+      "answers": [
+        "or"
+      ],
+      "why": "题目指定单独重读，or 的元音为 /ɔː/，与 four 相同。work 不能按拼写直接套用这个音，它的元音是 /ɜː/。",
+      "ref": "6.39",
+      "options": [
+        "两个都相同",
+        "work",
+        "or"
+      ],
+      "audio": "Do you work for three days or four?"
+    },
+    {
+      "stem": "听句子，找出与 bird 押韵、意思是“单词”的词。写出英文。",
+      "answers": [
+        "word"
+      ],
+      "why": "bird 与 word 虽然分别写 ir 和 or，英式读音中都以 /ɜːd/ 结尾。结合 write 和“单词”的意思，写出 word。",
+      "ref": "7.31",
+      "audio": "Write the word for this little bird."
+    },
+    {
+      "stem": "找出例句中最后读 /t/，而且原形以字母 e 结尾的过去式。",
+      "answers": [
+        "liked"
+      ],
+      "why": "asked 和 liked 的 -ed 都读 /t/，但原形 ask 不以 e 结尾。smile 末尾是 e，发音却以 /l/ 收尾，过去式词尾读 /d/。",
+      "ref": "1.42",
+      "options": [
+        "smiled",
+        "liked",
+        "asked"
+      ],
+      "audio": "I asked about the show. She smiled and said she liked it."
+    },
+    {
+      "stem": "听通知，在不拆开介词短语的前提下，把请求和原因分开。",
+      "answers": [
+        "Please bring a cup / because we want to save paper."
+      ],
+      "why": "先听请求的完整内容 bring a cup，再看 because 引出的原因。后两个读法都在原因内部停顿，没能把请求和原因分开。",
+      "ref": "8.34",
+      "options": [
+        "Please bring a cup / because we want to save paper.",
+        "Please bring a cup because we want to save / paper.",
+        "Please bring a cup because we want / to save paper."
+      ],
+      "audio": "Please bring a cup because we want to save paper."
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "title": "第三人称单数",
+  "guide": [
+    "讲平时的动作，he、she、it 或一个人和一件东西作主语时，多数动词直接在原形后加 s。",
+    "watch、wash、miss、fix 等词的第三人称单数要加 es。还要记住 go 变 goes，do 变 does。",
+    "辅音字母加 y 结尾时，改 y 为 i 再加 es。元音字母加 y 时，不改 y，直接加 s。",
+    "提问或否定时，does 已经表明主语是第三人称单数。后面的实义动词要用原形。",
+    "找主语的中心词。主语为第三人称单数时，have 变 has，be 用 is，普通动作词也要作相应变化。"
+  ],
+  "example": "The baby cries, but his brother plays. cry 和 play 都以 y 结尾，区别在 y 前面的字母。cry 的 r 是辅音，play 的 a 是元音。",
+  "items": [
+    {
+      "stem": "Tom usually ___ (read) in bed.",
+      "answers": [
+        "reads"
+      ],
+      "why": "Tom 可换成 he，read 词尾直接添 s。讲平时的动作，he、she、it 或一个人和一件东西作主语时，多数动词直接在原形后加 s。所以这里写 reads。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "My aunt ___ her car on Saturdays.",
+      "answers": [
+        "washes"
+      ],
+      "why": "wash 以 sh 结尾，主语是阿姨一人。watch、wash、miss、fix 等词的第三人称单数要加 es。还要记住 go 变 goes，do 变 does。因此选 washes。",
+      "ref": "8.23",
+      "options": [
+        "washes",
+        "washs",
+        "wash"
+      ]
+    },
+    {
+      "stem": "The baby often ___ (cry) at night.",
+      "answers": [
+        "cries"
+      ],
+      "why": "cry 的 y 前面是辅音字母 r。辅音字母加 y 结尾时，改 y 为 i 再加 es。元音字母加 y 时，不改 y，直接加 s。所以这里写 cries。",
+      "ref": "8.23"
+    },
+    {
+      "stem": "This rabbit ___ two long ears.",
+      "answers": [
+        "has"
+      ],
+      "why": "rabbit 为一只兔子，表示拥有不能写成 haves。找主语的中心词。主语为第三人称单数时，have 变 has，be 用 is，普通动作词也要作相应变化。因此选 has。",
+      "ref": "8.22",
+      "options": [
+        "have",
+        "haves",
+        "has"
+      ]
+    },
+    {
+      "stem": "The dog ___ (like) its new bed.",
+      "answers": [
+        "likes"
+      ],
+      "why": "like 已以 e 结尾，加一个 s 即可。讲平时的动作，he、she、it 或一个人和一件东西作主语时，多数动词直接在原形后加 s。所以这里写 likes。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "Ella ___ (go) to school by bus every day.",
+      "answers": [
+        "goes"
+      ],
+      "why": "go 的第三人称单数拼写不是 gos。watch、wash、miss、fix 等词的第三人称单数要加 es。还要记住 go 变 goes，do 变 does。所以这里写 goes。",
+      "ref": "8.23"
+    },
+    {
+      "stem": "Mike ___ football after school.",
+      "answers": [
+        "plays"
+      ],
+      "why": "play 的 y 前面是元音字母 a。辅音字母加 y 结尾时，改 y 为 i 再加 es。元音字母加 y 时，不改 y，直接加 s。因此选 plays。",
+      "ref": "8.23",
+      "options": [
+        "plaies",
+        "plays",
+        "play"
+      ]
+    },
+    {
+      "stem": "Our clock ___ (work) well.",
+      "answers": [
+        "works"
+      ],
+      "why": "一只钟可用 it 代替，work 末尾直接加 s。讲平时的动作，he、she、it 或一个人和一件东西作主语时，多数动词直接在原形后加 s。所以这里写 works。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "Her father ___ (fix) old bikes on Sundays.",
+      "answers": [
+        "fixes"
+      ],
+      "why": "fix 以 x 结尾，读写时都要留意新增的词尾。watch、wash、miss、fix 等词的第三人称单数要加 es。还要记住 go 变 goes，do 变 does。所以这里写 fixes。",
+      "ref": "8.23"
+    },
+    {
+      "stem": "The bird ___ home every evening.",
+      "answers": [
+        "flies"
+      ],
+      "why": "fly 中 y 前面是辅音字母 l。辅音字母加 y 结尾时，改 y 为 i 再加 es。元音字母加 y 时，不改 y，直接加 s。因此选 flies。",
+      "ref": "8.23",
+      "options": [
+        "flys",
+        "flies",
+        "fly"
+      ]
+    },
+    {
+      "stem": "Dad ___ (do) the shopping on Fridays.",
+      "answers": [
+        "does"
+      ],
+      "why": "do 在这里直接表示购物动作，Dad 是单数。watch、wash、miss、fix 等词的第三人称单数要加 es。还要记住 go 变 goes，do 变 does。所以这里写 does。",
+      "ref": "8.23"
+    },
+    {
+      "stem": "改正括号里的词。Henry [studys] at home every morning. → ___",
+      "answers": [
+        "studies"
+      ],
+      "why": "study 以 dy 结尾，不能保留 y 直接加 s。辅音字母加 y 结尾时，改 y 为 i 再加 es。元音字母加 y 时，不改 y，直接加 s。所以这里写 studies。",
+      "ref": "8.23"
+    },
+    {
+      "stem": "Each of us ___ a diary.",
+      "answers": [
+        "keeps"
+      ],
+      "why": "each 强调我们中的每一个，us 藏在 of 后面。找主语的中心词。主语为第三人称单数时，have 变 has，be 用 is，普通动作词也要作相应变化。因此选 keeps。",
+      "ref": "2.25",
+      "options": [
+        "keeps",
+        "keep",
+        "keeping"
+      ]
+    },
+    {
+      "stem": "Does the girl ___ (have) a ticket?",
+      "answers": [
+        "have"
+      ],
+      "why": "已有 Does，表示拥有也要使用 have 的原形。提问或否定时，does 已经表明主语是第三人称单数。后面的实义动词要用原形。所以这里写 have。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "The boy in the two photos ___ (look) happy.",
+      "answers": [
+        "looks"
+      ],
+      "why": "照片有两张，照片里描述的是同一个男孩。讲平时的动作，he、she、it 或一个人和一件东西作主语时，多数动词直接在原形后加 s。所以这里写 looks。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "Which word completes this habit? She ___ the birds each morning.",
+      "answers": [
+        "watches"
+      ],
+      "why": "watch 的第三人称单数需要一个 es，不能重复添加。watch、wash、miss、fix 等词的第三人称单数要加 es。还要记住 go 变 goes，do 变 does。因此选 watches。",
+      "ref": "8.23",
+      "options": [
+        "watchs",
+        "watcheses",
+        "watches"
+      ]
+    },
+    {
+      "stem": "Ben ___ (enjoy) making new toys.",
+      "answers": [
+        "enjoys"
+      ],
+      "why": "enjoy 中紧贴 y 的是字母 o，属于元音字母。辅音字母加 y 结尾时，改 y 为 i 再加 es。元音字母加 y 时，不改 y，直接加 s。所以这里写 enjoys。",
+      "ref": "8.23"
+    },
+    {
+      "stem": "One of those girls ___ (be) our new monitor now.",
+      "answers": [
+        "is"
+      ],
+      "why": "one 表示其中一位，girls 的复数形式不会改变中心词。找主语的中心词。主语为第三人称单数时，have 变 has，be 用 is，普通动作词也要作相应变化。所以这里写 is。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "改正括号里的词。The girl doesn’t [knows] my name. → ___",
+      "answers": [
+        "know"
+      ],
+      "why": "容易被 girl 误导，单数信息已经出现在 doesn’t 中。提问或否定时，does 已经表明主语是第三人称单数。后面的实义动词要用原形。所以这里写 know。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "She ___ (miss) her friends when she is away.",
+      "answers": [
+        "misses"
+      ],
+      "why": "miss 末尾是 ss，第三人称单数要多写一个 e。watch、wash、miss、fix 等词的第三人称单数要加 es。还要记住 go 变 goes，do 变 does。所以这里写 misses。",
+      "ref": "8.23"
+    },
+    {
+      "stem": "My brother and I walk to school. My sister ___ (ride) her bike every day.",
+      "answers": [
+        "rides"
+      ],
+      "why": "第一句是两人一起，第二句主语只有一个人。讲平时的动作，he、she、it 或一个人和一件东西作主语时，多数动词直接在原形后加 s。所以这里写 rides。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "A nurse ___ a small bag on each visit.",
+      "answers": [
+        "carries"
+      ],
+      "why": "carry 结尾字母 y 前的 r 是辅音，主语 a nurse 为单数。辅音字母加 y 结尾时，改 y 为 i 再加 es。元音字母加 y 时，不改 y，直接加 s。因此选 carries。",
+      "ref": "8.23",
+      "options": [
+        "carries",
+        "carrys",
+        "carry"
+      ]
+    },
+    {
+      "stem": "The girl with the two little dogs ___ (have) a red coat.",
+      "answers": [
+        "has"
+      ],
+      "why": "with 后说明同行的狗，穿红外套的是一个女孩。找主语的中心词。主语为第三人称单数时，have 变 has，be 用 is，普通动作词也要作相应变化。所以这里写 has。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "改正第二句。Jo plays chess. Does he [plays] at home? → ___",
+      "answers": [
+        "play"
+      ],
+      "why": "陈述句里用 plays 正确，第二句有 Does，不能再用 plays。提问或否定时，does 已经表明主语是第三人称单数。后面的实义动词要用原形。所以这里写 play。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "把主语改成 He。They brush their teeth twice a day.\n___",
+      "answers": [
+        "He brushes his teeth twice a day."
+      ],
+      "why": "brush 末尾是 sh，they 变 he 后 their 也要换成 his。watch、wash、miss、fix 等词的第三人称单数要加 es。还要记住 go 变 goes，do 变 does。所以这里写 He brushes his teeth twice a day。",
+      "ref": "8.23"
+    },
+    {
+      "stem": "改主语后只补动词。My friends try again. → My friend ___ again.",
+      "answers": [
+        "tries"
+      ],
+      "why": "friends 变单数 friend，try 变第三人称单数要看 ry。辅音字母加 y 结尾时，改 y 为 i 再加 es。元音字母加 y 时，不改 y，直接加 s。所以这里写 tries。",
+      "ref": "8.23"
+    },
+    {
+      "stem": "The book on these boxes ___ old.",
+      "answers": [
+        "looks"
+      ],
+      "why": "只有一本书，boxes 说明位置，主语 book 是单数。讲平时的动作，he、she、it 或一个人和一件东西作主语时，多数动词直接在原形后加 s。因此选 looks。",
+      "ref": "8.22",
+      "options": [
+        "look",
+        "looks",
+        "looking"
+      ]
+    },
+    {
+      "stem": "用括号里的词完成否定句。The bird ___ (not fly) south in winter.",
+      "answers": [
+        "doesn't fly",
+        "does not fly"
+      ],
+      "why": "fly 在肯定句中写 flies，否定时单数变化放到 does 上。提问或否定时，does 已经表明主语是第三人称单数。后面的实义动词要用原形。所以这里写 doesn't fly。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "选一组。The boy ① ___ two sisters. Both of them ② ___ dogs.",
+      "answers": [
+        "has, like"
+      ],
+      "why": "男孩是一人，第一空用 has，姐妹是两人，第二空用原形 like。找主语的中心词。主语为第三人称单数时，have 变 has，be 用 is，普通动作词也要作相应变化。因此选 has, like。",
+      "ref": "8.22",
+      "options": [
+        "have, likes",
+        "has, likes",
+        "has, like"
+      ]
+    },
+    {
+      "stem": "用 Lily 作主语改写。I go home and do my homework at five.\n___",
+      "answers": [
+        "Lily goes home and does her homework at five."
+      ],
+      "why": "两个动作共用 Lily，都要变第三人称单数，my 也要改成 her。watch、wash、miss、fix 等词的第三人称单数要加 es。还要记住 go 变 goes，do 变 does。所以这里写 Lily goes home and does her homework at five。",
+      "ref": "8.23"
+    }
+  ]
+}

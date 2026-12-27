@@ -1,0 +1,304 @@
+{
+  "title": "人称代词与物主代词",
+  "guide": [
+    "代词作主语时用主格。先找它代替的人或物，再根据单复数和说话人的角度选择。",
+    "动词或介词后表示动作对象时用宾格。先认出接受者，再选 me、him、her、us 或 them。",
+    "所有关系放在名词前时，用 my、your、his、her、its、our 或 their。要看谁拥有后面的事物。",
+    "空后没有名词时，可用名词性物主代词表示“某人的东西”。把它换回物主代词加名词，检查意思。",
+    "如果把名词换成代词，turn off、pick up 这类短语要把代词放到中间。单数用 it，复数用 them。"
+  ],
+  "example": "This bag is hers. Give it to her. 第一句 hers 相当于 her bag。第二句 it 指包，her 是介词 to 后的接收人。",
+  "items": [
+    {
+      "stem": "Amy is my sister. ___ is in Class Two.",
+      "answers": [
+        "She"
+      ],
+      "why": "空格代替 Amy，在 is 前说明她在哪个班。代词作主语时用主格。先找它代替的人或物，再根据单复数和说话人的角度选择。因此选 She。",
+      "ref": "1.47",
+      "options": [
+        "She",
+        "Her",
+        "Hers"
+      ]
+    },
+    {
+      "stem": "This is ___ (I) new notebook.",
+      "answers": [
+        "my"
+      ],
+      "why": "notebook 已写出，I 要改成表示“我的”形式。所有关系放在名词前时，用 my、your、his、her、its、our 或 their。要看谁拥有后面的事物。所以这里写 my。",
+      "ref": "2.10"
+    },
+    {
+      "stem": "Ben is outside. Please call ___ (he) in.",
+      "answers": [
+        "him"
+      ],
+      "why": "call 后面接被叫进来的人，Ben 是男孩。动词或介词后表示动作对象时用宾格。先认出接受者，再选 me、him、her、us 或 them。所以这里写 him。",
+      "ref": "4.49"
+    },
+    {
+      "stem": "This pen is ___. I bought it yesterday.",
+      "answers": [
+        "mine"
+      ],
+      "why": "is 后面要表示我的笔，空后没有 pen。空后没有名词时，可用名词性物主代词表示“某人的东西”。把它换回物主代词加名词，检查意思。因此选 mine。",
+      "ref": "2.08",
+      "options": [
+        "my",
+        "me",
+        "mine"
+      ]
+    },
+    {
+      "stem": "Jack and Tom are brothers. ___ (填人称代词) like chess.",
+      "answers": [
+        "They"
+      ],
+      "why": "两个男孩一起作主语，复数代词放在句首。代词作主语时用主格。先找它代替的人或物，再根据单复数和说话人的角度选择。所以这里写 They。",
+      "ref": "1.47"
+    },
+    {
+      "stem": "Dad bought a kite for ___ (we).",
+      "answers": [
+        "us"
+      ],
+      "why": "for 后面是收到风筝的人，we 要换成宾格。动词或介词后表示动作对象时用宾格。先认出接受者，再选 me、him、her、us 或 them。所以这里写 us。",
+      "ref": "4.49"
+    },
+    {
+      "stem": "The dog is moving ___ tail.",
+      "answers": [
+        "its"
+      ],
+      "why": "尾巴属于狗，it’s 展开为 it is，不能放在 tail 前。所有关系放在名词前时，用 my、your、his、her、its、our 或 their。要看谁拥有后面的事物。因此选 its。",
+      "ref": "2.10",
+      "options": [
+        "it's",
+        "its",
+        "it"
+      ]
+    },
+    {
+      "stem": "Is that red coat ___ (you)?",
+      "answers": [
+        "yours"
+      ],
+      "why": "问是不是你的外套，coat 已出现，无需再重复。空后没有名词时，可用名词性物主代词表示“某人的东西”。把它换回物主代词加名词，检查意思。所以这里写 yours。",
+      "ref": "2.08"
+    },
+    {
+      "stem": "I can't see the boys. Where did you meet ___ (they)?",
+      "answers": [
+        "them"
+      ],
+      "why": "meet 的对象是前面的几个男孩。动词或介词后表示动作对象时用宾格。先认出接受者，再选 me、him、her、us 或 them。所以这里写 them。",
+      "ref": "4.49"
+    },
+    {
+      "stem": "We love ___ school.",
+      "answers": [
+        "our"
+      ],
+      "why": "主语 we 表示我们，school 前要说明所属。所有关系放在名词前时，用 my、your、his、her、its、our 或 their。要看谁拥有后面的事物。因此选 our。",
+      "ref": "2.10",
+      "options": [
+        "ours",
+        "our",
+        "us"
+      ]
+    },
+    {
+      "stem": "My book is blue. ___ (she) is green.",
+      "answers": [
+        "Hers"
+      ],
+      "why": "第二句省去了 book，指她的书，不能只用 Her。空后没有名词时，可用名词性物主代词表示“某人的东西”。把它换回物主代词加名词，检查意思。所以这里写 Hers。",
+      "ref": "2.08"
+    },
+    {
+      "stem": "Mia and I are going to the park. Come with ___.",
+      "answers": [
+        "us"
+      ],
+      "why": "with 后面要指包括我在内的两个人，me 只指我。动词或介词后表示动作对象时用宾格。先认出接受者，再选 me、him、her、us 或 them。因此选 us。",
+      "ref": "4.49",
+      "options": [
+        "us",
+        "me",
+        "we"
+      ]
+    },
+    {
+      "stem": "The boys saw a cat on ___ (they) way home.",
+      "answers": [
+        "their"
+      ],
+      "why": "on one’s way home 中物主代词跟回家的人对应。所有关系放在名词前时，用 my、your、his、her、its、our 或 their。要看谁拥有后面的事物。所以这里写 their。",
+      "ref": "2.10"
+    },
+    {
+      "stem": "I found a little box. ___ was under the bed.（用代词回指箱子）",
+      "answers": [
+        "It"
+      ],
+      "why": "a little box 是一件物品，在第二句作主语。代词作主语时用主格。先找它代替的人或物，再根据单复数和说话人的角度选择。所以这里写 It。",
+      "ref": "1.47"
+    },
+    {
+      "stem": "The lights are on. Please turn ___.",
+      "answers": [
+        "them off"
+      ],
+      "why": "lights 是复数，turn 和 off 之间要放 them。如果把名词换成代词，turn off、pick up 这类短语要把代词放到中间。单数用 it，复数用 them。因此选 them off。",
+      "ref": "6.11",
+      "options": [
+        "off them",
+        "it off",
+        "them off"
+      ]
+    },
+    {
+      "stem": "We are all here. It’s ___ (we) turn to sing.",
+      "answers": [
+        "our"
+      ],
+      "why": "turn 表示轮次，名词前写我们的，不能写 ours。所有关系放在名词前时，用 my、your、his、her、its、our 或 their。要看谁拥有后面的事物。所以这里写 our。",
+      "ref": "2.10"
+    },
+    {
+      "stem": "Your grandparents live here. ___ (we) live near the school.",
+      "answers": [
+        "Ours"
+      ],
+      "why": "第二句说我们的祖父母，后面直接接 live，代词包含名词的意思。空后没有名词时，可用名词性物主代词表示“某人的东西”。把它换回物主代词加名词，检查意思。所以这里写 Ours。",
+      "ref": "2.08"
+    },
+    {
+      "stem": "The candles are on the cake. Let Grandpa blow ___ out.（用代词替代 candles）",
+      "answers": [
+        "them"
+      ],
+      "why": "吹灭的对象是多根蜡烛，宾格代词放在 blow 和 out 之间。动词或介词后表示动作对象时用宾格。先认出接受者，再选 me、him、her、us 或 them。所以这里写 them。",
+      "ref": "4.35"
+    },
+    {
+      "stem": "Which is right? “Leo, is this ___ father's phone?”",
+      "answers": [
+        "your"
+      ],
+      "why": "空格修饰的是 father，先组成你的父亲，再说父亲的手机。所有关系放在名词前时，用 my、your、his、her、its、our 或 their。要看谁拥有后面的事物。因此选 your。",
+      "ref": "2.10",
+      "options": [
+        "your",
+        "yours",
+        "you"
+      ]
+    },
+    {
+      "stem": "“Whose seats are these?” “They’re ___ (we).”",
+      "answers": [
+        "ours"
+      ],
+      "why": "问座位属于谁，ours 相当于 our seats。空后没有名词时，可用名词性物主代词表示“某人的东西”。把它换回物主代词加名词，检查意思。所以这里写 ours。",
+      "ref": "2.08"
+    },
+    {
+      "stem": "Mum made a card for Dad. She gave it to ___.（填指代爸爸的词）",
+      "answers": [
+        "him"
+      ],
+      "why": "She 代指妈妈，it 是贺卡，to 后面才是收卡的人。动词或介词后表示动作对象时用宾格。先认出接受者，再选 me、him、her、us 或 them。所以这里写 him。",
+      "ref": "4.49"
+    },
+    {
+      "stem": "“I will help you,” Mum said to Ben. “I” 指谁？___",
+      "answers": [
+        "Mum"
+      ],
+      "why": "引号内的 I 从说话人的角度理解，said 前面的 Mum 才是说话人。代词作主语时用主格。先找它代替的人或物，再根据单复数和说话人的角度选择。因此选 Mum。",
+      "ref": "3.56",
+      "options": [
+        "Ben",
+        "Mum",
+        "Mum and Ben"
+      ]
+    },
+    {
+      "stem": "把 the bag 换成代词，保持原意。Please pick up the bag.\n___",
+      "answers": [
+        "Please pick it up."
+      ],
+      "why": "只有一个包，应用 it，pick up 不能把代词留在 up 后。如果把名词换成代词，turn off、pick up 这类短语要把代词放到中间。单数用 it，复数用 them。所以这里写 Please pick it up。",
+      "ref": "5.11"
+    },
+    {
+      "stem": "My shoes are wet, but ___ (he) are dry.",
+      "answers": [
+        "his"
+      ],
+      "why": "空格表示他的鞋，his 既可放在名词前，也能在这里独立使用。空后没有名词时，可用名词性物主代词表示“某人的东西”。把它换回物主代词加名词，检查意思。所以这里写 his。",
+      "ref": "2.08"
+    },
+    {
+      "stem": "The girls did ___ best in the play.（填物主代词）",
+      "answers": [
+        "their"
+      ],
+      "why": "do one’s best 表示尽力，girls 是复数，先想到主格 they，再用对应的物主代词。所有关系放在名词前时，用 my、your、his、her、its、our 或 their。要看谁拥有后面的事物。所以这里写 their。",
+      "ref": "1.08"
+    },
+    {
+      "stem": "These flowers are for you and ___.",
+      "answers": [
+        "me"
+      ],
+      "why": "you 和空格共同受介词 for 支配，不能因为中间有 and 就写主格。动词或介词后表示动作对象时用宾格。先认出接受者，再选 me、him、her、us 或 them。因此选 me。",
+      "ref": "4.49",
+      "options": [
+        "I",
+        "my",
+        "me"
+      ]
+    },
+    {
+      "stem": "保留前半句，把结尾的重复部分换成一个词。These books are their books. → These books are ___.",
+      "answers": [
+        "theirs"
+      ],
+      "why": "their books 整体替换时要在 their 后面加 s，不能变成 them。空后没有名词时，可用名词性物主代词表示“某人的东西”。把它换回物主代词加名词，检查意思。所以这里写 theirs。",
+      "ref": "2.08"
+    },
+    {
+      "stem": "指代两张纸。We can use both sheets. Don't throw ___.",
+      "answers": [
+        "them away"
+      ],
+      "why": "both sheets 说明有两张纸，throw away 中间放复数代词。如果把名词换成代词，turn off、pick up 这类短语要把代词放到中间。单数用 it，复数用 them。因此选 them away。",
+      "ref": "6.11",
+      "options": [
+        "them away",
+        "away them",
+        "it away"
+      ]
+    },
+    {
+      "stem": "“Can I borrow your ruler?” Sam asked Leo. 这里的 your 指谁的？___（写人名或所有格）",
+      "answers": [
+        "Leo's",
+        "Leo"
+      ],
+      "why": "问话人是 Sam，被询问的人是 Leo，所以 your 指向 Leo 的尺子。所有关系放在名词前时，用 my、your、his、her、its、our 或 their。要看谁拥有后面的事物。所以这里写 Leo's。",
+      "ref": "2.10"
+    },
+    {
+      "stem": "把括号内的名字替换为一个人称代词。The teacher showed [Mia and me] the picture.\n___",
+      "answers": [
+        "us"
+      ],
+      "why": "Mia 和我包含说话人，整体相当于 we，作 showed 的宾语要变为 us。动词或介词后表示动作对象时用宾格。先认出接受者，再选 me、him、her、us 或 them。所以这里写 us。",
+      "ref": "4.49"
+    }
+  ]
+}

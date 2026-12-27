@@ -177,8 +177,9 @@ def seed(source, destination, raw):
                 require((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns) ==
                         (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns), 'Source changed during seed')
                 require(os.fstat(outgoing.fileno()).st_size == before.st_size, 'Incomplete seed copy')
-            # Preserve owner-only access when rsync takes over from stage-playback.
-            mask = 0o600 if name in FINAL_AUDIO else 0o777
+            # English recordings served through the app stay owner-only in both paths.
+            private_audio = name in FINAL_AUDIO or name.startswith('content/english-focus/audio/')
+            mask = 0o600 if private_audio else 0o777
             os.chmod(target, stat.S_IMODE(before.st_mode) & mask)
             os.utime(target, ns=(before.st_atime_ns, before.st_mtime_ns))
             copied += 1

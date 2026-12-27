@@ -1,0 +1,315 @@
+{
+  "title": "情态动词",
+  "guide": [
+    "can 或 could 后直接接动词原形，主语是一个人时也不加 s。说过去具备某种能力常用 could。",
+    "should 用来给建议或说明应当做什么。后面接动词原形，表示不应该时用 should not 或 shouldn’t。",
+    "先看说话人在给建议还是在作承诺。should 常表示应当，will 可以表达自己愿意做的决定。",
+    "Can I …? 常用于征求许可。Can you …? 可以请求别人帮忙，也可以询问对方是否会做。",
+    "能够做和真正做了是两回事。can、could 可以描述本领，是否实际完成还要看具体的动作证据。"
+  ],
+  "example": "I could swim at six, but I didn’t swim that day. could 说已经有这项本领。那天到底游了没有，要看后面的动作信息。",
+  "items": [
+    {
+      "stem": "Ben can ___ a tiger.",
+      "answers": [
+        "draw"
+      ],
+      "why": "can 后描述 Ben 具备的绘画本领。can 或 could 后直接接动词原形，主语是一个人时也不加 s。说过去具备某种能力常用 could。因此选 draw。",
+      "ref": "8.30",
+      "options": [
+        "draws",
+        "draw",
+        "drawing"
+      ]
+    },
+    {
+      "stem": "We should ___ (save) water at school.",
+      "answers": [
+        "save"
+      ],
+      "why": "save water 表示节约用水，should 后不用 to。should 用来给建议或说明应当做什么。后面接动词原形，表示不应该时用 should not 或 shouldn’t。所以这里写 save。",
+      "ref": "2.26"
+    },
+    {
+      "stem": "At the age of five, May ___ already read.（说过去的能力）",
+      "answers": [
+        "could"
+      ],
+      "why": "at the age of five 把阅读本领放到小时候。can 或 could 后直接接动词原形，主语是一个人时也不加 s。说过去具备某种能力常用 could。因此选 could。",
+      "ref": "8.30",
+      "options": [
+        "could",
+        "can",
+        "will"
+      ]
+    },
+    {
+      "stem": "“___ I join your team?”（用 Can 或 Do 表示想申请加入）",
+      "answers": [
+        "Can"
+      ],
+      "why": "请求的是自己能否参加，所以 I 仍放在情态动词后。Can I …? 常用于征求许可。Can you …? 可以请求别人帮忙，也可以询问对方是否会做。所以这里写 Can。",
+      "ref": "5.34"
+    },
+    {
+      "stem": "You ___ tell lies.（给出不要撒谎的建议）",
+      "answers": [
+        "shouldn't"
+      ],
+      "why": "tell lies 是撒谎，要求劝阻，因此要用否定形式。should 用来给建议或说明应当做什么。后面接动词原形，表示不应该时用 should not 或 shouldn’t。因此选 shouldn't。",
+      "ref": "2.26",
+      "options": [
+        "should",
+        "can",
+        "shouldn't"
+      ]
+    },
+    {
+      "stem": "The twins could ___ (ride) a bike at seven.",
+      "answers": [
+        "ride"
+      ],
+      "why": "骑车能力在七岁时就有，could 后不写 rode。can 或 could 后直接接动词原形，主语是一个人时也不加 s。说过去具备某种能力常用 could。所以这里写 ride。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "“The desk is dirty.” “I ___ clean it now.”（当场作出承诺）",
+      "answers": [
+        "will"
+      ],
+      "why": "回答者主动承担清洁任务，强调接下来会做。先看说话人在给建议还是在作承诺。should 常表示应当，will 可以表达自己愿意做的决定。因此选 will。",
+      "ref": "5.26",
+      "options": [
+        "should",
+        "could",
+        "will"
+      ]
+    },
+    {
+      "stem": "Children should ___ (help) their parents at home.",
+      "answers": [
+        "help"
+      ],
+      "why": "建议孩子帮父母做事，help 后面接帮助对象。should 用来给建议或说明应当做什么。后面接动词原形，表示不应该时用 should not 或 shouldn’t。所以这里写 help。",
+      "ref": "2.26"
+    },
+    {
+      "stem": "“Can you open this box for me?” 说话人在做什么？___",
+      "answers": [
+        "请求帮忙"
+      ],
+      "why": "for me 表明希望对方代自己打开盒子。Can I …? 常用于征求许可。Can you …? 可以请求别人帮忙，也可以询问对方是否会做。因此选 请求帮忙。",
+      "ref": "5.34",
+      "options": [
+        "申请加入",
+        "请求帮忙",
+        "介绍自己的本领"
+      ]
+    },
+    {
+      "stem": "“Can he play chess?” “Yes, he ___.”",
+      "answers": [
+        "can"
+      ],
+      "why": "简答要重复问句开头的情态动词，不用 does。can 或 could 后直接接动词原形，主语是一个人时也不加 s。说过去具备某种能力常用 could。所以这里写 can。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "改正括号里的词。She should [tells] the truth. → ___",
+      "answers": [
+        "tell"
+      ],
+      "why": "she 不会让 should 后的动作再变成第三人称单数。should 用来给建议或说明应当做什么。后面接动词原形，表示不应该时用 should not 或 shouldn’t。所以这里写 tell。",
+      "ref": "2.26"
+    },
+    {
+      "stem": "Grandpa ___ run very fast when he was a boy.（回忆本领）",
+      "answers": [
+        "could"
+      ],
+      "why": "when he was a boy 明确回忆儿时，不在谈现在。can 或 could 后直接接动词原形，主语是一个人时也不加 s。说过去具备某种能力常用 could。因此选 could。",
+      "ref": "8.30",
+      "options": [
+        "could",
+        "can",
+        "will"
+      ]
+    },
+    {
+      "stem": "“What ___ we do?” “You should ask a teacher.”（填同一个情态动词）",
+      "answers": [
+        "should"
+      ],
+      "why": "答句给出建议，问句在征求应当怎么办的意见。先看说话人在给建议还是在作承诺。should 常表示应当，will 可以表达自己愿意做的决定。所以这里写 should。",
+      "ref": "5.26"
+    },
+    {
+      "stem": "把句子改成否定句。Amy can swim.\n___",
+      "answers": [
+        "Amy can't swim.",
+        "Amy cannot swim.",
+        "Amy can not swim."
+      ],
+      "why": "can 后加 not，常合写为 cannot，也可缩写为 can’t。can 或 could 后直接接动词原形，主语是一个人时也不加 s。说过去具备某种能力常用 could。所以这里写 Amy can't swim。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "想借同桌的尺子，选一句最合适的话。___",
+      "answers": [
+        "Can I use your ruler?"
+      ],
+      "why": "动作是我使用对方的尺子，主语和物主代词缺一不可。Can I …? 常用于征求许可。Can you …? 可以请求别人帮忙，也可以询问对方是否会做。因此选 Can I use your ruler。",
+      "ref": "5.34",
+      "options": [
+        "Can you use my ruler?",
+        "Can I use your ruler?",
+        "Can I give you a ruler?"
+      ]
+    },
+    {
+      "stem": "用 should 的否定形式。We ___ (not leave) litter here.",
+      "answers": [
+        "shouldn't leave",
+        "should not leave"
+      ],
+      "why": "leave litter 是留下垃圾，建议不要这样做，否定加在 should 后。should 用来给建议或说明应当做什么。后面接动词原形，表示不应该时用 should not 或 shouldn’t。所以这里写 shouldn't leave。",
+      "ref": "2.26"
+    },
+    {
+      "stem": "Liu could play the piano, but he sang at the show. What did he do at the show?",
+      "answers": [
+        "He sang."
+      ],
+      "why": "but 后的 sang 才是实际表演，前半句只说明特长。能够做和真正做了是两回事。can、could 可以描述本领，是否实际完成还要看具体的动作证据。因此选 He sang。",
+      "ref": "8.30",
+      "options": [
+        "He played the piano.",
+        "He did both.",
+        "He sang."
+      ]
+    },
+    {
+      "stem": "The boys can run and ___ (jump) very well.",
+      "answers": [
+        "jump"
+      ],
+      "why": "and 后的第二个动作和 run 共用 can。can 或 could 后直接接动词原形，主语是一个人时也不加 s。说过去具备某种能力常用 could。所以这里写 jump。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "改成一般疑问句。Your brother can make a kite.\n___",
+      "answers": [
+        "Can your brother make a kite?"
+      ],
+      "why": "把 can 移到 your brother 前，不能另外加 Does。Can I …? 常用于征求许可。Can you …? 可以请求别人帮忙，也可以询问对方是否会做。所以这里写 Can your brother make a kite。",
+      "ref": "5.34"
+    },
+    {
+      "stem": "改正括号部分。We should [to keep] the park clean. → ___",
+      "answers": [
+        "keep"
+      ],
+      "why": "should 直接引出保持公园清洁的动作，to 多余。should 用来给建议或说明应当做什么。后面接动词原形，表示不应该时用 should not 或 shouldn’t。所以这里写 keep。",
+      "ref": "2.26"
+    },
+    {
+      "stem": "选出合理的一组。Mum says, “You ① ___ turn off the light.” I promise, “I ② ___ do it.”",
+      "answers": [
+        "should, will"
+      ],
+      "why": "妈妈提醒应该怎样做，孩子的话明确用 promise 表示承诺。先看说话人在给建议还是在作承诺。should 常表示应当，will 可以表达自己愿意做的决定。因此选 should, will。",
+      "ref": "5.26",
+      "options": [
+        "should, will",
+        "will, should",
+        "could, should"
+      ]
+    },
+    {
+      "stem": "“I could ride a bike then. On that day I walked to school.” 句中哪一个词证明当天实际怎样去上学？\n___",
+      "answers": [
+        "walked"
+      ],
+      "why": "题目问实际方式，找明确的过去动作，不能挑表示能力的 could。能够做和真正做了是两回事。can、could 可以描述本领，是否实际完成还要看具体的动作证据。所以这里写 walked。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "按提示请求帮助。请朋友帮你拿这个包，用 Can you 和 carry this bag for me。\n___",
+      "answers": [
+        "Can you carry this bag for me?"
+      ],
+      "why": "要请朋友动手，主语是 you，for me 放在动作后表示受益人。Can I …? 常用于征求许可。Can you …? 可以请求别人帮忙，也可以询问对方是否会做。所以这里写 Can you carry this bag for me。",
+      "ref": "5.34"
+    },
+    {
+      "stem": "“The glass is broken. What should I do?” “You should ___ an adult for help.”",
+      "answers": [
+        "ask"
+      ],
+      "why": "玻璃碎了，建议找大人帮忙，主语 you 前后不需要过去式。should 用来给建议或说明应当做什么。后面接动词原形，表示不应该时用 should not 或 shouldn’t。因此选 ask。",
+      "ref": "2.26",
+      "options": [
+        "asks",
+        "ask",
+        "asked"
+      ]
+    },
+    {
+      "stem": "根据提示改写。I can read now.（回忆六岁时已有的本领，用 when I was six）\n___",
+      "answers": [
+        "I could read when I was six.",
+        "When I was six, I could read."
+      ],
+      "why": "把现在能力放到六岁时的经历中，can 要随时间换成 could。can 或 could 后直接接动词原形，主语是一个人时也不加 s。说过去具备某种能力常用 could。所以这里写 I could read when I was six。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "“It’s heavy. You should ask Dad.” “No, thanks. I ___ carry it with Ben.”（在 should 和 will 中选词，表达决定）",
+      "answers": [
+        "will",
+        "'ll"
+      ],
+      "why": "前一句给建议，后一句自己决定和 Ben 一起搬。先看说话人在给建议还是在作承诺。should 常表示应当，will 可以表达自己愿意做的决定。所以这里写 will。",
+      "ref": "5.26"
+    },
+    {
+      "stem": "Leo could write stories at nine. He wrote his first play at eleven. How old was he when he wrote his first play?\n___",
+      "answers": [
+        "eleven",
+        "11"
+      ],
+      "why": "九岁对应能写故事，十一岁才是实际写出第一部戏的年龄。能够做和真正做了是两回事。can、could 可以描述本领，是否实际完成还要看具体的动作证据。所以这里写 eleven。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "保留主语和动作，写出改好的完整句子。We should leave the tap on.（改为“不应该”）\n___",
+      "answers": [
+        "We shouldn't leave the tap on.",
+        "We should not leave the tap on."
+      ],
+      "why": "原句建议让水龙头一直开着，表达相反建议只需否定 should。should 用来给建议或说明应当做什么。后面接动词原形，表示不应该时用 should not 或 shouldn’t。所以这里写 We shouldn't leave the tap on。",
+      "ref": "2.26"
+    },
+    {
+      "stem": "改正第二个动作。Mia can sing and [dances] well. → ___",
+      "answers": [
+        "dance"
+      ],
+      "why": "and 并列的两个动作都跟在 can 后面，不因 Mia 是单数就添 s。can 或 could 后直接接动词原形，主语是一个人时也不加 s。说过去具备某种能力常用 could。所以这里写 dance。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "“I could lift the box, but I didn’t. Ben lifted it for me.” Who lifted the box?",
+      "answers": [
+        "Ben"
+      ],
+      "why": "didn’t 否定了我实际搬箱子，最后一句明确由 Ben 动手。能够做和真正做了是两回事。can、could 可以描述本领，是否实际完成还要看具体的动作证据。因此选 Ben。",
+      "ref": "8.30",
+      "options": [
+        "Ben",
+        "Ben and I",
+        "I did."
+      ]
+    }
+  ]
+}

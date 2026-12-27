@@ -1,0 +1,401 @@
+{
+  "title": "核心词汇辨析",
+  "guide": [
+    "先读空格左右两句，圈出能排除错误选项的事实。留意一个词在不同单元中可能有不同意思。",
+    "看空格需要的词性。a 或 an 后可以接单数名词，be 后可以用形容词说明状态，情态动词后面用动词原形。",
+    "遇到含义相近的词，想一想它们分别描述哪个人、哪件物品、哪一步动作。"
+  ],
+  "example": "The floor is wet and slippery. Be careful! wet 描述有水，slippery 说明容易滑倒，提醒小心正是因为后者。",
+  "items": [
+    {
+      "stem": "I saw a ___ on the wall. It showed the time of the play.",
+      "answers": [
+        "poster"
+      ],
+      "why": "墙上贴着演出时间，最符合海报 poster 的用途。poster 是贴出来给大家看的海报。",
+      "ref": "1.01",
+      "options": [
+        "song",
+        "poster",
+        "ticket office"
+      ]
+    },
+    {
+      "stem": "Mary will ___ the queen on Friday. She is learning her lines.",
+      "answers": [
+        "play"
+      ],
+      "why": "准备台词说明 Mary 要扮演王后。a play 指一出戏。play 后直接接角色名，就表示扮演这个角色。",
+      "ref": "1.02",
+      "options": [
+        "draw",
+        "play",
+        "meet"
+      ]
+    },
+    {
+      "stem": "Sam likes reading about a talking boat. He wants a ___.",
+      "answers": [
+        "storybook"
+      ],
+      "why": "喜欢读会说话的小船的故事，应选装着故事的书。story 是故事，book 是书，合在一起写成 storybook，表示故事书。",
+      "ref": "2.07",
+      "options": [
+        "clock",
+        "storybook",
+        "ticket"
+      ]
+    },
+    {
+      "stem": "“Is this your scarf?” I asked three people. I wanted to find its ___.",
+      "answers": [
+        "owner"
+      ],
+      "why": "问围巾是谁的，是在寻找它的主人。look for the owner 写的是寻找失主的过程，find the owner 写的是找到失主的结果。",
+      "ref": "2.11",
+      "options": [
+        "colour",
+        "buyer",
+        "owner"
+      ]
+    },
+    {
+      "stem": "The three women saved the children. They are our ___.",
+      "answers": [
+        "heroes"
+      ],
+      "why": "三位女士都被称为英雄，名词要用正确复数。一位英雄是 a hero，多位英雄用 heroes，词尾加 es。",
+      "ref": "3.01",
+      "options": [
+        "heros",
+        "heroes",
+        "hero"
+      ]
+    },
+    {
+      "stem": "Please give me a ___ of paper. I need to write a note.",
+      "answers": [
+        "piece"
+      ],
+      "why": "写便条需要一张纸，paper 表示纸张时用 piece 来计数。paper 表示纸这种材料时不可数。",
+      "ref": "3.10",
+      "options": [
+        "piece",
+        "pair",
+        "glass"
+      ]
+    },
+    {
+      "stem": "I put one ___ on the cake for each year. Can you light them?",
+      "answers": [
+        "candle"
+      ],
+      "why": "蛋糕上能点亮、还能表示年龄的物品是蜡烛。一支蜡烛是 a candle，多支用 candles。",
+      "ref": "4.05",
+      "options": [
+        "candle",
+        "knife",
+        "cup"
+      ]
+    },
+    {
+      "stem": "The ___ is full of rubbish. Please use the next one.",
+      "answers": [
+        "bin"
+      ],
+      "why": "the next one 提示有多个同类容器，盛垃圾的是 bin。rubbish 指垃圾，通常不可数，问多少用 How much。",
+      "ref": "5.01",
+      "options": [
+        "bin",
+        "grass",
+        "ground"
+      ]
+    },
+    {
+      "stem": "Our school has a big ___ by the road. Two buses can go through it.",
+      "answers": [
+        "gate"
+      ],
+      "why": "两辆车能从学校临街的入口通过，指校门 gate。gate 常指学校、公园等场地的出入口，door 常指教室、房间的门。",
+      "ref": "5.04",
+      "options": [
+        "gate",
+        "desk",
+        "floor"
+      ]
+    },
+    {
+      "stem": "It is dark in here. Could you turn on the ___?",
+      "answers": [
+        "light"
+      ],
+      "why": "室内黑暗，直接打开的照明设备是 light。light 指一盏灯时可数，energy 表示能源时通常不可数。",
+      "ref": "6.04",
+      "options": [
+        "paper",
+        "energy",
+        "light"
+      ]
+    },
+    {
+      "stem": "The teacher thanked Li for his ___. He told the truth.",
+      "answers": [
+        "honesty"
+      ],
+      "why": "his 后需要表示品质的名词，讲真话体现 honesty。honesty 是名词，表示诚实这种品质，可以作主语，也可以放在 her、his 之后。",
+      "ref": "2.01",
+      "options": [
+        "honesty",
+        "honest",
+        "honestly"
+      ]
+    },
+    {
+      "stem": "One wolf stood by the river. Two more ___ came out of the trees.",
+      "answers": [
+        "wolves"
+      ],
+      "why": "two more 表示又有两只狼，名词要用复数。wolf 的复数需把词尾 f 换成 ves，得到 wolves，不能直接加 s。",
+      "ref": "2.20",
+      "options": [
+        "wolves",
+        "wolf",
+        "wolfs"
+      ]
+    },
+    {
+      "stem": "Dad's sister calls me her ___. I am Dad's son.",
+      "answers": [
+        "nephew"
+      ],
+      "why": "爸爸的姐妹是我的姑姑，站在她的角度我是侄子。nephew 是自己兄弟或姐妹的儿子，中文可以说侄子或外甥。",
+      "ref": "2.21",
+      "options": [
+        "nephew",
+        "uncle",
+        "father"
+      ]
+    },
+    {
+      "stem": "People call her an ___. She made the first machine of this kind.",
+      "answers": [
+        "inventor"
+      ],
+      "why": "第一台新机器由她设计制作，inventor 表示发明家。scientist 研究事物的道理，inventor 设计出原先没有的东西。",
+      "ref": "3.03",
+      "options": [
+        "artist",
+        "inventor",
+        "farmer"
+      ]
+    },
+    {
+      "stem": "The team worked for five years to ___ a new kind of paper.",
+      "answers": [
+        "develop"
+      ],
+      "why": "a new kind of paper 是新产品，团队花了五年时间开发它，选 develop。plant 表示种植，不能用来指研制新品种。",
+      "ref": "3.07",
+      "options": [
+        "plant",
+        "find out",
+        "develop"
+      ]
+    },
+    {
+      "stem": "Our family climbs a hill on the ninth day of the ninth lunar month. Which festival is it?",
+      "answers": [
+        "Double Ninth Festival"
+      ],
+      "why": "农历九月初九两个九重合，还提到登高。说农历日期，先说第几天，再说第几个农历月，都用序数词。",
+      "ref": "4.15",
+      "options": [
+        "Spring Festival",
+        "Double Ninth Festival",
+        "Children's Day"
+      ]
+    },
+    {
+      "stem": "There are five ___ in our group. Each person has a job.",
+      "answers": [
+        "members"
+      ],
+      "why": "后一句说每人有一项工作，五个指的是组内成员。一组人用 a group of people，分成两组活动说 in two groups，每组六人说 in groups of six。",
+      "ref": "5.03",
+      "options": [
+        "gates",
+        "members",
+        "games"
+      ]
+    },
+    {
+      "stem": "I took a broom and ___ the leaves into a bag.",
+      "answers": [
+        "swept"
+      ],
+      "why": "扫帚是工具，took 和第二个动作都发生在过去。用扫帚扫地说 sweep the floor，扫掉树叶说 sweep away the leaves。",
+      "ref": "5.06",
+      "options": [
+        "slept",
+        "swept",
+        "sweep"
+      ]
+    },
+    {
+      "stem": "Which word covers both rice and vegetables?",
+      "answers": [
+        "food"
+      ],
+      "why": "米饭和蔬菜都可以吃，food 的范围比蔬菜更广。food 泛指食物时通常不可数，可说 some food 或 too much food。",
+      "ref": "6.05",
+      "options": [
+        "food",
+        "flowers",
+        "fruit"
+      ]
+    },
+    {
+      "stem": "The window is made of ___. There are two drinking glasses beside it.",
+      "answers": [
+        "glass"
+      ],
+      "why": "前一句说窗户的原料，后一句才是在数容器。指做窗户的材料时，glass 和 cardboard（硬纸板）都按材料看，不能直接加 a。",
+      "ref": "7.01",
+      "options": [
+        "a glass",
+        "glasses",
+        "glass"
+      ]
+    },
+    {
+      "stem": "We put paper in one box and bottles in another. Our first job is to ___ the rubbish.",
+      "answers": [
+        "sort"
+      ],
+      "why": "先按材料分开放，还没有进行出售或加工。sort rubbish 是分出类别。瓶子洗净直接当花瓶叫 reuse，旧纸经处理做成新纸叫 recycle。",
+      "ref": "7.05",
+      "options": [
+        "burn",
+        "sell",
+        "sort"
+      ]
+    },
+    {
+      "stem": "The new paper box keeps all my keys together. It is ___.",
+      "answers": [
+        "useful"
+      ],
+      "why": "装好钥匙让人不再乱找，useful 描述实际用途。clever 既能夸人聪明，也能夸办法巧妙。",
+      "ref": "7.08",
+      "options": [
+        "empty",
+        "dirty",
+        "useful"
+      ]
+    },
+    {
+      "stem": "Our town looks different now. The new bridge is a big ___.",
+      "answers": [
+        "change"
+      ],
+      "why": "小镇的面貌变了，新桥就是其中的一项变化。空前有 a，需要可数名词单数 change，在此表示一次改变。",
+      "ref": "8.02",
+      "options": [
+        "hour",
+        "change",
+        "life"
+      ]
+    },
+    {
+      "stem": "We can pay at home and get the books at our door. This is very ___.",
+      "answers": [
+        "convenient"
+      ],
+      "why": "在家就能买书，还能送到门口，说明很方便。very 后要接描述这种体验的形容词 convenient，结合前一句整件事判断。",
+      "ref": "8.03",
+      "options": [
+        "convenient",
+        "hungry",
+        "heavy"
+      ]
+    },
+    {
+      "stem": "I carry one little machine with fifty ___ on it. I read one every week.",
+      "answers": [
+        "e-books"
+      ],
+      "why": "同一台设备里能存五十本且可阅读的内容是电子书。e-book 指电子书，是可数名词，单数用 an e-book。",
+      "ref": "8.05",
+      "options": [
+        "letters on paper",
+        "paper bags",
+        "e-books"
+      ]
+    },
+    {
+      "stem": "I'll send it online now. Please check your ___ in a minute.",
+      "answers": [
+        "email"
+      ],
+      "why": "online 和一分钟后查看提示去电子邮箱找。说一封电子邮件用 an email，多封加 s。",
+      "ref": "8.06",
+      "options": [
+        "schoolbag",
+        "email",
+        "pencil case"
+      ]
+    },
+    {
+      "stem": "I paid ten yuan three times and twenty yuan once. How much in all?",
+      "answers": [
+        "fifty yuan"
+      ],
+      "why": "把三个十元和一个二十元合起来是五十元，注意 fifty 的拼写。fifteen 是十五，重音常在后面，fifty 是五十，重音在前面。",
+      "ref": "8.13",
+      "options": [
+        "fifteen yuan",
+        "forty yuan",
+        "fifty yuan"
+      ]
+    },
+    {
+      "stem": "Mum and I played twice. I lost both games. I did not ___ even once.",
+      "answers": [
+        "win"
+      ],
+      "why": "先从我的角度看比赛结果，两局都输，表示一次也没赢。did not 已经说明过去和否定，后面放动词原形 win。",
+      "ref": "8.17",
+      "options": [
+        "win",
+        "lose",
+        "play"
+      ]
+    },
+    {
+      "stem": "The phone is new, but the screen stays black. Which message fits?",
+      "answers": [
+        "The phone doesn't work."
+      ],
+      "why": "屏幕一直是黑的，提示手机出了故障。用 The phone doesn't work. 表示手机不能正常运转，注意 work 在这里指设备运转。",
+      "ref": "8.19",
+      "options": [
+        "The phone works well.",
+        "I have no phone.",
+        "The phone doesn't work."
+      ]
+    },
+    {
+      "stem": "The tree in my picture is still white. May I ___ it green?",
+      "answers": [
+        "colour"
+      ],
+      "why": "in my picture 限定操作对象是画，最后的 green 是要涂上的颜色。colour 作动词时先说给什么上色，再说颜色。",
+      "ref": "6.18",
+      "options": [
+        "wash",
+        "grow",
+        "colour"
+      ]
+    }
+  ]
+}

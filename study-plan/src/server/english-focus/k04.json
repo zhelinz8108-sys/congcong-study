@@ -1,0 +1,299 @@
+{
+  "title": "一般将来时",
+  "guide": [
+    "表达临时决定或承诺，可以用 will 加动词原形。主语变了，will 也不变。",
+    "将来是什么、在哪里或怎么样，用 will be 加名词、地点或形容词。不能漏掉 be。",
+    "表示已有计划可用 be going to 加动词原形，be 要按主语选 am、is 或 are。",
+    "一般疑问句把 will 提到主语前面。用 will 或 won’t 简答，不要换成 do 或 does。",
+    "一个 will 可以管多个并列的动作。先找到 and 两边的动作，再检查是否都用了原形。",
+    "否定将来的动作，用 will not 加动词原形。will not 缩写作 won’t，注意拼写的变化。"
+  ],
+  "example": "I will be at the gate. I will open it. 前一句说位置，will 后补 be。后一句说动作，直接用 open。",
+  "items": [
+    {
+      "stem": "“The bag is heavy.” “I’ll ___ it for you.”",
+      "answers": [
+        "carry"
+      ],
+      "why": "听见对方说袋子重，临时决定帮忙，I’ll 就是 I will。表达临时决定或承诺，可以用 will 加动词原形。主语变了，will 也不变。因此选 carry。",
+      "ref": "5.19",
+      "options": [
+        "carries",
+        "carry",
+        "carried"
+      ]
+    },
+    {
+      "stem": "The water will ___ (be) clean again soon.",
+      "answers": [
+        "be"
+      ],
+      "why": "clean 在这里说水将会怎样，是形容词。将来是什么、在哪里或怎么样，用 will be 加名词、地点或形容词。不能漏掉 be。所以这里写 be。",
+      "ref": "5.21"
+    },
+    {
+      "stem": "We ___ (be) going to visit a farm next Friday.",
+      "answers": [
+        "are"
+      ],
+      "why": "we 表示几个人，going to 后已给出 visit。表示已有计划可用 be going to 加动词原形，be 要按主语选 am、is 或 are。所以这里写 are。",
+      "ref": "5.22"
+    },
+    {
+      "stem": "___ Sue come tomorrow? “Yes, she will.”",
+      "answers": [
+        "Will"
+      ],
+      "why": "答语保留了 will，问句也要用它。一般疑问句把 will 提到主语前面。用 will 或 won’t 简答，不要换成 do 或 does。因此选 Will。",
+      "ref": "5.27",
+      "options": [
+        "Will",
+        "Does",
+        "Is"
+      ]
+    },
+    {
+      "stem": "I will sweep the floor and ___ (wash) the cups.",
+      "answers": [
+        "wash"
+      ],
+      "why": "两项家务并列，和 sweep 一样用原形。一个 will 可以管多个并列的动作。先找到 and 两边的动作，再检查是否都用了原形。所以这里写 wash。",
+      "ref": "5.20"
+    },
+    {
+      "stem": "用一个单词写出否定缩写。We will not waste food. → We ___ waste food.",
+      "answers": [
+        "won't"
+      ],
+      "why": "需要缩写的是 will not，不是 we will。否定将来的动作，用 will not 加动词原形。will not 缩写作 won’t，注意拼写的变化。所以这里写 won't。",
+      "ref": "5.25"
+    },
+    {
+      "stem": "Tom ___ twelve next month.",
+      "answers": [
+        "will be"
+      ],
+      "why": "next month 提示将来，twelve 说明年龄。将来是什么、在哪里或怎么样，用 will be 加名词、地点或形容词。不能漏掉 be。因此选 will be。",
+      "ref": "5.21",
+      "options": [
+        "will",
+        "is",
+        "will be"
+      ]
+    },
+    {
+      "stem": "I ___ (be) going to take my camera.",
+      "answers": [
+        "am"
+      ],
+      "why": "主语为 I，表示早已打算带相机。表示已有计划可用 be going to 加动词原形，be 要按主语选 am、is 或 are。所以这里写 am。",
+      "ref": "5.22"
+    },
+    {
+      "stem": "“We need a name for our club.” “I will ___ (think) of one.”",
+      "answers": [
+        "think"
+      ],
+      "why": "will 后只补“想”这个动作，不加 ing。表达临时决定或承诺，可以用 will 加动词原形。主语变了，will 也不变。所以这里写 think。",
+      "ref": "5.19"
+    },
+    {
+      "stem": "“Will the boys help?” “No, they ___.”",
+      "answers": [
+        "won't",
+        "will not"
+      ],
+      "why": "No 说明是否定，they 指前面提到的男孩们。一般疑问句把 will 提到主语前面。用 will 或 won’t 简答，不要换成 do 或 does。所以这里写 won't。",
+      "ref": "5.27"
+    },
+    {
+      "stem": "Our school play will ___ on 6 June.",
+      "answers": [
+        "be"
+      ],
+      "why": "on 6 June 表演出日期，will 后必须保留原形 be。将来是什么、在哪里或怎么样，用 will be 加名词、地点或形容词。不能漏掉 be。因此选 be。",
+      "ref": "5.21",
+      "options": [
+        "is",
+        "are",
+        "be"
+      ]
+    },
+    {
+      "stem": "The new pupil with two friends ___ (be) going to join us.",
+      "answers": [
+        "is"
+      ],
+      "why": "主语是 pupil，with 后的 friends 只作补充。表示已有计划可用 be going to 加动词原形，be 要按主语选 am、is 或 are。所以这里写 is。",
+      "ref": "5.22"
+    },
+    {
+      "stem": "Mike will pick up the bottles, put them in a bag and ___ (take) them home.",
+      "answers": [
+        "take"
+      ],
+      "why": "take 和 pick、put 一样，共用第一个 will。一个 will 可以管多个并列的动作。先找到 and 两边的动作，再检查是否都用了原形。所以这里写 take。",
+      "ref": "5.20"
+    },
+    {
+      "stem": "“Will your grandma be there?” “Yes, she ___.”",
+      "answers": [
+        "will"
+      ],
+      "why": "will be 询问将来的位置，简答只留下 will。一般疑问句把 will 提到主语前面。用 will 或 won’t 简答，不要换成 do 或 does。因此选 will。",
+      "ref": "5.27",
+      "options": [
+        "is",
+        "will",
+        "does"
+      ]
+    },
+    {
+      "stem": "用 will 的否定形式。He ___ (not throw) the old box away tomorrow.",
+      "answers": [
+        "won't throw",
+        "will not throw"
+      ],
+      "why": "明天不会扔掉，throw 前要加将来的否定形式。否定将来的动作，用 will not 加动词原形。will not 缩写作 won’t，注意拼写的变化。所以这里写 won't throw。",
+      "ref": "5.25"
+    },
+    {
+      "stem": "将主语与 will 缩写。They will plant five trees. → ___ plant five trees.",
+      "answers": [
+        "They'll"
+      ],
+      "why": "they 和 will 合并时省去 wi，撇号后保留两个 l。表达临时决定或承诺，可以用 will 加动词原形。主语变了，will 也不变。所以这里写 They'll。",
+      "ref": "5.24"
+    },
+    {
+      "stem": "改正括号里的部分。The hall [will] full tonight. → ___",
+      "answers": [
+        "will be"
+      ],
+      "why": "full 是形容词，原句只用 will 不能连接主语和状态。将来是什么、在哪里或怎么样，用 will be 加名词、地点或形容词。不能漏掉 be。所以这里写 will be。",
+      "ref": "5.21"
+    },
+    {
+      "stem": "“Is the artist going to ___ our school?”",
+      "answers": [
+        "draw"
+      ],
+      "why": "Is 已在句首，going to 后的动作不随 artist 变化。表示已有计划可用 be going to 加动词原形，be 要按主语选 am、is 或 are。因此选 draw。",
+      "ref": "5.22",
+      "options": [
+        "draw",
+        "draws",
+        "drawing"
+      ]
+    },
+    {
+      "stem": "按要求回答。“Will you join us, Ling?”（Ling 肯定简答）\n___",
+      "answers": [
+        "Yes, I will."
+      ],
+      "why": "Ling 自己回答时要把问句的 you 换成 I。一般疑问句把 will 提到主语前面。用 will 或 won’t 简答，不要换成 do 或 does。所以这里写 Yes, I will。",
+      "ref": "5.27"
+    },
+    {
+      "stem": "改正括号里的词。The twins will make a kite and [flies] it tomorrow. → ___",
+      "answers": [
+        "fly"
+      ],
+      "why": "fly 与 make 是计划中的两步，后者不能写成 flies。一个 will 可以管多个并列的动作。先找到 and 两边的动作，再检查是否都用了原形。所以这里写 fly。",
+      "ref": "5.20"
+    },
+    {
+      "stem": "用 be going to 补全。My cousins and I ___ play chess after tea.",
+      "answers": [
+        "are going to"
+      ],
+      "why": "cousins and I 合起来是 we，注意保留 going 和 to。表示已有计划可用 be going to 加动词原形，be 要按主语选 am、is 或 are。所以这里写 are going to。",
+      "ref": "5.22"
+    },
+    {
+      "stem": "“What will our city ___ like in ten years?” “It will be greener.”",
+      "answers": [
+        "be"
+      ],
+      "why": "问未来的样子，like 前要有 be，不能用 is。将来是什么、在哪里或怎么样，用 will be 加名词、地点或形容词。不能漏掉 be。因此选 be。",
+      "ref": "5.21",
+      "options": [
+        "is",
+        "be",
+        "does"
+      ]
+    },
+    {
+      "stem": "对时间提问。We will leave at seven.（将 We 换成 you，用 When）\n___",
+      "answers": [
+        "When will you leave?"
+      ],
+      "why": "先去掉 at seven，再用 When 引出疑问句。一般疑问句把 will 提到主语前面。用 will 或 won’t 简答，不要换成 do 或 does。所以这里写 When will you leave。",
+      "ref": "5.28"
+    },
+    {
+      "stem": "改成否定句。The bus will stop here tomorrow.\n___",
+      "answers": [
+        "The bus will not stop here tomorrow.",
+        "The bus won't stop here tomorrow."
+      ],
+      "why": "保留将来时间，只否定停车的动作，stop 拼写不动。否定将来的动作，用 will not 加动词原形。will not 缩写作 won’t，注意拼写的变化。所以这里写 The bus will not stop here tomorrow。",
+      "ref": "5.25"
+    },
+    {
+      "stem": "“Oh, there’s no water for the flowers!” “Don’t worry. I ___ (get) some now.”（用 will）",
+      "answers": [
+        "will get",
+        "'ll get"
+      ],
+      "why": "听到缺水后马上决定去取，now 不一定表示正在做。表达临时决定或承诺，可以用 will 加动词原形。主语变了，will 也不变。所以这里写 will get。",
+      "ref": "5.19"
+    },
+    {
+      "stem": "The library is small now. Next year it ___ much bigger.（用 will）",
+      "answers": [
+        "will be"
+      ],
+      "why": "now 只管第一句，bigger 说的是明年的状态。将来是什么、在哪里或怎么样，用 will be 加名词、地点或形容词。不能漏掉 be。因此选 will be。",
+      "ref": "5.21",
+      "options": [
+        "will",
+        "was",
+        "will be"
+      ]
+    },
+    {
+      "stem": "用 will 改写并只写一次 will。Ben collects old paper and sells it.\n___",
+      "answers": [
+        "Ben will collect old paper and sell it."
+      ],
+      "why": "collects 和 sells 都要还原，不能只改离 will 近的一个。一个 will 可以管多个并列的动作。先找到 and 两边的动作，再检查是否都用了原形。所以这里写 Ben will collect old paper and sell it。",
+      "ref": "5.20"
+    },
+    {
+      "stem": "改为一般疑问句。Eva is going to make a hat.\n___",
+      "answers": [
+        "Is Eva going to make a hat?"
+      ],
+      "why": "原句已有 is going to，直接把 is 移到 Eva 前面，无需加 will。表示已有计划可用 be going to 加动词原形，be 要按主语选 am、is 或 are。所以这里写 Is Eva going to make a hat。",
+      "ref": "5.22"
+    },
+    {
+      "stem": "用 will 提问。“___” “Yes, I will.”（you, open the window）",
+      "answers": [
+        "Will you open the window?"
+      ],
+      "why": "由答句的 I 确定问句用 you，意思是请对方开窗。一般疑问句把 will 提到主语前面。用 will 或 won’t 简答，不要换成 do 或 does。所以这里写 Will you open the window。",
+      "ref": "5.27"
+    },
+    {
+      "stem": "改写到将来，保留地点。Grandpa was at home yesterday.（用 tomorrow 和 will）\n___",
+      "answers": [
+        "Grandpa will be at home tomorrow.",
+        "Tomorrow Grandpa will be at home."
+      ],
+      "why": "原句说地点，过去的 was 改成将来要用 will be。将来是什么、在哪里或怎么样，用 will be 加名词、地点或形容词。不能漏掉 be。所以这里写 Grandpa will be at home tomorrow。",
+      "ref": "5.21"
+    }
+  ]
+}

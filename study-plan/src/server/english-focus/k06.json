@@ -1,0 +1,305 @@
+{
+  "title": "规则动词过去式",
+  "guide": [
+    "大多数规则动词在原形后直接加 ed。先拼回完整原形，再补词尾，不能凭发音漏掉字母。",
+    "原形末尾已有 e 的规则动词只加 d。不要再加一个 e，也不要删掉原来的 e。",
+    "末尾是辅音字母加 y，先把 y 改成 i 再加 ed。若 y 前是元音字母，就保留 y。",
+    "末尾是重读短元音加单个辅音字母时，通常要双写最后一个辅音字母，再加 ed。",
+    "规则过去式的发音看原形尾音。以 /t/ 或 /d/ 收尾时，-ed 读 /ɪd/，会增加一个音节。"
+  ],
+  "example": "We planned a show and invited our friends. plan 要双写 n，再加 ed。invite 原本就以 e 结尾，只补一个 d。",
+  "items": [
+    {
+      "stem": "Yesterday I ___ (help) my little brother.",
+      "answers": [
+        "helped"
+      ],
+      "why": "help 结尾有两个辅音字母，p 不双写。大多数规则动词在原形后直接加 ed。先拼回完整原形，再补词尾，不能凭发音漏掉字母。所以这里写 helped。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "She ___ the door a minute ago.",
+      "answers": [
+        "closed"
+      ],
+      "why": "close 的最后一个字母是 e，过去式只多一个字母。原形末尾已有 e 的规则动词只加 d。不要再加一个 e，也不要删掉原来的 e。因此选 closed。",
+      "ref": "1.31",
+      "options": [
+        "closed",
+        "closeed",
+        "closd"
+      ]
+    },
+    {
+      "stem": "The baby ___ (cry) last night.",
+      "answers": [
+        "cried"
+      ],
+      "why": "cry 的 y 前面是辅音字母 r。末尾是辅音字母加 y，先把 y 改成 i 再加 ed。若 y 前是元音字母，就保留 y。所以这里写 cried。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "Our bus ___ at the gate yesterday.",
+      "answers": [
+        "stopped"
+      ],
+      "why": "stop 中 o 发短音，词尾只有一个 p。末尾是重读短元音加单个辅音字母时，通常要双写最后一个辅音字母，再加 ed。因此选 stopped。",
+      "ref": "8.26",
+      "options": [
+        "stoped",
+        "stopt",
+        "stopped"
+      ]
+    },
+    {
+      "stem": "We ___ (watch) a play last week.",
+      "answers": [
+        "watched"
+      ],
+      "why": "watch 末尾的 ch 保留，听起来接近 t 也要写 ed。大多数规则动词在原形后直接加 ed。先拼回完整原形，再补词尾，不能凭发音漏掉字母。所以这里写 watched。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "I ___ (live) near the park in 2020.",
+      "answers": [
+        "lived"
+      ],
+      "why": "年份是过去，live 不需要再补第二个 e。原形末尾已有 e 的规则动词只加 d。不要再加一个 e，也不要删掉原来的 e。所以这里写 lived。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "Ben ___ chess last Sunday.",
+      "answers": [
+        "played"
+      ],
+      "why": "play 中 y 前面是元音字母 a。末尾是辅音字母加 y，先把 y 改成 i 再加 ed。若 y 前是元音字母，就保留 y。因此选 played。",
+      "ref": "1.31",
+      "options": [
+        "plaied",
+        "played",
+        "playd"
+      ]
+    },
+    {
+      "stem": "My dog ___ (hop) over a box just now.",
+      "answers": [
+        "hopped"
+      ],
+      "why": "hop 是跳，短元音后面的 p 要写两次。末尾是重读短元音加单个辅音字母时，通常要双写最后一个辅音字母，再加 ed。所以这里写 hopped。",
+      "ref": "8.26"
+    },
+    {
+      "stem": "A boy ___ (pick) up a wet leaf yesterday.",
+      "answers": [
+        "picked"
+      ],
+      "why": "pick 已有 ck 两个辅音字母，直接接词尾。大多数规则动词在原形后直接加 ed。先拼回完整原形，再补词尾，不能凭发音漏掉字母。所以这里写 picked。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "Mum ___ at me after the show last night.",
+      "answers": [
+        "smiled"
+      ],
+      "why": "smile 的 e 已占了词尾里的 e。原形末尾已有 e 的规则动词只加 d。不要再加一个 e，也不要删掉原来的 e。因此选 smiled。",
+      "ref": "1.31",
+      "options": [
+        "smilled",
+        "smiled",
+        "smileded"
+      ]
+    },
+    {
+      "stem": "改正括号里的词。Dad [carryed] the bags home yesterday. → ___",
+      "answers": [
+        "carried"
+      ],
+      "why": "carry 末尾的 y 跟在辅音字母 r 后。末尾是辅音字母加 y，先把 y 改成 i 再加 ed。若 y 前是元音字母，就保留 y。所以这里写 carried。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "The shop ___ (open) late last Friday.",
+      "answers": [
+        "opened"
+      ],
+      "why": "open 的重音在第一个音节，最后的 n 不双写。大多数规则动词在原形后直接加 ed。先拼回完整原形，再补词尾，不能凭发音漏掉字母。所以这里写 opened。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "We ___ a picnic ten days ago.",
+      "answers": [
+        "planned"
+      ],
+      "why": "plan 的 a 是短元音，后面只有一个 n。末尾是重读短元音加单个辅音字母时，通常要双写最后一个辅音字母，再加 ed。因此选 planned。",
+      "ref": "8.26",
+      "options": [
+        "planned",
+        "planed",
+        "pland"
+      ]
+    },
+    {
+      "stem": "Tom ___ (stay) with us last summer.",
+      "answers": [
+        "stayed"
+      ],
+      "why": "stay 最后两个字母是 ay，不属于辅音字母加 y。末尾是辅音字母加 y，先把 y 改成 i 再加 ed。若 y 前是元音字母，就保留 y。所以这里写 stayed。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "哪个词的过去式会比原形多读一个音节？___",
+      "answers": [
+        "need"
+      ],
+      "why": "need 词尾是 /d/，另两个分别以 /k/ 和 /v/ 结尾。规则过去式的发音看原形尾音。以 /t/ 或 /d/ 收尾时，-ed 读 /ɪd/，会增加一个音节。因此选 need。",
+      "ref": "1.44",
+      "options": [
+        "walk",
+        "love",
+        "need"
+      ]
+    },
+    {
+      "stem": "My aunt ___ (dance) at the party yesterday.",
+      "answers": [
+        "danced"
+      ],
+      "why": "dance 的 c 和 e 都要保留，不能直接接 ed。原形末尾已有 e 的规则动词只加 d。不要再加一个 e，也不要删掉原来的 e。所以这里写 danced。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "We ___ (clap) for the young singer last night.",
+      "answers": [
+        "clapped"
+      ],
+      "why": "clap 末尾是短元音接单个 p，开头的 cl 不影响判断。末尾是重读短元音加单个辅音字母时，通常要双写最后一个辅音字母，再加 ed。所以这里写 clapped。",
+      "ref": "8.26"
+    },
+    {
+      "stem": "Kai ___ plants in this village in 2019.",
+      "answers": [
+        "studied"
+      ],
+      "why": "study 的 y 前面是辅音字母 d，不能写成 studyed。末尾是辅音字母加 y，先把 y 改成 i 再加 ed。若 y 前是元音字母，就保留 y。因此选 studied。",
+      "ref": "1.31",
+      "options": [
+        "studied",
+        "studyed",
+        "studyd"
+      ]
+    },
+    {
+      "stem": "改正括号里的词。She [lookt] for her book last night. → ___",
+      "answers": [
+        "looked"
+      ],
+      "why": "look 的过去式发音以 /t/ 收尾，但不能直接写字母 t。大多数规则动词在原形后直接加 ed。先拼回完整原形，再补词尾，不能凭发音漏掉字母。所以这里写 looked。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "Yesterday a stranger ___ (save) my cat.",
+      "answers": [
+        "saved"
+      ],
+      "why": "表示救下用 save，末尾已经有 e。原形末尾已有 e 的规则动词只加 d。不要再加一个 e，也不要删掉原来的 e。所以这里写 saved。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "Mike washed the cups and ___ (dry) them after dinner yesterday.",
+      "answers": [
+        "dried"
+      ],
+      "why": "washed 提示并列动作也要用过去式，dry 中 y 前为 r。末尾是辅音字母加 y，先把 y 改成 i 再加 ed。若 y 前是元音字母，就保留 y。所以这里写 dried。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "The teacher asked us a question. Ben ___ his head.",
+      "answers": [
+        "nodded"
+      ],
+      "why": "老师提问后的动作是点头，nod 的 d 需双写。末尾是重读短元音加单个辅音字母时，通常要双写最后一个辅音字母，再加 ed。因此选 nodded。",
+      "ref": "8.26",
+      "options": [
+        "noded",
+        "nodded",
+        "nodden"
+      ]
+    },
+    {
+      "stem": "用 yesterday 改写。We often paint together.（去掉 often）\n___",
+      "answers": [
+        "We painted together yesterday.",
+        "Yesterday we painted together."
+      ],
+      "why": "paint 以 nt 收尾，昨天的动作在原形后加 ed。大多数规则动词在原形后直接加 ed。先拼回完整原形，再补词尾，不能凭发音漏掉字母。所以这里写 We painted together yesterday。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "找出 -ed 读作 /ɪd/ 的词。The girls wanted a drum, played a song and danced.\n___",
+      "answers": [
+        "wanted"
+      ],
+      "why": "want 的尾音是 /t/，play 以元音结尾，dance 以 /s/ 结尾。规则过去式的发音看原形尾音。以 /t/ 或 /d/ 收尾时，-ed 读 /ɪd/，会增加一个音节。所以这里写 wanted。",
+      "ref": "1.44"
+    },
+    {
+      "stem": "按过去时补全第二个动作。We visited the farm and ___ (enjoy) the day.",
+      "answers": [
+        "enjoyed"
+      ],
+      "why": "enjoy 中 y 前是元音字母 o，和 study 的规则不同。末尾是辅音字母加 y，先把 y 改成 i 再加 ed。若 y 前是元音字母，就保留 y。所以这里写 enjoyed。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "“Did you use the old bag?” “Yes. I ___ (use) it to carry books.”",
+      "answers": [
+        "used"
+      ],
+      "why": "问句中有 Did，回答的第二句则要自己写出过去式。原形末尾已有 e 的规则动词只加 d。不要再加一个 e，也不要删掉原来的 e。所以这里写 used。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "选出过去式拼写完全正确的一组。___",
+      "answers": [
+        "jumped, cleaned"
+      ],
+      "why": "jump 末尾是 mp，clean 的 ea 发长音，两者都不需要双写。大多数规则动词在原形后直接加 ed。先拼回完整原形，再补词尾，不能凭发音漏掉字母。因此选 jumped, cleaned。",
+      "ref": "1.31",
+      "options": [
+        "jumpped, cleaned",
+        "jumped, cleanned",
+        "jumped, cleaned"
+      ]
+    },
+    {
+      "stem": "改为过去时，用 last week 替换 every week。Sam tries a new game every week.\n___",
+      "answers": [
+        "Sam tried a new game last week.",
+        "Last week Sam tried a new game."
+      ],
+      "why": "先把 tries 还原成 try，再看辅音 r 后面的 y。末尾是辅音字母加 y，先把 y 改成 i 再加 ed。若 y 前是元音字母，就保留 y。所以这里写 Sam tried a new game last week。",
+      "ref": "1.31"
+    },
+    {
+      "stem": "改正括号里的词。I wanted to run, but I [sliped] on a wet floor. → ___",
+      "answers": [
+        "slipped"
+      ],
+      "why": "表示滑倒的原形是 slip，短元音后面的 p 要双写。末尾是重读短元音加单个辅音字母时，通常要双写最后一个辅音字母，再加 ed。所以这里写 slipped。",
+      "ref": "8.26"
+    },
+    {
+      "stem": "找出末尾发音不同的过去式。___",
+      "answers": [
+        "visited"
+      ],
+      "why": "visit 以 /t/ 结尾，ask 和 help 的尾音是 /k/ 和 /p/，过去式都只加 /t/ 音。规则过去式的发音看原形尾音。以 /t/ 或 /d/ 收尾时，-ed 读 /ɪd/，会增加一个音节。因此选 visited。",
+      "ref": "1.44",
+      "options": [
+        "visited",
+        "asked",
+        "helped"
+      ]
+    }
+  ]
+}

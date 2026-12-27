@@ -256,3 +256,5 @@ a.entry:hover { text-decoration:none!important; border-color:#cd7640;box-shadow:
 @media print {
   .gap { display:inline-block;min-width:7em;border-bottom:1px solid #555 }
 }
+.focusLinks { display:flex; gap:.5rem; flex-wrap:wrap; margin:.55rem 0; }
+.page .focusLinks a { color:#184873; background:#ebf4ff; border:1px solid #bed7ea; border-radius:.65rem; padding:.5rem .75rem; font-weight:700; }

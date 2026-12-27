@@ -1,0 +1,303 @@
+{
+  "title": "形容词与副词",
+  "guide": [
+    "说明人或事物的感受、样子，常在 be、look、feel 等词后用形容词。先问自己“谁是什么样的”。",
+    "补充动作怎样完成时通常用副词。常见变化是形容词加 ly，happy 这类词把 y 改成 i 后再加 ly。",
+    "修饰名词用 good，表示动作做得好常用 well。要看空格说明的是事物本身还是做事的表现。",
+    "hard 既能表示难，也可以表示努力地。hardly 表示几乎不，不能用它代替表示努力的 hard。",
+    "make 或 keep 后先接对象，再用形容词说明对象变得或保持怎样。不要误当成修饰动作的副词。"
+  ],
+  "example": "The boy looked happy. He waved happily. looked 后说明男孩的状态，用 happy。waved 后说明怎样挥手，用 happily。",
+  "items": [
+    {
+      "stem": "The girl looks ___ today.",
+      "answers": [
+        "happy"
+      ],
+      "why": "looks 在这里表示看起来怎样，描述女孩的状态。说明人或事物的感受、样子，常在 be、look、feel 等词后用形容词。先问自己“谁是什么样的”。因此选 happy。",
+      "ref": "4.51",
+      "options": [
+        "happily",
+        "happy",
+        "happiness"
+      ]
+    },
+    {
+      "stem": "Please walk ___ (slow) on the wet floor.",
+      "answers": [
+        "slowly"
+      ],
+      "why": "地面湿滑，要说明怎样走路才安全。补充动作怎样完成时通常用副词。常见变化是形容词加 ly，happy 这类词把 y 改成 i 后再加 ly。所以这里写 slowly。",
+      "ref": "2.27"
+    },
+    {
+      "stem": "Tim is a ___ swimmer.",
+      "answers": [
+        "good"
+      ],
+      "why": "swimmer 是人，前面要说他是优秀的游泳者。修饰名词用 good，表示动作做得好常用 well。要看空格说明的是事物本身还是做事的表现。因此选 good。",
+      "ref": "1.23",
+      "options": [
+        "good",
+        "well",
+        "goodly"
+      ]
+    },
+    {
+      "stem": "The children laughed ___ (happy) at the joke.",
+      "answers": [
+        "happily"
+      ],
+      "why": "空格说明笑得怎样，happy 需要变为副词。补充动作怎样完成时通常用副词。常见变化是形容词加 ly，happy 这类词把 y 改成 i 后再加 ly。所以这里写 happily。",
+      "ref": "2.27"
+    },
+    {
+      "stem": "I felt ___ (sad) after the game.",
+      "answers": [
+        "sad"
+      ],
+      "why": "felt 连接我和难过的感受，不必加 ly。说明人或事物的感受、样子，常在 be、look、feel 等词后用形容词。先问自己“谁是什么样的”。所以这里写 sad。",
+      "ref": "4.51"
+    },
+    {
+      "stem": "My sister sings very ___.",
+      "answers": [
+        "well"
+      ],
+      "why": "比较的是唱歌表现，very 不决定词性。修饰名词用 good，表示动作做得好常用 well。要看空格说明的是事物本身还是做事的表现。因此选 well。",
+      "ref": "1.23",
+      "options": [
+        "good",
+        "nice",
+        "well"
+      ]
+    },
+    {
+      "stem": "Keep your room ___ (clean), please.",
+      "answers": [
+        "clean"
+      ],
+      "why": "保持的是房间的整洁状态，不是强调怎样保持。make 或 keep 后先接对象，再用形容词说明对象变得或保持怎样。不要误当成修饰动作的副词。所以这里写 clean。",
+      "ref": "5.29"
+    },
+    {
+      "stem": "The boy speaks ___ (quiet) in the library.",
+      "answers": [
+        "quietly"
+      ],
+      "why": "这里修饰说话的动作 speaks，需要副词。补充动作怎样完成时通常用副词。常见变化是形容词加 ly，happy 这类词把 y 改成 i 后再加 ly。所以这里写 quietly。",
+      "ref": "2.27"
+    },
+    {
+      "stem": "The farmers work ___ every day.（努力）",
+      "answers": [
+        "hard"
+      ],
+      "why": "句中强调辛勤劳作，不能理解成几乎不工作。hard 既能表示难，也可以表示努力地。hardly 表示几乎不，不能用它代替表示努力的 hard。因此选 hard。",
+      "ref": "3.49",
+      "options": [
+        "hardly",
+        "hardness",
+        "hard"
+      ]
+    },
+    {
+      "stem": "Your idea sounds ___ (great).",
+      "answers": [
+        "great"
+      ],
+      "why": "sound 表示听起来，后面补充对主意的评价。说明人或事物的感受、样子，常在 be、look、feel 等词后用形容词。先问自己“谁是什么样的”。所以这里写 great。",
+      "ref": "5.30"
+    },
+    {
+      "stem": "The sign says, “Read this message ___ (careful).”",
+      "answers": [
+        "carefully"
+      ],
+      "why": "careful 修饰名词时表示仔细的，这里要说明怎样阅读。补充动作怎样完成时通常用副词。常见变化是形容词加 ly，happy 这类词把 y 改成 i 后再加 ly。所以这里写 carefully。",
+      "ref": "2.27"
+    },
+    {
+      "stem": "Mum plays Chinese chess ___.（下得好）",
+      "answers": [
+        "well"
+      ],
+      "why": "plays 是实义动词，Chinese chess 只是它的宾语。修饰名词用 good，表示动作做得好常用 well。要看空格说明的是事物本身还是做事的表现。因此选 well。",
+      "ref": "1.23",
+      "options": [
+        "good",
+        "well",
+        "bad"
+      ]
+    },
+    {
+      "stem": "The old man looked ___ (tired), so we gave him a seat.",
+      "answers": [
+        "tired"
+      ],
+      "why": "让座是因为老人看上去疲倦，描述人的状态。说明人或事物的感受、样子，常在 be、look、feel 等词后用形容词。先问自己“谁是什么样的”。所以这里写 tired。",
+      "ref": "4.51"
+    },
+    {
+      "stem": "The news made us ___.",
+      "answers": [
+        "happy"
+      ],
+      "why": "消息使大家高兴，us 是对象，后面写我们的状态。make 或 keep 后先接对象，再用形容词说明对象变得或保持怎样。不要误当成修饰动作的副词。因此选 happy。",
+      "ref": "5.29",
+      "options": [
+        "happy",
+        "happily",
+        "to happy"
+      ]
+    },
+    {
+      "stem": "The picture is very dark. I can ___ (hard 或 hardly) see the river.",
+      "answers": [
+        "hardly"
+      ],
+      "why": "图片太暗，几乎看不到河流，语义上有否定意味。hard 既能表示难，也可以表示努力地。hardly 表示几乎不，不能用它代替表示努力的 hard。所以这里写 hardly。",
+      "ref": "3.49"
+    },
+    {
+      "stem": "改正括号里的词。Please close the door [quiet]. → ___",
+      "answers": [
+        "quietly"
+      ],
+      "why": "close 表示关门，要说怎样关门，不能直接使用形容词。补充动作怎样完成时通常用副词。常见变化是形容词加 ly，happy 这类词把 y 改成 i 后再加 ly。所以这里写 quietly。",
+      "ref": "2.27"
+    },
+    {
+      "stem": "There is a ___ (beautiful) picture on the wall.",
+      "answers": [
+        "beautiful"
+      ],
+      "why": "beautiful 紧挨着 picture，描述画本身的样子。说明人或事物的感受、样子，常在 be、look、feel 等词后用形容词。先问自己“谁是什么样的”。所以这里写 beautiful。",
+      "ref": "4.51"
+    },
+    {
+      "stem": "“Is she a good dancer?” “Yes, she dances very ___.”",
+      "answers": [
+        "well"
+      ],
+      "why": "第一句 good 修饰 dancer，答句改为修饰 dances。修饰名词用 good，表示动作做得好常用 well。要看空格说明的是事物本身还是做事的表现。所以这里写 well。",
+      "ref": "1.23"
+    },
+    {
+      "stem": "The little girl looked at the dog ___.",
+      "answers": [
+        "carefully"
+      ],
+      "why": "looked at 是看的动作，和表示看起来的 looked 用法不同。补充动作怎样完成时通常用副词。常见变化是形容词加 ly，happy 这类词把 y 改成 i 后再加 ly。因此选 carefully。",
+      "ref": "2.27",
+      "options": [
+        "careful",
+        "carefully",
+        "care"
+      ]
+    },
+    {
+      "stem": "Walking to school helps us keep ___ (healthy).",
+      "answers": [
+        "healthy"
+      ],
+      "why": "步行的结果是我们保持健康，描述的是人的状态。make 或 keep 后先接对象，再用形容词说明对象变得或保持怎样。不要误当成修饰动作的副词。所以这里写 healthy。",
+      "ref": "6.21"
+    },
+    {
+      "stem": "Tom was very ___ (quiet) in class, but he spoke loudly on stage.",
+      "answers": [
+        "quiet"
+      ],
+      "why": "转折后是说话的方式，空格处则讲 Tom 上课时的状态。说明人或事物的感受、样子，常在 be、look、feel 等词后用形容词。先问自己“谁是什么样的”。所以这里写 quiet。",
+      "ref": "4.51"
+    },
+    {
+      "stem": "She wore a bright smile and answered ___ (happy).",
+      "answers": [
+        "happily"
+      ],
+      "why": "answered 要说明回答的方式，不能因为 smile 是名词就填形容词。补充动作怎样完成时通常用副词。常见变化是形容词加 ly，happy 这类词把 y 改成 i 后再加 ly。所以这里写 happily。",
+      "ref": "2.27"
+    },
+    {
+      "stem": "选出合适的一对。He writes ① ___ stories and reads them ② ___.",
+      "answers": [
+        "good, well"
+      ],
+      "why": "第一空直接修饰故事，第二空跨过 them 修饰朗读的动作。修饰名词用 good，表示动作做得好常用 well。要看空格说明的是事物本身还是做事的表现。因此选 good, well。",
+      "ref": "1.23",
+      "options": [
+        "well, good",
+        "good, good",
+        "good, well"
+      ]
+    },
+    {
+      "stem": "改正用词，表达“她努力学习”。She studies [hardly] every evening. → ___",
+      "answers": [
+        "hard"
+      ],
+      "why": "hardly 会把意思变成几乎不学，恰好和题目的要求相反。hard 既能表示难，也可以表示努力地。hardly 表示几乎不，不能用它代替表示努力的 hard。所以这里写 hard。",
+      "ref": "3.49"
+    },
+    {
+      "stem": "The rain made the road ___ (slippery).",
+      "answers": [
+        "slippery"
+      ],
+      "why": "雨使路面变滑，空格说的是路的结果状态，不能改成副词。make 或 keep 后先接对象，再用形容词说明对象变得或保持怎样。不要误当成修饰动作的副词。所以这里写 slippery。",
+      "ref": "5.29"
+    },
+    {
+      "stem": "“Let’s make a bag from this shirt.” “That sounds ___!”",
+      "answers": [
+        "good"
+      ],
+      "why": "评价这个想法听上去好，sound 后要用形容词。说明人或事物的感受、样子，常在 be、look、feel 等词后用形容词。先问自己“谁是什么样的”。因此选 good。",
+      "ref": "5.30",
+      "options": [
+        "good",
+        "well",
+        "slowly"
+      ]
+    },
+    {
+      "stem": "We must take care of our books. Ben always puts his books away ___ (careful).",
+      "answers": [
+        "carefully"
+      ],
+      "why": "puts his books away 是把书收好的动作，说明做事仔细要加 ly。补充动作怎样完成时通常用副词。常见变化是形容词加 ly，happy 这类词把 y 改成 i 后再加 ly。所以这里写 carefully。",
+      "ref": "2.27"
+    },
+    {
+      "stem": "用 well 改写，意思不变。May is good at drawing. → May ___.",
+      "answers": [
+        "draws well"
+      ],
+      "why": "用动作 draw 替换 be good at drawing，May 是一个人，draw 加 s。修饰名词用 good，表示动作做得好常用 well。要看空格说明的是事物本身还是做事的表现。所以这里写 draws well。",
+      "ref": "1.23"
+    },
+    {
+      "stem": "“The work was hard, but we worked hard.” 第二个 hard 表示什么？___",
+      "answers": [
+        "努力地"
+      ],
+      "why": "第一个说任务难，第二个跟在 worked 后面说明怎样工作。hard 既能表示难，也可以表示努力地。hardly 表示几乎不，不能用它代替表示努力的 hard。因此选 努力地。",
+      "ref": "3.49",
+      "options": [
+        "困难的",
+        "努力地",
+        "几乎不"
+      ]
+    },
+    {
+      "stem": "只改一个词。Grandma smiled happily and looked [happily] too. → ___",
+      "answers": [
+        "happy"
+      ],
+      "why": "smiled 后的 happily 修饰微笑动作正确，looked 后说奶奶看起来怎样。说明人或事物的感受、样子，常在 be、look、feel 等词后用形容词。先问自己“谁是什么样的”。所以这里写 happy。",
+      "ref": "4.51"
+    }
+  ]
+}

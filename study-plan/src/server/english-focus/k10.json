@@ -1,0 +1,304 @@
+{
+  "title": "时间标志词与时态判断",
+  "guide": [
+    "yesterday 和 last 加时间通常指过去。ago 表示从说话那天往前推，数日子时不要把当天算作第一天。",
+    "often、usually 和 every 加时间常表示习惯，但必须先确认说的是现在还是过去的规律。",
+    "today 只把范围限定在今天。结合具体时刻判断动作完成了、正在发生，还是尚未开始。",
+    "tomorrow 和 next 加时间常指将来。不要把下一句的时间词误当成上一句动作的时间。",
+    "读日记和通知时以原话的日期为准。把 yesterday、today、tomorrow 先换成具体日期再判断。"
+  ],
+  "example": "It is three now. We finished ten minutes ago. 先把 now 定在三点，ago 提醒从三点向前数，完成时间是两点五十分。",
+  "items": [
+    {
+      "stem": "Today is Tuesday. Yesterday was ___.（填英文星期）",
+      "answers": [
+        "Monday"
+      ],
+      "why": "从周二向前一天就是周一。yesterday 和 last 加时间通常指过去。ago 表示从说话那天往前推，数日子时不要把当天算作第一天。所以这里写 Monday。",
+      "ref": "2.30"
+    },
+    {
+      "stem": "“I’ll see you ___,” says Mum.（填“明天”）",
+      "answers": [
+        "tomorrow"
+      ],
+      "why": "I’ll 表示之后会见面，tomorrow 末尾是 ow。tomorrow 和 next 加时间常指将来。不要把下一句的时间词误当成上一句动作的时间。所以这里写 tomorrow。",
+      "ref": "5.23"
+    },
+    {
+      "stem": "哪个短语表示每周重复的习惯？___",
+      "answers": [
+        "every Sunday"
+      ],
+      "why": "三个短语都提到星期日，只有 every 表示每个。often、usually 和 every 加时间常表示习惯，但必须先确认说的是现在还是过去的规律。因此选 every Sunday。",
+      "ref": "8.24",
+      "options": [
+        "last Sunday",
+        "every Sunday",
+        "next Sunday"
+      ]
+    },
+    {
+      "stem": "I visited my aunt three days ___.（填“以前”）",
+      "answers": [
+        "ago"
+      ],
+      "why": "时间长度 three days 已经写在前面，visited 说明是往回看。yesterday 和 last 加时间通常指过去。ago 表示从说话那天往前推，数日子时不要把当天算作第一天。所以这里写 ago。",
+      "ref": "2.30"
+    },
+    {
+      "stem": "“just now” 在 I saw him just now. 中是什么意思？___",
+      "answers": [
+        "刚才"
+      ],
+      "why": "saw 是 see 的过去式，说明见面的事已经发生。today 只把范围限定在今天。结合具体时刻判断动作完成了、正在发生，还是尚未开始。因此选 刚才。",
+      "ref": "8.25",
+      "options": [
+        "刚才",
+        "马上",
+        "每天"
+      ]
+    },
+    {
+      "stem": "Today is Friday. Tomorrow is ___.（用英文拼写）",
+      "answers": [
+        "Saturday"
+      ],
+      "why": "从周五向后推一天，就是周六。tomorrow 和 next 加时间常指将来。不要把下一句的时间词误当成上一句动作的时间。所以这里写 Saturday。",
+      "ref": "5.23"
+    },
+    {
+      "stem": "判断通常描述哪一种情况。We usually walk there.",
+      "answers": [
+        "现在的习惯"
+      ],
+      "why": "usually 表频率，walk 也使用一般现在时。often、usually 和 every 加时间常表示习惯，但必须先确认说的是现在还是过去的规律。因此选 现在的习惯。",
+      "ref": "8.24",
+      "options": [
+        "一次过去的经历",
+        "尚未开始的活动",
+        "现在的习惯"
+      ]
+    },
+    {
+      "stem": "The sign fell down ___ night.（指昨晚）",
+      "answers": [
+        "last"
+      ],
+      "why": "fell 是过去式，表示昨晚要把 last 放在 night 前。yesterday 和 last 加时间通常指过去。ago 表示从说话那天往前推，数日子时不要把当天算作第一天。因此选 last。",
+      "ref": "2.30",
+      "options": [
+        "next",
+        "every",
+        "last"
+      ]
+    },
+    {
+      "stem": "It is 8 pm. I ___ (have) breakfast at seven this morning.",
+      "answers": [
+        "had"
+      ],
+      "why": "八点是晚上，早晨七点已经过去，have 要变为 had。today 只把范围限定在今天。结合具体时刻判断动作完成了、正在发生，还是尚未开始。所以这里写 had。",
+      "ref": "8.25"
+    },
+    {
+      "stem": "A diary says, “4 May. Tomorrow is my birthday.” 用数字填日期。Birthday: ___ May.",
+      "answers": [
+        "5"
+      ],
+      "why": "日记当天是四日，次日是五日。读日记和通知时以原话的日期为准。把 yesterday、today、tomorrow 先换成具体日期再判断。所以这里写 5。",
+      "ref": "5.40"
+    },
+    {
+      "stem": "It is Thursday. I came here two days ago. What day was it?（写英文）\n___",
+      "answers": [
+        "Tuesday"
+      ],
+      "why": "昨天是周三，再往前一天才是周二。yesterday 和 last 加时间通常指过去。ago 表示从说话那天往前推，数日子时不要把当天算作第一天。所以这里写 Tuesday。",
+      "ref": "2.30"
+    },
+    {
+      "stem": "Every winter when I was little, I ___ paper birds.",
+      "answers": [
+        "made"
+      ],
+      "why": "every winter 也可以表示过去的习惯，was little 限定在小时候。often、usually 和 every 加时间常表示习惯，但必须先确认说的是现在还是过去的规律。因此选 made。",
+      "ref": "8.24",
+      "options": [
+        "make",
+        "made",
+        "will make"
+      ]
+    },
+    {
+      "stem": "It’s 7 am now. I ___ (visit) Grandma at 4 pm today.（用 will）",
+      "answers": [
+        "will visit",
+        "'ll visit"
+      ],
+      "why": "上午七点早于下午四点，探望还没开始。today 只把范围限定在今天。结合具体时刻判断动作完成了、正在发生，还是尚未开始。所以这里写 will visit。",
+      "ref": "8.25"
+    },
+    {
+      "stem": "“Monday. I made this card yesterday.” Which day did the writer make it?\n___",
+      "answers": [
+        "Sunday"
+      ],
+      "why": "周一是写日记的时间，制卡要倒推一天。读日记和通知时以原话的日期为准。把 yesterday、today、tomorrow 先换成具体日期再判断。所以这里写 Sunday。",
+      "ref": "5.40"
+    },
+    {
+      "stem": "Which line is about a future trip?",
+      "answers": [
+        "We will go next June."
+      ],
+      "why": "next June 是将来的六月，另外两句分别说过去和每年的事。tomorrow 和 next 加时间常指将来。不要把下一句的时间词误当成上一句动作的时间。因此选 We will go next June。",
+      "ref": "5.23",
+      "options": [
+        "We will go next June.",
+        "We went last June.",
+        "We go every June."
+      ]
+    },
+    {
+      "stem": "Today is 2 April. Three days ago was 30 ___.（填月份）",
+      "answers": [
+        "March"
+      ],
+      "why": "四月一日往前一天是三月三十一日，再往前才是三十日。yesterday 和 last 加时间通常指过去。ago 表示从说话那天往前推，数日子时不要把当天算作第一天。所以这里写 March。",
+      "ref": "2.30"
+    },
+    {
+      "stem": "“How often do you see your uncle?” “___.”",
+      "answers": [
+        "Once a month"
+      ],
+      "why": "how often 要求说明频率，只有每月一次符合。often、usually 和 every 加时间常表示习惯，但必须先确认说的是现在还是过去的规律。因此选 Once a month。",
+      "ref": "8.24",
+      "options": [
+        "Last month",
+        "Once a month",
+        "In a month"
+      ]
+    },
+    {
+      "stem": "The bus is here now. Just now it ___ (be) at the school gate.",
+      "answers": [
+        "was"
+      ],
+      "why": "比较 now 和 just now，刚才的位置用过去式 was。today 只把范围限定在今天。结合具体时刻判断动作完成了、正在发生，还是尚未开始。所以这里写 was。",
+      "ref": "8.25"
+    },
+    {
+      "stem": "A message on 30 June says, “We leave tomorrow.” We leave on 1 ___.",
+      "answers": [
+        "July"
+      ],
+      "why": "六月最后一天的下一天是七月一日。读日记和通知时以原话的日期为准。把 yesterday、today、tomorrow 先换成具体日期再判断。所以这里写 July。",
+      "ref": "5.40"
+    },
+    {
+      "stem": "把中文译成英语。We moved here three years ___.（三年前，以今天为时间起点）",
+      "answers": [
+        "ago"
+      ],
+      "why": "three years 给出了间隔，题目明确要求从今天向前推。用时间长度加 ago 表示过去时间点，直接接在 three years 后，不另加介词。",
+      "ref": "2.30"
+    },
+    {
+      "stem": "On Monday Dad wrote, “I bought the tickets two days ago.” I read it on Tuesday. He bought them on ___.",
+      "answers": [
+        "Saturday"
+      ],
+      "why": "购票要从写字的周一往前推两天，不从读到留言的周二算。读日记和通知时以原话的日期为准。把 yesterday、today、tomorrow 先换成具体日期再判断。所以这里写 Saturday。",
+      "ref": "5.40"
+    },
+    {
+      "stem": "It is noon. At eight this morning the pupils ___ the garden.（指今天的一次活动）",
+      "answers": [
+        "cleaned"
+      ],
+      "why": "现在是中午，早晨八点的活动已经结束。today 只把范围限定在今天。结合具体时刻判断动作完成了、正在发生，还是尚未开始。因此选 cleaned。",
+      "ref": "8.25",
+      "options": [
+        "clean",
+        "will clean",
+        "cleaned"
+      ]
+    },
+    {
+      "stem": "Mr Hu often walked to work in 2015. Now he usually ___ (take) a bus.",
+      "answers": [
+        "takes"
+      ],
+      "why": "两句都说习惯，前句有过去年份，后句 now 指现在且 he 是单数。often、usually 和 every 加时间常表示习惯，但必须先确认说的是现在还是过去的规律。所以这里写 takes。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "A Thursday notice says, “The game is tomorrow.” Friday’s notice says, “One day later, please.” The new day is ___.",
+      "answers": [
+        "Saturday"
+      ],
+      "why": "先把原定日期定为周五，再按新通知推迟一天。读日记和通知时以原话的日期为准。把 yesterday、today、tomorrow 先换成具体日期再判断。所以这里写 Saturday。",
+      "ref": "5.40"
+    },
+    {
+      "stem": "Next week we will plant flowers. Last week we ___ (make) five signs.",
+      "answers": [
+        "made"
+      ],
+      "why": "next week 只说明种花的计划，第二句制作标牌发生在上周，make 变 made。tomorrow 和 next 加时间常指将来。不要把下一句的时间词误当成上一句动作的时间。所以这里写 made。",
+      "ref": "5.23"
+    },
+    {
+      "stem": "It is two now. At a quarter to two the film ___ today.",
+      "answers": [
+        "began"
+      ],
+      "why": "a quarter to two 是一点四十五分，比现在早十五分钟。today 只把范围限定在今天。结合具体时刻判断动作完成了、正在发生，还是尚未开始。因此选 began。",
+      "ref": "8.25",
+      "options": [
+        "began",
+        "begins",
+        "will begin"
+      ]
+    },
+    {
+      "stem": "Today is 3 January. I finished the book four days ago. 日期为 30 ___.",
+      "answers": [
+        "December"
+      ],
+      "why": "依次倒数一月二日、一月一日、十二月三十一日和十二月三十日。yesterday 和 last 加时间通常指过去。ago 表示从说话那天往前推，数日子时不要把当天算作第一天。所以这里写 December。",
+      "ref": "2.30"
+    },
+    {
+      "stem": "On Sunday I read a note from Friday. It said, “Meet me here tomorrow.” Was the meeting on Sunday?",
+      "answers": [
+        "No, it was on Saturday."
+      ],
+      "why": "tomorrow 相对于周五就是周六，读到纸条时约定时间已过。读日记和通知时以原话的日期为准。把 yesterday、today、tomorrow 先换成具体日期再判断。因此选 No, it was on Saturday。",
+      "ref": "5.40",
+      "options": [
+        "Yes, it was on Sunday.",
+        "No, it was on Saturday.",
+        "No, it was on Monday."
+      ]
+    },
+    {
+      "stem": "改正动词。Grandpa [writes] a letter every week when he was young. → ___",
+      "answers": [
+        "wrote"
+      ],
+      "why": "when he was young 说明这是年轻时每周都做的事，write 的过去式是 wrote。often、usually 和 every 加时间常表示习惯，但必须先确认说的是现在还是过去的规律。所以这里写 wrote。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "It’s ten now. “I came half an hour ago. I’ll leave at eleven.” What time did I arrive?（用英文，分钟用 half past）\n___",
+      "answers": [
+        "half past nine"
+      ],
+      "why": "到达时刻要由十点往前推三十分钟，十一点是离开的时间。today 只把范围限定在今天。结合具体时刻判断动作完成了、正在发生，还是尚未开始。所以这里写 half past nine。",
+      "ref": "8.25"
+    }
+  ]
+}

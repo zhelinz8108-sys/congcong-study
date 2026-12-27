@@ -1,0 +1,300 @@
+{
+  "title": "be 动词与实义动词",
+  "guide": [
+    "主语后要说明身份、位置或状态，通常用 be 连接。选具体形式时同时检查人称和时间。",
+    "在一般现在时或一般过去时中，动作词可直接作谓语。肯定句不能在动词原形或过去式前再硬加 be。",
+    "问过去的状态要用 Was 或 Were，问过去做了什么则用 Did 加动词原形。先分清句意再动笔。",
+    "问日常动作时，按主语选择 Do 或 Does。否定动作用 don’t 或 doesn’t，后接动词原形。",
+    "表示眼下正在进行的动作时，be 也会和动作词搭配，但后面的动词要写成 -ing 形式。"
+  ],
+  "example": "Was the room clean? Did you clean the room? 第一句 clean 是“干净的”，问状态。第二句 clean 是“打扫”，问动作。",
+  "items": [
+    {
+      "stem": "Our new teacher ___ very kind.",
+      "answers": [
+        "is"
+      ],
+      "why": "kind 描述老师的性格，teacher 为单数。主语后要说明身份、位置或状态，通常用 be 连接。选具体形式时同时检查人称和时间。因此选 is。",
+      "ref": "1.28",
+      "options": [
+        "does",
+        "do",
+        "is"
+      ]
+    },
+    {
+      "stem": "I ___ to school every day.",
+      "answers": [
+        "walk"
+      ],
+      "why": "walk 表示步行，是每天发生的动作。在一般现在时或一般过去时中，动作词可直接作谓语。肯定句不能在动词原形或过去式前再硬加 be。因此选 walk。",
+      "ref": "2.34",
+      "options": [
+        "am walk",
+        "walk",
+        "am walked"
+      ]
+    },
+    {
+      "stem": "My friends ___ (be) in the art room now.",
+      "answers": [
+        "are"
+      ],
+      "why": "in the art room 说明位置，friends 是复数。主语后要说明身份、位置或状态，通常用 be 连接。选具体形式时同时检查人称和时间。所以这里写 are。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "___ you play chess every weekend?（选 Do 或 Are）",
+      "answers": [
+        "Do"
+      ],
+      "why": "play chess 是下棋的动作，主语为 you。问日常动作时，按主语选择 Do 或 Does。否定动作用 don’t 或 doesn’t，后接动词原形。所以这里写 Do。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "___ the shop open at eight last night?（问当时是否开着）",
+      "answers": [
+        "Was"
+      ],
+      "why": "open 这里表示店铺当时的状态，shop 是单数。问过去的状态要用 Was 或 Were，问过去做了什么则用 Did 加动词原形。先分清句意再动笔。因此选 Was。",
+      "ref": "2.34",
+      "options": [
+        "Was",
+        "Did",
+        "Does"
+      ]
+    },
+    {
+      "stem": "___ the shop open at eight yesterday?（问开门动作，填助动词）",
+      "answers": [
+        "Did"
+      ],
+      "why": "open 在这里表示开门营业的动作。问过去的状态要用 Was 或 Were，问过去做了什么则用 Did 加动词原形。先分清句意再动笔。所以这里写 Did。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "删去多余的一个词，写出该词。We are like this game.\n___",
+      "answers": [
+        "are"
+      ],
+      "why": "意思是我们喜欢这个游戏，like 本身就是谓语。在一般现在时或一般过去时中，动作词可直接作谓语。肯定句不能在动词原形或过去式前再硬加 be。所以这里写 are。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "I ___ (be) at the park yesterday afternoon.",
+      "answers": [
+        "was"
+      ],
+      "why": "地点前缺连接词，昨天的 I 配 was。主语后要说明身份、位置或状态，通常用 be 连接。选具体形式时同时检查人称和时间。所以这里写 was。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "Listen! The pupils ___ now.",
+      "answers": [
+        "are singing"
+      ],
+      "why": "唱歌声此刻传来，pupils 是复数。表示眼下正在进行的动作时，be 也会和动作词搭配，但后面的动词要写成 -ing 形式。因此选 are singing。",
+      "ref": "8.24",
+      "options": [
+        "are singing",
+        "sing",
+        "are sing"
+      ]
+    },
+    {
+      "stem": "___ Mike know the answer?（选 Is 或 Does）",
+      "answers": [
+        "Does"
+      ],
+      "why": "know 是知道，属于实义动词，主语 Mike 为单数。问日常动作时，按主语选择 Do 或 Does。否定动作用 don’t 或 doesn’t，后接动词原形。所以这里写 Does。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "“___ your grandma a doctor?” “Yes, she is.”",
+      "answers": [
+        "Is"
+      ],
+      "why": "a doctor 表示职业身份，答语的 is 也能核实。主语后要说明身份、位置或状态，通常用 be 连接。选具体形式时同时检查人称和时间。因此选 Is。",
+      "ref": "1.28",
+      "options": [
+        "Does",
+        "Do",
+        "Is"
+      ]
+    },
+    {
+      "stem": "“___ you tired after the walk?” “Yes, I was.”",
+      "answers": [
+        "Were"
+      ],
+      "why": "tired 描述走完路后的感受，问句主语是 you。问过去的状态要用 Was 或 Were，问过去做了什么则用 Did 加动词原形。先分清句意再动笔。所以这里写 Were。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "改正括号部分。I [am went] home at five yesterday. → ___",
+      "answers": [
+        "went"
+      ],
+      "why": "went 已经表示昨天回家的动作，am 是多余的。在一般现在时或一般过去时中，动作词可直接作谓语。肯定句不能在动词原形或过去式前再硬加 be。所以这里写 went。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "“___ he have a kite?” “No, he doesn’t.”",
+      "answers": [
+        "Does"
+      ],
+      "why": "have 在这里表示拥有，否定简答给出了助动词线索。问日常动作时，按主语选择 Do 或 Does。否定动作用 don’t 或 doesn’t，后接动词原形。所以这里写 Does。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "The two bags ___ both empty when we found them.",
+      "answers": [
+        "were"
+      ],
+      "why": "empty 表示空的状态，found 提示过去，两个袋子用复数。主语后要说明身份、位置或状态，通常用 be 连接。选具体形式时同时检查人称和时间。因此选 were。",
+      "ref": "1.28",
+      "options": [
+        "was",
+        "were",
+        "did"
+      ]
+    },
+    {
+      "stem": "只填一个词。The man at the gate ___ talking to my father now.",
+      "answers": [
+        "is"
+      ],
+      "why": "talking 已是进行时的动作部分，单数 man 前后要搭配。表示眼下正在进行的动作时，be 也会和动作词搭配，但后面的动词要写成 -ing 形式。所以这里写 is。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "We ___ our desks every Friday.",
+      "answers": [
+        "clean"
+      ],
+      "why": "clean 后面接清洁对象 our desks，表示打扫。在一般现在时或一般过去时中，动作词可直接作谓语。肯定句不能在动词原形或过去式前再硬加 be。因此选 clean。",
+      "ref": "5.05",
+      "options": [
+        "are clean",
+        "is clean",
+        "clean"
+      ]
+    },
+    {
+      "stem": "Our desks ___ clean now.（只填 be 动词）",
+      "answers": [
+        "are"
+      ],
+      "why": "clean 后没有宾语，说明桌子现在很干净。主语后要说明身份、位置或状态，通常用 be 连接。选具体形式时同时检查人称和时间。所以这里写 are。",
+      "ref": "5.05"
+    },
+    {
+      "stem": "“___ the children enjoy the play?” “Yes, they did.”",
+      "answers": [
+        "Did"
+      ],
+      "why": "enjoy 表示喜欢演出，回忆过去的动作。问过去的状态要用 Was 或 Were，问过去做了什么则用 Did 加动词原形。先分清句意再动笔。所以这里写 Did。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "改正括号里的词。[Is] your sister walk to school every day? → ___",
+      "answers": [
+        "Does"
+      ],
+      "why": "walk 是完整的动词原形，sister 一人用 Does。问日常动作时，按主语选择 Do 或 Does。否定动作用 don’t 或 doesn’t，后接动词原形。所以这里写 Does。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "改成一般疑问句。The visitors were hungry.\n___",
+      "answers": [
+        "Were the visitors hungry?"
+      ],
+      "why": "hungry 说明当时的状态，直接把 were 移到主语前。问过去的状态要用 Was 或 Were，问过去做了什么则用 Did 加动词原形。先分清句意再动笔。所以这里写 Were the visitors hungry。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "改为否定句。My brother wears glasses.\n___",
+      "answers": [
+        "My brother doesn't wear glasses.",
+        "My brother does not wear glasses."
+      ],
+      "why": "wears 是日常动作，否定时先还原为 wear。问日常动作时，按主语选择 Do 或 Does。否定动作用 don’t 或 doesn’t，后接动词原形。所以这里写 My brother doesn't wear glasses。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "“Where ___ (be) the girl in red at noon yesterday?” “At the gate.”",
+      "answers": [
+        "was"
+      ],
+      "why": "问的是昨天中午所在地点，女孩是一个人。主语后要说明身份、位置或状态，通常用 be 连接。选具体形式时同时检查人称和时间。所以这里写 was。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "“Where ___ the girl in red go after lunch yesterday?”",
+      "answers": [
+        "did"
+      ],
+      "why": "问的虽然也有地点，但 go 表示去了哪里这一动作。问过去的状态要用 Was 或 Were，问过去做了什么则用 Did 加动词原形。先分清句意再动笔。因此选 did。",
+      "ref": "2.34",
+      "options": [
+        "did",
+        "was",
+        "were"
+      ]
+    },
+    {
+      "stem": "改正括号部分。Look! That boy [is run] after the bus. → ___",
+      "answers": [
+        "is running"
+      ],
+      "why": "主语 that boy 确定 is，眼前正在跑，run 双写 n 后加 ing。表示眼下正在进行的动作时，be 也会和动作词搭配，但后面的动词要写成 -ing 形式。所以这里写 is running。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "We do some cleaning on Sundays. Our classroom ___ (be) tidy now.",
+      "answers": [
+        "is"
+      ],
+      "why": "前一句 do 说打扫，后一句 tidy 描述当前教室的状态。主语后要说明身份、位置或状态，通常用 be 连接。选具体形式时同时检查人称和时间。所以这里写 is。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "“Is your friend tall?” “Yes, she is. And she ___ (not) wear glasses.”（填否定助动词）",
+      "answers": [
+        "doesn't",
+        "does not"
+      ],
+      "why": "tall 是外貌特点，wear 是动作词，所以第二句否定不用 isn’t。问日常动作时，按主语选择 Do 或 Does。否定动作用 don’t 或 doesn’t，后接动词原形。所以这里写 doesn't。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "选出正确的一对。① ___ you at home? ② ___ you see the news on TV?（都问昨晚）",
+      "answers": [
+        "Were, Did"
+      ],
+      "why": "第一问 at home 说位置，第二问 see 说动作，主语都是 you。问过去的状态要用 Was 或 Were，问过去做了什么则用 Did 加动词原形。先分清句意再动笔。因此选 Were, Did。",
+      "ref": "2.34",
+      "options": [
+        "Did, Were",
+        "Were, Did",
+        "Was, Did"
+      ]
+    },
+    {
+      "stem": "整句改错。She was had a lovely birthday last week.\n___",
+      "answers": [
+        "She had a lovely birthday last week."
+      ],
+      "why": "have a lovely birthday 表示过了愉快的生日，had 已是过去式。在一般现在时或一般过去时中，动作词可直接作谓语。肯定句不能在动词原形或过去式前再硬加 be。所以这里写 She had a lovely birthday last week。",
+      "ref": "2.34"
+    },
+    {
+      "stem": "“Did you climb the hill?” “No, I didn’t. I ___ (be) ill that day.”",
+      "answers": [
+        "was"
+      ],
+      "why": "回答里 ill 说明没有去爬山的原因，表过去的状态要换用 was。问过去的状态要用 Was 或 Were，问过去做了什么则用 Did 加动词原形。先分清句意再动笔。所以这里写 was。",
+      "ref": "2.34"
+    }
+  ]
+}

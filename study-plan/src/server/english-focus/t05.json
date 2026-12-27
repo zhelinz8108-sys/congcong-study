@@ -1,0 +1,308 @@
+{
+  "title": "英汉互译",
+  "guide": [
+    "先翻短语，注意介词和冠词。看到中文中“给谁”“和谁”“从谁那里”时，要先判断动作的方向。",
+    "英译汉先查主语和时间，再核实否定、数量及代词，不能因为选项里出现相同的物品就认为意思相同。",
+    "汉译英按题目给出的句首和词语写。先搭主谓框架，再放宾语、地点和时间，最后检查过去式或动词原形。"
+  ],
+  "example": "我把书还给了他。I gave the book back to him. 主语是我，过去式 gave 表示已归还，to 后接宾格 him。",
+  "items": [
+    {
+      "stem": "译成英语，写出短语。\n加入美术社团（用 join）",
+      "answers": [
+        "join the art club"
+      ],
+      "why": "社团是组织，join 后直接跟 the art club，不能多加 in。join the drama club 表示加入戏剧社，成为成员。",
+      "ref": "1.04"
+    },
+    {
+      "stem": "译成英语，写出短语。\n尽她最大的努力（用 try）",
+      "answers": [
+        "try her best"
+      ],
+      "why": "替换 try one's best 中的物主代词，主语是她，故填 her。try my best 是尽我最大的努力。",
+      "ref": "1.08"
+    },
+    {
+      "stem": "译成英语，写出短语。\n讲真话（用 tell）",
+      "answers": [
+        "tell the truth"
+      ],
+      "why": "说出事实用 tell，真相是名词 truth，前面带 the。truth 表示真相，tell the truth 是说实话，truth 前用 the。",
+      "ref": "2.03"
+    },
+    {
+      "stem": "译成英语，写出短语。\n寻找我的钥匙（用 look，钥匙只有一把）",
+      "answers": [
+        "look for my key"
+      ],
+      "why": "寻找要有介词 for，题目限定一把，key 用单数。look for the owner 写的是寻找失主的过程，find the owner 写的是找到失主的结果。",
+      "ref": "2.11"
+    },
+    {
+      "stem": "译成英语，写出短语。\n出生于九月（以 be 开头）",
+      "answers": [
+        "be born in September"
+      ],
+      "why": "出生用 be born，只有月份用 in，September 首字母大写。be born in Beijing 表示出生在北京。",
+      "ref": "3.27"
+    },
+    {
+      "stem": "译成英语，写出短语。\n和奶奶聊天（用 chat with 和 Grandma）",
+      "answers": [
+        "chat with Grandma",
+        "chat with my grandma"
+      ],
+      "why": "chat 后面用 with 引出聊天对象，把 Grandma 作为称呼。chat with Grandma 表示和奶奶聊天，话题用 about 引出。",
+      "ref": "4.32"
+    },
+    {
+      "stem": "译成英语，写出短语。\n下中国象棋（用 play）",
+      "answers": [
+        "play Chinese chess"
+      ],
+      "why": "表示下棋时 play 后直接接棋类名称，Chinese 首字母大写。play Chinese chess 表示下中国象棋。",
+      "ref": "4.42"
+    },
+    {
+      "stem": "译成英语，写出短语。\n步行去学校（用 go）",
+      "answers": [
+        "go to school on foot"
+      ],
+      "why": "go to school 表示去学校，on foot 说步行，foot 用单数。",
+      "ref": "6.17"
+    },
+    {
+      "stem": "译成英语，写出短语。\n把它捡起来（用 pick）",
+      "answers": [
+        "pick it up"
+      ],
+      "why": "代词 it 作宾语，必须放在 pick 和 up 之间，不能放到短语末尾。pick up 是捡起，throw away 是扔掉。",
+      "ref": "7.14"
+    },
+    {
+      "stem": "译成英语，写出短语。\n用现金付款（用 pay）",
+      "answers": [
+        "pay in cash"
+      ],
+      "why": "现金前介词用 in 而不是 by，cash 不需要加冠词。cash 是现金，通常不可数。",
+      "ref": "8.11"
+    },
+    {
+      "stem": "选出最准确的中文意思。\nShe stood in front of the bus.",
+      "answers": [
+        "她站在公交车前面（车外）。"
+      ],
+      "why": "in front of 表示整个物体外面的前方，另外要注意 stood 表示站立。",
+      "ref": "1.14",
+      "options": [
+        "她站在公交车后面。",
+        "她站在公交车前面（车外）。",
+        "她坐在公交车最前排。"
+      ]
+    },
+    {
+      "stem": "选出最准确的中文意思。\nI remember closing the window.",
+      "answers": [
+        "我记得自己关过窗。"
+      ],
+      "why": "remember 后面接 closing，是回忆曾经关过窗。若表达记得要去关窗，用 remember to close，此处强调前一种。",
+      "ref": "1.19",
+      "options": [
+        "我忘记关窗了。",
+        "我记得接下来要关窗。",
+        "我记得自己关过窗。"
+      ]
+    },
+    {
+      "stem": "选出最准确的中文意思。\nI got my watch back yesterday.",
+      "answers": [
+        "我昨天拿回了自己的手表。"
+      ],
+      "why": "got ... back 表示拿回原来的物品，my 和 yesterday 也要准确翻出。",
+      "ref": "2.13",
+      "options": [
+        "我昨天拿回了自己的手表。",
+        "我昨天把手表还给他了。",
+        "我昨天买了一块新手表。"
+      ]
+    },
+    {
+      "stem": "选出最准确的中文意思。\nBen sold his bike to my uncle.",
+      "answers": [
+        "本把自己的自行车卖给了我叔叔。"
+      ],
+      "why": "sold 是卖，to 后是买方，his 指本自己的，注意方向不能交换。sell a bike to Tom 表示把自行车卖给汤姆。",
+      "ref": "2.17",
+      "options": [
+        "我叔叔把自己的自行车借给本。",
+        "本向我叔叔买了自行车。",
+        "本把自己的自行车卖给了我叔叔。"
+      ]
+    },
+    {
+      "stem": "选出最准确的中文意思。\nWe stopped to look at the map.",
+      "answers": [
+        "我们停下手头的事去看地图。"
+      ],
+      "why": "to look 表示停下来的目的，原来进行的活动暂停了，随后才看地图。stop doing 表示停下正在做的事，stop to do 表示先停下手头的事，再去做另一件事。",
+      "ref": "3.19",
+      "options": [
+        "我们不再看地图了。",
+        "我们停下手头的事去看地图。",
+        "我们没有停下来。"
+      ]
+    },
+    {
+      "stem": "选出最准确的中文意思。\nThe game is on the morning of 6 July.",
+      "answers": [
+        "比赛在七月六日上午。"
+      ],
+      "why": "6 July 是七月六日，morning 把时间限定在上午。泛指早上说 in the morning，具体到某一天的早上用 on。",
+      "ref": "4.28",
+      "options": [
+        "比赛在七月六日上午。",
+        "比赛在七月六日下午。",
+        "比赛在六月七日上午。"
+      ]
+    },
+    {
+      "stem": "选出最准确的中文意思。\nDad will pick me up after the show.",
+      "answers": [
+        "演出结束后，爸爸会来接我。"
+      ],
+      "why": "pick up 后面指人时可以是接人，after 表示之后，will 表示还没发生。",
+      "ref": "5.12",
+      "options": [
+        "爸爸已经接到我了。",
+        "演出结束后，爸爸会来接我。",
+        "爸爸会在演出开始前送我去。"
+      ]
+    },
+    {
+      "stem": "选出最准确的中文意思。\nWe won't waste water or food.",
+      "answers": [
+        "水和食物我们都不会浪费。"
+      ],
+      "why": "won't 表示将来的否定，or 连在两件都不做的事情之间。will not 可缩写为 won't，后面的动作仍用原形。",
+      "ref": "6.26",
+      "options": [
+        "我们过去没有浪费水。",
+        "我们只会浪费食物。",
+        "水和食物我们都不会浪费。"
+      ]
+    },
+    {
+      "stem": "选出最准确的中文意思。\nShe turned two bottles into a boat.",
+      "answers": [
+        "她把两个瓶子变成了一只船。"
+      ],
+      "why": "把 turn A into B 拆开看，A 是 two bottles，指原材料，B 是 a boat，指成品。从两个瓶子变成一只船，方向不能颠倒。",
+      "ref": "7.13",
+      "options": [
+        "她把两个瓶子变成了一只船。",
+        "她把两个瓶子放进了小船。",
+        "她把一只船变成了两个瓶子。"
+      ]
+    },
+    {
+      "stem": "选出最准确的中文意思。\nIt took him an hour to fix my radio.",
+      "answers": [
+        "他用了一个小时修我的收音机。"
+      ],
+      "why": "It took him an hour 说他用了一个小时，后面的 to fix 才说明做了什么。my radio 是我的收音机，不能把物主和修理的人弄反。",
+      "ref": "8.14",
+      "options": [
+        "他用了一个小时修我的收音机。",
+        "他一小时前买了收音机。",
+        "我用了一个小时修他的收音机。"
+      ]
+    },
+    {
+      "stem": "译成英语，写出整句。\n她害怕犯错误。（以 She is 开头，mistake 用复数）",
+      "answers": [
+        "She is afraid of making mistakes.",
+        "She is afraid to make mistakes."
+      ],
+      "why": "害怕做错事可用 be afraid of doing，也可表达为 be afraid to do。mistake 前没有冠词，本题要求复数。",
+      "ref": "1.12"
+    },
+    {
+      "stem": "译成英语，写出整句。\n本昨天向我道了歉。（以 Ben 开头，用 say，时间放最后）",
+      "answers": [
+        "Ben said sorry to me yesterday."
+      ],
+      "why": "昨天发生要用 said，said sorry 后面用 to 引出对象，介词后用人称代词宾格 me。",
+      "ref": "2.06"
+    },
+    {
+      "stem": "译成英语，写出整句。\n去年谁教你们英语？（用 who，时间放最后）",
+      "answers": [
+        "Who taught you English last year?"
+      ],
+      "why": "询问教英语的人，Who 作主语。去年用过去式 taught，无须加 did，先写学生再写学科。",
+      "ref": "3.32"
+    },
+    {
+      "stem": "译成英语，写出整句。\n你们怎么找到那只猫的？（用 How 和 find）",
+      "answers": [
+        "How did you find the cat?",
+        "How did you find that cat?"
+      ],
+      "why": "问方法用 How，过去的寻找已经有了结果，用 did 帮助提问，find 保持原形。",
+      "ref": "3.35"
+    },
+    {
+      "stem": "译成英语，写出整句。\n我们为爷爷做了一张卡片。（用 make、card、for 和 Grandpa）",
+      "answers": [
+        "We made a card for Grandpa.",
+        "We made a card for our grandpa."
+      ],
+      "why": "做了卡片用 make 的过去式 made，先写物品 a card，再由 for 引出受益人爷爷。",
+      "ref": "4.31"
+    },
+    {
+      "stem": "译成英语，写出整句。\n明天我不会迟到。（以 I 开头，用 will，时间放最后）",
+      "answers": [
+        "I won't be late tomorrow.",
+        "I will not be late tomorrow."
+      ],
+      "why": "明天用一般将来时，late 是形容词，前面需要 be，will not 可以缩写成 won't。",
+      "ref": "5.25"
+    },
+    {
+      "stem": "译成英语，写出整句。\n请把它们关掉。（以 Please 开头，用 turn）",
+      "answers": [
+        "Please turn them off."
+      ],
+      "why": "祈使句用动词原形，复数代词 them 代替电器时要夹在 turn 和 off 中间。",
+      "ref": "6.11"
+    },
+    {
+      "stem": "译成英语，写出整句。\n请使用这张纸的两面。（以 Please 开头，用 both 和 of）",
+      "answers": [
+        "Please use both sides of this sheet of paper.",
+        "Please use both sides of this piece of paper.",
+        "Please use both sides of this paper."
+      ],
+      "why": "both 后接复数 sides，of 引出具体用哪一张纸，纸张可以按 sheet 或 piece 来数。",
+      "ref": "6.15"
+    },
+    {
+      "stem": "译成英语，写出整句。\n这朵花多漂亮啊！（用 How 和 beautiful，保留 this flower）",
+      "answers": [
+        "How beautiful this flower is!"
+      ],
+      "why": "用 How 突出 beautiful，后面保持 this flower is 的顺序。flower 是单数，不能用 are。",
+      "ref": "7.27"
+    },
+    {
+      "stem": "译成英语，写出整句。\n你昨天花了多少钱买这双鞋？（用 pay，保留 this pair of，时间放最后）",
+      "answers": [
+        "How much did you pay for this pair of shoes yesterday?"
+      ],
+      "why": "问金额用 How much，昨天的动作借 did，保留 pay 原形，并用 for 引出所买的东西。",
+      "ref": "8.36"
+    }
+  ]
+}

@@ -107,3 +107,23 @@ export function listeningPictures(paper: number, question: number, options: stri
     return svg(set[option]);
   });
 }
+
+// Reuse the exam drawing conventions for the focused listening drills.
+const june = (day: number) => box(22,5,56,50,5) + box(22,5,56,18,3,gold) +
+  path("M34 3V9M66 3V9") + text("JUNE",50,19,12) + text(String(day),50,48,25);
+const minutes = (n: number) => circle(50,33,24,sky) + box(44,1,12,6,2,gold) +
+  path("M66 15L72 9M69 6L75 12") + text(String(n),50,34,22) + text("min",50,47,12);
+const focusArt: Record<string,string> = {
+  "10 June": june(10), "12 June": june(12), "14 June": june(14),
+  "On his phone.": phone(circle(45,31,9,red)+circle(55,31,9,red)+path("M50 26Q46 15 58 16Q58 23 50 23",leaf)),
+  "He takes a bus to the market.": move(2,7,.57,bus)+move(50,13,.49,shop),
+  "He walks to the market.": move(-13,2,.95,walk)+move(38,7,.7,shop),
+  "She made a bag.": path("M37 23V16A13 13 0 0 1 63 16V23") + path("M24 19H76L82 54H18Z",gold)+circle(37,26,2)+circle(63,26,2),
+  "She made a ball.": circle(50,30,26,red)+path("M24 30H76M50 4V56M32 12Q54 30 32 48M68 12Q46 30 68 48"),
+  "She made a dress.": path("M34 5H42Q50 19 58 5H66L77 16L68 24L62 19L61 26L77 53Q50 59 23 53L39 26L38 19L32 24L23 16Z",sky)+box(37,23,26,6,2,gold),
+  "Thirty minutes.": minutes(30), "Twenty minutes.": minutes(20), "Ten minutes.": minutes(10),
+};
+export function focusPictures(options?: string[]) {
+  if (!options?.length || !options.every(value=>Object.hasOwn(focusArt,value))) return;
+  return options.map(option=>svg(focusArt[option]));
+}

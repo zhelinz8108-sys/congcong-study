@@ -1,0 +1,251 @@
+{
+  "title": "首字母填空",
+  "guide": [
+    "先读完整语境，把事件、物品和人物串起来。看首字母只是第一步，不能一看到字母就猜词。",
+    "找到合适的单词后再看形式。过去的动作、复数名词和第三人称单数都容易漏写结尾。",
+    "答题时连同首字母写完整单词。把单词放回原句，再核对意思、时态和拼写。"
+  ],
+  "example": "We had no water. We were very t___. 没水喝，结合首字母 t 可想到 thirsty。要输入整个 thirsty，不能漏掉 t。",
+  "items": [
+    {
+      "stem": "Our drama club made a large p___ for the school wall. It shows the name and time of the play.（海报）（写完整单词）",
+      "answers": [
+        "poster"
+      ],
+      "why": "首字母是 p，结合上下文确定单词。墙上公布剧名和演出时间的海报用 poster，前面有 a，写单数。这里应填 poster。",
+      "ref": "1.01"
+    },
+    {
+      "stem": "My little brother loves the s___ about a clever fox. It is his favourite book.（故事书）（写完整单词）",
+      "answers": [
+        "storybook"
+      ],
+      "why": "首字母是 s，结合上下文确定单词。后面说是一本书，前面交代讲狐狸的故事，合成词连写。这里应填 storybook。",
+      "ref": "2.07"
+    },
+    {
+      "stem": "A small flame（火苗）was on the last c___ on the cake.（写完整单词）",
+      "answers": [
+        "candle"
+      ],
+      "why": "首字母是 c，结合上下文确定单词。蛋糕上有火苗的东西是蜡烛，last 指最后一支。这里应填 candle。",
+      "ref": "4.05"
+    },
+    {
+      "stem": "The classroom is clean. All the rubbish is in the b___.（垃圾桶）（写完整单词）",
+      "answers": [
+        "bin"
+      ],
+      "why": "首字母是 b，结合上下文确定单词。垃圾放入专用容器，需要表示垃圾桶的单数名词。这里应填 bin。",
+      "ref": "5.01"
+    },
+    {
+      "stem": "The Spring Festival begins on the first day of the first l___ month.（写完整单词）",
+      "answers": [
+        "lunar"
+      ],
+      "why": "首字母是 l，结合上下文确定单词。春节以农历计算，月份名词前需要表示农历的形容词。这里应填 lunar。",
+      "ref": "4.14"
+    },
+    {
+      "stem": "Pick up the empty bags. Don't leave any r___ on the ground.（垃圾）（写完整单词）",
+      "answers": [
+        "rubbish"
+      ],
+      "why": "首字母是 r，结合上下文确定单词。空袋属于垃圾，英式说法用不可数名词，不要加复数词尾。这里应填 rubbish。",
+      "ref": "5.01"
+    },
+    {
+      "stem": "It's too dark to read. Please turn on the l___.（灯）（写完整单词）",
+      "answers": [
+        "light"
+      ],
+      "why": "首字母是 l，结合上下文确定单词。房间太暗，要打开照明设备，turn on 后补物品名称。这里应填 light。",
+      "ref": "6.04"
+    },
+    {
+      "stem": "Be careful with that window. It's made of g___.（玻璃）（写完整单词）",
+      "answers": [
+        "glass"
+      ],
+      "why": "首字母是 g，结合上下文确定单词。问窗户的材质，glass 表示玻璃时不可数，不写 glasses。这里应填 glass。",
+      "ref": "7.01"
+    },
+    {
+      "stem": "My phone can read this sign to me. What a s___ phone!（智能的）（写完整单词）",
+      "answers": [
+        "smart"
+      ],
+      "why": "首字母是 s，结合上下文确定单词。能读出标牌体现功能，phone 前要填形容词。这里应填 smart。",
+      "ref": "8.04"
+    },
+    {
+      "stem": "We did not go out. We spent the whole afternoon w___ Grandpa.（与……一起）（写完整单词）",
+      "answers": [
+        "with"
+      ],
+      "why": "首字母是 w，结合上下文确定单词。spend time 后接人时表示和某人一起，用介词 with。这里应填 with。",
+      "ref": "4.46"
+    },
+    {
+      "stem": "Leo hopes to j___ the school drama club. He wants to be a member.（写完整单词）",
+      "answers": [
+        "join"
+      ],
+      "why": "首字母是 j，结合上下文确定单词。成为俱乐部成员用 join，to 后接原形。这里应填 join。",
+      "ref": "1.04"
+    },
+    {
+      "stem": "The shopkeeper gave the extra money back. People said he was an h___ man.（写完整单词）",
+      "answers": [
+        "honest"
+      ],
+      "why": "首字母是 h，结合上下文确定单词。归还多找的钱体现诚实，man 前用形容词，h 不发音。这里应填 honest。",
+      "ref": "2.01"
+    },
+    {
+      "stem": "One wolf ran away. Two other w___ stayed behind.（写完整单词）",
+      "answers": [
+        "wolves"
+      ],
+      "why": "首字母是 w，结合上下文确定单词。前面的 wolf 提示同类动物，two other 后要写复数，f 变 ves。这里应填 wolves。",
+      "ref": "2.20"
+    },
+    {
+      "stem": "We saw pictures of three national h___ at the show.（英雄）（写完整单词）",
+      "answers": [
+        "heroes"
+      ],
+      "why": "首字母是 h，结合上下文确定单词。three 表示复数，hero 结尾要加 es。这里应填 heroes。",
+      "ref": "3.01"
+    },
+    {
+      "stem": "She wanted to help children read. Her dream finally came t___ when she opened a library.（写完整单词）",
+      "answers": [
+        "true"
+      ],
+      "why": "首字母是 t，结合上下文确定单词。梦想实现是 come true，came 已经表示过去，true 保持原形。这里应填 true。",
+      "ref": "3.05"
+    },
+    {
+      "stem": "My grandparents lived on a farm. My dad g___ up there, too.（长大）（写完整单词）",
+      "answers": [
+        "grew"
+      ],
+      "why": "首字母是 g，结合上下文确定单词。回忆爸爸小时候的生活，grow up 要把 grow 改成过去式。这里应填 grew。",
+      "ref": "3.08"
+    },
+    {
+      "stem": "The month between February and April is M___.（写完整单词）",
+      "answers": [
+        "March"
+      ],
+      "why": "首字母是 M，结合上下文确定单词。按月份顺序，二月之后、四月之前是三月，月份首字母大写。这里应填 March。",
+      "ref": "4.08"
+    },
+    {
+      "stem": "The second month of the year is F___. It sometimes has 29 days.（写完整单词）",
+      "answers": [
+        "February"
+      ],
+      "why": "首字母是 F，结合上下文确定单词。一年第二个月且有时二十九天，注意 b 后还有 r。这里应填 February。",
+      "ref": "4.11"
+    },
+    {
+      "stem": "Jo took a broom and s___ the floor before breakfast.（写完整单词）",
+      "answers": [
+        "swept"
+      ],
+      "why": "首字母是 s，结合上下文确定单词。拿起扫帚后扫了地，took 和空格并列，要填 sweep 的过去式。这里应填 swept。",
+      "ref": "5.06"
+    },
+    {
+      "stem": "The floor is wet. Walk slowly or you may f___ down.（写完整单词）",
+      "answers": [
+        "fall"
+      ],
+      "why": "首字母是 f，结合上下文确定单词。湿地容易滑倒，may 后面要用动词原形，down 已给出。这里应填 fall。",
+      "ref": "5.13"
+    },
+    {
+      "stem": "We went p___ by the river yesterday. We ran and picked up litter together.（写完整单词）",
+      "answers": [
+        "plogging"
+      ],
+      "why": "首字母是 p，结合上下文确定单词。同时跑步和捡垃圾提示这项运动名称，went 后写活动的 ing 形式。这里应填 plogging。",
+      "ref": "5.16"
+    },
+    {
+      "stem": "I got a medal for coming t___ in the race. Two children finished before me.（写完整单词）",
+      "answers": [
+        "third"
+      ],
+      "why": "首字母是 t，结合上下文确定单词。前面有两个孩子，排名第三，要用序数词而非数字 three。这里应填 third。",
+      "ref": "4.19"
+    },
+    {
+      "stem": "We took too much rice, so some went to w___. Now we take only a little at first.（写完整单词）",
+      "answers": [
+        "waste"
+      ],
+      "why": "首字母是 w，结合上下文确定单词。先取过多导致有些米饭被浪费，go to waste 是固定表达。这里应填 waste。",
+      "ref": "6.03"
+    },
+    {
+      "stem": "Turn off the lights before you go. This helps save e___.（能源）（写完整单词）",
+      "answers": [
+        "energy"
+      ],
+      "why": "首字母是 e，结合上下文确定单词。电灯关闭可以节约能源，energy 是不可数名词，不加 s。这里应填 energy。",
+      "ref": "6.04"
+    },
+    {
+      "stem": "One pair of trousers is for me. Three other p___ are for my friends.（写完整单词）",
+      "answers": [
+        "pairs"
+      ],
+      "why": "首字母是 p，结合上下文确定单词。第一句计数单位是 pair，三份就用 pairs，后面的 are 也提示复数。这里应填 pairs。",
+      "ref": "7.03"
+    },
+    {
+      "stem": "My coat had six buttons. One fell off, so only five b___ are on it now.（写完整单词）",
+      "answers": [
+        "buttons"
+      ],
+      "why": "首字母是 b，结合上下文确定单词。六颗扣子掉了一颗还剩五颗，数字 five 后接 button 的复数。这里应填 buttons。",
+      "ref": "7.04"
+    },
+    {
+      "stem": "The boxes are on a large t___. It will take them to a recycling centre by road.（卡车）（写完整单词）",
+      "answers": [
+        "truck"
+      ],
+      "why": "首字母是 t，结合上下文确定单词。装箱子并沿公路送到回收中心的是卡车，a 后用单数。这里应填 truck。",
+      "ref": "7.16"
+    },
+    {
+      "stem": "I bought three pens at five yuan each. I paid f___ yuan in all.（写单词）（写完整单词）",
+      "answers": [
+        "fifteen"
+      ],
+      "why": "首字母是 f，结合上下文确定单词。三支笔每支五元，合起来十五元，写十五的英文，不能写 fifty。这里应填 fifteen。",
+      "ref": "8.13"
+    },
+    {
+      "stem": "I thought the box was empty. Then I heard a little bird inside. What a s___!（意外的惊喜）（写完整单词）",
+      "answers": [
+        "surprise"
+      ],
+      "why": "首字母是 s，结合上下文确定单词。原以为空盒，实际有小鸟，预期不同带来惊喜，a 后写名词。这里应填 surprise。",
+      "ref": "8.18"
+    },
+    {
+      "stem": "We asked the whole class about their trips. After the survey we wrote down our f___.（调查结果）（写完整单词）",
+      "answers": [
+        "findings"
+      ],
+      "why": "首字母是 f，结合上下文确定单词。调查结束后把得到的结果写下来，write down the findings 中 findings 用复数。这里应填 findings。",
+      "ref": "8.39"
+    }
+  ]
+}

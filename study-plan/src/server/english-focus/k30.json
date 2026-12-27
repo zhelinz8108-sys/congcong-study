@@ -1,0 +1,366 @@
+{
+  "title": "固定短语搭配",
+  "guide": [
+    "把完整搭配当成一个小组来读。动词、介词和后面的宾语合在一起，意思才准确。",
+    "遇到某人的路上、尽某人的力，要按真正行动的人选物主代词。遇到 pick up 等短语，用代词作宾语时要放在中间。",
+    "不要机械地替换中文词序。先用完整英语短语造一句，再核对时态和已有的介词。"
+  ],
+  "example": "I picked the card up. → I picked it up. 换成代词 it，要把它放在 pick 和 up 中间，动作已经完成仍用 picked。",
+  "items": [
+    {
+      "stem": "My sister wants to join ___ this term.",
+      "answers": [
+        "the drama club"
+      ],
+      "why": "加入戏剧社时 join 后直接接组织名称。join the drama club 表示加入戏剧社，成为成员。",
+      "ref": "1.04",
+      "options": [
+        "in the drama club",
+        "to the drama club",
+        "the drama club"
+      ]
+    },
+    {
+      "stem": "The game looks fun. May I have ___?（用 try，补两个词，表示试一试）",
+      "answers": [
+        "a try"
+      ],
+      "why": "空前已经有 have，后面接表示一次尝试的名词短语 a try。直接说 try it 也可以表达试一试，但放在 have 后就不合适了。",
+      "ref": "1.09"
+    },
+    {
+      "stem": "Don't be afraid ___ making mistakes.",
+      "answers": [
+        "of"
+      ],
+      "why": "making mistakes 说的是害怕的事，前面搭配 of。be afraid of making mistakes 表示害怕犯错。",
+      "ref": "1.12",
+      "options": [
+        "of",
+        "for",
+        "at"
+      ]
+    },
+    {
+      "stem": "Ben is good ___ telling stories.",
+      "answers": [
+        "at"
+      ],
+      "why": "good 与 at 相连，后面的 telling 已是动名词。be good at 说擅长什么，do well in 说在哪方面表现好。",
+      "ref": "1.23",
+      "options": [
+        "for",
+        "at",
+        "with"
+      ]
+    },
+    {
+      "stem": "We trust Ann because she always tells ___.",
+      "answers": [
+        "the truth"
+      ],
+      "why": "表示讲真话用 tell the truth，true 本身是形容词。truth 表示真相，tell the truth 是说实话，truth 前用 the。",
+      "ref": "2.03",
+      "options": [
+        "a truth story",
+        "the truth",
+        "the true"
+      ]
+    },
+    {
+      "stem": "I was late. I said sorry ___ the team.",
+      "answers": [
+        "to"
+      ],
+      "why": "team 是接受道歉的一方，前面用 to。say sorry to a friend 是向朋友道歉。",
+      "ref": "2.06",
+      "options": [
+        "to",
+        "of",
+        "for"
+      ]
+    },
+    {
+      "stem": "The ticket was safe. I put it ___ my pocket.",
+      "answers": [
+        "in"
+      ],
+      "why": "口袋是放入的位置，put it in 表示把它放在里面。put it in the bag 表示把它放进包里。",
+      "ref": "2.12",
+      "options": [
+        "above",
+        "from",
+        "in"
+      ]
+    },
+    {
+      "stem": "His books are popular all ___ the world.",
+      "answers": [
+        "over"
+      ],
+      "why": "前半句说书很受欢迎，后面 the world 指全世界。把 all over 和 the world 连起来读，表示范围遍及世界各地。",
+      "ref": "3.13",
+      "options": [
+        "for",
+        "in",
+        "over"
+      ]
+    },
+    {
+      "stem": "Thank you ___ showing us the old school.",
+      "answers": [
+        "for"
+      ],
+      "why": "带领我们参观是感谢的事情，for 后接 showing。Thanks for 后面能接名词，也能接动词的 -ing 形式。",
+      "ref": "3.22",
+      "options": [
+        "from",
+        "for",
+        "to"
+      ]
+    },
+    {
+      "stem": "I chatted ___ Grandpa about his old bike.",
+      "answers": [
+        "with"
+      ],
+      "why": "聊天对象是爷爷，用 with 引出，话题由 about 引出。chat with Grandma 表示和奶奶聊天，话题用 about 引出。",
+      "ref": "4.32",
+      "options": [
+        "for",
+        "by",
+        "with"
+      ]
+    },
+    {
+      "stem": "“Sam and I will try ___ best,” said May.",
+      "answers": [
+        "our"
+      ],
+      "why": "引号里 Sam and I 包括说话人自己，相当于 we，所以 try one’s best 中表示谁的那个词要换成 our。",
+      "ref": "1.08",
+      "options": [
+        "our",
+        "their",
+        "her"
+      ]
+    },
+    {
+      "stem": "“The girls found it on ___ way home,” Mr Wu told us.（用指代女孩们的物主代词填空）",
+      "answers": [
+        "their"
+      ],
+      "why": "走在回家路上的是女孩们，不能按讲故事的 Mr Wu 选 his。on one's way 中的 one's 要随赶路的人变化。",
+      "ref": "2.10"
+    },
+    {
+      "stem": "The woman did studies ___ rice for ten years.",
+      "answers": [
+        "on"
+      ],
+      "why": "空前是名词复数 studies，用 do studies on 加研究对象，表示开展有关水稻的研究。若直接用 study 作动词，就可以说 study rice。",
+      "ref": "3.06",
+      "options": [
+        "at",
+        "up",
+        "on"
+      ]
+    },
+    {
+      "stem": "Jo lost the first game, but she didn't give ___.",
+      "answers": [
+        "up"
+      ],
+      "why": "but 提示输了也继续，give up 表示放弃。never give up 表示永不放弃。",
+      "ref": "3.18",
+      "options": [
+        "over",
+        "up",
+        "out"
+      ]
+    },
+    {
+      "stem": "Could you take the little boy ___ his classroom?",
+      "answers": [
+        "to"
+      ],
+      "why": "带人去某地用 take someone to，教室是目的地。take someone to a place 表示带某人去某地。",
+      "ref": "3.23",
+      "options": [
+        "to",
+        "for",
+        "with"
+      ]
+    },
+    {
+      "stem": "___ was the doctor born? In Wuxi.",
+      "answers": [
+        "Where"
+      ],
+      "why": "答句 In Wuxi 提供的是出生地点，应用 Where 提问。若用 When，答句应该告诉我们出生的时间。",
+      "ref": "3.34",
+      "options": [
+        "When",
+        "What",
+        "Where"
+      ]
+    },
+    {
+      "stem": "Your dog needs water and food. Please take care ___ it.",
+      "answers": [
+        "of"
+      ],
+      "why": "给小狗水和食物是在照顾它，用 take care of。take care of them 就是 look after them，表示照顾他们。",
+      "ref": "4.34",
+      "options": [
+        "of",
+        "to",
+        "for"
+      ]
+    },
+    {
+      "stem": "Here are the candles. Please blow ___ now.（用代词代替蜡烛，补两个词，表示吹灭它们）",
+      "answers": [
+        "them out"
+      ],
+      "why": "candles 为复数，代词要用 them 且放在短语中间。blow out the candles 是吹灭蜡烛，也可以说 blow the candles out。",
+      "ref": "4.35"
+    },
+    {
+      "stem": "They play ___ after lunch.",
+      "answers": [
+        "Chinese chess"
+      ],
+      "why": "表示下中国象棋时，play 和棋类名称之间不加冠词。play Chinese chess 表示下中国象棋。",
+      "ref": "4.42",
+      "options": [
+        "a Chinese chess",
+        "the Chinese chess",
+        "Chinese chess"
+      ]
+    },
+    {
+      "stem": "These boxes are still useful. Don't throw ___.（用代词代替盒子，补两个词，表示扔掉它们）",
+      "answers": [
+        "them away"
+      ],
+      "why": "不要扔掉的对象是复数 boxes，宾语代词 them 放在中间。throw away 强调丢弃。",
+      "ref": "5.09"
+    },
+    {
+      "stem": "The pages are mixed up. Please put them ___.",
+      "answers": [
+        "in order"
+      ],
+      "why": "mixed up 说明顺序乱了，用 put them in order 要求重新整理。put the books in order 是把书按一定顺序整理好。",
+      "ref": "5.10",
+      "options": [
+        "in order",
+        "in orders",
+        "on order"
+      ]
+    },
+    {
+      "stem": "One hand draws a circle and the other draws a line at ___.",
+      "answers": [
+        "the same time"
+      ],
+      "why": "两个动作同时发生，at 后面是 the same time。at the same time 说明两个动作的时间有重叠。",
+      "ref": "5.17",
+      "options": [
+        "a same time",
+        "same times",
+        "the same time"
+      ]
+    },
+    {
+      "stem": "The lamps are still on in the empty room. I'll turn ___.（用代词代替灯，补两个词，表示关掉它们）",
+      "answers": [
+        "them off"
+      ],
+      "why": "灯有多盏，关闭它们要说 turn them off。名词作宾语时可以说 turn off the fan 或 turn the fan off。",
+      "ref": "6.11"
+    },
+    {
+      "stem": "Lucy and I brush ___ teeth before bed.（用物主代词，表示我们刷自己的牙）",
+      "answers": [
+        "our"
+      ],
+      "why": "Lucy and I 包括说话人，刷的是我们自己的牙。tooth 的复数是 teeth。说自己刷牙用 brush my teeth，说她平时刷牙用 brushes her teeth，有 will 则用 brush。",
+      "ref": "6.14"
+    },
+    {
+      "stem": "It takes a little work now, but it saves water in ___.",
+      "answers": [
+        "the long run"
+      ],
+      "why": "前半说眼前要做事，后半转到长远好处，用 in the long run。in the long run 表示从长远来看，常用来说明日积月累的效果。",
+      "ref": "6.19",
+      "options": [
+        "a long running",
+        "the long run",
+        "long runs"
+      ]
+    },
+    {
+      "stem": "Two pupils are new here. I'd like to make friends ___ them.",
+      "answers": [
+        "with"
+      ],
+      "why": "要和两位同学交朋友，固定搭配 make friends with。make friends with 后面跟交朋友的对象。",
+      "ref": "7.15",
+      "options": [
+        "from",
+        "on",
+        "with"
+      ]
+    },
+    {
+      "stem": "We got on the train in Suzhou and got ___ it in Shanghai.",
+      "answers": [
+        "off"
+      ],
+      "why": "苏州上车，到了目的地上海要下车，用 get off。get on 表示登上公共汽车等，get off the truck 是下卡车，get 的过去式是 got。",
+      "ref": "7.16",
+      "options": [
+        "up",
+        "into",
+        "off"
+      ]
+    },
+    {
+      "stem": "Dad doesn't travel to his office on Fridays. He works ___ home.",
+      "answers": [
+        "from"
+      ],
+      "why": "周五不用通勤，在家办公用 work from home。work in an office 是在办公室上班，work from home 指居家办公。",
+      "ref": "8.09",
+      "options": [
+        "from",
+        "by",
+        "to"
+      ]
+    },
+    {
+      "stem": "My brother paid twelve yuan ___ these two books.",
+      "answers": [
+        "for"
+      ],
+      "why": "钱数后接购买的物品要用 for，to 后面通常是收钱的人。pay 后可以先放金额，再用 for 引出买到的东西。",
+      "ref": "8.10",
+      "options": [
+        "for",
+        "to",
+        "at"
+      ]
+    },
+    {
+      "stem": "Grandma spends an hour ___ chess every afternoon.（用 play 的适当形式，填一个词）",
+      "answers": [
+        "playing"
+      ],
+      "why": "主语 Grandma 是花时间的人，spends 后面已有时长 an hour，说明这段时间用来做什么，要把 play 改为 playing。",
+      "ref": "8.14"
+    }
+  ]
+}

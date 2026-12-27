@@ -1,0 +1,299 @@
+{
+  "title": "现在进行时",
+  "guide": [
+    "说眼前正在发生的事，用 am、is、are 加动词的 -ing 形式。be 动词和动作词都不能漏。",
+    "找到正在做事的人。I 配 am，一个人或事物配 is，you 和复数主语配 are，然后接动词的 -ing 形式。",
+    "多数动词直接加 ing。make、write 这类以不发音的 e 结尾的动词先去 e，再加 ing。",
+    "run、swim、sit 末尾是重读短元音加单个辅音字母，先双写尾字母再加 ing。",
+    "询问正在做的事，把 be 动词放到主语前面。否定则在 be 动词后加 not，动作词仍保留 -ing。"
+  ],
+  "example": "Look! The boys are making a kite. 看！男孩们正在做风筝。boys 是复数，先写 are，再把 make 的 e 去掉加 ing。",
+  "items": [
+    {
+      "stem": "Look! A bird ___ in our tree.",
+      "answers": [
+        "is singing"
+      ],
+      "why": "Look 提醒看眼前场景，a bird 只是一只鸟。说眼前正在发生的事，用 am、is、are 加动词的 -ing 形式。be 动词和动作词都不能漏。因此选 is singing。",
+      "ref": "8.24",
+      "options": [
+        "sings",
+        "sing",
+        "is singing"
+      ]
+    },
+    {
+      "stem": "I ___ (be) drawing a map right now.",
+      "answers": [
+        "am"
+      ],
+      "why": "主语为 I，后面的 drawing 已经写好。找到正在做事的人。I 配 am，一个人或事物配 is，you 和复数主语配 are，然后接动词的 -ing 形式。所以这里写 am。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "Listen! The girls ___ (play) the piano together.",
+      "answers": [
+        "are playing"
+      ],
+      "why": "Listen 表示乐声正传来，girls 是复数。说眼前正在发生的事，用 am、is、are 加动词的 -ing 形式。be 动词和动作词都不能漏。所以这里写 are playing。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "Mum is ___ (make) rice cakes now.",
+      "answers": [
+        "making"
+      ],
+      "why": "make 的 e 不发音，前面已有 is。多数动词直接加 ing。make、write 这类以不发音的 e 结尾的动词先去 e，再加 ing。所以这里写 making。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "The dog ___ drinking water at the moment.",
+      "answers": [
+        "is"
+      ],
+      "why": "狗正在喝水，the dog 是单数。找到正在做事的人。I 配 am，一个人或事物配 is，you 和复数主语配 are，然后接动词的 -ing 形式。因此选 is。",
+      "ref": "8.22",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ]
+    },
+    {
+      "stem": "Look at the boys! They are ___ (run) to the bus.",
+      "answers": [
+        "running"
+      ],
+      "why": "run 的尾字母 n 需要再写一次。run、swim、sit 末尾是重读短元音加单个辅音字母，先双写尾字母再加 ing。所以这里写 running。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "“Where is Ben?” “He ___ (read) in his room now.”",
+      "answers": [
+        "is reading",
+        "'s reading"
+      ],
+      "why": "答的是 Ben 此刻在房间里的活动。说眼前正在发生的事，用 am、is、are 加动词的 -ing 形式。be 动词和动作词都不能漏。所以这里写 is reading。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "We are ___ a story together now.",
+      "answers": [
+        "writing"
+      ],
+      "why": "write 末尾的 e 不发音，t 无需双写。多数动词直接加 ing。make、write 这类以不发音的 e 结尾的动词先去 e，再加 ing。因此选 writing。",
+      "ref": "8.24",
+      "options": [
+        "writing",
+        "writeing",
+        "writting"
+      ]
+    },
+    {
+      "stem": "___ you listening to the music now?（填 be 动词）",
+      "answers": [
+        "Are"
+      ],
+      "why": "这是问你现在是否正在听音乐。询问正在做的事，把 be 动词放到主语前面。否定则在 be 动词后加 not，动作词仍保留 -ing。所以这里写 Are。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "Dad and I ___ (be) washing the car now.",
+      "answers": [
+        "are"
+      ],
+      "why": "Dad and I 可换成 we，是两个人。找到正在做事的人。I 配 am，一个人或事物配 is，you 和复数主语配 are，然后接动词的 -ing 形式。所以这里写 are。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "Two ducks are ___ across the river now.",
+      "answers": [
+        "swimming"
+      ],
+      "why": "swim 以短元音和 m 收尾，泳姿正在持续。run、swim、sit 末尾是重读短元音加单个辅音字母，先双写尾字母再加 ing。因此选 swimming。",
+      "ref": "8.24",
+      "options": [
+        "swimming",
+        "swiming",
+        "swim"
+      ]
+    },
+    {
+      "stem": "The teacher is ___ (use) my pen now.",
+      "answers": [
+        "using"
+      ],
+      "why": "use 以不发音的 e 结尾，注意别写成 useing。多数动词直接加 ing。make、write 这类以不发音的 e 结尾的动词先去 e，再加 ing。所以这里写 using。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "Please be quiet. The baby ___ right now.",
+      "answers": [
+        "is sleeping"
+      ],
+      "why": "要安静正是因为宝宝此刻在睡觉。说眼前正在发生的事，用 am、is、are 加动词的 -ing 形式。be 动词和动作词都不能漏。因此选 is sleeping。",
+      "ref": "8.24",
+      "options": [
+        "sleep",
+        "slept",
+        "is sleeping"
+      ]
+    },
+    {
+      "stem": "The girl in the red shoes ___ (be) waving at us now.",
+      "answers": [
+        "is"
+      ],
+      "why": "正在挥手的是一个女孩，shoes 只说明穿着。找到正在做事的人。I 配 am，一个人或事物配 is，you 和复数主语配 are，然后接动词的 -ing 形式。所以这里写 is。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "“Is Tim feeding the cat?” “No, he ___. He’s feeding the fish.”",
+      "answers": [
+        "isn't",
+        "is not"
+      ],
+      "why": "问句用 Is，否定简答只需保留 is 和 not。询问正在做的事，把 be 动词放到主语前面。否定则在 be 动词后加 not，动作词仍保留 -ing。所以这里写 isn't。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "改正括号里的词。We are [siting] near the door. → ___",
+      "answers": [
+        "sitting"
+      ],
+      "why": "sit 表示坐下，写成进行时要双写 t。run、swim、sit 末尾是重读短元音加单个辅音字母，先双写尾字母再加 ing。所以这里写 sitting。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "Our team practises every day. Look! We ___ (dance) in the hall now.",
+      "answers": [
+        "are dancing"
+      ],
+      "why": "第一句说习惯，第二句强调正在跳舞，dance 去 e。说眼前正在发生的事，用 am、is、are 加动词的 -ing 形式。be 动词和动作词都不能漏。所以这里写 are dancing。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "Which song ___ the boy singing now?",
+      "answers": [
+        "is"
+      ],
+      "why": "singing 已出现，问具体唱哪首歌，boy 是单数。询问正在做的事，把 be 动词放到主语前面。否定则在 be 动词后加 not，动作词仍保留 -ing。因此选 is。",
+      "ref": "8.24",
+      "options": [
+        "does",
+        "is",
+        "do"
+      ]
+    },
+    {
+      "stem": "You ___ (be) wearing my hat today! It’s on your head.",
+      "answers": [
+        "are"
+      ],
+      "why": "帽子就在对方头上，you 对应 are。找到正在做事的人。I 配 am，一个人或事物配 is，you 和复数主语配 are，然后接动词的 -ing 形式。所以这里写 are。",
+      "ref": "8.22"
+    },
+    {
+      "stem": "The two children are ___ (take) turns on the bike now.",
+      "answers": [
+        "taking"
+      ],
+      "why": "take turns 表示轮流，变化的是 take。多数动词直接加 ing。make、write 这类以不发音的 e 结尾的动词先去 e，再加 ing。所以这里写 taking。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "改为一般疑问句。The children are tidying the room.\n___",
+      "answers": [
+        "Are the children tidying the room?"
+      ],
+      "why": "children 是复数，把原句的 are 提前，tidying 不变。询问正在做的事，把 be 动词放到主语前面。否定则在 be 动词后加 not，动作词仍保留 -ing。所以这里写 Are the children tidying the room。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "We often play chess here, but now we ___ (watch) a game.",
+      "answers": [
+        "are watching",
+        "'re watching"
+      ],
+      "why": "but now 后指眼下观看比赛，和经常亲自下棋不同。说眼前正在发生的事，用 am、is、are 加动词的 -ing 形式。be 动词和动作词都不能漏。所以这里写 are watching。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "改成否定句。Liz is talking to the boy.\n___",
+      "answers": [
+        "Liz is not talking to the boy.",
+        "Liz isn't talking to the boy.",
+        "Liz's not talking to the boy."
+      ],
+      "why": "保留原来的 is 和 talking，只在中间插入 not。询问正在做的事，把 be 动词放到主语前面。否定则在 be 动词后加 not，动作词仍保留 -ing。所以这里写 Liz is not talking to the boy。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "The light is green. Look! The bus is ___ (move) again.",
+      "answers": [
+        "moving"
+      ],
+      "why": "动词原形是 move，去 e 后保留 v。多数动词直接加 ing。make、write 这类以不发音的 e 结尾的动词先去 e，再加 ing。所以这里写 moving。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "“Are you busy?” “Yes. My sister and I ___ the books in order right now.”",
+      "answers": [
+        "are putting"
+      ],
+      "why": "回答用现在进行时解释正忙的原因，put 先双写 t。说眼前正在发生的事，用 am、is、are 加动词的 -ing 形式。be 动词和动作词都不能漏。因此选 are putting。",
+      "ref": "8.24",
+      "options": [
+        "put",
+        "puts",
+        "are putting"
+      ]
+    },
+    {
+      "stem": "只对地点提问。They are working in the garden.\n___",
+      "answers": [
+        "Where are they working?"
+      ],
+      "why": "用 Where 代替 in the garden，接着把 are 调到 they 前。询问正在做的事，把 be 动词放到主语前面。否定则在 be 动词后加 not，动作词仍保留 -ing。所以这里写 Where are they working。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "“Who is in the pool?” “The twins. They are ___ (swim) together now.”",
+      "answers": [
+        "swimming"
+      ],
+      "why": "回答中的 they 指双胞胎，are 后的 swim 要双写 m。run、swim、sit 末尾是重读短元音加单个辅音字母，先双写尾字母再加 ing。所以这里写 swimming。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "One of the men ___ carrying two boxes now. The others are waiting.",
+      "answers": [
+        "is"
+      ],
+      "why": "one 指其中一人，men 和 boxes 都不能决定这里的 be 动词。找到正在做事的人。I 配 am，一个人或事物配 is，you 和复数主语配 are，然后接动词的 -ing 形式。因此选 is。",
+      "ref": "8.22",
+      "options": [
+        "is",
+        "are",
+        "do"
+      ]
+    },
+    {
+      "stem": "“Why can’t you answer the phone?” “I ___ (wash) my hands right now.”",
+      "answers": [
+        "am washing",
+        "'m washing"
+      ],
+      "why": "此刻双手正在洗，不能接电话，主语为 I。说眼前正在发生的事，用 am、is、are 加动词的 -ing 形式。be 动词和动作词都不能漏。所以这里写 am washing。",
+      "ref": "8.24"
+    },
+    {
+      "stem": "把句子改成问正在做什么。Ella is drawing a flower.\n___",
+      "answers": [
+        "What is Ella doing?"
+      ],
+      "why": "问整个动作要用 doing 替换 drawing a flower，Ella 前保留 is。询问正在做的事，把 be 动词放到主语前面。否定则在 be 动词后加 not，动作词仍保留 -ing。所以这里写 What is Ella doing。",
+      "ref": "8.24"
+    }
+  ]
+}

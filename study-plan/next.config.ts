@@ -25,6 +25,9 @@ const nextConfig: NextConfig = {
     parallelServerBuildTraces: false,
   } : undefined,
   outputFileTracingIncludes: {
+    "/subjects/*/english/focus/*": ["./src/server/english-focus/*.json"],
+    "/api/english/focus/*": ["./src/server/english-focus/*.json"],
+    "/api/english/focus/audio/*": ["./content/english-focus/audio/*.mp3"],
     "/subjects/*/english/final-exams": ["./src/server/english-finals/*.txt"],
     "/subjects/*/english/final-exams/*": ["./src/server/english-finals/*.txt"],
     "/api/english/final-exams/*": ["./src/server/english-finals/*.txt"],

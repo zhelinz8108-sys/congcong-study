@@ -1,0 +1,371 @@
+{
+  "title": "易混淆动词与近义词",
+  "guide": [
+    "先圈出做事的人和动作对象，再辨认两个词谁强调过程、谁说明结果。例如 look for 只说寻找，find 才表示找到。",
+    "同一笔交易中，付钱的是买方，收钱的是卖方。换了主语，动词和介词往往要一起改。",
+    "最后再看时态和搭配。对“尝试”“忘记”“停下”一类词，要继续读动作有没有实际发生。"
+  ],
+  "example": "I looked for my scarf for ten minutes but did not find it. 十分钟说寻找过程，but 后说明没有找到，二者并不矛盾。",
+  "items": [
+    {
+      "stem": "Please ___ the picture on page four.",
+      "answers": [
+        "look at"
+      ],
+      "why": "让对方主动把目光移到图片上，要说 look at。look at 表示主动朝某处看，see 表示看见，watch 常用于持续观看变化中的动作。",
+      "ref": "1.15",
+      "options": [
+        "look at",
+        "see at",
+        "look"
+      ]
+    },
+    {
+      "stem": "Can you ___ that little light? It is very far away.",
+      "answers": [
+        "see"
+      ],
+      "why": "距离太远，问是否能看见，强调结果。look at 表示主动朝某处看，see 表示看见，watch 常用于持续观看变化中的动作。",
+      "ref": "1.15",
+      "options": [
+        "watch at",
+        "look",
+        "see"
+      ]
+    },
+    {
+      "stem": "Please ___ me the whole story.",
+      "answers": [
+        "tell"
+      ],
+      "why": "tell 后能直接接听话的人和故事。say 后先放说出的内容，要加听者时用 to。tell 可以直接接听者，再接内容，或用 about 引出事情。",
+      "ref": "2.05",
+      "options": [
+        "tell",
+        "speak to",
+        "say"
+      ]
+    },
+    {
+      "stem": "“I need a ruler,” Ben ___.",
+      "answers": [
+        "said"
+      ],
+      "why": "引号内是直接说的话，后面没有听话人，用 said。say 后先放说出的内容，要加听者时用 to。",
+      "ref": "2.05",
+      "options": [
+        "said",
+        "told",
+        "talked to"
+      ]
+    },
+    {
+      "stem": "I can't see my pen. Will you help me ___ it under the desks?",
+      "answers": [
+        "look for"
+      ],
+      "why": "笔还没找到，邀请对方寻找。look for the owner 写的是寻找失主的过程，find the owner 写的是找到失主的结果。",
+      "ref": "2.11",
+      "options": [
+        "look for",
+        "look",
+        "listen"
+      ]
+    },
+    {
+      "stem": "At last I ___ the lost ticket inside my shoe. I put it back in my bag at once.（用 find 的适当形式，填一个词）",
+      "answers": [
+        "found"
+      ],
+      "why": "at last 说明寻找有了结果，后文说又把票装回包里。这里表示已经找到，find 的过去式是 found，不能填表示正在找的 looking for。",
+      "ref": "2.11"
+    },
+    {
+      "stem": "I want to ___ a kite from this shop.",
+      "answers": [
+        "buy"
+      ],
+      "why": "说话人是顾客，from this shop 说明从这家商店买东西。用 buy a kite from the shop，卖给别人则用 sell … to …。",
+      "ref": "2.17",
+      "options": [
+        "pay",
+        "buy",
+        "sell"
+      ]
+    },
+    {
+      "stem": "The farmer will ___ the rice to us for twenty yuan.",
+      "answers": [
+        "sell"
+      ],
+      "why": "农民把大米卖给我们，用 sell … to us，二十元是价格，用 for 引出。如果是我们购买，就应说 buy … from the farmer。",
+      "ref": "2.17",
+      "options": [
+        "spend",
+        "sell",
+        "buy"
+      ]
+    },
+    {
+      "stem": "I need your ruler for just a minute. May I ___ it?",
+      "answers": [
+        "borrow"
+      ],
+      "why": "只用一分钟随后归还，符合暂时借用。buyer 是买主，seller 是卖家。buy 表示买，borrow 表示借来用，之后要归还。",
+      "ref": "2.18",
+      "options": [
+        "sell",
+        "borrow",
+        "keep forever"
+      ]
+    },
+    {
+      "stem": "The baby is asleep. Please ___ him for ten minutes while I cook.",
+      "answers": [
+        "watch"
+      ],
+      "why": "妈妈做饭期间请人照看婴儿，watch 在这里表示照看。watch the baby 可以表示照看宝宝，任务是留意他的安全。",
+      "ref": "2.23",
+      "options": [
+        "hear of",
+        "watch",
+        "read"
+      ]
+    },
+    {
+      "stem": "We have piano ___ every Friday.（用“练习”的英式名词，填一个词）",
+      "answers": [
+        "practice"
+      ],
+      "why": "have 后缺名词，英式拼写的名词用 c。英式英语用 practise 表示练习这个动作，用 practice 表示练习这件事。",
+      "ref": "1.16"
+    },
+    {
+      "stem": "The children ___ the dance twice a week.（用“练习”的英式动词，填一个词）",
+      "answers": [
+        "practise"
+      ],
+      "why": "主语后需要动词，按英式拼写用 s。英式英语用 practise 表示练习这个动作，用 practice 表示练习这件事。",
+      "ref": "1.16"
+    },
+    {
+      "stem": "The cave was there long ago. We ___ it on a school trip.",
+      "answers": [
+        "discovered"
+      ],
+      "why": "洞穴很久以前就在那里，我们后来才发现它，用 discovered。invented 是发明新事物，built 表示建造，都与这个前提不符。",
+      "ref": "3.03",
+      "options": [
+        "discovered",
+        "invented",
+        "built"
+      ]
+    },
+    {
+      "stem": "My uncle ___ rice in the fields, then made rice cakes with it.",
+      "answers": [
+        "grew"
+      ],
+      "why": "田里的水稻是种出来的，后面的米糕才是做出来的。grow 的过去式是 grew，可以说种子长成了植物。",
+      "ref": "3.43",
+      "options": [
+        "grew",
+        "made",
+        "drew"
+      ]
+    },
+    {
+      "stem": "She ___ a gift to my home. She made it herself and spent no money.",
+      "answers": [
+        "brought"
+      ],
+      "why": "没有花钱购买，动作是把自制礼物带来。bring 是把人或物带到说话人这里，过去式 brought。",
+      "ref": "4.38",
+      "options": [
+        "brought",
+        "sold",
+        "bought"
+      ]
+    },
+    {
+      "stem": "I can't find my cousin. Help me ___ her in the park.",
+      "answers": [
+        "look for"
+      ],
+      "why": "第一句说还找不到表亲，所以需要人帮忙寻找，用 look for。look after 强调照料某人，不能表达在公园里找人的动作。",
+      "ref": "4.34",
+      "options": [
+        "look at",
+        "look for",
+        "take care"
+      ]
+    },
+    {
+      "stem": "Dad will ___ me up at the station and drive me home.（填一个动词，表示开车来接我，首字母 p）",
+      "answers": [
+        "pick"
+      ],
+      "why": "车站接人后开车回家，这里的 pick up 不是拾物。约定时间地点去接人，可说 pick someone up。",
+      "ref": "5.12"
+    },
+    {
+      "stem": "The show began at six. We arrived at 6.05, just ___ to hear the second song. We did not miss a word of that song.",
+      "answers": [
+        "in time"
+      ],
+      "why": "六点开场，六点零五分才到，已经迟到了。但第二首歌一个字也没漏掉，所以仍然来得及听这首歌，用 in time to hear。",
+      "ref": "5.18",
+      "options": [
+        "too late",
+        "in time",
+        "on time"
+      ]
+    },
+    {
+      "stem": "Could you ___ a place for my sister? She will be here soon.",
+      "answers": [
+        "save"
+      ],
+      "why": "妹妹稍后到，save a place 指为她留一个位置。save water 是节约用水，save money 可以表示省钱或存钱，save time 指省下时间。",
+      "ref": "6.02",
+      "options": [
+        "waste",
+        "pay",
+        "save"
+      ]
+    },
+    {
+      "stem": "The music is soft. I can't hear it. Please turn it ___.（填一个词，表示调高音量）",
+      "answers": [
+        "up"
+      ],
+      "why": "听不清时需要把音量调高。turn down the radio 是调小收音机音量，turn up 则是调大。",
+      "ref": "6.12"
+    },
+    {
+      "stem": "We tried three keys but could not open the box. “Why not try ___ a different key?” It worked at once.",
+      "answers": [
+        "using"
+      ],
+      "why": "换钥匙是一种试验办法，try doing 突出尝试一种做法。try to do 侧重努力去完成目标，读下文才知道成没成功。",
+      "ref": "1.10",
+      "options": [
+        "use",
+        "used",
+        "using"
+      ]
+    },
+    {
+      "stem": "I remember ___ the door. I did it just before lunch.",
+      "answers": [
+        "locking"
+      ],
+      "why": "后一句是对已经发生的动作的回忆，不是提醒将来去做。remember to do 用来提醒接下来该做的事，也能说明当时记得去做了。",
+      "ref": "1.19",
+      "options": [
+        "locking",
+        "lock",
+        "to lock"
+      ]
+    },
+    {
+      "stem": "I forgot ___ the letter, so it is still in my bag.",
+      "answers": [
+        "to post"
+      ],
+      "why": "信仍在包里，说明本来该寄却没寄。forget 的过去式是 forgot。forget to do 表示因为忘了而没做，forget doing 表示事情做过，却想不起那段经历。",
+      "ref": "1.20",
+      "options": [
+        "to post",
+        "posting",
+        "post"
+      ]
+    },
+    {
+      "stem": "During the walk, we stopped ___ water. After a drink we went on.",
+      "answers": [
+        "to drink"
+      ],
+      "why": "暂停的是走路，停下来的目的是喝水。stop doing 表示停下正在做的事，stop to do 表示先停下手头的事，再去做另一件事。",
+      "ref": "3.19",
+      "options": [
+        "drank",
+        "drinking",
+        "to drink"
+      ]
+    },
+    {
+      "stem": "Everyone stopped ___ when the music ended. The room went quiet.",
+      "answers": [
+        "singing"
+      ],
+      "why": "安静下来说明唱歌这个动作结束了。stop doing 表示停下正在做的事，stop to do 表示先停下手头的事，再去做另一件事。",
+      "ref": "3.19",
+      "options": [
+        "to sing",
+        "sang",
+        "singing"
+      ]
+    },
+    {
+      "stem": "The rain made the road wet. We must ___ our books dry.",
+      "answers": [
+        "keep"
+      ],
+      "why": "书原本是干的，要让它们保持这种状态。make 加对象和形容词，说明让对象发生什么变化。keep 加对象和形容词，强调维持状态。",
+      "ref": "5.29",
+      "options": [
+        "keep",
+        "make up",
+        "get up"
+      ]
+    },
+    {
+      "stem": "We ___ the same glass jars every week. We do not break them or make new glass.",
+      "answers": [
+        "reuse"
+      ],
+      "why": "每周反复用的是原来的玻璃罐，所以用 reuse，表示再次使用。如果打碎玻璃并回收加工成新玻璃，才是 recycle。",
+      "ref": "7.05",
+      "options": [
+        "burn",
+        "throw away",
+        "reuse"
+      ]
+    },
+    {
+      "stem": "The tickets cost forty yuan. Mum ___ for them by phone.",
+      "answers": [
+        "paid"
+      ],
+      "why": "票是花费的物品，主语换成付款的妈妈，后有 for，所以用 paid。pay 后可以先放金额，再用 for 引出买到的东西。",
+      "ref": "8.10",
+      "options": [
+        "spent",
+        "paid",
+        "took"
+      ]
+    },
+    {
+      "stem": "It took Ben an hour to make the model. Ben ___ an hour making it.（用 spend 的适当形式，填一个词）",
+      "answers": [
+        "spent"
+      ],
+      "why": "两句话都在说本花一小时做模型。改成人作主语，用 spend 加时间和 doing，原句 took 表示已发生，所以写 spent。",
+      "ref": "8.14"
+    },
+    {
+      "stem": "Mum and I ___ chess for an hour. We did not finish the game.",
+      "answers": [
+        "played"
+      ],
+      "why": "没有下完就不能判胜负，只有 played 能说明进行了这项活动。下中国象棋说 play Chinese chess，游戏名称前不加 the。",
+      "ref": "8.17",
+      "options": [
+        "won",
+        "played",
+        "lost"
+      ]
+    }
+  ]
+}

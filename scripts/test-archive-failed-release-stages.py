@@ -31,9 +31,10 @@ fast = runpy.run_path(str(Path(__file__).with_name('prepare-fast-release-space.p
 assert playback['TRACKS'] == helper.PLAYBACK_NAMES
 assert helper.PLAYBACK_PLAN == fast['PLAYBACK_PLAN']
 assert playback['MEDIA_FOLDERS'] == helper.MEDIA_FOLDERS
-assert playback['MEDIA_PLAN'] == helper.MEDIA_PLAN == fast['MEDIA_PLAN']
+assert playback['MEDIA_PLANS'] == helper.MEDIA_PLANS == fast['MEDIA_PLANS']
+assert helper.MEDIA_PLANS == (helper.BASE_MEDIA_PLAN, helper.MEDIA_PLAN)
 full = playback['inventory'](app)
-if playback['digest'](full) == helper.MEDIA_PLAN:
+if playback['digest'](full) in helper.MEDIA_PLANS:
     practice = {k for k in full if k.startswith('content/toefl-temp/audio/')}
     sealed = {k for k in full if k.startswith('content/chinese-six/sealed/pages/')}
     assert len(practice) == 38 and len(sealed) == 276
@@ -42,20 +43,36 @@ if playback['digest'](full) == helper.MEDIA_PLAN:
     assert all('math-final' not in name and 'pep-six-grammar-reader' not in name for name in reviews)
     assert set(playback['matching_tracks'](app, set(full) - reviews, full)) == set(helper.PLAYBACK_NAMES)
     finals = {f'content/english-finals/audio/{i}.mp3' for i in range(1, 11)}
-    assert finals.isdisjoint(full)
-    assert not playback['valid_plan']({**full, min(finals): full[min(practice)]})
-    historical = {k: v for k, v in full.items() if k not in practice and k not in reviews}
-    assert len(full) == 7832 and len(historical) == 7753
+    assert finals == set(playback['FINAL_AUDIO'])
+    base = {k: v for k, v in full.items() if k not in finals}
+    assert playback['digest'](base) == helper.BASE_MEDIA_PLAN and len(base) == 7832
+    assert not playback['valid_plan']({**base, min(finals): full[min(practice)]})
+    historical = {k: v for k, v in base.items() if k not in practice and k not in reviews}
+    assert len(historical) == 7753
     assert playback['digest'](historical) == helper.ARCHIVE_MEDIA_PLAN
     assert sum(v[0] for v in historical.values()) == fast['MEDIA_BYTES']
-    assert playback['matching_tracks'](app, set(full) | finals, full) == full
-    checks.append('english-final-recordings-always-transferred-with-questions')
+    focus = 'content/english-focus/audio/new.mp3'
+    assert not playback['valid_plan']({**full, focus: full[min(practice)]})
+    assert playback['matching_tracks'](app, set(full) | {focus}, full) == full
+    if playback['digest'](full) == helper.MEDIA_PLAN:
+        assert len(full) == 7842 and set(full) - set(base) == finals
+        assert sum(v[0] for v in full.values()) == 659565947
+        # A revised or missing exam recording returns all ten to the upload.
+        def changed(path):
+            key = path.relative_to(app).as_posix()
+            return [1, 'f' * 64] if key == min(finals) else full[key]
+        with patch.dict(playback['matching_tracks'].__globals__, fingerprint=changed):
+            assert playback['matching_tracks'](app, set(full), full) == base
+            assert playback['inventory'](app) == base
+        assert playback['matching_tracks'](app, set(full) - {min(finals)}, full) == base
+    checks.append('pinned-english-finals-only-and-new-focus-recordings-stay-in-upload')
     folder = helper.MEDIA_FOLDERS[0] + '/'
     example = next(n for n in full if n.startswith(folder))
     assert not playback['valid_plan']({name: v for name, v in full.items() if name != min(practice)})
     old = {k: [0o644, 0, 0, size, sha, None] for k, (size, sha) in historical.items()}
     old['src/new.ts'] = [0o644, 0, 0, 999, 'sample', None]
     assert helper.code_bytes(old, helper.MEDIA_PLAN) == 999
+    assert helper.code_bytes(old, helper.BASE_MEDIA_PLAN) == 999
     copies = {f'src/音频/1. 完整版：朗读句子和单词/{i:03d}.mp3': old[f'public/audio/{i:03d}.mp3'].copy()
               for i in range(1, 101) if i != 20}
     assert sum(row[3] for row in copies.values()) == fast['AUTHORING_BYTES']

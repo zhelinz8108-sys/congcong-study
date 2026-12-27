@@ -1,0 +1,464 @@
+.page {
+  --ink: #21344b;
+  --blue: #165990;
+  --faint: #edf6ff;
+  --line: #d4e3ef;
+  --muted: #536a80;
+  color: var(--ink);
+  width: min(calc(100% - 1.6rem), 48rem);
+  margin: 0 auto;
+  padding: 5rem 0 6rem;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.page :is(a, button, summary, input, textarea):focus-visible {
+  outline: 3px solid #db8211;
+  outline-offset: 3px;
+}
+.page :is(a, button, summary) {
+  cursor: pointer;
+}
+.page button:disabled {
+  cursor: default;
+  opacity: 0.54;
+}
+.page button {
+  font: inherit;
+  font-weight: 700;
+}
+.back,
+.toolbar,
+.summary,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+}
+.back,
+.toolbar {
+  justify-content: space-between;
+  color: var(--blue);
+  font-weight: 700;
+}
+.back {
+  margin: 0 0.25rem 0.85rem;
+}
+.back a:hover,
+.solution a:hover {
+  text-decoration: underline;
+}
+.hero,
+.moduleHead,
+.guide,
+.workspace,
+.entry a,
+.empty {
+  border-radius: 1.2rem;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 15px #23385806;
+}
+.hero,
+.moduleHead {
+  background: var(--faint);
+  padding: clamp(1.15rem, 4vw, 2rem);
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  height: 100%;
+  width: 59%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  mask-image: linear-gradient(90deg, transparent, #000 32%);
+}
+.hero b,
+.moduleHead > b {
+  color: var(--blue);
+  font-size: 0.95rem;
+}
+.hero h1,
+.moduleHead h1 {
+  font-weight: 850;
+  line-height: 1.27;
+  margin: 0.4rem 0 0.65rem;
+  font-size: clamp(1.65rem, 4vw, 2.15rem);
+}
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  width: fit-content;
+  background: linear-gradient(transparent 77%, #ffcd61 77%, #ffcd61 94%, transparent 94%);
+}
+.hero p {
+  margin: 0;
+}
+.summary {
+  font-size: 0.92rem;
+  color: var(--blue);
+  margin: 1rem 0.25rem;
+}
+.moduleHead .summary {
+  margin: 0.5rem 0 0;
+}
+.tabs {
+  display: flex;
+  background: #e7eff6;
+  padding: 0.25rem;
+  border-radius: 1rem;
+  margin-top: 1rem;
+}
+.tabs button {
+  flex: 1;
+  border: 0;
+  color: #36577a;
+  border-radius: 0.8rem;
+  padding: 0.65rem 0.15rem;
+  font-size: clamp(0.78rem, 2.7vw, 1rem);
+}
+.tabs button[aria-pressed="true"],
+.page .primary {
+  color: white;
+  background: var(--blue);
+  box-shadow: 0 3px 0 #103d62;
+}
+.tabs small {
+  display: block;
+  font-weight: 500;
+}
+.search,
+.response {
+  display: block;
+  font: inherit;
+  font-size: 1.05rem;
+  background: white;
+  width: 100%;
+  border-radius: 0.9rem;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border: 1.5px solid #b5cadb;
+  resize: vertical;
+}
+.empty,
+.note {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin: 1rem 0 0;
+}
+.empty {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+.entry {
+  margin: 0.7rem 0;
+}
+.entry h2 {
+  font-size: 1.28rem;
+  font-weight: 800;
+  margin: 1.6rem 0.2rem 0.65rem;
+}
+.entry a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+}
+.entry a:hover {
+  border-color: var(--blue);
+  background: #fafdff;
+}
+.index {
+  background: var(--faint);
+  color: var(--blue);
+  font-weight: 800;
+  border-radius: 50%;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.name {
+  flex: 1;
+  font-size: 1.14rem;
+}
+.name small,
+.solution small {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+.status {
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.guide {
+  margin: 0.85rem 0;
+  padding: 1rem 1.3rem;
+}
+.page summary {
+  color: var(--blue);
+  font-weight: 700;
+}
+.guide ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+.guide li {
+  margin-top: 0.65rem;
+  padding-left: 0.25rem;
+}
+.guide p {
+  margin-top: 0.85rem;
+  background: #fff5dc;
+  border-radius: 0.7rem;
+  padding: 0.85rem;
+  white-space: pre-wrap;
+}
+.actions {
+  margin: 1rem 0;
+  gap: 0.6rem;
+}
+.actions button,
+.page .primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.8rem;
+  border: 1px solid var(--line);
+  font-weight: 700;
+  padding: 0.55rem 0.88rem;
+  min-height: 2.8rem;
+}
+.actions button {
+  color: var(--blue);
+  background: white;
+}
+.page .primary {
+  border-color: var(--blue);
+}
+.actions button:enabled:hover,
+.page .primary:hover {
+  filter: brightness(0.91);
+}
+.workspace,
+.solution {
+  padding: clamp(1rem, 3vw, 1.6rem);
+  scroll-margin-top: 4.8rem;
+}
+.workspace {
+  margin-top: 1rem;
+}
+.toolbar strong,
+.page [role="alert"] {
+  color: #ac3712;
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.5rem;
+  margin: 1rem 0 1.35rem;
+}
+.numbers button {
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  min-height: 2.6rem;
+  background: #f5f8fa;
+}
+.numbers button[data-state="true"] {
+  background: #dbf6ec;
+  color: #056047;
+}
+.numbers button[data-state="false"] {
+  background: #ffe7dd;
+  color: #9d2c03;
+}
+.numbers button[data-state="null"] {
+  background: #fff2bb;
+}
+.numbers button[data-state="saved"] {
+  color: var(--blue);
+  background: #d6ecff;
+}
+.numbers button[aria-current="step"] {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.question h2 {
+  margin: 1rem 0;
+  font-weight: 700;
+  line-height: 1.7;
+  font-size: clamp(1.1rem, 3vw, 1.28rem);
+  white-space: pre-wrap;
+}
+.question figure {
+  margin: 0.75rem auto;
+}
+.question figure img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 22rem;
+  border-radius: 1rem;
+}
+.passage,
+.audio,
+.mine {
+  background: #f3f8fe;
+  border-radius: 0.9rem;
+  font-size: 1.15rem;
+  line-height: 1.72;
+  padding: 1rem;
+  white-space: pre-wrap;
+}
+.audio audio {
+  margin-top: 0.6rem;
+  width: 100%;
+}
+.options label,
+.solution label {
+  display: flex;
+  gap: 0.65rem;
+  margin: 0.65rem 0;
+  cursor: pointer;
+}
+.options label {
+  font-size: 1.1rem;
+  line-height: 1.55;
+  padding: 0.8rem;
+  background: white;
+  border: 1.5px solid var(--line);
+  border-radius: 0.85rem;
+}
+.options label[data-picked="true"] {
+  border-color: var(--blue);
+  background: var(--faint);
+}
+.options label[data-solution="true"] {
+  background: #e1f8ef;
+  border-color: #238464;
+}
+.options input,
+.solution input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.27rem;
+  flex: none;
+  accent-color: var(--blue);
+}
+.solution {
+  margin-top: 1rem;
+  border-radius: 1rem;
+  background: #eefaf6;
+}
+.solution[data-mark="false"] {
+  background: #fff3e6;
+}
+.solution[data-mark="null"] {
+  background: var(--faint);
+}
+.solution h3 {
+  color: #13664a;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.solution[data-mark="false"] h3 {
+  color: #9d3b0b;
+}
+.solution p {
+  margin: 0.65rem 0;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+.solution a:not(.primary) {
+  display: block;
+  color: var(--blue);
+  margin: 0.9rem 0 0.4rem;
+  font-weight: 700;
+}
+.solution details {
+  margin-top: 0.6rem;
+}
+.question .actions {
+  margin-bottom: 0.25rem;
+}
+@media (max-width: 38rem) {
+  .page {
+    padding-top: 4.5rem;
+  }
+  .hero img {
+    width: 49%;
+    object-position: 55% center;
+  }
+  .hero p,
+  .hero b {
+    font-size: 0.83rem;
+  }
+  .back,
+  .summary {
+    gap: 0.3rem 0.65rem;
+    font-size: 0.87rem;
+  }
+  .entry a {
+    gap: 0.65rem;
+    padding: 0.9rem 0.7rem;
+  }
+  .index {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.9rem;
+  }
+  .name {
+    font-size: 1rem;
+  }
+  .status,
+  .name small {
+    font-size: 0.81rem;
+  }
+  .numbers {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .actions button,
+  .page .primary {
+    font-size: 0.9rem;
+    padding: 0.55rem 0.7rem;
+  }
+  .guide,
+  .passage,
+  .solution,
+  .mine,
+  .audio {
+    padding: 0.85rem;
+  }
+}
+.solution {
+  scroll-margin-bottom: 5.3rem;
+}
+.options[data-images="true"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.options[data-images="true"] label {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  padding: 0.65rem 0.25rem;
+  gap: 0.25rem;
+}
+.options[data-images="true"] input {
+  justify-self: end;
+}
+.options label img {
+  grid-column: 1 / -1;
+  margin: auto;
+  width: min(100%, 110px);
+  height: auto;
+}

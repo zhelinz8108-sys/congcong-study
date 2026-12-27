@@ -1,0 +1,303 @@
+{
+  "title": "基数词与序数词",
+  "guide": [
+    "先区分数量与顺序。说几岁或多少个时用基数词，说第几次或第几个生日时用序数词。",
+    "开头三个序数词要单独记住。one、two、three 对应 first、second、third，不能直接添 th。",
+    "有些序数词会改变原词拼写。先找基数词，再检查 five、eight、nine、twelve 等词尾的变化。",
+    "整十数变序数词，先把末尾的 y 改成 ie，再加 th。表示数量时仍然写原来的 ty。",
+    "非整十的两位数变序数词，十位不动，只把个位改为序数词。两个英文单词之间用连字符。"
+  ],
+  "example": "Nina is twelve. Today is her twelfth birthday. 问几岁用基数词 twelve，问第几个生日用序数词 twelfth，注意 ve 变为 f。",
+  "items": [
+    {
+      "stem": "Lily was number one. She came ___ (one) in the race.",
+      "answers": [
+        "first"
+      ],
+      "why": "第一名表示排序，不能只写基数词 one。开头三个序数词要单独记住。one、two、three 对应 first、second、third，不能直接添 th。所以这里写 first。",
+      "ref": "4.19"
+    },
+    {
+      "stem": "My brother is ___ years old.",
+      "answers": [
+        "ten"
+      ],
+      "why": "years old 前直接说明年龄，需用表示数量的词。先区分数量与顺序。说几岁或多少个时用基数词，说第几次或第几个生日时用序数词。因此选 ten。",
+      "ref": "4.21",
+      "options": [
+        "tenth",
+        "ten",
+        "tenthly"
+      ]
+    },
+    {
+      "stem": "Today is my ___ (two) day here.",
+      "answers": [
+        "second"
+      ],
+      "why": "今天是第二天，说的是顺序。开头三个序数词要单独记住。one、two、three 对应 first、second、third，不能直接添 th。所以这里写 second。",
+      "ref": "4.19"
+    },
+    {
+      "stem": "Our classroom is on the ___ floor.",
+      "answers": [
+        "fifth"
+      ],
+      "why": "楼层用序数词，five 去掉 ve 后补 fth。有些序数词会改变原词拼写。先找基数词，再检查 five、eight、nine、twelve 等词尾的变化。因此选 fifth。",
+      "ref": "4.20",
+      "options": [
+        "fifth",
+        "fiveth",
+        "fivth"
+      ]
+    },
+    {
+      "stem": "There are ___ (eight) doors in the hall.",
+      "answers": [
+        "eight"
+      ],
+      "why": "所问是门的总数量，不是第几扇门。先区分数量与顺序。说几岁或多少个时用基数词，说第几次或第几个生日时用序数词。所以这里写 eight。",
+      "ref": "4.21"
+    },
+    {
+      "stem": "Sam finished in ___ (three) place.",
+      "answers": [
+        "third"
+      ],
+      "why": "place 前表示第三名，three 要变成特殊形式。开头三个序数词要单独记住。one、two、three 对应 first、second、third，不能直接添 th。所以这里写 third。",
+      "ref": "4.19"
+    },
+    {
+      "stem": "Write “第九” in English.\n___",
+      "answers": [
+        "ninth"
+      ],
+      "why": "nine 的末尾 e 必须去掉，再加 th。有些序数词会改变原词拼写。先找基数词，再检查 five、eight、nine、twelve 等词尾的变化。所以这里写 ninth。",
+      "ref": "4.20"
+    },
+    {
+      "stem": "This is the ___ page.",
+      "answers": [
+        "twentieth"
+      ],
+      "why": "这是第二十页，twenty 的词尾要改变。整十数变序数词，先把末尾的 y 改成 ie，再加 th。表示数量时仍然写原来的 ty。因此选 twentieth。",
+      "ref": "4.22",
+      "options": [
+        "twentyth",
+        "twenty",
+        "twentieth"
+      ]
+    },
+    {
+      "stem": "My seat is in the ___ (four) row.",
+      "answers": [
+        "fourth"
+      ],
+      "why": "four 变序数词直接加 th，注意保留 u。有些序数词会改变原词拼写。先找基数词，再检查 five、eight、nine、twelve 等词尾的变化。所以这里写 fourth。",
+      "ref": "4.20"
+    },
+    {
+      "stem": "I made ___ cards, one for each of my three friends.",
+      "answers": [
+        "three"
+      ],
+      "why": "三个朋友每人一张，算出数量为三。先区分数量与顺序。说几岁或多少个时用基数词，说第几次或第几个生日时用序数词。因此选 three。",
+      "ref": "4.21",
+      "options": [
+        "third",
+        "thirty",
+        "three"
+      ]
+    },
+    {
+      "stem": "把 eight 写成序数词，填写完整单词。\n___",
+      "answers": [
+        "eighth"
+      ],
+      "why": "eight 已经以 t 结尾，只需补 h，不能出现两个 t。有些序数词会改变原词拼写。先找基数词，再检查 five、eight、nine、twelve 等词尾的变化。所以这里写 eighth。",
+      "ref": "4.20"
+    },
+    {
+      "stem": "The school is ___ (forty) years old now.",
+      "answers": [
+        "forty"
+      ],
+      "why": "问学校的年龄，forty 本身已经表示数量，注意没有 u。整十数变序数词，先把末尾的 y 改成 ie，再加 th。表示数量时仍然写原来的 ty。所以这里写 forty。",
+      "ref": "4.22"
+    },
+    {
+      "stem": "My aunt is 30 today. It’s her ___ birthday.（填英文）",
+      "answers": [
+        "thirtieth"
+      ],
+      "why": "年龄是三十岁，birthday 前要把 thirty 变成 thirtieth。先区分数量与顺序。说几岁或多少个时用基数词，说第几次或第几个生日时用序数词。所以这里写 thirtieth。",
+      "ref": "4.21"
+    },
+    {
+      "stem": "Write 21st in words.\n___",
+      "answers": [
+        "twenty-first"
+      ],
+      "why": "twenty 表示二十不变，末尾 one 改为 first。非整十的两位数变序数词，十位不动，只把个位改为序数词。两个英文单词之间用连字符。所以这里写 twenty-first。",
+      "ref": "4.23"
+    },
+    {
+      "stem": "December is the ___ month.",
+      "answers": [
+        "twelfth"
+      ],
+      "why": "十二月在全年排第十二，twelve 把 ve 改成 f 再加 th。有些序数词会改变原词拼写。先找基数词，再检查 five、eight、nine、twelve 等词尾的变化。因此选 twelfth。",
+      "ref": "4.20",
+      "options": [
+        "twelveth",
+        "twelfth",
+        "twelvth"
+      ]
+    },
+    {
+      "stem": "I have two brothers. Tim was the ___ to arrive.（第一个到的）",
+      "answers": [
+        "first"
+      ],
+      "why": "关注到达的次序，不是说明有几位兄弟。先区分数量与顺序。说几岁或多少个时用基数词，说第几次或第几个生日时用序数词。因此选 first。",
+      "ref": "4.21",
+      "options": [
+        "first",
+        "one",
+        "once"
+      ]
+    },
+    {
+      "stem": "This is Dad’s ___ (42nd) birthday.（写完整英文）",
+      "answers": [
+        "forty-second"
+      ],
+      "why": "forty 不变，表示第二的个位写 second。非整十的两位数变序数词，十位不动，只把个位改为序数词。两个英文单词之间用连字符。所以这里写 forty-second。",
+      "ref": "4.23"
+    },
+    {
+      "stem": "改正括号内的词。We are on the [fiftyth] step. → ___",
+      "answers": [
+        "fiftieth"
+      ],
+      "why": "fifty 的末尾是 ty，变序数词时不可直接接 th。整十数变序数词，先把末尾的 y 改成 ie，再加 th。表示数量时仍然写原来的 ty。所以这里写 fiftieth。",
+      "ref": "4.22"
+    },
+    {
+      "stem": "Grandpa turns seventy today. How many years old is he?（填英文单词）\n___",
+      "answers": [
+        "seventy"
+      ],
+      "why": "turns seventy 是满七十岁，回答年龄时不用 seventieth。先区分数量与顺序。说几岁或多少个时用基数词，说第几次或第几个生日时用序数词。所以这里写 seventy。",
+      "ref": "4.21"
+    },
+    {
+      "stem": "Which is correct for 33rd?",
+      "answers": [
+        "thirty-third"
+      ],
+      "why": "个位是 three，表示次序要把它换成 third。非整十的两位数变序数词，十位不动，只把个位改为序数词。两个英文单词之间用连字符。因此选 thirty-third。",
+      "ref": "4.23",
+      "options": [
+        "thirtieth-three",
+        "thirty-third",
+        "thirty-three"
+      ]
+    },
+    {
+      "stem": "There were two pupils in front of me. I was ___ in the line.（填英文）",
+      "answers": [
+        "third"
+      ],
+      "why": "我前面两人，自己的位置要在二的基础上加一。开头三个序数词要单独记住。one、two、three 对应 first、second、third，不能直接添 th。所以这里写 third。",
+      "ref": "4.19"
+    },
+    {
+      "stem": "May is the fifth month. Three months after May comes the ___ month.（填英文）",
+      "answers": [
+        "eighth"
+      ],
+      "why": "从六月开始数三个月到八月，对应全年第八。有些序数词会改变原词拼写。先找基数词，再检查 five、eight、nine、twelve 等词尾的变化。所以这里写 eighth。",
+      "ref": "4.20"
+    },
+    {
+      "stem": "选出正确的一组。She is ① ___ years old. It’s her ② ___ birthday.（12）",
+      "answers": [
+        "twelve, twelfth"
+      ],
+      "why": "同一个十二，放在 years old 和 birthday 前承担不同作用。先区分数量与顺序。说几岁或多少个时用基数词，说第几次或第几个生日时用序数词。因此选 twelve, twelfth。",
+      "ref": "4.21",
+      "options": [
+        "twelfth, twelve",
+        "twelve, twelve",
+        "twelve, twelfth"
+      ]
+    },
+    {
+      "stem": "This book has 60 pages. I’m on the last page. It is the ___ page.（填英文）",
+      "answers": [
+        "sixtieth"
+      ],
+      "why": "总共六十页，末页是第六十页，sixty 变为序数词。整十数变序数词，先把末尾的 y 改成 ie，再加 th。表示数量时仍然写原来的 ty。所以这里写 sixtieth。",
+      "ref": "4.22"
+    },
+    {
+      "stem": "Twenty-two children finished before Bo. Bo came ___.（英文完整拼写，无并列）",
+      "answers": [
+        "twenty-third"
+      ],
+      "why": "先完成的有二十二人，Bo 的排名是二十三，three 改 third。非整十的两位数变序数词，十位不动，只把个位改为序数词。两个英文单词之间用连字符。所以这里写 twenty-third。",
+      "ref": "4.23"
+    },
+    {
+      "stem": "The fourth apple is red. The next one is green. The ___ apple is green.（英文）",
+      "answers": [
+        "fifth"
+      ],
+      "why": "在第四个之后再前进一位是第五个，five 改为 fifth。有些序数词会改变原词拼写。先找基数词，再检查 five、eight、nine、twelve 等词尾的变化。所以这里写 fifth。",
+      "ref": "4.20"
+    },
+    {
+      "stem": "选一组。There are ① ___ candles. Please light the ② ___ one.（9，9）",
+      "answers": [
+        "nine, ninth"
+      ],
+      "why": "第一个空数蜡烛，第二个空指定点燃排在第九的那一支。先区分数量与顺序。说几岁或多少个时用基数词，说第几次或第几个生日时用序数词。因此选 nine, ninth。",
+      "ref": "4.21",
+      "options": [
+        "nine, ninth",
+        "ninth, nine",
+        "ninth, ninth"
+      ]
+    },
+    {
+      "stem": "改错。Grandma is celebrating her [eighty] birthday. → ___",
+      "answers": [
+        "eightieth"
+      ],
+      "why": "庆祝的是第八十个生日，eighty 不能保持基数词形式。整十数变序数词，先把末尾的 y 改成 ie，再加 th。表示数量时仍然写原来的 ty。所以这里写 eightieth。",
+      "ref": "4.22"
+    },
+    {
+      "stem": "Next year Dad will be 66. This year he is celebrating his ___ birthday.（用英文）",
+      "answers": [
+        "sixty-fifth"
+      ],
+      "why": "明年六十六岁，今年过的是六十五岁生日，个位 five 要换成 fifth。非整十的两位数变序数词，十位不动，只把个位改为序数词。两个英文单词之间用连字符。所以这里写 sixty-fifth。",
+      "ref": "4.23"
+    },
+    {
+      "stem": "用 ten 和 tenth 各一次。The ① ___ child in line gets ② ___ stars.",
+      "answers": [
+        "tenth, ten"
+      ],
+      "why": "child 前指队伍里的次序，stars 前表示得到的星星数量。先区分数量与顺序。说几岁或多少个时用基数词，说第几次或第几个生日时用序数词。因此选 tenth, ten。",
+      "ref": "4.21",
+      "options": [
+        "ten, tenth",
+        "tenth, ten",
+        "tenth, tenth"
+      ]
+    }
+  ]
+}

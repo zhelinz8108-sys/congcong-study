@@ -28,7 +28,10 @@ MEDIA_FOLDERS = (
     'content/chinese-six/sealed/pages/sentences', 'content/chinese-six/sealed/pages/writing',
     'content/toefl-temp/audio',
 )
-MEDIA_PLAN = '839c80a0a8b7b3908a6f347a0165fc27f3bad48ca01b52aa593084eb57e5c7dd'
+BASE_MEDIA_PLAN = '839c80a0a8b7b3908a6f347a0165fc27f3bad48ca01b52aa593084eb57e5c7dd'
+MEDIA_PLAN = '265655a73ce6eba62fbbfedcc1d2cfa082250b840e9c90fbacf24cd7983dbf0a'
+MEDIA_PLANS = (BASE_MEDIA_PLAN, MEDIA_PLAN)
+FINAL_AUDIO = tuple(f'content/english-finals/audio/{i}.mp3' for i in range(1, 11))
 MEDIA_NAMES = 'e8cab7f088af0113bafc2e84d67afae304cbaacde74c4df97f74a8267bd0f002'
 
 # Static downloads and covers used only at runtime. In particular, never stage
@@ -61,7 +64,7 @@ def media_names(root):
 
 
 def valid_plan(plan):
-    return isinstance(plan, dict) and (set(plan).issubset(TRACKS) or digest(plan) == MEDIA_PLAN)
+    return isinstance(plan, dict) and (set(plan).issubset(TRACKS) or digest(plan) in MEDIA_PLANS)
 
 
 def require(condition):
@@ -88,17 +91,26 @@ def inventory(root):
     tracks = {name: fingerprint(root / name) for name in TRACKS if os.path.lexists(root / name)}
     media = {name: fingerprint(root / name) for name in media_names(root)}
     reviews = {name: fingerprint(root / name) for name in REVIEW_FILES if os.path.lexists(root / name)}
-    # Final exam recordings travel in the measured upload with their matching questions.
-    combined = {**tracks, **media, **reviews}
-    return combined if digest(combined) == MEDIA_PLAN else tracks
+    base = {**tracks, **media, **reviews}
+    if digest(base) != BASE_MEDIA_PLAN:
+        return tracks
+    # Only the fixed exam edition may join the post-build copies. New focus
+    # recordings and any changed exam edition stay in the measured upload.
+    finals = {name: fingerprint(root / name) for name in FINAL_AUDIO if os.path.lexists(root / name)}
+    combined = {**tracks, **media, **finals, **reviews}
+    return combined if digest(combined) == MEDIA_PLAN else base
 
 
 def matching_tracks(checkout, paths, live):
     require(valid_plan(live))
-    if digest(live) == MEDIA_PLAN and set(live).issubset(paths):
-        if all(fingerprint(checkout / name) == record for name, record in live.items()):
-            return live
-    # Any change keeps the entire additional group in the measured upload.
+    if digest(live) in MEDIA_PLANS:
+        base = {name: record for name, record in live.items() if name not in FINAL_AUDIO}
+        require(digest(base) == BASE_MEDIA_PLAN)
+        if set(base).issubset(paths) and all(fingerprint(checkout / name) == record for name, record in base.items()):
+            if all(name in live and name in paths and fingerprint(checkout / name) == live[name] for name in FINAL_AUDIO):
+                return live
+            return base
+    # Any change in the base group keeps it in the measured upload.
     matches = {}
     for name in TRACKS:
         if name in paths and name in live:

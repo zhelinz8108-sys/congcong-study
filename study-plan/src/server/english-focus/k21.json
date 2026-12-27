@@ -1,0 +1,281 @@
+{
+  "title": "陈述句变否定句",
+  "guide": [
+    "先找句子里已有的 be、can、will、should 等。找到就把 not 放在它后面，其他部分保留。",
+    "只有实义动词时，先看时态和主语。一般现在时借 do 或 does，一般过去时借 did，后面的实义动词用原形。",
+    "做完检查两件事，否定的是不是原来的动作，时间和人物有没有被自己换掉。"
+  ],
+  "example": "The bird flew away. → The bird didn’t fly away. flew 表示过去，借了 did 就要把 flew 还原成 fly。",
+  "items": [
+    {
+      "stem": "The stage is ready for the play.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The stage isn't ready for the play.",
+        "The stage is not ready for the play."
+      ],
+      "why": "主语是 The stage，先看 is 表示的现在时单数。直接在 is 后加 not，缩写成 isn't，原句后面的 ready for the play 仍要保留，无须再加 do 或 did。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "These shoes are wet.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "These shoes aren't wet.",
+        "These shoes are not wet."
+      ],
+      "why": "主语是 These shoes，先看 are 表示的现在时。直接在 are 后加 not，缩写成 aren't，原句后面的 wet 仍要保留，无须再加 do 或 did。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "The mouse can turn the wheel.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The mouse can't turn the wheel.",
+        "The mouse cannot turn the wheel."
+      ],
+      "why": "主语是 The mouse，先看 can 表示的现在的能力。直接在 can 后加 not，缩写成 can't，原句后面的 turn the wheel 仍要保留，无须再加 do 或 did。",
+      "ref": "5.38"
+    },
+    {
+      "stem": "The hall will be quiet soon.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The hall won't be quiet soon.",
+        "The hall will not be quiet soon."
+      ],
+      "why": "主语是 The hall，先看 will 表示的将来的安排。直接在 will 后加 not，缩写成 won't，原句后面的 be quiet soon 仍要保留，无须再加 do 或 did。",
+      "ref": "5.21"
+    },
+    {
+      "stem": "Jim plays chess every Sunday.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "Jim doesn't play chess every Sunday.",
+        "Jim does not play chess every Sunday."
+      ],
+      "why": "主语是 Jim，先看 plays 表示的一般现在时第三人称单数。否定时在主语后放 doesn't，它已经表示时态，plays 要还原成 play。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "They take the same bus every morning.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "They don't take the same bus every morning.",
+        "They do not take the same bus every morning."
+      ],
+      "why": "主语是 They，先看 take 表示的一般现在时。否定时在主语后放 don't，它已经表示时态，take 本来就是原形，拼写不必改。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "The shop opens at nine.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The shop doesn't open at nine.",
+        "The shop does not open at nine."
+      ],
+      "why": "主语是 The shop，先看 opens 表示的一般现在时第三人称单数。否定时在主语后放 doesn't，它已经表示时态，opens 要还原成 open。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "Nina was at the show last night.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "Nina wasn't at the show last night.",
+        "Nina was not at the show last night."
+      ],
+      "why": "主语是 Nina，先看 was 表示的过去时单数。直接在 was 后加 not，缩写成 wasn't，原句后面的 at the show last night 仍要保留，无须再加 do 或 did。",
+      "ref": "1.38"
+    },
+    {
+      "stem": "The tickets were in the little box.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The tickets weren't in the little box.",
+        "The tickets were not in the little box."
+      ],
+      "why": "主语是 The tickets，先看 were 表示的过去时。直接在 were 后加 not，缩写成 weren't，原句后面的 in the little box 仍要保留，无须再加 do 或 did。",
+      "ref": "1.38"
+    },
+    {
+      "stem": "Fang liked the old story.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "Fang didn't like the old story.",
+        "Fang did not like the old story."
+      ],
+      "why": "主语是 Fang，先看 liked 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，liked 要还原成 like。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "Min bought a new brush yesterday.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "Min didn't buy a new brush yesterday.",
+        "Min did not buy a new brush yesterday."
+      ],
+      "why": "主语是 Min，先看 bought 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，bought 要还原成 buy。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "Tom and Sam came to the gate together.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "Tom and Sam didn't come to the gate together.",
+        "Tom and Sam did not come to the gate together."
+      ],
+      "why": "主语是 Tom and Sam，先看 came 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，came 要还原成 come。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "Grandma had a small radio then.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "Grandma didn't have a small radio then.",
+        "Grandma did not have a small radio then."
+      ],
+      "why": "主语是 Grandma，先看 had 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，had 要还原成 have。",
+      "ref": "2.32"
+    },
+    {
+      "stem": "He did the dishes after tea.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "He didn't do the dishes after tea.",
+        "He did not do the dishes after tea."
+      ],
+      "why": "主语是 He，先看 did 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，did 要还原成 do。",
+      "ref": "2.38"
+    },
+    {
+      "stem": "My brother does chores for Dad on Fridays.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "My brother doesn't do chores for Dad on Fridays.",
+        "My brother does not do chores for Dad on Fridays."
+      ],
+      "why": "主语是 My brother，先看 does 表示的一般现在时第三人称单数。否定时在主语后放 doesn't，它已经表示时态，does 要还原成 do。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "The child is painting the paper now.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The child isn't painting the paper now.",
+        "The child is not painting the paper now."
+      ],
+      "why": "主语是 The child，先看 is 表示的现在时单数。直接在 is 后加 not，缩写成 isn't，原句后面的 painting the paper now 仍要保留，无须再加 do 或 did。",
+      "ref": "8.25"
+    },
+    {
+      "stem": "The train stopped at the small station.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The train didn't stop at the small station.",
+        "The train did not stop at the small station."
+      ],
+      "why": "主语是 The train，先看 stopped 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，stopped 要还原成 stop。",
+      "ref": "8.26"
+    },
+    {
+      "stem": "The twins will pick up the bottles.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The twins won't pick up the bottles.",
+        "The twins will not pick up the bottles."
+      ],
+      "why": "主语是 The twins，先看 will 表示的将来的安排。直接在 will 后加 not，缩写成 won't，原句后面的 pick up the bottles 仍要保留，无须再加 do 或 did。",
+      "ref": "5.25"
+    },
+    {
+      "stem": "We should leave the door open.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "We shouldn't leave the door open.",
+        "We should not leave the door open."
+      ],
+      "why": "主语是 We，先看 should 表示的应该做的事。直接在 should 后加 not，缩写成 shouldn't，原句后面的 leave the door open 仍要保留，无须再加 do 或 did。",
+      "ref": "2.26"
+    },
+    {
+      "stem": "The girl could read at four.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The girl couldn't read at four.",
+        "The girl could not read at four."
+      ],
+      "why": "主语是 The girl，先看 could 表示的过去的能力。直接在 could 后加 not，缩写成 couldn't，原句后面的 read at four 仍要保留，无须再加 do 或 did。",
+      "ref": "8.30"
+    },
+    {
+      "stem": "Mrs Gu teaches art at the club on Mondays.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "Mrs Gu doesn't teach art at the club on Mondays.",
+        "Mrs Gu does not teach art at the club on Mondays."
+      ],
+      "why": "主语是 Mrs Gu，先看 teaches 表示的一般现在时第三人称单数。否定时在主语后放 doesn't，它已经表示时态，teaches 要还原成 teach。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "The young farmer works in the field at night.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The young farmer doesn't work in the field at night.",
+        "The young farmer does not work in the field at night."
+      ],
+      "why": "主语是 The young farmer，先看 works 表示的一般现在时第三人称单数。否定时在主语后放 doesn't，它已经表示时态，works 要还原成 work。",
+      "ref": "8.29"
+    },
+    {
+      "stem": "The boy in the blue shoes was afraid of the dog.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The boy in the blue shoes wasn't afraid of the dog.",
+        "The boy in the blue shoes was not afraid of the dog."
+      ],
+      "why": "主语是 The boy in the blue shoes，先看 was 表示的过去时单数。直接在 was 后加 not，缩写成 wasn't，原句后面的 afraid of the dog 仍要保留，无须再加 do 或 did。",
+      "ref": "1.38"
+    },
+    {
+      "stem": "The singer gave each child a flower.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The singer didn't give each child a flower.",
+        "The singer did not give each child a flower."
+      ],
+      "why": "主语是 The singer，先看 gave 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，gave 要还原成 give。",
+      "ref": "1.34"
+    },
+    {
+      "stem": "Miss Su started her first school in 1999.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "Miss Su didn't start her first school in 1999.",
+        "Miss Su did not start her first school in 1999."
+      ],
+      "why": "主语是 Miss Su，先看 started 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，started 要还原成 start。",
+      "ref": "3.40"
+    },
+    {
+      "stem": "The boy behind the tree told a lie about the wolf.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The boy behind the tree didn't tell a lie about the wolf.",
+        "The boy behind the tree did not tell a lie about the wolf."
+      ],
+      "why": "主语是 The boy behind the tree，先看 told 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，told 要还原成 tell。",
+      "ref": "2.36"
+    },
+    {
+      "stem": "The children in our street are busy with the show.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The children in our street aren't busy with the show.",
+        "The children in our street are not busy with the show."
+      ],
+      "why": "主语是 The children in our street，先看 are 表示的现在时。直接在 are 后加 not，缩写成 aren't，原句后面的 busy with the show 仍要保留，无须再加 do 或 did。",
+      "ref": "1.28"
+    },
+    {
+      "stem": "The two sisters took a taxi to the party.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The two sisters didn't take a taxi to the party.",
+        "The two sisters did not take a taxi to the party."
+      ],
+      "why": "主语是 The two sisters，先看 took 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，took 要还原成 take。",
+      "ref": "1.32"
+    },
+    {
+      "stem": "The birthday boy blew out the candles at once.\n改成否定句，保留人称和原句信息，写整句。",
+      "answers": [
+        "The birthday boy didn't blow out the candles at once.",
+        "The birthday boy did not blow out the candles at once."
+      ],
+      "why": "主语是 The birthday boy，先看 blew 表示的一般过去时。否定时在主语后放 didn't，它已经表示时态，blew 要还原成 blow。",
+      "ref": "4.35"
+    },
+    {
+      "stem": "My friends will carry the boxes and clean the room.\n改成否定句，表示这两件事都不会做。用 or 连接，保留人称和动作顺序，写整句。",
+      "answers": [
+        "My friends won't carry the boxes or clean the room.",
+        "My friends will not carry the boxes or clean the room."
+      ],
+      "why": "两个动作都不会做，在 carry 前写 won't 或 will not，把第二个动作前的 and 换成 or。两个动作共用一个 will，都用动词原形。",
+      "ref": "6.24"
+    }
+  ]
+}

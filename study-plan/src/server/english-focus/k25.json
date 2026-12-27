@@ -1,0 +1,301 @@
+{
+  "title": "祈使句及否定形式",
+  "guide": [
+    "请人做某事，省略主语，动词原形开头。加 Please 会更礼貌。",
+    "制止某个动作，用 Don’t 加原形。要表达不要处于某种状态，用 Don’t be 加形容词。",
+    "邀请大家一起做，用 Let’s 加原形。若是一起不要做，用 Let’s not 加原形。"
+  ],
+  "example": "Be careful! 提醒对方当心。Don’t be afraid! 劝对方别害怕。两句中形容词前都保留 be。",
+  "items": [
+    {
+      "stem": "别碰烫杯子。用 touch 补全句子，填写两个词，do not 要缩写。\n___ the hot cup.",
+      "answers": [
+        "Don't touch"
+      ],
+      "why": "提示“别碰烫杯子”是在提醒对方避免这个动作。否定祈使句把 Don’t 放在动词原形前，不能单独用 Not 起句。完整表达为 Don't touch the hot cup。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "打开窗户。选出既合乎语法又符合提示的表达。\n___ the window.",
+      "answers": [
+        "Open"
+      ],
+      "why": "提示“打开窗户”是在提醒对方完成这个动作。肯定祈使句省略主语，直接用动词原形开头。完整表达为 Open the window。",
+      "ref": "5.33",
+      "options": [
+        "Do not open",
+        "To open",
+        "Open"
+      ]
+    },
+    {
+      "stem": "关水。用 turn 补全句子，填写一个词。\n___ off the tap.",
+      "answers": [
+        "Turn"
+      ],
+      "why": "提示“关水”是在提醒对方完成这个动作。肯定祈使句省略主语，直接用动词原形开头。完整表达为 Turn off the tap。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "这里禁止喂鸟。用 feed 补全句子，填写两个词，do not 要缩写。\n___ the birds here.",
+      "answers": [
+        "Don't feed"
+      ],
+      "why": "提示“这里禁止喂鸟”是在提醒对方避免这个动作。否定祈使句把 Don’t 放在动词原形前，不能单独用 Not 起句。完整表达为 Don't feed the birds here。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "别往墙上写字。选出既合乎语法又符合提示的表达。\n___ on the wall.",
+      "answers": [
+        "Don't write"
+      ],
+      "why": "提示“别往墙上写字”是在提醒对方避免这个动作。否定祈使句把 Don’t 放在动词原形前，不能单独用 Not 起句。完整表达为 Don't write on the wall。",
+      "ref": "5.33",
+      "options": [
+        "Don't write",
+        "No write",
+        "Not write"
+      ]
+    },
+    {
+      "stem": "先洗手。用 wash 补全句子，填写一个词。\n___ your hands first.",
+      "answers": [
+        "Wash"
+      ],
+      "why": "提示“先洗手”是在提醒对方完成这个动作。肯定祈使句省略主语，直接用动词原形开头。完整表达为 Wash your hands first。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "别怕黑。用 be 补全句子，填写两个词，do not 要缩写。\n___ afraid of the dark.",
+      "answers": [
+        "Don't be"
+      ],
+      "why": "提示“别怕黑”是在提醒对方避免这个动作。否定祈使句把 Don’t 放在动词原形前，不能单独用 Not 起句。完整表达为 Don't be afraid of the dark。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "善待小狗。选出既合乎语法又符合提示的表达。\n___ kind to the little dog.",
+      "answers": [
+        "Be"
+      ],
+      "why": "提示“善待小狗”是在提醒对方完成这个动作。肯定祈使句省略主语，直接用动词原形开头。完整表达为 Be kind to the little dog。",
+      "ref": "5.33",
+      "options": [
+        "To be",
+        "Do not be",
+        "Be"
+      ]
+    },
+    {
+      "stem": "让门开着。用 keep 补全句子，填写一个词。\n___ the door open.",
+      "answers": [
+        "Keep"
+      ],
+      "why": "提示“让门开着”是在提醒对方完成这个动作。肯定祈使句省略主语，直接用动词原形开头。完整表达为 Keep the door open。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "礼堂里不许跑。用 run 补全句子，填写两个词，do not 要缩写。\n___ in the hall.",
+      "answers": [
+        "Don't run"
+      ],
+      "why": "提示“礼堂里不许跑”是在提醒对方避免这个动作。否定祈使句把 Don’t 放在动词原形前，不能单独用 Not 起句。完整表达为 Don't run in the hall。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "把它捡起来。选出既合乎语法又符合提示的表达。\n___ it up.",
+      "answers": [
+        "Pick"
+      ],
+      "why": "提示“把它捡起来”是在提醒对方完成这个动作。肯定祈使句省略主语，直接用动词原形开头。完整表达为 Pick it up。",
+      "ref": "5.33",
+      "options": [
+        "Pick",
+        "To pick",
+        "Do not pick"
+      ]
+    },
+    {
+      "stem": "别扔掉它们。用 throw 补全句子，填写两个词，do not 要缩写。\n___ them away.",
+      "answers": [
+        "Don't throw"
+      ],
+      "why": "提示“别扔掉它们”是在提醒对方避免这个动作。否定祈使句把 Don’t 放在动词原形前，不能单独用 Not 起句。完整表达为 Don't throw them away。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "把音乐调小。用 turn 补全句子，填写一个词。\n___ the music down.",
+      "answers": [
+        "Turn"
+      ],
+      "why": "提示“把音乐调小”是在提醒对方完成这个动作。肯定祈使句省略主语，直接用动词原形开头。完整表达为 Turn the music down。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "不要浪费米饭。选出既合乎语法又符合提示的表达。\n___ any rice.",
+      "answers": [
+        "Don't waste"
+      ],
+      "why": "提示“不要浪费米饭”是在提醒对方避免这个动作。否定祈使句把 Don’t 放在动词原形前，不能单独用 Not 起句。完整表达为 Don't waste any rice。",
+      "ref": "5.33",
+      "options": [
+        "Not waste",
+        "Don't waste",
+        "No waste"
+      ]
+    },
+    {
+      "stem": "别试一次就灰心。用 lose 补全句子，填写两个词，do not 要缩写。\n___ heart after one try.",
+      "answers": [
+        "Don't lose"
+      ],
+      "why": "提示“别试一次就灰心”是在提醒对方避免这个动作。否定祈使句把 Don’t 放在动词原形前，不能单独用 Not 起句。完整表达为 Don't lose heart after one try。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "别忘了带外套。用 forget 补全句子，填写两个词，do not 要缩写。\n___ to take your coat.",
+      "answers": [
+        "Don't forget"
+      ],
+      "why": "提示“别忘了带外套”是在提醒对方避免这个动作。否定祈使句把 Don’t 放在动词原形前，不能单独用 Not 起句。完整表达为 Don't forget to take your coat。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "别把包忘在车上。选出既合乎语法又符合提示的表达。\n___ your bag on the bus.",
+      "answers": [
+        "Don't leave"
+      ],
+      "why": "提示“别把包忘在车上”是在提醒对方避免这个动作。否定祈使句把 Don’t 放在动词原形前，不能单独用 Not 起句。完整表达为 Don't leave your bag on the bus。",
+      "ref": "5.33",
+      "options": [
+        "No leave",
+        "Don't leave",
+        "Not leave"
+      ]
+    },
+    {
+      "stem": "看演出时别迟到。用 be 补全句子，填写两个词，do not 要缩写。\n___ late for the play.",
+      "answers": [
+        "Don't be"
+      ],
+      "why": "提示“看演出时别迟到”是在提醒对方避免这个动作。否定祈使句把 Don’t 放在动词原形前，不能单独用 Not 起句。完整表达为 Don't be late for the play。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "把饭吃光。用 eat 补全句子，填写一个词。\n___ up the rice.",
+      "answers": [
+        "Eat"
+      ],
+      "why": "提示“把饭吃光”是在提醒对方完成这个动作。肯定祈使句省略主语，直接用动词原形开头。完整表达为 Eat up the rice。",
+      "ref": "5.33"
+    },
+    {
+      "stem": "把书按顺序放好。选出既合乎语法又符合提示的表达。\n___ the books in order.",
+      "answers": [
+        "Put"
+      ],
+      "why": "提示“把书按顺序放好”是在提醒对方完成这个动作。肯定祈使句省略主语，直接用动词原形开头。完整表达为 Put the books in order。",
+      "ref": "5.33",
+      "options": [
+        "Do not put",
+        "To put",
+        "Put"
+      ]
+    },
+    {
+      "stem": "一起步行上学。用 walk 补全句子，填写一个词。\nLet's ___ to school together.",
+      "answers": [
+        "walk"
+      ],
+      "why": "提示“一起步行上学”是在邀请同伴一起完成这个动作。Let’s 后直接用动词原形，不能加 to。完整表达为 Let's walk to school together。",
+      "ref": "6.27"
+    },
+    {
+      "stem": "今天别用塑料袋。用 use 补全句子，填写两个词。\nLet's ___ plastic bags today.",
+      "answers": [
+        "not use"
+      ],
+      "why": "提示“今天别用塑料袋”是在邀请同伴一起避免这个动作。Let’s 后用 not 加原形表示一起别做某事，不能再加 don’t。完整表达为 Let's not use plastic bags today。",
+      "ref": "6.27"
+    },
+    {
+      "stem": "给妈妈做生日卡。选出既合乎语法又符合提示的表达。\n___ a birthday card for Mum.",
+      "answers": [
+        "Let's make"
+      ],
+      "why": "提示“给妈妈做生日卡”是在邀请同伴一起完成这个动作。Let’s 后直接用动词原形，不能加 to。完整表达为 Let's make a birthday card for Mum。",
+      "ref": "6.27",
+      "options": [
+        "Let's make",
+        "Let's to make",
+        "Let's not make"
+      ]
+    },
+    {
+      "stem": "别把碎玻璃放这里。用 put 补全句子，填写两个词。\nLet's ___ the broken glass here.",
+      "answers": [
+        "not put"
+      ],
+      "why": "提示“别把碎玻璃放这里”是在邀请同伴一起避免这个动作。Let’s 后用 not 加原形表示一起别做某事，不能再加 don’t。完整表达为 Let's not put the broken glass here。",
+      "ref": "6.27"
+    },
+    {
+      "stem": "让旧衣服焕发新生。用 give 补全句子，填写一个词。\nLet's ___ the old clothes a new life.",
+      "answers": [
+        "give"
+      ],
+      "why": "提示“让旧衣服焕发新生”是在邀请同伴一起完成这个动作。Let’s 后直接用动词原形，不能加 to。完整表达为 Let's give the old clothes a new life。",
+      "ref": "6.27"
+    },
+    {
+      "stem": "别人唱歌时别说话。选出既合乎语法又符合提示的表达。\n___ when others sing.",
+      "answers": [
+        "Let's not talk"
+      ],
+      "why": "提示“别人唱歌时别说话”是在邀请同伴一起避免这个动作。Let’s 后用 not 加原形表示一起别做某事，不能再加 don’t。完整表达为 Let's not talk when others sing。",
+      "ref": "6.27",
+      "options": [
+        "Let's not talk",
+        "Let's talk not",
+        "Let's don't talk"
+      ]
+    },
+    {
+      "stem": "尝试新的节水方法。用 try 补全句子，填写一个词。\nLet's ___ a new way to save water.",
+      "answers": [
+        "try"
+      ],
+      "why": "提示“尝试新的节水方法”是在邀请同伴一起完成这个动作。Let’s 后直接用动词原形，不能加 to。完整表达为 Let's try a new way to save water。",
+      "ref": "6.27"
+    },
+    {
+      "stem": "别玩玻璃瓶。用 play 补全句子，填写两个词。\nLet's ___ with the glass bottle.",
+      "answers": [
+        "not play"
+      ],
+      "why": "提示“别玩玻璃瓶”是在邀请同伴一起避免这个动作。Let’s 后用 not 加原形表示一起别做某事，不能再加 don’t。完整表达为 Let's not play with the glass bottle。",
+      "ref": "6.27"
+    },
+    {
+      "stem": "钱的事要诚实。选出既合乎语法又符合提示的表达。\n___ honest about the money.",
+      "answers": [
+        "Let's be"
+      ],
+      "why": "提示“钱的事要诚实”是在邀请同伴一起完成这个动作。Let’s 后直接用动词原形，不能加 to。完整表达为 Let's be honest about the money。",
+      "ref": "6.27",
+      "options": [
+        "Let's not be",
+        "Let's be",
+        "Let's to be"
+      ]
+    },
+    {
+      "stem": "别让空房间亮着灯。用 leave 补全句子，填写两个词。\nLet's ___ the light on in an empty room.",
+      "answers": [
+        "not leave"
+      ],
+      "why": "提示“别让空房间亮着灯”是在邀请同伴一起避免这个动作。Let’s 后用 not 加原形表示一起别做某事，不能再加 don’t。完整表达为 Let's not leave the light on in an empty room。",
+      "ref": "6.27"
+    }
+  ]
+}
