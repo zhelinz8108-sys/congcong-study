@@ -102,7 +102,7 @@ test("persist only confirmed uploads and never infer successful deletion", async
   await deletion.removeItem("units", "u");
 });
 
-test("English shows vocabulary first, followed by the illustrated unit and four tools", () => {
+test("English features both final exam sets directly after vocabulary, above review and unit study", () => {
   const link = ({ href, children }) => createElement("a", { href }, children);
   const dependencies = {
     "next/link": link,
@@ -125,10 +125,15 @@ test("English shows vocabulary first, followed by the illustrated unit and four 
     return html;
   }
   const english = links(EnglishLinks, [
-    "vocab", "english/term-review", "english/six-knowledge/1", "english/extension-practice/unit-1",
-    "english/term-review/1", "english/final-exams", "english/six-knowledge", "english/six-grammar", "english/six",
+    "vocab", "english/final-exams", "english/final-exams?set=written",
+    "english/term-review", "english/six-knowledge/1", "english/extension-practice/unit-1",
+    "english/term-review/1", "english/six-knowledge", "english/six-grammar", "english/six",
   ]);
   assert.match(english, /<a href="\/subjects\/x\/vocab">[^]*?reading-bird\.svg[^]*?<strong>单词学习<\/strong>/);
+  const finals = english.match(/<section aria-labelledby="english-finals-title">([^]*?)<\/section>/)?.[1];
+  assert.ok(finals?.includes('<h2 id="english-finals-title">期末模拟卷</h2>'));
+  assert.match(finals, /href="[^"]*final-exams">[^]*?含听力 10 套<\/a>/);
+  assert.match(finals, /href="[^"]*final-exams\?set=written">[^]*?无听力 10 套<\/a>/);
   assert.match(english, /english-knowledge\/1\.webp/);
   assert.equal((english.match(/aria-pressed=/g) ?? []).length, 8);
   assert.equal((english.match(/aria-pressed="true"/g) ?? []).length, 1);

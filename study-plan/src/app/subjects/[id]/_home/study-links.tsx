@@ -63,18 +63,33 @@ function UnitPicker({ id }: { id: string }) {
   </section>;
 }
 
+function FinalExams({ id }: { id: string }) {
+  const directory = `/subjects/${id}/english/final-exams`;
+  return <section className={s.finals} aria-labelledby="english-finals-title">
+    <Image src="/english-knowledge/9.webp" width={762} height={506} unoptimized loading="eager" alt="" />
+    <h2 id="english-finals-title">期末模拟卷</h2>
+    <p>共 20 套 · 满分 100 分<span>每卷 60 分钟</span></p>
+    <div className={s.examLinks}>
+      <Link href={directory} prefetch={false}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M3 16v-4a9 9 0 1 1 18 0v4" />
+          <rect x="3" y="12" width="5" height="9" rx="2" />
+          <rect x="16" y="12" width="5" height="9" rx="2" />
+        </svg>
+        含听力 10 套
+      </Link>
+      <Link href={directory + "?set=written"} prefetch={false}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5M4 15l5 5M14 21h7" />
+        </svg>
+        无听力 10 套
+      </Link>
+    </div>
+  </section>;
+}
+
 function StudyTools({ id }: { id: string }) {
   return <nav className={s.tools} aria-label="英语学习工具">
-    <Link href={`/subjects/${id}/english/final-exams`} prefetch={false}>
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <rect x="6" y="5" width="26" height="31" rx="4" fill="#ffcf78" />
-        <rect x="12" y="2" width="14" height="7" rx="2" fill="#fff6e8" />
-        <path d="M12 16h14M12 22h8M12 28h5" />
-        <circle cx="30" cy="28" r="9" fill="#fbf5e6" />
-        <path d="m26 28 3 3 5-6" strokeWidth="2.4" stroke="#b44719" />
-      </svg>
-      <span>期末模拟卷</span><small>含听力 / 无听力</small>
-    </Link>
     <Link href={`/subjects/${id}/english/six-knowledge`} prefetch={false}>
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <path d="M7 8h19a3 3 0 0 1 3 3v22H10a5 5 0 0 1-5-5V10a2 2 0 0 1 2-2Z" fill="#f8996c" />
@@ -120,6 +135,7 @@ export function EnglishLinks({ id }: { id: string }) {
             strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </Link>
+      <FinalExams id={id} />
       <Link href={`/subjects/${id}/english/term-review`} className={s.termReview} aria-label="六上英语期末总复习" prefetch={false}>
         <Image src="/english-term/cover.webp" width={2021} height={778} alt="" unoptimized />
         <strong>六上英语期末总复习</strong>
