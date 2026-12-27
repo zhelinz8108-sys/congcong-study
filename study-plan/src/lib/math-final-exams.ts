@@ -12,7 +12,14 @@ export function hasOriginalExam(number: number) {
 export function isSprintExam(number: number) {
   return number >= 31 && number <= 40;
 }
-export const finalExamSections = ["选择题", "填空题", "判断并说明理由", "计算与方程", "读图与作图", "解决问题"];
+// Edition 4 has a new set of fields at the old 27–32 positions. Never
+// interpret answers cached by earlier versions as work on these questions.
+export function examEdition(number: number, legacy = false) {
+  return number >= 6 && !legacy ? 4 : 1;
+}
+export function finalExamSections(number: number, legacy = false) {
+  return ["选择题", "填空题", examEdition(number, legacy) === 4 ? "综合探究" : "判断并说明理由", "计算与方程", "读图与作图", "解决问题"];
+}
 export type FinalExamEdition = "student" | "answers";
 
 export function finalExamNumber(value: string) {

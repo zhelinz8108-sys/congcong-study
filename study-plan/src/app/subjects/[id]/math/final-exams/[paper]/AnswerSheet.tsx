@@ -1,8 +1,8 @@
 import { type RefObject } from "react";
-import { finalExamGroups, finalExamSections, type ExamMark } from "@/lib/math-final-exams";
+import { finalExamGroups, type ExamMark } from "@/lib/math-final-exams";
 
-export default function AnswerSheet({ dialog, answered, current, marks, locked, onSelect, onSubmit }: {
-  dialog: RefObject<HTMLDialogElement | null>; answered: boolean[]; current: number; marks?: ExamMark[];
+export default function AnswerSheet({ sections, dialog, answered, current, marks, locked, onSelect, onSubmit }: {
+  sections: string[]; dialog: RefObject<HTMLDialogElement | null>; answered: boolean[]; current: number; marks?: ExamMark[];
   locked: boolean; onSelect: (index: number) => void; onSubmit: () => void;
 }) {
   const count = answered.filter(Boolean).length, missing = answered.indexOf(false);
@@ -19,7 +19,7 @@ export default function AnswerSheet({ dialog, answered, current, marks, locked, 
     </div>
     <div className="sheet-body">
       <div className="sheet-legend">{(marks ? [["right","答对"],["wrong","答错"]] : [["done","已答"],["blank","未答"],["current","当前题"]]).map(([state,label]) => <span key={state}><i data-state={state}/>{label}</span>)}</div>
-      {finalExamGroups.map(([start,end],k) => <fieldset key={start}><legend>{finalExamSections[k]}</legend>
+      {finalExamGroups.map(([start,end],k) => <fieldset key={start}><legend>{sections[k]}</legend>
         <div className="sheet-grid">{answered.slice(start,end).map((done,j) => {
           const idx = start+j, state = marks ? marks[idx].correct ? "right" : "wrong" : done ? "done" : "blank";
           return <button key={idx} type="button" data-state={state} aria-current={!marks && idx === current ? "step" : undefined}

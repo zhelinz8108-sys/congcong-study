@@ -17,6 +17,19 @@ assert.equal(papers.length,40);
 for (const [n,paper] of papers.entries()) {
   assert.equal(paper.questions.length,50);
   assert.equal(paper.keys.length,50);
+  const inquiry = paper.questions.slice(26, 32);
+  if (n >= 5) {
+    for (const q of paper.questions) {
+      for (const f of q.fields) {
+        assert.ok(!f.options || f.options.length >= 3, "Unexpected binary choice on paper " + (n+1));
+        assert.notEqual(f.label, "判断");
+      }
+    }
+    assert.ok(inquiry.filter(q => q.figure?.includes("<svg")).length >= 3);
+    for (const key of paper.keys.slice(26,32)) assert.ok(key.explanation.replace(/<[^>]+>/g,"").length >= 35);
+  } else {
+    assert.ok(inquiry.every(q => q.fields.some(f => f.options?.length === 2)));
+  }
   const perfect = {};
   for (const [i,q] of paper.questions.entries()) {
     const key = paper.keys[i];

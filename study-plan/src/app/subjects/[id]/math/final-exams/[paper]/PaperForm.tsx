@@ -48,6 +48,7 @@ export default function PaperForm({ number, legacy = false, student, initial, qu
   number: number; legacy?: boolean; student: string; initial: ExamState; questions: ExamQuestion[]; directory: string; children: ReactNode;
 }) {
   const router = useRouter();
+  const sections = finalExamSections(number, legacy);
   const draft = useExamDraft(number, student, initial, legacy);
   const { values, result } = draft;
   const answered = questions.map(q => questionAnswered(q, values));
@@ -134,14 +135,14 @@ export default function PaperForm({ number, legacy = false, student, initial, qu
         {finalExamGroups.map(([a,b],k) => {
           if (onlyWrong && result?.marks?.slice(a,b).every(m => m.correct)) return null;
           // Keep the full-width reading and drawing prompts used by the original papers.
-          const zoomFigures = number > 10 && finalExamSections[k] !== "读图与作图";
+          const zoomFigures = (number > 10 || number >= 6 && k === 2) && sections[k] !== "读图与作图";
           return <section id={"part-"+(k+1)} key={k} hidden={!result && k !== group}>
-            {result && <header className="review-section"><h2>{finalExamSections[k]}</h2><span>{b-a} 题 · {(b-a)*finalExamQuestionPoints} 分</span></header>}
+            {result && <header className="review-section"><h2>{sections[k]}</h2><span>{b-a} 题 · {(b-a)*finalExamQuestionPoints} 分</span></header>}
             <ol start={a+1}>{questions.slice(a,b).map((question,j) => {
               const n = a+j+1, mark = result?.marks?.[n-1], workId = "work."+n;
               if (onlyWrong && mark?.correct) return null;
               return <li id={"q"+n} key={n} value={n} tabIndex={-1} hidden={!result && n !== current+1}>
-                <div className="question-line"><span>第 <b>{String(n).padStart(2,"0")}</b> 题</span><i/> {finalExamSections[k]}<small>2 分</small></div>
+                <div className="question-line"><span>第 <b>{String(n).padStart(2,"0")}</b> 题</span><i/> {sections[k]}<small>2 分</small></div>
                 <div className="exam-stem" dangerouslySetInnerHTML={{ __html: question.stem }} />
                 {question.grid ? <ExamDrawing question={question} values={values} locked={locked} change={draft.change} />
                   : question.figure ? <ExamFigure html={question.figure} zoom={zoomFigures} />
@@ -155,7 +156,7 @@ export default function PaperForm({ number, legacy = false, student, initial, qu
                   {question.fields.length > 1 && <dl className="exam-field-key">{question.fields.map((f,fi) => <div key={f.id}><dt>{f.label}</dt>
                     <dd>{f.kind === "path" ? "见参考作图" : number === 7 && n === 40 && fi === 0 ? "第 6 行的任一格点" : <ReferenceValue value={mark.fieldAnswers[fi]} />}{f.unit && " "+f.unit}</dd></div>)}</dl>}
                   <p><b>解析　</b><span dangerouslySetInnerHTML={{ __html: mark.explanation }} /></p>
-                  {mark.figure && <ExamFigure html={mark.figure} zoom={number > 10} caption="参考作图" />}
+                  {mark.figure && <ExamFigure html={mark.figure} zoom={zoomFigures} caption="参考作图" />}
                 </section>}
               </li>;
             })}</ol>
@@ -174,7 +175,7 @@ export default function PaperForm({ number, legacy = false, student, initial, qu
     {draft.failure && <aside role="alert" className="exam-save-error">{draft.failure}
       {draft.conflict ? <><button type="button" onClick={() => draft.resolve(true)}>保留我的修改</button><button type="button" onClick={() => draft.resolve(false)}>采用云端作答</button></>
         : <button type="button" onClick={() => void draft.retry()}>重试保存</button>}</aside>}
-    <AnswerSheet dialog={dialog} answered={answered} current={current} marks={result?.marks} locked={locked} onSelect={go} onSubmit={() => {
+    <AnswerSheet sections={sections} dialog={dialog} answered={answered} current={current} marks={result?.marks} locked={locked} onSelect={go} onSubmit={() => {
       dialog.current?.close(); void draft.submit();
     }}/>
     {result && <nav className="exam-end"><Link href={directory} prefetch={false}>← 全部试卷</Link><a href="#results">回到成绩 ↑</a></nav>}

@@ -1,0 +1,36 @@
+{
+  "sha256": "2325927b03db5c83f59f1c58681d5fc3e172c1ea1a8bb5ce233199c19e4b5a49",
+  "parts": 1,
+  "papers": [
+    {
+      "number": 6,
+      "stems": "a63847a2de7c598d596f636b06a96cc211e80cf26f2297d62eede6ca9634551e",
+      "student": "412413667d39c3a14460645b9634f663763df4b460929422df23ead3a259c3a3",
+      "answers": "c6c500d2b7f20118efec1d13c46ec01bab87c9d9aff8b12ea0228d625d14feb9"
+    },
+    {
+      "number": 7,
+      "stems": "0741fce5618789bf16bcfb125491b367ba2a635d26a5883a04fb4da40e3f8fb8",
+      "student": "84002afe8c6feb5cb3fab0d9d6be9241a463dbe26ef0429c89ca1778b7431824",
+      "answers": "6000d80d04de0aa250c1d7f633867d8724b123d75e8a7cc7272440a59798e9da"
+    },
+    {
+      "number": 8,
+      "stems": "e65a720254173e6459d59b8f1ed950420d34fc988abafdb2c3a8af9b55563f2c",
+      "student": "c28585476c446d054119ac25c8e5db9cdd1a5b680722e49f3f7ef82e8671a22c",
+      "answers": "0791b888ed7d4b87fcbd2c91e649198eb1be5fd5742356025f165dedfb4c4c0e"
+    },
+    {
+      "number": 9,
+      "stems": "52666b200e7b6f28df1a0069a391bb1301ff90c1f9def220397335522f5ba1b4",
+      "student": "b63050d9c0797cd051e3837c44acc1020159ed4d712e74ae3e9af5451bbae31a",
+      "answers": "c60849bf6fb89735c1b1409132100442ac49ffb0fd073b1526a8a817a7bc28dc"
+    },
+    {
+      "number": 10,
+      "stems": "f8e4116c178ab42804760867142348bf6eb93f58ed2c21d7fa667bc05a77bc3f",
+      "student": "6ba79ec1eb38f59ab5321bdbdf895e464dc19b1815880f83a32555a32dac3ead",
+      "answers": "86100afb195456640e3bf3bf14c5a87e8559eed8244387b70f28a6c1409278ae"
+    }
+  ]
+}

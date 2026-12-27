@@ -4,7 +4,7 @@ import type { PoolClient } from "pg";
 import { pool } from "@/lib/db";
 import originalAsset from "@/data/math-final-original.json";
 import assessmentAsset from "@/data/math-final-assessment.json";
-import { finalExamNames, hasOriginalExam, isSprintExam, questionAnswered, type ExamState, type ExamValues, type ExamSummary } from "@/lib/math-final-exams";
+import { examEdition, finalExamNames, hasOriginalExam, isSprintExam, questionAnswered, type ExamState, type ExamValues, type ExamSummary } from "@/lib/math-final-exams";
 import { readReviewFile } from "./grade-six-reviews";
 import { gradeExam, type ExamGrade, type ExamPaper } from "./math-final-grading";
 
@@ -32,8 +32,7 @@ export async function getExamPaper(number: number, legacy = false) {
 // Only fixed SQL identifiers are used. Old releases can continue to read
 // the original table during rollout or rollback without seeing new answers.
 function examTable(number: number, legacy: boolean) {
-  if (isSprintExam(number)) return "math_final_papers_v3";
-  return hasOriginalExam(number) && !legacy ? "math_final_papers_v2" : "math_final_papers";
+  return examEdition(number, legacy) === 4 ? "math_final_papers_v4" : "math_final_papers";
 }
 
 type RecordRow = { paper: number; answers: ExamValues; revision: number; grade: ExamGrade | null; submitted_at: Date | null };
@@ -53,12 +52,11 @@ async function summaries(student: string, includeProgress: boolean, first: numbe
 }
 export async function examSummary(student: string, includeProgress = false, legacy = false): Promise<ExamSummary[]> {
   if (legacy) return summaries(student, includeProgress, 11, 30, true);
-  const [first, extension, sprint] = await Promise.all([
-    summaries(student, includeProgress, 1, 10, false),
-    summaries(student, includeProgress, 11, 30, false),
-    summaries(student, includeProgress, 31, 40, false),
+  const [first, inquiry] = await Promise.all([
+    summaries(student, includeProgress, 1, 5, false),
+    summaries(student, includeProgress, 6, 40, false),
   ]);
-  return first.concat(extension, sprint);
+  return first.concat(inquiry);
 }
 export function mayDownloadExam(id: string, rows: SummaryRow[]) {
   if (id === "math-final-pack" || id === "math-final-answers") return rows.filter(row => row.score !== null).length === finalExamNames.length;
@@ -118,6 +116,9 @@ async function prepareTable() {
       await client.query(`CREATE TABLE IF NOT EXISTS math_final_papers_v3 (
         LIKE math_final_papers INCLUDING INDEXES, CHECK (paper BETWEEN 31 AND 40),
         CHECK ((grade IS NULL) = (submitted_at IS NULL)))`);
+      await client.query(`CREATE TABLE IF NOT EXISTS math_final_papers_v4 (
+        LIKE math_final_papers INCLUDING INDEXES, CHECK (paper BETWEEN 6 AND 40),
+        CHECK ((grade IS NULL) = (submitted_at IS NULL)))`);
       await client.query("COMMIT");
     } catch (error) { await client.query("ROLLBACK"); throw error; }
     finally { client.release(); }
@@ -130,7 +131,7 @@ export class ExamRevisionConflict extends Error {
 async function recordFinishedPaper(client: PoolClient, student: string, number: number, legacy: boolean) {
   const updated = hasOriginalExam(number) && !legacy;
   const suffix = isSprintExam(number) ? "（冲刺提高）" : updated ? "（进阶版）" : "";
-  const prefix = isSprintExam(number) ? "math-final:v3:" : updated ? "math-final:v2:" : "math-final:";
+  const prefix = examEdition(number, legacy) === 4 ? "math-final:v4:" : "math-final:";
   const created = await client.query(`INSERT INTO practice_rounds(student_id, activity, session_key, answered, due_at)
     VALUES($1,$2,$3,50,now()) RETURNING id`, [student, "数学期末模拟 · " + finalExamNames[number - 1] + suffix, prefix + number]);
   await client.query("UPDATE practice_rounds SET finished_at=now() WHERE id=$1", [created.rows[0].id]);

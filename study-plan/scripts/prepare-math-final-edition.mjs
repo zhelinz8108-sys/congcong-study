@@ -76,12 +76,16 @@ export async function compileMathFinalEdition(root, secret) {
     assert.ok(pages.length);
     for (const page of pages) target.addPage(page);
   }
-  // Keep the original first paper and every answer booklet byte for byte.
+  // Papers 1–5 retain their individual student and solution PDFs.
   const name = n => "学生卷/第" + String(n).padStart(2, "0") + "卷-学生卷.pdf";
   await append(archive.readFile(name(1)));
+  for (let n = 1; n <= 5; n++) {
+    await append(archive.readFile("答案解析/第" + String(n).padStart(2, "0") + "卷-答案解析.pdf"), combinedAnswers);
+  }
   for (const [i, update] of updates.entries()) {
     const check = manifest.papers[i];
     assert.equal(update.number, check.number);
+    if (update.number > 5) continue;
     applyEdits(book[update.number - 1], update, check);
     const pdf = Buffer.from(update.pdf, "base64");
     assert.equal(digest(pdf), check.student);
@@ -90,10 +94,10 @@ export async function compileMathFinalEdition(root, secret) {
     assert.equal(digest(archive.readFile(name(update.number))), check.student);
   }
 
-  await append(await readAsset(answers), combinedAnswers);
+  book.splice(5);
   const stems = new Set();
-  // Keep prior question sets and PDFs byte-for-byte in their own source
-  // packages. Append each new range in paper order in isolated staging.
+  // Replace the rest with matched web, student and solution editions.
+  // Source ZIP entries already exist for 6–10, later ranges are new.
   async function appendRange(folder, count) {
     const first = book.length + 1;
     const extension = path.join(root, "content", folder);
@@ -120,16 +124,18 @@ export async function compileMathFinalEdition(root, secret) {
       }
       book.push(paper);
       for (const [type, label, output] of [["student", "学生卷", combined], ["answers", "答案解析", combinedAnswers]]) {
-        const file = label + "/第" + number + "卷-" + label + ".pdf";
+        const file = label + "/第" + String(number).padStart(2, "0") + "卷-" + label + ".pdf";
         const pdf = Buffer.from(pdfs[i][type], "base64");
         assert.equal(digest(pdf), expected[type]);
         await append(pdf, output);
-        assert.ok(!archive.getEntry(file));
-        archive.addFile(file, pdf);
+        assert.equal(Boolean(archive.getEntry(file)), number <= 10);
+        if (number <= 10) archive.updateFile(file, pdf);
+        else archive.addFile(file, pdf);
         assert.equal(digest(archive.readFile(file)), expected[type]);
       }
     }
   }
+  await appendRange("math-final-inquiry", 5);
   await appendRange("math-final-extension", 20);
   await appendRange("math-final-sprint", 10);
   assert.equal(book.length, 40);

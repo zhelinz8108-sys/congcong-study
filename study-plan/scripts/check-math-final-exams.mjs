@@ -76,7 +76,8 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
   const edition = JSON.parse(await readFile(new URL("../content/math-final-revision/edition.json", import.meta.url), "utf8"));
   const extension = JSON.parse(await readFile(new URL("../content/math-final-extension/edition.json", import.meta.url), "utf8"));
   const sprint = JSON.parse(await readFile(new URL("../content/math-final-sprint/edition.json", import.meta.url), "utf8"));
-  const reviewed = [...edition.papers, ...extension.papers, ...sprint.papers];
+  const inquiry = JSON.parse(await readFile(new URL("../content/math-final-inquiry/edition.json", import.meta.url), "utf8"));
+  const reviewed = [...edition.papers.slice(0, 4), ...inquiry.papers, ...extension.papers, ...sprint.papers];
   assert.equal(sprint.papers.length, 10);
   let finished = 0;
   for (let number = 1; number <= 40; number++) {
@@ -93,10 +94,18 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
     assert.ok(article, path);
     assert.deepEqual([...article.matchAll(/<li id="q(\d+)"/g)].map(m => Number(m[1])), Array.from({length:50},(_,i)=>i+1));
     assert.ok(article.includes("<mfrac>") && article.includes("<svg") && article.includes('class="draw-layer"'));
-    assert.ok((article.match(/type="radio"/g) ?? []).length >= 60 && article.includes('name="field-50.'));
+    const options = article.match(/type="radio"/g) ?? [];
+    assert.ok(options.length >= (number < 6 ? 60 : 48) && article.includes('name="field-50.'));
+    const focus = article.slice(article.indexOf('<li id="q27"'), article.indexOf('<li id="q33"'));
+    if (number >= 6) {
+      assert.match(focus, /综合探究/);
+      assert.match(html, /<legend>综合探究<\/legend>/);
+      assert.doesNotMatch(article, /判断并说明理由|<legend>判断<|<span>(正确|错误)<\/span>/);
+      assert.ok((focus.match(/aria-label="放大示意图"/g) ?? []).length >= 3, path);
+    } else assert.match(focus, /判断并说明理由/);
     const coverage = auditExamFigures(article, number);
+    if (number >= 6) assert.equal(coverage.missing + coverage.pending, 0, path);
     if (number > 10) {
-      assert.equal(coverage.missing + coverage.pending, 0);
       assert.ok(coverage.added > 0, "Missing supplemental diagrams on " + path);
       const prompts = [...article.matchAll(/<li id="q(\d+)"[^>]*>([\s\S]*?)<div class="exam-inputs">/g)];
       for (const [, id, prompt] of prompts) {
@@ -137,11 +146,11 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
   assert.equal(incomplete.status,400);
   const error = await incomplete.json();
   assert.deepEqual(Object.keys(error),["error"]);
-  // A tab opened before the change has no edition. It must never save
-  // its answers into the revised exam, or receive another edition's marks.
+  // Reject stale tabs before grading. Valid but incomplete submissions still return 400.
   for (const [number, edition, expected] of [
-    [11, undefined, 409], [11, 2, 400], [11, 1, 400],
-    [31, 1, 409], [40, 2, 409], [31, 3, 400], [40, 3, 400],
+    [5, 1, 400], [5, 4, 409], [6, undefined, 409], [6, 1, 409], [6, 4, 400],
+    [11, undefined, 409], [11, 2, 409], [11, 1, 400], [11, 4, 400],
+    [31, 1, 409], [40, 2, 409], [31, 3, 409], [40, 3, 409], [40, 4, 400],
   ]) {
     const attempt = await get("/api/math/final-exams/" + number, {
       method: "POST", headers: { ...headers, "Content-Type": "application/json" },
