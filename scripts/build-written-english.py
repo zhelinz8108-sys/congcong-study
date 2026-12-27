@@ -1,7 +1,8 @@
-"""Build the 11–20 grammar exam booklets from the site's canonical bank.
-Run python3 scripts/build-written-english.py. Needs reportlab, fontTools,
+"""Build the 11–20 and 21–30 written exam booklets from the site's canonical bank.
+Pass --advanced to print the 21–30 set. Needs reportlab, fontTools,
 Noto Sans, Noto Sans CJK SC and Liberation Serif (Debian/Ubuntu font paths).
 """
+import argparse
 import hashlib
 import json
 import re
@@ -24,7 +25,7 @@ OUT = APP / 'content/english-finals'
 TMP = TemporaryDirectory()
 CACHE = Path(TMP.name)
 D = json.loads(INPUT.read_text())
-ALLCHARS = set(INPUT.read_text() + Path(__file__).read_text())
+ALLCHARS = set(json.dumps(D,ensure_ascii=False) + Path(__file__).read_text())
 def prepare_cjk(bold):
     """Convert only the used Noto Sans CJK SC outlines into a native TrueType subset."""
     src=Path('/usr/share/fonts/opentype/noto')/('NotoSansCJK-'+('Bold' if bold else 'Regular')+'.ttc')
@@ -188,12 +189,12 @@ def titlebar(p, page, teacher=False):
     b.line(0,790,WIDTH,790,GRAY,.65)
     b.text(0,807,f"第 {n} 卷    /    {label}",'S',9,GRAY)
     if teacher:
-        b.text(105,807,'选择题按选项计分，填空题按词形和拼写计分。','S',9,GRAY)
+        b.text(114,807,'选择题按选项计分，填空题按词形和拼写计分。','S',9,GRAY)
     else:
-        b.text(90,807,'姓名','S',9,GRAY)
+        b.text(109,807,'姓名','S',9,GRAY)
         b.text(216,807,'班级','S',9,GRAY)
     if not teacher:
-        b.line(114,809,196,809)
+        b.line(133,809,201,809)
         b.line(240,809,312,809)
     b.text(WIDTH,807,f"{page}   /   {count}",'SB',10,accent,'r')
     return b
@@ -243,7 +244,8 @@ def student_page(p,page,z,gap):
     y=86
     if page==1:
         b.text(0,100,p['title'],'SB',18,INK)
-        b.text(WIDTH,98,'语法强化    /    60 分钟    /    100 分','SB',11,GREEN,'r')
+        label='综合提高' if p['number']>20 else '语法强化'
+        b.text(WIDTH,98,label+'    /    60 分钟    /    100 分','SB',11,GREEN,'r')
         b.rect(0,112,WIDTH,27,PALE)
         b.text(8,130,'单选 25 题，圈出正确选项。填空 15 题，每空填 1-2 个单词。','SB',10.4,INK)
         b.text(WIDTH-79,130,'得分','S',10.4,INK)
@@ -318,15 +320,23 @@ def teacher(cv,p):
 
 def generate(name,papers,teachers=False):
     cv=Canvas(str(OUT/name),pagesize=A4,pageCompression=1,invariant=1)
-    span=f"第 {papers[0]['number']} 卷" if len(papers)==1 else '第 11-20 卷'
-    cv.setTitle('译林六上英语  /  '+span+('  教师解析' if teachers else '  语法强化无听力卷'))
+    span=f"第 {papers[0]['number']} 卷" if len(papers)==1 else f"第 {papers[0]['number']}-{papers[-1]['number']} 卷"
+    label='综合提高无听力卷' if papers[0]['number']>20 else '语法强化无听力卷'
+    cv.setTitle('译林六上英语  /  '+span+('  教师解析' if teachers else '  '+label))
     cv.setAuthor('聪聪学习')
     for p in papers:
         (teacher if teachers else student)(cv,p)
     cv.save()
 
 if __name__=='__main__':
-    generate('written-student.pdf',D['papers'])
-    generate('written-answers.pdf',D['papers'],True)
-    for paper in D['papers']:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--advanced', action='store_true')
+    advanced = parser.parse_args().advanced
+    start = 21 if advanced else 11
+    selected = [p for p in D['papers'] if start <= p['number'] < start + 10]
+    assert [p['number'] for p in selected] == list(range(start, start + 10))
+    prefix = 'written-advanced-' if advanced else 'written-'
+    generate(prefix+'student.pdf',selected)
+    generate(prefix+'answers.pdf',selected,True)
+    for paper in selected:
         generate('written-{}.pdf'.format(paper['number']),[paper])

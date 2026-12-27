@@ -105,9 +105,11 @@ async function booklet(name, pages) {
 }
 await booklet("student", 40);
 await booklet("answers", 40);
+await booklet("advanced-student", 40);
+await booklet("advanced-answers", 40);
 for (const group of [written.names, written.points, written.instructions]) assert.equal(group.length, 7);
-assert.equal(written.papers.length, 10);
-for (const invalid of ["0", "01", "011", "20a", "21", "11.0"]) assert.equal(validPaper(invalid), false);
+assert.equal(written.papers.length, 20);
+for (const invalid of ["0", "01", "011", "20a", "31", "021", "11.0"]) assert.equal(validPaper(invalid), false);
 for (const [i, paper] of written.papers.entries()) {
   const { number, sections } = paper;
   assert.equal(number, 11 + i);
@@ -124,6 +126,11 @@ for (const [i, paper] of written.papers.entries()) {
   }
   assert.ok(sections[6].passage.split(/\s+/).length > 100);
   const items = sections.flatMap(s => s.items);
+  if (number > 20) {
+    assert.ok(new Set(items.map(q => q.ref)).size >= 30);
+    assert.ok(items.every(q => q.why.length > 15));
+    for (const q of sections[2].items) assert.equal(q.stem.split("___").length, 2);
+  }
   const keys = items.map(q => q.answer);
   const questions = prompts.sections.flatMap(s => s.questions);
   assert.equal(questions.length, writtenCount);
@@ -169,4 +176,4 @@ for (const [i, paper] of written.papers.entries()) {
   });
   assert.deepEqual(totals, writtenBands);
 }
-console.log("Written finals passed: 10 papers, 250 choices, 150 short fills, 400 solutions and 12 A4 files.");
+console.log("Written finals passed: 20 papers, 500 choices, 300 short fills, 800 solutions and 24 A4 files.");

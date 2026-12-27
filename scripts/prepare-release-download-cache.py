@@ -356,12 +356,14 @@ def remaining_review_budget(releases, data, device):
 
 def prepare_cache(releases, data, device, available):
     free = available()
-    if DATA_FLOOR <= free < TARGET_FREE and archive_transfer_complete(releases, data, device):
+    if 10 * 1024**3 <= free < TARGET_FREE and archive_transfer_complete(releases, data, device):
         if free >= NO_TRANSFER_FREE:
             return {'cacheObjectsReleased': 0, 'reclaimedMiB': 0, 'dataFreeMiB': free // 1024**2,
                     'cacheRecoveryNeeded': False, 'allStagesAlreadyArchived': True}
         budget = remaining_review_budget(releases, data, device)
-        if budget is not None:
+        # When every transfer is already complete, recover to the same
+        # measured floor even if a small write dipped into the 64 MiB margin.
+        if budget is not None and (free >= DATA_FLOOR or budget == 0):
             result = recover_cache(CACHE, PACKAGE_LOCK, available, device=device, target=DATA_FLOOR + budget)
             return {**result, 'reviewReserveMiB': (budget + 1024**2 - 1) // 1024**2}
     return recover_cache(CACHE, PACKAGE_LOCK, available, device=device)

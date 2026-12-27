@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '12dde7673f4e05b224f0cef4e51ff8c43648f4d1'
-PROTECTED = 'previous-' + COMMIT + '-52134146888-1'
-OLDER = 'previous-c599444dc2b6a2dedf386c7ece737cde84ffeb39-52124456743-1'
+COMMIT = 'ffe62e8cf1c5eebaf0c8b7767b2ec0631f31e57f'
+PROTECTED = 'previous-' + COMMIT + '-52139339495-1'
+OLDER = 'previous-12dde7673f4e05b224f0cef4e51ff8c43648f4d1-52134146888-1'
 # This preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
 FAILED_STAGE = 'dfb70ece5f6fc63cd3d83a1847433581dee3b686-51882191851-1'
@@ -45,6 +45,7 @@ AUTHORING_RELEASES = (
 AUTHORING_DIR = Path('src/音频/1. 完整版：朗读句子和单词')
 AUTHORING_COPIES = frozenset(f'{n:03d}.mp3' for n in range(1, 101) if n != 20)
 DUPLICATE_RELEASES = (
+    'previous-c599444dc2b6a2dedf386c7ece737cde84ffeb39-52124456743-1',
     'previous-d6cf437c0509e1cf9032efa161d6d824df024bd3-52057415290-1',
     'previous-f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1',
     'previous-edadacfc00aadd295b59007376f78c47a5a051e4-51922727646-1',
@@ -63,6 +64,10 @@ DUPLICATE_RELEASES = (
     'previous-ecafa55165e2cc99f625cb02320724a56d6f9c10-49028951967-1',
     'previous-cf0b8c2de9df0629281bfa92367aa4d1daa70903-49024112882-1',
     'previous-0ad51fb9a3f6ed0a99d466f1e12dc2325300fe40-49021327819-1',
+)
+# Retired builds with an additional byte-for-byte copy of the compiled
+# continuous track. Never enumerate this independent runtime collection.
+RETIRED_TRACK_COPIES = (
     'previous-01903a6f39985fc554dfb2d6ae595dd70e0233b1-49019109818-1',
     'previous-c9e84fe9ead4dbb0e3e3ee3ff9a81266128516a4-49014261536-1',
     'previous-5610d0b78c2fb9c862d34dd1ebf4222119b22fdc-48937259144-1',
@@ -75,10 +80,6 @@ DUPLICATE_RELEASES = (
     'previous-e9ef3ce337fc3a65f74c76de6dda5b2c49e7e51a-46153821781-1',
     'previous-e7f71e063540fc878a5f8c1c92532b231a53d2c1-46018048805-1',
     'previous-c4c9eabd8613a4fe2b3560c021ec2c8bbe3629d5-46011125811-1',
-)
-# Retired builds with an additional byte-for-byte copy of the compiled
-# continuous track. Never enumerate this independent runtime collection.
-RETIRED_TRACK_COPIES = (
     'previous-e07c65023715f6e74f67fa0dfe0756055caa2f44-45671713553-1',
     'previous-fc5895eae61b5b45c5a07c2fd91e3103361aa194-45669142939-1',
     'previous-bef9f3ddf790c6e5cb6cd530d9ecf5271b8b184f-45662919143-1',
@@ -692,7 +693,7 @@ def compact_old_indexes(device, available, required):
 
 # Only previously inspected, non-runnable releases with a dedicated tree
 # containing math booklet outputs. Never follow a moved archive to data.
-BOOKLET_BASELINE = '12dde7673f4e05b224f0cef4e51ff8c43648f4d1'
+BOOKLET_BASELINE = 'ffe62e8cf1c5eebaf0c8b7767b2ec0631f31e57f'
 BOOKLET_RELEASES = (
     'previous-f5221acfcf89e88a8d50f787a66041534e9a63fc-51926517172-1',
     'previous-edadacfc00aadd295b59007376f78c47a5a051e4-51922727646-1',

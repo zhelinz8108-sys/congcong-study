@@ -370,7 +370,7 @@ def preserve_failed_preflight(releases, data):
 # Only these two obsolete, already stripped source trees retain the same
 # offline recordings. seed-release-upload.py excludes this exact directory.
 # The digest covers every Git filename, byte length and file SHA-256.
-OFFLINE_BASELINE = '12dde7673f4e05b224f0cef4e51ff8c43648f4d1-52134146888-1'
+OFFLINE_BASELINE = 'ffe62e8cf1c5eebaf0c8b7767b2ec0631f31e57f-52139339495-1'
 OFFLINE_RELEASES = ('9a0beac07fc741f55675d4e1b7a310ed84b4affa-50580252926-1',
                     '5df675e3870a3dcccdd3e5108dedc1a6739e50e0-51863207270-1')
 OFFLINE_PATH = Path('src/音频/100个句子记完2000个中考单词-配套音频')

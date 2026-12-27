@@ -6,7 +6,7 @@ import { WrittenDirectory } from "./written";
 import { PaperStatus } from "./progress";
 import s from "./exams.module.css";
 
-export const metadata = { title: "译林六上英语 · 20 套期末模拟卷" };
+export const metadata = { title: "译林六上英语 · 30 套期末模拟卷" };
 
 export default async function Exams({ params, searchParams }: {
   params: Promise<{ id: string }>; searchParams: Promise<{ set?: string }>;
@@ -14,25 +14,28 @@ export default async function Exams({ params, searchParams }: {
   const { access, profile } = await getFamilySession();
   if (!access.allowed) return null;
   const { id } = await params;
-  const written = (await searchParams).set === "written";
+  const { set } = await searchParams;
+  const advanced = set === "advanced";
+  const written = advanced || set === "written";
   const base = `/subjects/${id}/english`;
   return <main className={s.page}>
     <nav className={s.back}><Link href={`/subjects/${id}`}>← 英语首页</Link>
       <Link href={base + "/term-review"} prefetch={false}>复习知识点 →</Link></nav>
     <header className={s.hero}>
-      <p className={s.kicker}>译林版 · 六年级上册　/　中等偏难</p>
+      <p className={s.kicker}>译林版 · 六年级上册　/　{advanced ? "综合提高" : "中等偏难"}</p>
       <h1>英语期末模拟卷</h1>
-      <p>20 套原创试卷 · 每卷 60 分钟 · 满分 100 分</p>
+      <p>30 套原创试卷 · 每卷 60 分钟 · 满分 100 分</p>
       <nav className={s.editions} aria-label="选择试卷类型">
         <Link href={base + "/final-exams"} aria-current={!written ? "page" : undefined}>01–10 · 含听力</Link>
-        <Link href={base + "/final-exams?set=written"} aria-current={written ? "page" : undefined}>11–20 · 无听力</Link>
+        <Link href={base + "/final-exams?set=written"} aria-current={written && !advanced ? "page" : undefined}>11–20 · 无听力</Link>
+        <Link href={base + "/final-exams?set=advanced"} aria-current={advanced ? "page" : undefined}>21–30 · 无听力提高</Link>
       </nav>
       <div className={s.distribution}>
         {written ? <><span>语法 60</span><span>情境表达 10</span><span>完形填空 15</span><span>阅读理解 15</span></> :
           <><span>听力 30</span><span>语言与交际 30</span><span>完形与阅读 30</span><span>写作 10</span></>}
       </div>
     </header>
-    {written ? <WrittenDirectory base={base} profile={profile.id} /> : <>
+    {written ? <WrittenDirectory base={base} profile={profile.id} advanced={advanced} /> : <>
     <p className={s.note}>每卷覆盖八个单元，含听对话选图、短文首字母填空和任务型阅读。交卷后可看 70 道题的解析、听力原文和作文范文。作文按评分表自评。新旧答卷分开保存在本机浏览器。</p>
     <a className={s.download} href="/api/english/final-exams/media/student.pdf" download>下载 10 套空白学生卷 <span>A4 · 60 页　↓</span></a>
     <div className={s.library}>

@@ -29,5 +29,5 @@ export function skillFor(index: number) {
 }
 export const letter = (index: number) => String.fromCharCode(65 + index);
 export function validPaper(value: string) {
-  return /^(?:[1-9]|1[0-9]|20)$/.test(value);
+  return /^(?:[1-9]|[12][0-9]|30)$/.test(value);
 }

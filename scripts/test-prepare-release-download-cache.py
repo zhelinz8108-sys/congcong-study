@@ -297,6 +297,8 @@ with tempfile.TemporaryDirectory() as folder:
     with patch.object(helper, 'recover_cache', return_value={}) as recover:
         helper.prepare_cache(releases, data, device, lambda: threshold - 1)
         assert recover.call_args.kwargs['target'] == threshold
+        helper.prepare_cache(releases, data, device, lambda: helper.DATA_FLOOR - 1)
+        assert 'target' not in recover.call_args.kwargs
         def full_reserve():
             helper.prepare_cache(releases, data, device, lambda: threshold)
             assert 'target' not in recover.call_args.kwargs
@@ -314,6 +316,10 @@ with tempfile.TemporaryDirectory() as folder:
         last.symlink_to(archives / ('retired-reviews-' + helper.LAST_REVIEW))
         (archives / ('retired-reviews-' + helper.LAST_REVIEW + '.json')).write_text('{}')
         assert helper.remaining_review_budget(releases, data, device) == 0
+        helper.prepare_cache(releases, data, device, lambda: helper.DATA_FLOOR - 1)
+        assert recover.call_args.kwargs['target'] == helper.DATA_FLOOR
+        helper.prepare_cache(releases, data, device, lambda: 10 * 1024**3 - 1)
+        assert 'target' not in recover.call_args.kwargs
         first.unlink()
         full_reserve()
     checks.append('measured-last-review-includes-every-block-and-both-margins-only-for-verified-archive-links')

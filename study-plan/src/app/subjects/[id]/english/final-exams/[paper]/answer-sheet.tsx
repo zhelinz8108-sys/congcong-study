@@ -98,7 +98,8 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
   const { attempt, save, ready, temporary } = useAttempt(profile, paper.number);
   const { answers, essay, report, rubric } = attempt;
   const listening = "times" in paper;
-  const indexUrl = base + "/final-exams" + (listening ? "" : "?set=written");
+  const advanced = paper.number > 20;
+  const indexUrl = base + "/final-exams" + (listening ? "" : advanced ? "?set=advanced" : "?set=written");
   const skills = listening ? listeningSkills.slice(0, 3) : writtenSkills;
   const bands = listening ? listeningBands : writtenBands;
   const skillFor = listening ? listeningSkillFor : writtenSkillFor;
@@ -151,9 +152,9 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
     <header className={s.paperHead}>
       <p className={s.kicker}>{listening
         ? "译林六上英语　/　修订版 · 期末模拟卷 " + String(paper.number).padStart(2, "0")
-        : "译林六上 · 第 " + paper.number + " 卷　/　无听力 · 语法强化"}</p>
+        : "译林六上 · 第 " + paper.number + " 卷　/　无听力 · " + (advanced ? "综合提高" : "语法强化")}</p>
       <h1>{paper.title}</h1>
-      <p>建议 60 分钟　·　满分 100 分　·　中等偏难</p>
+      <p>建议 60 分钟　·　满分 100 分　·　{advanced ? "综合提高" : "中等偏难"}</p>
       <div className={s.print}>班级 __________　姓名 __________　得分 ________</div>
     </header>
     {listening && <PreviousAttempt profile={profile} number={paper.number} />}
@@ -262,7 +263,7 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
         href={base + "/final-exams/" + paper.number + "?review=1"}>纸上做完了，查看答案与解析 →</Link>}
     </section> : <nav className={s.back}>
       <Link href={indexUrl}>← {listening ? "全部试卷" : "无听力卷目录"}</Link>
-      {paper.number < (listening ? 10 : 20) && <Link href={base + "/final-exams/" + (paper.number + 1)} prefetch={false}>下一套 →</Link>}
+      {paper.number < (listening ? 10 : advanced ? 30 : 20) && <Link href={base + "/final-exams/" + (paper.number + 1)} prefetch={false}>下一套 →</Link>}
     </nav>}
   </main>;
 }

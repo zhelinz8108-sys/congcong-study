@@ -68,7 +68,7 @@ function FinalExams({ id }: { id: string }) {
   return <section className={s.finals} aria-labelledby="english-finals-title">
     <Image src="/english-knowledge/9.webp" width={762} height={506} unoptimized loading="eager" alt="" />
     <h2 id="english-finals-title">期末模拟卷</h2>
-    <p>共 20 套 · 满分 100 分<span>每卷 60 分钟</span></p>
+    <p>共 30 套 · 满分 100 分<span>每卷 60 分钟</span></p>
     <div className={s.examLinks}>
       <Link href={directory} prefetch={false}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -83,6 +83,9 @@ function FinalExams({ id }: { id: string }) {
           <path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5M4 15l5 5M14 21h7" />
         </svg>
         无听力 10 套
+      </Link>
+      <Link href={directory + "?set=advanced"} prefetch={false}>
+        无听力提高卷 · 第 21–30 卷 <span aria-hidden="true">→</span>
       </Link>
     </div>
   </section>;

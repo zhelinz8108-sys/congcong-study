@@ -202,6 +202,9 @@ a.entry:hover { text-decoration:none!important; border-color:#cd7640;box-shadow:
   border:1px solid var(--line);
 }
 .editions a,.pack a { flex:1; padding-inline:.3rem }
+@media (max-width: 540px) {
+  .editions a { flex: 1 1 100%; }
+}
 .editions [aria-current] { background:#a93d17; color:white; border-color:#a93d17 }
 .writtenEntry {
   display:flex;

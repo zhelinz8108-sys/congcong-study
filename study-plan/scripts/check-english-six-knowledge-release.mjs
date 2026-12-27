@@ -142,10 +142,18 @@ console.log("English final exams verified: 10 papers, 700 items, private audio r
 
 const writtenIndex = await get(examPath + "?set=written");
 assert.equal(writtenIndex.response.status, 200);
+const advancedIndex = await get(examPath + "?set=advanced");
+assert.equal(advancedIndex.response.status, 200);
+for (const name of ["student", "answers"]) {
+  assert.ok(writtenIndex.text.includes("written-" + name + ".pdf"));
+  assert.ok(advancedIndex.text.includes("written-advanced-" + name + ".pdf"));
+}
 const writtenMedia = base + "/api/english/final-exams/media/written-";
-for (let n = 11; n <= 20; n++) {
+for (let n = 11; n <= 30; n++) {
   const path = examPath + "/" + n;
-  assert.ok(writtenIndex.text.includes('href="' + path + '"'));
+  const link = 'href="' + path + '"';
+  assert.equal(writtenIndex.text.includes(link), n <= 20);
+  assert.equal(advancedIndex.text.includes(link), n > 20);
   const blank = await get(path);
   assert.equal(blank.response.status, 200);
   assert.equal((blank.text.match(/data-question="/g) || []).length, 40);
@@ -156,7 +164,7 @@ for (let n = 11; n <= 20; n++) {
   assert.equal((annotated.text.match(/data-written-key="/g) || []).length, 40);
   assert.match(annotated.text, /参考答案与解析/);
 }
-for (const name of ["student", "answers", ...Array.from({length:10}, (_,i) => 11+i)]) {
+for (const name of ["student", "answers", "advanced-student", "advanced-answers", ...Array.from({length:20}, (_,i) => 11+i)]) {
   const res = await fetch(writtenMedia + name + ".pdf", {
     headers: { ...headers, Range: "bytes=0-4" }, signal: AbortSignal.timeout(8000),
   });
@@ -166,4 +174,6 @@ for (const name of ["student", "answers", ...Array.from({length:10}, (_,i) => 11
 }
 assert.equal((await fetch(writtenMedia + "answers.pdf", { method:"HEAD" })).status, 401);
 assert.doesNotMatch((await get(examPath + "/11?review=1", false)).text, /data-written-key=|参考范文/);
-console.log("Written exams verified: 10 papers, paired solutions and printable PDFs.");
+assert.equal((await fetch(writtenMedia + "advanced-answers.pdf", { method:"HEAD" })).status, 401);
+assert.doesNotMatch((await get(examPath + "/30?review=1", false)).text, /data-written-key=|参考范文/);
+console.log("Written exams verified: 20 papers, paired solutions and printable PDFs.");

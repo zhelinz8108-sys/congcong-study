@@ -8,15 +8,18 @@ import s from "./exams.module.css";
 const { papers, names, instructions, points } = written;
 const numerals = "一二三四五六七";
 
-export function WrittenDirectory({ base, profile }: { base: string; profile: string }) {
+export function WrittenDirectory({ base, profile, advanced }: { base: string; profile: string; advanced: boolean }) {
+  const edition = papers.filter(paper => (paper.number > 20) === advanced);
   return <>
-    <p className={s.note}>每卷 25 道单选、15 道填空，覆盖八个单元。点选答案或填入 1–2 个单词即可。答卷保存在当前浏览器，交卷后自动评分，可查看错题解析。</p>
+    <p className={s.note}>每卷 25 道单选、15 道填空，覆盖八个单元。{advanced
+      ? "注意同一段中的时间变化。读到通知、日记和对话时，先标出人物和日期，再核对前后线索。"
+      : "点选答案或填入 1–2 个单词即可。"}答卷保存在当前浏览器，交卷后自动评分，可查看错题解析。</p>
     <div className={s.pack}>
-      <a href={writtenPdf("student")} download>下载学生卷 <small>40 页</small> ↓</a>
-      <a href={writtenPdf("answers")} download>下载教师解析 <small>40 页</small> ↓</a>
+      <a href={writtenPdf(advanced ? "advanced-student" : "student")} download>下载学生卷 <small>40 页</small> ↓</a>
+      <a href={writtenPdf(advanced ? "advanced-answers" : "answers")} download>下载教师解析 <small>40 页</small> ↓</a>
     </div>
     <div className={s.library}>
-      {papers.map(({ number, title, focus }) => <article key={number} className={s.writtenEntry}>
+      {edition.map(({ number, title, focus }) => <article key={number} className={s.writtenEntry}>
         <Link prefetch={false} href={base + "/final-exams/" + number}>
           <span className={s.index}>{number}</span>
           <div><h2>{title}</h2><p>{focus}</p><PaperStatus profile={profile} number={number} /></div>
@@ -33,7 +36,7 @@ export function WrittenReview({ base, number }: { base: string; number: number }
   const paper = papers[number - 11];
   const url = base + "/final-exams/" + number;
   return <main className={s.page} data-written-paper={number}>
-    <nav className={s.back}><Link href={base + "/final-exams?set=written"}>← 无听力卷目录</Link>
+    <nav className={s.back}><Link href={base + "/final-exams?set=" + (number > 20 ? "advanced" : "written")}>← 无听力卷目录</Link>
       <Link href={url}>回到题目 →</Link></nav>
     <header className={s.paperHead}>
       <p className={s.kicker}>译林六上 · 第 {number} 卷　/　参考答案与解析</p>
