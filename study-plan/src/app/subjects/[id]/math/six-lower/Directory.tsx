@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { originalLowerDrafts } from "../final-exams/[paper]/useExamDraft";
 import {
   prefix,
   scope,
@@ -9,14 +10,68 @@ import {
   type Series,
 } from "@/lib/six-lower";
 
+function PreviousWork({
+  series, root, student, previous,
+}: {
+  series: Series;
+  root: string;
+  student: string;
+  previous: LowerRecord[];
+}) {
+  const [local, setLocal] = useState<{ book: number; item: number }[]>([]);
+  useEffect(() => {
+    const read = () => setLocal(originalLowerDrafts(student, series));
+    queueMicrotask(read);
+    window.addEventListener("storage", read);
+    window.addEventListener("pageshow", read);
+    return () => {
+      window.removeEventListener("storage", read);
+      window.removeEventListener("pageshow", read);
+    };
+  }, [student, series]);
+  const work = previous.map(({ book, item, score }) => ({
+    book, item,
+    state: score == null ? "继续作答" : item ? (score === 2 ? "答对" : "看错题") : score + " 分",
+  }));
+  for (const { book, item } of local) {
+    if (!work.some((row) => row.book === book && row.item === item)) {
+      work.push({ book, item, state: "本机草稿" });
+    }
+  }
+  if (!work.length) return null;
+  return (
+    <details className="lower-list my-4 rounded-xl border border-amber-200 bg-white p-4">
+      <summary>原版作答与成绩（{work.length}）</summary>
+      <p className="lower-note">这里保留原题和原成绩，单独计算进度。</p>
+      <ul className="mt-2 max-h-80 overflow-y-auto">
+        {work.sort((a,b) => a.book - b.book || a.item - b.item).map(({ book, item, state }) => (
+          <li key={book + ":" + item}>
+            <Link
+              className="block border-t border-stone-100 py-3"
+              href={`${root}/${series}/${book}?edition=1` + (item ? "&q=" + item : "")}
+              prefetch={false}
+            >
+              {prefix(series, book)}{item ? " · 第 " + item + " 题" : ""}　{state} →
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 export default function Directory({
   series,
   root,
   records,
+  student,
+  previous,
 }: {
   series: Series;
   root: string;
   records: LowerRecord[];
+  student: string;
+  previous: LowerRecord[];
 }) {
   const [stage, setStage] = useState(0),
     [status, setStatus] = useState(0);
@@ -80,6 +135,13 @@ export default function Directory({
   }).filter(Boolean);
   return (
     <>
+      <PreviousWork
+        key={student + ":" + series}
+        student={student}
+        series={series}
+        root={root}
+        previous={previous}
+      />
       {!practice && (
         <div className="lower-controls">
           {[filters, ["所有试卷", "未开始", "答题中", "已交卷"]].map(

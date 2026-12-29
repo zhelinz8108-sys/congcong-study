@@ -2,13 +2,21 @@ import "server-only";
 import type { Series } from "@/lib/six-lower";
 import type { ExamPaper } from "../math-final-grading";
 import { recipes } from "./recipes";
-import { present } from "./items";
+import { present, C, part, type Task } from "./items";
 import edition from "./edition.json";
+import current from "./edition-v2.json";
+import * as figures from "./figures";
+import { compare } from "./compare";
+const diagrams = { ...figures, compare };
 
-export function skills(topic: number) {
+export function legacySkills(topic: number) {
   return edition.practice[topic - 1].map(([t, j]) => recipes[t][j].name);
 }
-export function getBook(series: Series, book: number, item = 0): ExamPaper {
+export function getLegacyBook(
+  series: Series,
+  book: number,
+  item = 0,
+): ExamPaper {
   const indices = edition[series][book - 1];
   const entries = series === "practice" ? [indices[item - 1]] : indices;
   const rows = entries.map(([t, j, k], idx) => {
@@ -30,5 +38,79 @@ export function getBook(series: Series, book: number, item = 0): ExamPaper {
   return {
     questions: rows.map((v) => v.question),
     keys: rows.map((v) => v.key),
+  };
+}
+
+// Only the server expands the source descriptors into fields and answer keys.
+// V1 remains immutable so submitted work and old tabs keep their grading keys.
+type Entry = {
+  t: number;
+  name: string;
+  recipe?: number[];
+  stem?: string;
+  solution?: string;
+  answer?: string;
+  unit?: string;
+  options?: string[];
+  parts?: string[][];
+  fig?: unknown[];
+};
+const bank = current as Record<Series, Entry[][]>;
+
+function expand(row: Entry): Task {
+  if (row.recipe) {
+    const [j, k] = row.recipe;
+    return recipes[row.t][j].make(k);
+  }
+  const { stem, solution, options } = row;
+  if (!stem || !solution) throw new Error("Incomplete six-lower item");
+  let figure: string | undefined;
+  if (row.fig) {
+    const [name, ...args] = row.fig;
+    const render = diagrams[name as keyof typeof diagrams];
+    figure = Reflect.apply(render, undefined, args);
+  }
+  if (options) return C(stem, options, solution, figure);
+  const inputs = row.parts ?? [["答案", row.answer!, row.unit ?? ""]];
+  const parts = inputs.map(([label, value, unit]) =>
+    part(
+      label,
+      value,
+      unit,
+      value.includes(":")
+        ? "simplestRatio"
+        : value.includes(",")
+          ? "point"
+          : "number",
+    ),
+  );
+  return { stem, solution, figure, parts };
+}
+export function skills(topic: number) {
+  return bank.practice[topic - 1].map((row) => row.name);
+}
+export function getBook(series: Series, book: number, item = 0): ExamPaper {
+  const group = bank[series][book - 1];
+  const practice = series === "practice";
+  const entries = practice ? [group[item - 1]] : group;
+  const rows = entries.map((entry, index) => {
+    const task = expand(entry);
+    const num = practice ? item : index + 1;
+    const choice = practice
+      ? num % 5 === 1 &&
+        task.parts.length === 1 &&
+        task.parts[0].kind === "number" &&
+        !task.parts[0].v.startsWith("-")
+      : num <= 12;
+    return present(
+      task,
+      num,
+      choice,
+      book * 100003 + num * 17737 + entry.t * 103,
+    );
+  });
+  return {
+    questions: rows.map((row) => row.question),
+    keys: rows.map((row) => row.key),
   };
 }

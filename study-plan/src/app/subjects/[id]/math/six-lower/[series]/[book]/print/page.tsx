@@ -8,9 +8,9 @@ import {
   validSeries,
 } from "@/lib/six-lower";
 import { finalExamGroups } from "@/lib/math-final-exams";
-import { getBook } from "@/server/six-lower/books";
+import { getBook, getLegacyBook } from "@/server/six-lower/books";
 import { readRecord } from "@/server/six-lower/records";
-import { access } from "../../../access";
+import { access, bookEdition } from "../../../access";
 import Print from "../../../Print";
 
 export default async function Printable({
@@ -18,7 +18,7 @@ export default async function Printable({
   searchParams,
 }: {
   params: Promise<{ id: string; series: string; book: string }>;
-  searchParams: Promise<{ answers?: string }>;
+  searchParams: Promise<{ answers?: string; edition?: string }>;
 }) {
   const { id, series, book } = await params,
     { root, student } = await access(id);
@@ -28,23 +28,26 @@ export default async function Printable({
     !validIndex(series, book)
   )
     notFound();
+  const query = await searchParams;
   const n = +book,
-    answers = (await searchParams).answers === "1";
-  const paper = getBook(series, n);
+    answers = query.answers === "1",
+    edition = bookEdition(query.edition),
+    legacy = edition === 1;
+  const paper = (legacy ? getLegacyBook : getBook)(series, n);
   if (
     answers &&
-    !(await readRecord({ student, series, book: n, item: 0 }, paper))
+    !(await readRecord({ student, edition, series, book: n, item: 0 }, paper))
       .submittedAt
   )
     notFound();
   return (
     <main className="final-exams lower lower-paper">
       <nav className="exam-breadcrumb">
-        <Link href={root + "/" + series + "/" + n}>← 在线试卷</Link>
+        <Link href={root + "/" + series + "/" + n + (legacy ? "?edition=1" : "")}>← 在线试卷</Link>
         <Print />
       </nav>
       <h1>
-        六下数学 · {prefix(series, n)} · {answers ? "答案解析" : "学生卷"}
+        六下数学 · {legacy && "原版 · "}{prefix(series, n)} · {answers ? "答案解析" : "学生卷"}
       </h1>
       <p>{scope(series, n)}　90 分钟　50 题，每题 2 分　圆周率取 3.14</p>
       {!answers && (

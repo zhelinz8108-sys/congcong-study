@@ -22,6 +22,22 @@ function hasAnswers(cached: Backup | null) {
 export function hasOriginalDraft(student: string, number: number) {
   return hasOriginalExam(number) && hasAnswers(readBackup(backupKey(student, number, 1)));
 }
+export function originalLowerDrafts(student: string, series: "practice" | "midterm" | "final") {
+  const prefix = `math-lower-v1:${student}:/api/math/six-lower/${series}/`;
+  const drafts: {book: number; item: number}[] = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key?.startsWith(prefix)) continue;
+      const pattern = series === "practice" ? /^([1-7])\?item=([1-9]\d?|100)$/ : /^([1-9]|1\d|20)$/;
+      const match = pattern.exec(key.slice(prefix.length));
+      if (match && hasAnswers(readBackup(key))) {
+        drafts.push({book: Number(match[1]), item: Number(match[2] ?? 0)});
+      }
+    }
+  } catch { /* The cloud list still works without browser storage. */ }
+  return drafts;
+}
 
 function mergeChanges(base: ExamValues, local: ExamValues, cloud: ExamValues) {
   const merged = { ...cloud };
@@ -46,8 +62,8 @@ export function useExamDraft(number: number, student: string, initial: ExamState
   const closing = useRef(false), paused = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const queue = useRef(Promise.resolve());
-  const edition = lowerEndpoint ? 1 : examEdition(number, legacy);
-  const storageKey = lowerEndpoint ? `math-lower-v1:${student}:${lowerEndpoint}` : backupKey(student, number, edition);
+  const edition = lowerEndpoint ? (legacy ? 1 : 2) : examEdition(number, legacy);
+  const storageKey = lowerEndpoint ? `math-lower-v${edition}:${student}:${lowerEndpoint}` : backupKey(student, number, edition);
   const backup = useCallback(() => {
     try {
       if (dirty.current && !cloud.current.submittedAt)

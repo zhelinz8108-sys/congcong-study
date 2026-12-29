@@ -21,18 +21,25 @@ type Row = {
 };
 export type Location = {
   student: string;
+  edition: 1 | 2;
   series: Series;
   book: number;
   item: number;
 };
 const ids = (v: Location) => [v.student, v.series, v.book, v.item];
-const select = `SELECT answers,grade,revision,submitted_at FROM math_six_lower_v1
+// Keep old drafts and their original grading keys together, including writes
+// from a v1 tab left open during deployment. Never rename or rewrite v1 rows.
+type Edition = Location["edition"];
+const table = (edition: Edition) =>
+  edition === 1 ? "math_six_lower_v1" : "math_six_lower_v2";
+const select = (edition: Edition) =>
+  `SELECT answers,grade,revision,submitted_at FROM ${table(edition)}
  WHERE student_id=$1 AND series=$2 AND book=$3 AND item=$4`;
-let storage: Promise<void> | undefined;
-function prepare() {
-  storage ??= pool
+const storage: Partial<Record<Edition, Promise<void>>> = {};
+function prepare(edition: Edition) {
+  return (storage[edition] ??= pool
     .query(
-      `CREATE TABLE IF NOT EXISTS math_six_lower_v1 (
+      `CREATE TABLE IF NOT EXISTS ${table(edition)} (
  student_id text NOT NULL, series text NOT NULL, book smallint NOT NULL, item smallint NOT NULL,
  answers jsonb NOT NULL, revision integer NOT NULL, answered smallint NOT NULL,
  grade jsonb, submitted_at timestamptz,
@@ -43,10 +50,9 @@ function prepare() {
     )
     .then(() => {})
     .catch((e) => {
-      storage = undefined;
+      delete storage[edition];
       throw e;
-    });
-  return storage;
+    }));
 }
 export function state(row: Row | undefined, paper: ExamPaper): ExamState {
   if (!row) return { values: {}, revision: 0 };
@@ -70,18 +76,20 @@ function missing(e: unknown) {
 }
 export async function readRecord(v: Location, paper: ExamPaper) {
   try {
-    return state((await pool.query<Row>(select, ids(v))).rows[0], paper);
+    return state((await pool.query<Row>(select(v.edition), ids(v))).rows[0], paper);
   } catch (e) {
     if (missing(e)) return state(undefined, paper);
     throw e;
   }
 }
-export async function listRecords(student: string): Promise<LowerRecord[]> {
+export async function listRecords(student: string, edition: Edition = 2): Promise<LowerRecord[]> {
   try {
     return (
       await pool.query<LowerRecord>(
         `SELECT series, book, item, answered, (grade->>'score')::int AS score
- FROM math_six_lower_v1 WHERE student_id=$1 ORDER BY series,book,item`,
+ FROM ${table(edition)} WHERE student_id=$1
+ AND (submitted_at IS NOT NULL OR answers <> '{}'::jsonb)
+ ORDER BY series,book,item`,
         [student],
       )
     ).rows;
@@ -102,14 +110,14 @@ export async function save(
   revision: number,
   submit: boolean,
 ) {
-  await prepare();
+  await prepare(v.edition);
   const c = await pool.connect();
   try {
     await c.query("BEGIN");
     await c.query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))", [
-      "six-lower:v1:" + ids(v).join(":"),
+      `six-lower:v${v.edition}:` + ids(v).join(":"),
     ]);
-    const prior = (await c.query<Row>(select, ids(v))).rows[0];
+    const prior = (await c.query<Row>(select(v.edition), ids(v))).rows[0];
     if (prior?.submitted_at) {
       await c.query("COMMIT");
       return state(prior, paper);
@@ -121,7 +129,7 @@ export async function save(
       questionAnswered(q, values),
     ).length;
     const row = await c.query<Row>(
-      `INSERT INTO math_six_lower_v1(student_id,series,book,item,answers,revision,answered,grade,submitted_at)
+      `INSERT INTO ${table(v.edition)}(student_id,series,book,item,answers,revision,answered,grade,submitted_at)
    VALUES($1,$2,$3,$4,$5,$6,$7,$8,CASE WHEN $9 THEN now() END)
    ON CONFLICT(student_id,series,book,item) DO UPDATE SET answers=EXCLUDED.answers,revision=EXCLUDED.revision,answered=EXCLUDED.answered,
    grade=EXCLUDED.grade,submitted_at=EXCLUDED.submitted_at RETURNING *`,
@@ -139,8 +147,8 @@ export async function save(
         "INSERT INTO practice_rounds(student_id,activity,session_key,answered,due_at) VALUES($1,$2,$3,50,now()) RETURNING id",
         [
           v.student,
-          "六下数学 · " + prefix(v.series, v.book),
-          "six-lower:v1:" + v.series + ":" + v.book,
+          (v.edition === 1 ? "六下数学原版 · " : "六下数学 · ") + prefix(v.series, v.book),
+          `six-lower:v${v.edition}:` + v.series + ":" + v.book,
         ],
       );
       await c.query(

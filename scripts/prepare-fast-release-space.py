@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '5ca57d7ddde1b7dbed35dd7d653395d149eae18d'
-PROTECTED = 'previous-' + COMMIT + '-52579949467-1'
-OLDER = 'previous-0914d8c541e4741a43e800ec2a02c0184d9bbe01-52508323993-1'
+COMMIT = '4e791c6b2b975275cc3a642e7128541206ecdf9b'
+PROTECTED = 'previous-' + COMMIT + '-52588180059-1'
+OLDER = 'previous-5ca57d7ddde1b7dbed35dd7d653395d149eae18d-52579949467-1'
 # Activation of this stage was rolled back after the old navigation log marker
 # was retired. Its private receipt must confirm restoration of this exact build.
 SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'
@@ -183,6 +183,33 @@ TERM_IMAGES = (
     (RETIRED_CLIP.with_name('m1-q21.png'), '9a617f5b4b88f80929dcb44c227b38ee36006a10ca91d0782087b8dfb115bcd2'),
     (RETIRED_CLIP.with_name('m1-q19.png'), '24084d3feffcdafbc0bca7a6c21539bb14f5e214222230b01bfe2296f8ab0212'),
     (RETIRED_CLIP.with_name('m2-q05.png'), '05a55c1b23d3a408afb51eda496ef9a698d11307532f9a439e1c3b52198a8274'),
+)
+# New six-lower question bank. The read-only inventory confirmed three
+# remaining pins from the preceding rollout and these additional images.
+# Keep the same stripped release list, device and three-copy checks.
+EDITION_BASELINE = ('previous-4e791c6b2b975275cc3a642e7128541206ecdf9b-52588180059-1', TERM_BASELINE[0])
+EDITION_IMAGES = (
+    *TERM_IMAGES[-3:],
+    (RETIRED_CLIP.with_name('m1-q28.png'), '75bab28dc672575392c5767a640fbbad1486cb99432a7e5032677517c9ce3f84'),
+    (RETIRED_CLIP.with_name('m1-q23.png'), '0fde822dea073be0afc2c608b893ceb795cf77a9ca5d3bf32f52654a587d24a5'),
+    (RETIRED_CLIP.with_name('m2-q01.png'), '3dc0a31455c2212b594a5dc6055452d9b8371e89694de310cd9ad446ae08d6ec'),
+    (RETIRED_CLIP.with_name('m1-q20.png'), 'cf8b23004e0408183f5f3175b90c9646cee3e430264c9509d18b99a2888c82da'),
+    (RETIRED_CLIP.with_name('m1-q27.png'), 'a9f434270de49d2e3b07eb6098b1fd6583b7d7748b989d4c8f2580bb058635e1'),
+    (RETIRED_CLIP.with_name('m2-q06.png'), '86d6c8ec225975e3bb15146a57bb4ba1876f98d6cdd7bb5b5140010912b79903'),
+    (RETIRED_CLIP.with_name('m1-q13.png'), '6b5178e5ddb26c8d9fb693d6603081c06d7be89b082ef06de4987000ad02166d'),
+    (RETIRED_CLIP.with_name('m1-q32.png'), '1a5d2122bfb5d6a0a773555517bdbe5bcb9117d24f3a340686d9f9dd26331963'),
+    (RETIRED_CLIP.with_name('m1-q24.png'), '1c2013b630c7a3272c948e0325cd8245a861f554c62c5030f31d18bfafe9928c'),
+    (RETIRED_CLIP.with_name('m1-q29.png'), 'd45f683ea86afe2bc76ed98b02fae6b05e952222adfe4f2a3852bcab895f765a'),
+    (RETIRED_CLIP.with_name('m2-q03.png'), 'fd24c7e42e60a75a8bb7617129385040da7f2035ac0f70a1f120134ac868d71d'),
+    (RETIRED_CLIP.with_name('m1-q14.png'), 'b6b232a099953bf421043b54c0967ab4749d9d6ae13bfa3d66896a1d2c8cf11c'),
+    (RETIRED_CLIP.with_name('m2-q04.png'), '248b737cb4bbe7a0db25160dfea051bb5ea3feb6332dcf87de1e04c9774a6d2b'),
+    (RETIRED_CLIP.with_name('m1-q16.png'), '8842872bd2a601be4f09b5cd7c07fde2005bbf18cfbcbbc3cd37d41e55854c17'),
+    (RETIRED_CLIP.with_name('m1-q15.png'), '2d3a8a9fdd7f999f9ceb6c8f68a3caa29a6e0a1e6696a2a5458b13c6ab0f6ca7'),
+    (RETIRED_CLIP.with_name('m1-q04.png'), 'eb4c767fd172669d0086a3c124c8501691a2f54374134033a060cf3c4a4f4f09'),
+    (RETIRED_CLIP.with_name('m2-q07.png'), 'dddc67328f34d0793a8fd71f689d006ccd8f3111e49f1c38ad9a056951077ebf'),
+    (RETIRED_CLIP.with_name('m1-q18.png'), '9debf49668f3f6e8659915651c0d0a55bb9f242175e647b2ea10e45c2c6e1751'),
+    (RETIRED_CLIP.with_name('m1-q12.png'), 'f5d0e6f969ff497feeae72eb02eaf9397edcbfbe960be062acefa9df51801d07'),
+    (RETIRED_CLIP.with_name('m1-q31.png'), 'eb9ddde46f6c4f8629dad8ef41b258c395ec296b0cd6d87f559b16b99baed9ec'),
 )
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
@@ -1065,8 +1092,8 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
     if (old_failed or (PROTECTED, OLDER) == SPRING_BASELINE) and capacity < target - available():
         fixed.extend(DIRECTORY_CLIPS)
         directory_credit = 0
-    if (PROTECTED, OLDER) == TERM_BASELINE and capacity + directory_bytes < target - available():
-        fixed.extend(TERM_IMAGES)
+    if (PROTECTED, OLDER) in (TERM_BASELINE, EDITION_BASELINE) and capacity + directory_bytes < target - available():
+        fixed.extend(TERM_IMAGES if (PROTECTED, OLDER) == TERM_BASELINE else EDITION_IMAGES)
         directory_credit = 0
     for relative, digest in fixed:
         if capacity + directory_credit >= target - available():

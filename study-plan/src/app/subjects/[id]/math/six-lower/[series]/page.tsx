@@ -13,9 +13,10 @@ export default async function Page({
   const { id, series } = await params,
     { root, student } = await access(id);
   if (!validSeries(series)) notFound();
-  const records = (await listRecords(student)).filter(
-    (r) => r.series === series,
-  );
+  const [records, previous] = await Promise.all([
+    listRecords(student),
+    listRecords(student, 1),
+  ]);
   return (
     <main className="final-exams lower">
       <nav className="exam-breadcrumb">
@@ -36,7 +37,13 @@ export default async function Page({
           </p>
         </div>
       </header>
-      <Directory series={series} root={root} records={records} />
+      <Directory
+        series={series}
+        root={root}
+        student={student}
+        records={records.filter((r) => r.series === series)}
+        previous={previous.filter((r) => r.series === series)}
+      />
     </main>
   );
 }

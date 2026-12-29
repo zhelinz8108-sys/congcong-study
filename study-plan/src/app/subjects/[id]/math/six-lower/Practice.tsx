@@ -13,6 +13,7 @@ import { useExamDraft } from "../final-exams/[paper]/useExamDraft";
 import ExamDrawing from "../final-exams/[paper]/ExamDrawing";
 
 type Props = {
+  legacy: boolean;
   student: string;
   root: string;
   n: number;
@@ -23,6 +24,7 @@ type Props = {
   question: ExamQuestion;
 };
 function Exercise({
+  legacy,
   student,
   root,
   n,
@@ -37,7 +39,7 @@ function Exercise({
     item,
     student,
     initial,
-    false,
+    legacy,
     `/api/math/six-lower/practice/${n}?item=${item}`,
   );
   const { result, values } = draft;
@@ -49,7 +51,7 @@ function Exercise({
   const scores = Array.from(known.values()),
     done = scores.filter((s) => s != null).length,
     right = scores.filter((s) => s === 2).length;
-  const base = root + "/practice/" + n + "?q=";
+  const base = root + "/practice/" + n + (legacy ? "?edition=1&q=" : "?q=");
   async function go(href: string) {
     if (!result) await draft.retry();
     router.push(href);
@@ -58,6 +60,17 @@ function Exercise({
     .filter(([i, s]) => s === 0 && i !== item)
     .map(([i]) => i)
     .sort((a, b) => a - b);
+  if (legacy && initial.revision === 0 && !draft.restored) {
+    return (
+      <main className="final-exams exam-reader lower">
+        <Link href={root + "/practice"}>← 全部专题</Link>
+        <p role="status">{draft.ready ? "没有找到这道原版题的作答记录。" : "正在读取本机草稿…"}</p>
+      </main>
+    );
+  }
+  const attempted = Array.from(known.keys()).sort((a, b) => a - b);
+  const previous = legacy ? attempted.findLast((i) => i < item) : item > 1 ? item - 1 : undefined;
+  const next = legacy ? attempted.find((i) => i > item) : item < 100 ? item + 1 : undefined;
   return (
     <main className="final-exams exam-reader lower">
       <nav className="exam-breadcrumb">
@@ -75,7 +88,7 @@ function Exercise({
       </nav>
       <header className="exam-reader-title">
         <p className="reader-course">六下数学 · 章节专项训练</p>
-        <h1>{prefix("practice", n)}</h1>
+        <h1>{legacy && "原版 · "}{prefix("practice", n)}</h1>
       </header>
       <div className="exam-progress">
         <div className="exam-progress-top">
@@ -103,7 +116,7 @@ function Exercise({
             const ids = skills
               .map((_, i) => i + 1)
               .filter(
-                (i) => levelAt(i) === level && (!wrong || known.get(i) === 0),
+                (i) => levelAt(i) === level && (!legacy || known.has(i) || item === i) && (!wrong || known.get(i) === 0),
               );
             return ids.length ? (
               <fieldset key={l}>
@@ -215,8 +228,8 @@ function Exercise({
       <nav className="question-pager">
         <button
           className="exam-secondary"
-          disabled={item === 1 || draft.sending}
-          onClick={() => void go(base + (item - 1))}
+          disabled={!previous || draft.sending}
+          onClick={() => previous && void go(base + previous)}
         >
           ← 上一题
         </button>
@@ -234,10 +247,10 @@ function Exercise({
           className="exam-primary"
           disabled={draft.sending}
           onClick={() =>
-            void go(item === 100 ? root + "/practice" : base + (item + 1))
+            void go(next ? base + next : root + "/practice")
           }
         >
-          {item === 100 ? "全部专题" : item === 85 ? "选做拓展" : "下一题"} →
+          {!next ? "全部专题" : next === 86 ? "选做拓展" : "下一题"} →
         </button>
       </nav>
       <p className="lower-note">
@@ -249,6 +262,6 @@ function Exercise({
 }
 export default function Practice(props: Props) {
   return (
-    <Exercise key={[props.student, props.n, props.item].join(":")} {...props} />
+    <Exercise key={[props.student, props.legacy, props.n, props.item].join(":")} {...props} />
   );
 }

@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { loadHolidayTestModule as load } from "./holiday-math-test-utils.mjs";
 import { readFileSync } from "node:fs";
-const { getBook } = await load("src/server/six-lower/books.ts");
+const {
+  getLegacyBook: getBook,
+  getBook: currentBook,
+  skills,
+} = await load("src/server/six-lower/books.ts");
 const { gradeExam, cleanExamValues } = await load(
   "src/server/math-final-grading.ts",
 );
@@ -124,3 +128,144 @@ else
     drawing,
     totals,
   });
+
+// Exercise both editions with the actual API grader. The old key set above must
+// keep working for existing attempts. The new edition has its own exact quotas.
+const v2 = JSON.parse(
+  readFileSync("src/server/six-lower/edition-v2.json", "utf8"),
+);
+const unique = new Set(),
+  topics = new Set(),
+  files = new Set();
+let illustrations = 0,
+  plots = 0,
+  multiple = 0;
+for (const [series, groups] of Object.entries(v2)) {
+  const practice = series === "practice";
+  assert.equal(groups.length, practice ? 7 : 20);
+  for (const [index, rows] of groups.entries()) {
+    const n = index + 1;
+    const size = practice ? 100 : 50;
+    assert.equal(rows.length, size);
+    const paper = practice ? undefined : currentBook(series, n);
+    if (practice)
+      assert.deepEqual(
+        skills(n),
+        rows.map((row) => row.name),
+      );
+    const submitted = {};
+    const counts = { O: 0, A: 0, N: 0 };
+    const sources = new Set(),
+      subjects = new Set();
+    for (const [i, row] of rows.entries()) {
+      const book = paper ?? currentBook(series, n, i + 1);
+      const item = practice ? 0 : i;
+      const q = book.questions[item],
+        key = book.keys[item];
+      const where = [series, n, i + 1, row.name].join(" ");
+      counts[row.type]++;
+      topics.add(row.name);
+      subjects.add(row.t);
+      if (row.type === "N") {
+        assert.equal(row.src, undefined, where);
+        if (row.recipe) {
+          const [j] = row.recipe;
+          const recipe = recipes[row.t][j];
+          assert.doesNotMatch(recipe.mode, /^X/, where);
+          assert.equal(row.name, recipe.name, where);
+          assert.ok(!seen.has(q.stem + "|" + (q.figure ?? "")), where);
+        }
+      } else {
+        assert.match(row.src, /\.(?:docx?|pdf)#[1-9]\d*$/, where);
+        files.add(row.src.split("#")[0]);
+        if (!practice) assert.ok(!sources.has(row.src), where);
+        sources.add(row.src);
+      }
+      const id = q.stem + "|" + (q.figure ?? "");
+      assert.ok(!unique.has(id), where);
+      unique.add(id);
+      if (q.grid) {
+        plots++;
+        assert.ok(key.figure, where);
+      }
+      if (q.figure) {
+        illustrations++;
+        assert.match(q.figure, /^<svg .*<\/svg>$/s, where);
+        assert.doesNotMatch(
+          q.figure,
+          /\bon\w+\s*=|href=|<foreignObject/i,
+          where,
+        );
+      }
+      assert.doesNotMatch(
+        JSON.stringify([q, key]),
+        /undefined|Infinity|NaN|<script|反比例|[.]\d{8}|null\]/,
+        where,
+      );
+      assert.ok(key.explanation.length >= 32, where);
+      if (practice) assert.equal(row.t, index, where);
+      else {
+        assert.equal(i < 12, !!q.fields[0].options, where);
+        if (i === 38) assert.ok(q.grid, where);
+        if (i >= 38 && i < 43) assert.ok(q.figure, where);
+      }
+      assert.equal(q.fields.length, key.values.length, where);
+      if (q.fields.length > 1) multiple++;
+      const answers = {};
+      for (const [j, f] of q.fields.entries()) {
+        const value = key.values[j];
+        assert.ok(value, where);
+        if (f.options) {
+          assert.ok(f.options.length >= 3 && f.options.length <= 4, where);
+          assert.equal(
+            f.options.length,
+            new Set(f.options.map((o) => o.html)).size,
+            where,
+          );
+          assert.ok(
+            f.options.some((o) => o.value === value),
+            where,
+          );
+        }
+        assert.ok(!(f.id in submitted), where);
+        answers[f.id] = value;
+      }
+      if (practice)
+        assert.equal(
+          gradeExam(book, cleanExamValues(book.questions, answers, true)).score,
+          2,
+          where,
+        );
+      else Object.assign(submitted, answers);
+    }
+    assert.deepEqual(counts, { O: size * 0.4, A: size * 0.3, N: size * 0.3 });
+    if (paper) {
+      const expected = series === "final" ? 7 : n <= 6 ? 2 : n <= 12 ? 3 : 4;
+      assert.deepEqual(
+        [...subjects].sort(),
+        Array.from({ length: expected }, (_, i) => i),
+      );
+      const result = gradeExam(
+        paper,
+        cleanExamValues(paper.questions, submitted, true),
+      );
+      assert.equal(
+        result.score,
+        100,
+        [series, n, result.correct.findIndex((c) => !c) + 1].join(" "),
+      );
+      assert.throws(() => cleanExamValues(paper.questions, {}, true));
+    }
+  }
+}
+assert.equal(unique.size, 2700);
+assert.ok(illustrations >= 1400 && plots >= 40 && multiple > 200);
+console.log({
+  edition: 2,
+  items: unique.size,
+  topics: topics.size,
+  files: files.size,
+  illustrations,
+  plots,
+  multiple,
+});

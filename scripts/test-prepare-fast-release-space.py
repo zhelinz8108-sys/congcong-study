@@ -528,6 +528,33 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
 
+    assert len({p for p, _ in helper.EDITION_IMAGES}) == len(helper.EDITION_IMAGES) == 23
+    assert helper.EDITION_IMAGES[:3] == helper.TERM_IMAGES[-3:]
+    for path, digest in helper.EDITION_IMAGES:
+        assert path.parent == clip.parent and not helper.duplicate_allowed(path)
+        assert helper.re.fullmatch(r'm[12]-q[0-9]{2}\.png', path.name) and len(bytes.fromhex(digest)) == 32
+    clips = [path for path, _ in helper.EDITION_IMAGES[2:4]]
+    for location in (live, protected, older, retired):
+        for path in clips:
+            write(location / path, 'synthetic second-term image')
+    pins = tuple((p, helper.hashlib.sha256(b'synthetic second-term image').hexdigest()) for p in clips)
+    with patch.object(helper, 'DUPLICATE_ROOTS', ()), \
+            patch.object(helper, 'EDITION_BASELINE', (helper.PROTECTED, helper.OLDER)):
+        expect_rejected(lambda: section_plan(True), root)
+        with patch.object(helper, 'EDITION_IMAGES', pins):
+            for pair in (('wrong', helper.OLDER), (helper.PROTECTED, 'wrong')):
+                with patch.object(helper, 'EDITION_BASELINE', pair):
+                    expect_rejected(lambda: section_plan(True), root)
+            (retired / '.next/server').mkdir()
+            expect_rejected(lambda: section_plan(True), root)
+            (retired / '.next/server').rmdir()
+            before = snapshot(root)
+            assert section_plan(False)['duplicateCandidates'] == 1 and snapshot(root) == before
+            assert section_plan(True)['duplicateFilesRemoved'] == 1
+            del before[str((retired / clips[0]).relative_to(root))]
+            assert snapshot(root) == before
+    checks.append('six-lower-edition-only-confirmed-pins-and-retired-copy-removed-until-budget-met')
+
 checkout = Path(__file__).resolve().parents[1] / 'study-plan'
 assert len(helper.AUTHORING_COPIES) == 99 and '020.mp3' not in helper.AUTHORING_COPIES
 for name in helper.AUTHORING_COPIES:

@@ -7,6 +7,13 @@ import {
   parseStudentProfileCookie,
   verifyFamilyAccessToken,
 } from "@/lib/family-access";
+
+export function bookEdition(value?: string | string[]): 1 | 2 {
+  if (value === "1") return 1;
+  if (value === "2" || value === undefined) return 2;
+  notFound();
+}
+
 export async function access(id: string) {
   const jar = await cookies();
   if (!verifyFamilyAccessToken(jar.get(FAMILY_ACCESS_COOKIE)?.value).allowed)

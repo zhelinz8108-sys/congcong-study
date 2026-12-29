@@ -21,7 +21,7 @@ const stub = path.join(root, "fixture.cjs");
 const id = randomUUID();
 await writeFile(stub, `
 globalThis.studyPlanPgPool = {
-  async query(sql) {
+  async query(sql, args) {
     if (sql.includes("FROM study_subjects s")) {
       return { rows: [{id: "${id}", name: "测试科目", unit_count: 13, material_count: 17}] };
     }
@@ -31,7 +31,16 @@ globalThis.studyPlanPgPool = {
     if (sql.startsWith("SELECT ") && sql.includes("FROM math_thinking_v1 WHERE student_id=$1 AND track=ANY($2::text[])")) {
       return { rows: [] };
     }
-    if (sql.startsWith("SELECT ") && sql.replace(/\\s+/g, " ").includes("FROM math_six_lower_v1 WHERE student_id=$1")) return {rows:[]};
+    const lower = sql.replace(/\\s+/g, " ");
+    if (sql.startsWith("SELECT ") && lower.includes("FROM math_six_lower_v2 WHERE student_id=$1")) return {rows:[]};
+    if (sql.startsWith("SELECT ") && lower.includes("FROM math_six_lower_v1 WHERE student_id=$1")) {
+      if (args.length === 1) return {rows:[{series:"final", book:2, item:0, score:82, answered:50}]};
+      if (args[1] === "final" && args[2] === 2) return {rows:[{
+        answers:{"work.27":"old-edition-fixture"}, revision:1, submitted_at:new Date(0),
+        grade:{score:82, correct:Array.from({length:50}, (_,i) => i < 41)}
+      }]};
+      return {rows:[]};
+    }
     throw new Error("Unexpected database query in HTTP test");
   }
 };
@@ -75,6 +84,21 @@ try {
   await check("/api/progress/bookmarks", 400, { method: "PUT", headers, body: "[]" });
   await check("/api/progress/bookmarks", 413, { method: "PUT", headers, body: "测".repeat(710000) });
   await checkSubjectNavigation(base, headers);
+  const lower = "/subjects/4ea6b4fe-bfd3-440f-b780-6d71c2011609/math/six-lower";
+  const lowerPage = async suffix => (await check(lower + suffix, 200, {headers})).text();
+  assert.match(await lowerPage("/final"), /final\/2\?edition=1"/);
+  assert.doesNotMatch(await lowerPage("/practice"), /原版作答与成绩/);
+  assert.doesNotMatch(await lowerPage("/final/2"), /old-edition-fixture/);
+  assert.match(await lowerPage("/final/2?edition=1"), /old-edition-fixture/);
+  assert.match(await lowerPage("/final/2/print?edition=1&answers=1"), /原版.*答案解析/);
+  await check(lower + "/final/2/print?answers=1", 404, {headers});
+  await check(lower + "/final/2?edition=3", 404, {headers});
+  const writeLower = "/api/math/six-lower/final/2";
+  await check(writeLower, 401, {method: "PUT"});
+  for (const edition of [undefined, 0, 3, "1", null]) {
+    await check(writeLower, 400, {headers, method:"PUT", body:JSON.stringify({edition, revision:0, values:{}})});
+  }
+  console.log("Verified independent lower math editions and answer print access.");
   const englishDirectory = "/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams";
   const directory = await (await check(englishDirectory + "?set=sprint", 200, { headers })).text();
   assert.match(directory, /<b>84 分<\/b>/);
