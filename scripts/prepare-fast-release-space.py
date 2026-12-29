@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '4e791c6b2b975275cc3a642e7128541206ecdf9b'
-PROTECTED = 'previous-' + COMMIT + '-52588180059-1'
-OLDER = 'previous-5ca57d7ddde1b7dbed35dd7d653395d149eae18d-52579949467-1'
+COMMIT = 'ad3982104b3f576062d767da657d3ae8bd59e529'
+PROTECTED = 'previous-' + COMMIT + '-52610638159-1'
+OLDER = 'previous-4e791c6b2b975275cc3a642e7128541206ecdf9b-52588180059-1'
 # Activation of this stage was rolled back after the old navigation log marker
 # was retired. Its private receipt must confirm restoration of this exact build.
 SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'
@@ -211,6 +211,9 @@ EDITION_IMAGES = (
     (RETIRED_CLIP.with_name('m1-q12.png'), 'f5d0e6f969ff497feeae72eb02eaf9397edcbfbe960be062acefa9df51801d07'),
     (RETIRED_CLIP.with_name('m1-q31.png'), 'eb9ddde46f6c4f8629dad8ef41b258c395ec296b0cd6d87f559b16b99baed9ec'),
 )
+# Six-lower English may reuse only the previously reviewed image fingerprints.
+ENGLISH_BASELINE = ('previous-ad3982104b3f576062d767da657d3ae8bd59e529-52610638159-1', EDITION_BASELINE[0])
+ENGLISH_IMAGES = EDITION_IMAGES
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
 UNMEASURED_UPLOAD_MARGIN = 256 * 1024**2
@@ -1095,6 +1098,9 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
     if (PROTECTED, OLDER) in (TERM_BASELINE, EDITION_BASELINE) and capacity + directory_bytes < target - available():
         fixed.extend(TERM_IMAGES if (PROTECTED, OLDER) == TERM_BASELINE else EDITION_IMAGES)
         directory_credit = 0
+    if (PROTECTED, OLDER) == ENGLISH_BASELINE and capacity + directory_bytes < target - available():
+        fixed.extend(ENGLISH_IMAGES)
+        directory_credit = 0
     for relative, digest in fixed:
         if capacity + directory_credit >= target - available():
             break
@@ -1132,6 +1138,30 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
                 directories = []
                 roots = [failed, live, releases / PROTECTED]
     if not archive_next and capacity + directory_bytes < max(0, target - available()):
+        # Diagnostic only on an insufficient plan. Do not enumerate the independent
+        # media directory or add any file to the removal plan. Report only hashes
+        # of fixed catalogue images with identical independent retained originals.
+        if live == LIVE and releases == RELEASES and (PROTECTED, OLDER) == ENGLISH_BASELINE:
+            remaining = {}
+            reviewed = {path for path, _ in (*TERM_IMAGES, *EDITION_IMAGES)}
+            for module, count in ((1, 32), (2, 15)):
+                for number in range(1, count + 1):
+                    path = RETIRED_CLIP.with_name(f'm{module}-q{number:02}.png')
+                    if path in reviewed:
+                        continue
+                    for root in roots:
+                        if root.parent != releases:
+                            continue
+                        try:
+                            if not stripped_audio_release(root):
+                                continue
+                            copy = inspect_duplicate((root / path, live / path, releases / PROTECTED / path), device)
+                            if copy['allocated']:
+                                remaining[path.name] = copy['sha256']
+                                break
+                        except (SpaceError, OSError):
+                            continue
+            metrics['remainingCatalogueDigests'] = remaining
         raise InsufficientCapacity('Verified duplicate capacity is insufficient; no duplicate files were removed', **metrics)
     if stage in roots:
         verify_interrupted_seed(releases, backups, device)

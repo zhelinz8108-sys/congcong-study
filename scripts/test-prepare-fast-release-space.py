@@ -528,6 +528,8 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
 
+    assert (helper.PROTECTED, helper.OLDER) == helper.ENGLISH_BASELINE
+    assert helper.ENGLISH_IMAGES == helper.EDITION_IMAGES
     assert len({p for p, _ in helper.EDITION_IMAGES}) == len(helper.EDITION_IMAGES) == 23
     assert helper.EDITION_IMAGES[:3] == helper.TERM_IMAGES[-3:]
     for path, digest in helper.EDITION_IMAGES:
@@ -554,6 +556,18 @@ with tempfile.TemporaryDirectory() as directory:
             del before[str((retired / clips[0]).relative_to(root))]
             assert snapshot(root) == before
     checks.append('six-lower-edition-only-confirmed-pins-and-retired-copy-removed-until-budget-met')
+
+    write(retired / clips[0], 'synthetic second-term image')
+    with patch.object(helper, 'DUPLICATE_ROOTS', ()), patch.object(helper, 'ENGLISH_IMAGES', pins):
+        for pair in (('wrong', helper.OLDER), (helper.PROTECTED, 'wrong')):
+            with patch.object(helper, 'ENGLISH_BASELINE', pair):
+                expect_rejected(lambda: section_plan(True), root)
+        before = snapshot(root)
+        assert section_plan(False)['duplicateCandidates'] == 1 and snapshot(root) == before
+        assert section_plan(True)['duplicateFilesRemoved'] == 1
+        del before[str((retired / clips[0]).relative_to(root))]
+        assert snapshot(root) == before
+    checks.append('english-spring-requires-both-verified-releases-and-never-changes-retained-originals')
 
 checkout = Path(__file__).resolve().parents[1] / 'study-plan'
 assert len(helper.AUTHORING_COPIES) == 99 and '020.mp3' not in helper.AUTHORING_COPIES
