@@ -87,6 +87,26 @@ for (const exerciseModule of ["six", "holiday2400", "national-day", "grammar-ori
   verify(service.englishLockedModule(exerciseModule), `module ${exerciseModule} has a fixed namespace`);
 }
 verify(!service.englishLockedModule("unknown"), "arbitrary module is refused");
+// A public checkout can exercise this path without the separately hosted upper-term books.
+{
+  const spring = load("src/server/english-six-b/course.ts");
+  const question = spring.springPaper(1, "picture").questions[0];
+  const correct = question.options.find(o=>spring.gradeSpring(question.id,o.id).correct).id;
+  const wrongOption = question.options.find(o=>o.id!==correct).id;
+  verify(service.englishLockedModule("six-b"), "six-b has a separate lock");
+  const first = await service.englishLockedSubmit("spring-student","six-b","subject-a",question.id,wrongOption);
+  verify(first.feedback.correct===false && first.feedback.answer===correct, "spring grades the chosen option");
+  assert.deepEqual(await service.englishLockedSubmit("spring-student","six-b","subject-b",question.id,correct),first);
+  assert.deepEqual(await service.englishLockedRecords("spring-student","six-b","subject-c"),{[question.id]:first});
+  assert.deepEqual(await service.englishLockedRecords("spring-student","six","subject-c"),{});
+  assert.deepEqual(await service.englishLockedRecords("another-student","six-b","subject-c"),{});
+  await assert.rejects(()=>service.englishLockedSubmit("another-student","six-b","subject-a",question.id,""));
+  await assert.rejects(()=>service.englishLockedSubmit("another-student","six-b","subject-a",question.id,"Z"));
+}
+if (process.argv.includes("--spring-only")) {
+  console.log("Six lower submission grading, answer lock and student isolation passed");
+  process.exit(0);
+}
 const firstQuestion = six.englishSixPaper(1).questions.find(question => question.options.length > 1);
 const wrong = firstQuestion.options.find(option => option.id !== firstQuestion.answer).id;
 const first = await service.englishLockedSubmit("isolation-student", "six", "subject-a", firstQuestion.id, wrong);

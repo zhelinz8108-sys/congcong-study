@@ -164,6 +164,12 @@ export function EnglishLinks({ id }: { id: string }) {
         <small>全册连读 · 考点详解 · 期末自测</small>
         <span>开始复习 <span aria-hidden="true">→</span></span>
       </Link>
+      <Link href={`/subjects/${id}/english/six-b`} className={`${s.termReview} ${s.spring}`} prefetch={false}>
+        <Image src="/english-knowledge/lion.webp" width={850} height={567} alt="" unoptimized />
+        <strong>六下英语 · 译林版</strong>
+        <small>8 个单元 · 2 个项目 · 期中期末卷</small>
+        <span>看图听读，学完就练 →</span>
+      </Link>
       <UnitPicker id={id} />
       <StudyTools id={id} />
     </div>

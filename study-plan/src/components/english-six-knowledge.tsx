@@ -150,6 +150,20 @@ export const KnowledgeReference = memo(function KnowledgeReference({ subjectId, 
       aria-label={`Unit ${item.number} ${item.title}`}
       title={item.title}
     >Unit {item.number}</Link>)}</nav>
+    <KnowledgeSections unit={unit} base={base} related={related} returnToCards={returnToCards} />
+    <nav className={styles.previousNext} aria-label="前后单元">
+      {previous && <Link href={`${base}/${previous.number}`} prefetch={false} rel="prev" className={styles.neighbor}><span>← 上一单元</span><strong>Unit {previous.number} · {previous.title}</strong></Link>}
+      <Link href={base} className={styles.allUnits}>全部单元</Link>
+      {next && <Link href={`${base}/${next.number}`} prefetch={false} rel="next" className={styles.neighbor}><span>下一单元 →</span><strong>Unit {next.number} · {next.title}</strong></Link>}
+    </nav>
+  </>;
+});
+
+export function KnowledgeSections({ unit, label = `Unit ${unit.number}`, base, related = [], returnToCards }: {
+  unit: EnglishSixKnowledgeUnit; label?: string; base: string;
+  related?: AnnualSectionSummary[]; returnToCards?: () => void;
+}) {
+  return <>
     <nav className={styles.chapterNavigation} aria-label="本单元章节">
       <details open>
         <summary><span>本单元目录</span><span>{unit.sections.length} 节 <span aria-hidden="true">⌄</span></span></summary>
@@ -160,21 +174,16 @@ export const KnowledgeReference = memo(function KnowledgeReference({ subjectId, 
       </details>
     </nav>
     <KnowledgeAudioControls />
-    <article className={styles.article} aria-label={`Unit ${unit.number} 知识点正文`}>
+    <article className={styles.article} aria-label={`${label} 知识点正文`}>
       {unit.sections.map((section, index) => <Fragment key={section.id}>
       <section className={styles.section} id={section.id} data-knowledge-section data-knowledge-tone={knowledgeTone(section.title)}>
         <header className={styles.sectionHeading}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h2>{section.title}</h2><KnowledgeAudioPlaylistButton sectionId={section.id} label="整节播放" /></header>
-        <a href={`#${section.id}`} className={styles.returnToCards} onClick={returnToCards}>← 回到本节学习卡</a>
+        {returnToCards && <a href={`#${section.id}`} className={styles.returnToCards} onClick={returnToCards}>← 回到本节学习卡</a>}
         <div className={styles.sectionContent}><KnowledgeContent blocks={section.blocks} sectionTitle={section.title} sectionId={section.id} /></div>
         <a href="#" className={styles.backToDirectory}>返回页首 ↑</a>
       </section>
-      {index === 0 && <PictureWords unit={unit.number} />}
+      {returnToCards && index === 0 && <PictureWords unit={unit.number} />}
       </Fragment>)}
     </article>
-    <nav className={styles.previousNext} aria-label="前后单元">
-      {previous && <Link href={`${base}/${previous.number}`} prefetch={false} rel="prev" className={styles.neighbor}><span>← 上一单元</span><strong>Unit {previous.number} · {previous.title}</strong></Link>}
-      <Link href={base} className={styles.allUnits}>全部单元</Link>
-      {next && <Link href={`${base}/${next.number}`} prefetch={false} rel="next" className={styles.neighbor}><span>下一单元 →</span><strong>Unit {next.number} · {next.title}</strong></Link>}
-    </nav>
   </>;
-});
+}

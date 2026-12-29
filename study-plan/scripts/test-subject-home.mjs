@@ -127,7 +127,7 @@ test("English links to the unified exam and score directory directly after vocab
   }
   const english = links(EnglishLinks, [
     "vocab", "english/final-exams",
-    "english/focus", "english/term-review", "english/six-knowledge/1", "english/extension-practice/unit-1",
+    "english/focus", "english/term-review", "english/six-b", "english/six-knowledge/1", "english/extension-practice/unit-1",
     "english/term-review/1", "english/six-knowledge", "english/six-grammar", "english/six",
   ]);
   assert.match(english, /<a href="\/subjects\/x\/vocab">[^]*?reading-bird\.svg[^]*?<strong>单词学习<\/strong>/);

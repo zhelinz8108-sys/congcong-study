@@ -172,3 +172,17 @@
 @media(prefers-reduced-motion:reduce) {
   .page,.readerPage,.practicePage { scroll-behavior:auto; }
 }
+
+.printSheet { display:none; }
+@media print {
+  :global(body):has(.printSheet) > :not(.practicePage),
+  .practicePage:has(.printSheet) > :not(.printSheet) { display:none !important; }
+  .practicePage:has(.printSheet) { padding:0 !important; max-width:none; }
+  .printSheet { display:block; color:black; font:11pt/1.55 Arial,sans-serif; }
+  .printSheet h1 { font-size:17pt; font-weight:bold; text-align:center; }
+  .printSheet h2 { margin:1em 0 .4em; font-weight:bold; font-size:12pt; break-after:avoid; }
+  .printSheet p { white-space:pre-wrap; margin:.3em 0; }
+  .printSheet section { break-inside:avoid; margin:.7em 0; }
+  .printSheet span { display:inline-block; margin-right:2em; }
+  .printSheet hr { margin-top:2em; border-color:#555; }
+}

@@ -5,6 +5,7 @@ import { pool } from "@/lib/db";
 import { ensureCloudProgressSchema } from "@/lib/cloud-progress-schema";
 import { ensureFirstSubmissionSchema, firstSubmissions, saveFirstSubmission } from "@/server/first-submission";
 import { gradeSixGrammar } from "@/server/english-six-grammar";
+import { gradeSpring } from "@/server/english-six-b/course";
 import { englishSixGrade } from "@/server/english-six";
 import { englishSixBankGrade } from "@/server/english-six-bank";
 import { englishSixReaderGrade } from "@/server/english-six-reader-practice";
@@ -25,7 +26,7 @@ import listeningData from "@/data/listening/yiben-grade-6.json";
 import type { ListeningBook } from "@/lib/listening-yiben-types";
 import type { EnglishLockedAnswer, EnglishLockedFeedback, EnglishLockedModule, EnglishLockedRecord } from "@/lib/english-locked-types";
 
-const modules = new Set<EnglishLockedModule>(["six", "six-grammar", "holiday2400", "national-day", "grammar-original", "grammar-tense", "grammar-course", "grammar-stage", "listening", "grammar-guide", "sentence-structure", "final-review", "vocab", "listening-panel"]);
+const modules = new Set<EnglishLockedModule>(["six", "six-b", "six-grammar", "holiday2400", "national-day", "grammar-original", "grammar-tense", "grammar-course", "grammar-stage", "listening", "grammar-guide", "sentence-structure", "final-review", "vocab", "listening-panel"]);
 const listening = listeningData as ListeningBook;
 type Legacy = { answer: EnglishLockedAnswer; feedback: EnglishLockedFeedback; submittedAt?: string };
 
@@ -53,6 +54,7 @@ export function gradeEnglishLocked(module: EnglishLockedModule, id: string, resp
     if (!question || !/^\d+$/.test(text(response)) || Number(response) >= question.choices.length) throw new Error("题目或选项不正确");
     return { correct: Number(response) === question.answer, answer: `${String.fromCharCode(65 + question.answer)}. ${question.choices[question.answer]}`, explanation: question.explanation };
   }
+  if (module === "six-b") return gradeSpring(id, text(response));
   if (module === "six") {
     const unit = /^u([1-8])-q([1-9]\d*)$/.exec(id);
     const feedback = unit ? englishSixGrade(Number(unit[1]), id, text(response)) : id.startsWith("sr-") ? englishSixReaderGrade(id, text(response)) : englishSixBankGrade(id, text(response));
