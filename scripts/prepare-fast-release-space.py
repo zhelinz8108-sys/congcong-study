@@ -258,7 +258,8 @@ def assert_inactive(directory):
 
 
 def validate_layout(live, releases, backups, older_release=OLDER):
-    require(older_release in (OLDER, *DUPLICATE_RELEASES), 'Unknown older release')
+    prior_spring_release = (PROTECTED, OLDER) == SPRING_BASELINE and older_release == SECTION_RELEASE_BASELINE
+    require(older_release in (OLDER, *DUPLICATE_RELEASES) or prior_spring_release, 'Unknown older release')
     for directory in (live, releases, backups, releases / PROTECTED, releases / older_release):
         no_links(directory)
         require(directory.is_dir(), 'Required intact release directory is unavailable')
@@ -343,11 +344,15 @@ def verify_failed_stage(live, releases, backups, device):
     assert_inactive(stage)
 
 
-def verify_directory_stage(live, releases, backups, device, release):
-    require(PROTECTED == DIRECTORY_BASELINE and release in DIRECTORY_STAGES,
+def verify_directory_stage(live, releases, backups, device, release, *, spring_booklets=False):
+    baseline = (PROTECTED, OLDER) == SPRING_BASELINE if spring_booklets else PROTECTED == DIRECTORY_BASELINE
+    require(baseline and release in DIRECTORY_STAGES,
             'Unknown historical preflight for this baseline')
     status, which, previous_commit = DIRECTORY_STAGES[release]
-    prior = releases / (PROTECTED if which == 'protected' else OLDER)
+    previous_pair = (OLDER, SECTION_RELEASE_BASELINE) if spring_booklets else (PROTECTED, OLDER)
+    prior = releases / previous_pair[0 if which == 'protected' else 1]
+    if spring_booklets:
+        require(validate_layout(live, releases, backups, prior.name) == device, 'Changed previous build')
     stage = releases / release
     no_links(stage)
     previous = releases / ('previous-' + release)
@@ -807,9 +812,10 @@ BOOKLET_RELEASES = (
 BOOKLET_NAME = re.compile(r'math-final-(?:assessment|answers|original|pack|student)(?:-[2-8])?\.encrypted\.json(?:\.gz)?')
 
 
-def compact_booklet(parent, name, device):
+def compact_booklet(parent, name, device, *, part=False):
     """Retain the same file as a lossless gzip. Verify the full round trip before retiring the source."""
-    require(BOOKLET_NAME.fullmatch(name) and not name.endswith('.gz'), 'Unrecognized booklet')
+    require((name in ('part-1.encrypted.json', 'part-2.encrypted.json') if part
+             else BOOKLET_NAME.fullmatch(name) and not name.endswith('.gz')), 'Unrecognized booklet')
     packed = name + '.gz'
 
     def read(entry):
@@ -890,6 +896,64 @@ def compact_retired_booklets(live, releases, backups, device, available, require
     return saved
 
 
+# Fixed, non-runnable releases identified by the read-only spring inventory.
+# Only generated math exam files, excluding every object in the duplicate plan.
+SPRING_BOOKLETS = (
+    'previous-3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1',
+    'previous-1e7b646158418364edc23dcae782ea71aebaea53-52153391550-1',
+    'previous-2d4dc67166b89eb195f176488c0e4f8503dfda7b-46164858288-1',
+    SECTION_RELEASE_BASELINE, DIRECTORY_BASELINE, FOCUS_RETRY_IDENTITIES[0], SECTION_ROLLBACK,
+)
+SPRING_PARTS = (
+    'previous-c599444dc2b6a2dedf386c7ece737cde84ffeb39-52124456743-1',
+    'previous-d6cf437c0509e1cf9032efa161d6d824df024bd3-52057415290-1',
+    'previous-9f722b5f027ee919a803406adbbf667e2417209a-51886983754-1',
+    'previous-ea6d7cca663b42f31494c8567e93bc96fc5f092a-51876640413-1',
+    'previous-be827814c83395fa971e69a279eb4c28d14de010-51874221072-1',
+)
+
+
+def compact_spring_booklets(live, releases, backups, device, available, required, planned):
+    if (PROTECTED, OLDER) != SPRING_BASELINE:
+        return 0
+    saved = 0
+    for release in (*SPRING_BOOKLETS, *SPRING_PARTS):
+        if available() >= required:
+            break
+        root = releases / release
+        if not os.path.lexists(root):
+            continue
+        require(release != PROTECTED, 'Protected rollback cannot be compacted')
+        if release in DIRECTORY_STAGES:
+            verify_directory_stage(live, releases, backups, device, release, spring_booklets=True)
+        else:
+            require(validate_layout(live, releases, backups, release) == device, 'Unexpected booklet device')
+        no_links(root / '.next')
+        require(not os.path.lexists(root / 'node_modules') and os.listdir(root / '.next') == ['BUILD_ID'],
+                'Expected stripped spring inventory entry')
+        part = release in SPRING_PARTS
+        groups = ('math-final-extension', 'math-final-sprint') if part else ('grade-six-reviews',)
+        for group in groups:
+            folder = root / 'content' / group
+            no_links(folder)
+            if not folder.is_dir():
+                continue
+            parent = open_directory(folder)
+            try:
+                require(os.fstat(parent).st_dev == device, 'Unexpected historical directory device')
+                for name in sorted(os.listdir(parent)):
+                    if available() >= required:
+                        return saved
+                    eligible = name in ('part-1.encrypted.json', 'part-2.encrypted.json') if part else BOOKLET_NAME.fullmatch(name)
+                    if not eligible or name.endswith('.gz') or folder / name in planned:
+                        continue
+                    require(identity(folder.lstat())[:2] == identity(os.fstat(parent))[:2], 'Booklet directory changed')
+                    saved += compact_booklet(parent, name, device, part=part)
+            finally:
+                os.close(parent)
+    return saved
+
+
 def prune_duplicates(live, releases, backups, device, available, target, apply=True):
     validate_layout(live, releases, backups)
     roots = [releases / OLDER, live, releases / PROTECTED]
@@ -962,6 +1026,8 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
             # actually releases. Preserve a small allowance for concurrent use.
             saved = compact_retired_booklets(live, releases, backups, device, available,
                                               target - capacity + 4 * 1024**2, {row['paths'][0] for row in plans})
+            saved += compact_spring_booklets(live, releases, backups, device, available,
+                                             target - capacity + 4 * 1024**2, {row['paths'][0] for row in plans})
             metrics['retiredBookletSavingsMiB'] = saved // 1024**2
         validate_layout(live, releases, backups)
     # Last resort after lossless compression. Never walk a media directory.

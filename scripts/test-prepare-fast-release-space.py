@@ -999,4 +999,60 @@ with tempfile.TemporaryDirectory() as folder:
             assert (place / 'content/grade-six-reviews' / source.name).read_bytes() == raw
         checks.append('retired-booklet-round-trip-metadata-retry-planned-files-symlinks-rollback-and-live-guarded')
 
+with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'PROTECTED', helper.SPRING_BASELINE[0]), \
+        patch.object(helper, 'OLDER', helper.SPRING_BASELINE[1]), \
+        patch.object(helper, 'COMMIT', helper.SPRING_BASELINE[0].split('-')[1]):
+    import shutil
+    base = Path(folder)
+    live, releases, backups, protected, older, _ = fixture(base)
+    # Simulate the reviewed traces remaining after dependency and build cleanup.
+    shutil.rmtree(older / 'node_modules')
+    for item in (older / '.next').iterdir():
+        if item.name != 'BUILD_ID':
+            shutil.rmtree(item) if item.is_dir() else item.unlink()
+    paths = []
+    for rid in (*helper.SPRING_BOOKLETS, *helper.SPRING_PARTS):
+        assert rid != helper.PROTECTED
+        target = releases / rid
+        if rid != helper.OLDER:
+            build = rid[:17] + '-build'
+            write(target / '.next/BUILD_ID', build)
+            receipt = backups / ('before-main-' + rid.removeprefix('previous-')) / 'receipt.json'
+            record = dict(status='deployed', previousDirectory=str(target), commit=rid.split('-')[1], oldBuildId=build)
+            if rid in helper.DIRECTORY_STAGES:
+                status, which, commit = helper.DIRECTORY_STAGES[rid]
+                prior = older if which == 'protected' else releases / helper.SECTION_RELEASE_BASELINE
+                write(prior / 'release-metadata.json', json.dumps(dict(commit=commit, buildId=helper.build_id(prior))))
+                write(target / 'release-metadata.json', json.dumps(dict(commit=rid.split('-')[0], buildId=build)))
+                record = dict(status=status, databaseRestorePerformed=False, release=rid, commit=rid.split('-')[0],
+                              oldBuildId=helper.build_id(prior), newBuildId=build,
+                              previousDirectory=str(releases / ('previous-' + rid)))
+            write(receipt, json.dumps(record))
+            receipt.chmod(0o600)
+        rel = ('math-final-extension/part-1.encrypted.json' if rid in helper.SPRING_PARTS
+               else 'grade-six-reviews/math-final-student.encrypted.json')
+        src = target / 'content' / rel
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_bytes(raw)
+        (src.parent / 'unrelated.encrypted.json').write_bytes(raw)
+        paths.append(src)
+    def spring(skip=(), need=1):
+        return helper.compact_spring_booklets(live, releases, backups, releases.stat().st_dev,
+                                              lambda: 0, need, set(skip))
+    before = snapshot(base)
+    with patch.object(helper, 'SPRING_BASELINE', ('unrelated', helper.OLDER)):
+        assert spring() == 0
+    assert spring(need=0) == 0 and spring(paths) == 0 and snapshot(base) == before
+    with patch.object(helper, 'SPRING_BOOKLETS', (helper.PROTECTED,)):
+        expect_rejected(spring, base)
+    assert spring(paths[0:1]) > 0 and paths[0].exists()
+    for src in paths[1:]:
+        assert not src.exists()
+        output = Path(str(src) + '.gz')
+        assert gzip.decompress(output.read_bytes()) == raw
+        before.pop(str(src.relative_to(base)))
+        before[str(output.relative_to(base))] = ('file', output.read_bytes(), output.stat().st_mode)
+    assert spring(paths[0:1]) == 0 and snapshot(base) == before
+    checks.append('spring-both-stage-receipts-exact-rollback-pair-lossless-booklets-and-unrelated-files-preserved')
+
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))
