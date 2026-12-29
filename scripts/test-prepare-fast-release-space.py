@@ -457,6 +457,30 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('only-fixed-third-clip-copy-after-receipt-identity-independence-and-inactivity-recheck')
 
+    clips = [path for path, digest in helper.SECTION_RELEASE_CLIPS]
+    assert [path.name for path in clips] == ['clip-26.m4a', 'clip-17.m4a', 'clip-16.m4a']
+    for location in (live, protected, older, retired):
+        for path in clips:
+            write(location / path, 'synthetic recording')
+    pins = tuple((p, helper.hashlib.sha256(b'synthetic recording').hexdigest()) for p in clips)
+    available = lambda: sum(budget for p in clips if not (retired / p).exists())
+
+    def section_plan(apply):
+        return helper.prune_duplicates(live, releases, backups, device, available, budget, apply=apply)
+
+    with patch.object(helper, 'DUPLICATE_ROOTS', ()):
+        assert section_plan(False)['duplicateCandidates'] == 0  # Synthetic bytes differ from all real pins.
+        with patch.object(helper, 'SECTION_RELEASE_CLIPS', pins):
+            with patch.object(helper, 'SECTION_RELEASE_BASELINE', 'other-release'):
+                expect_rejected(lambda: section_plan(True), root)
+            with patch.object(helper, 'SECTION_RELEASE_BASELINE', helper.PROTECTED):
+                before = snapshot(root)
+                assert section_plan(False)['duplicateCandidates'] == 1 and snapshot(root) == before
+                assert section_plan(True)['duplicateFilesRemoved'] == 1
+                del before[str((retired / clips[0]).relative_to(root))]
+                assert snapshot(root) == before
+    checks.append('section-release-only-fixed-verified-third-copy-on-its-baseline-until-enough-space')
+
 checkout = Path(__file__).resolve().parents[1] / 'study-plan'
 assert len(helper.AUTHORING_COPIES) == 99 and '020.mp3' not in helper.AUTHORING_COPIES
 for name in helper.AUTHORING_COPIES:

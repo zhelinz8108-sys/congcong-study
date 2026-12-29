@@ -117,6 +117,14 @@ FOCUS_RETRY_CLIPS = (
     (RETIRED_CLIP.with_name('clip-19.m4a'), '0a4b227affd958b4591288128f642c4ea74cadcf7b5e88ecc2a188c032e4e514'),
     (RETIRED_CLIP.with_name('clip-27.m4a'), 'eb9a3173f5602dc0c9c1d5ae9281640edccf037d0e9155ced52ff584a5e7c8fb'),
 )
+# These three fingerprints matched independent live and rollback originals in
+# the read-only inventory for this release. Only stripped older copies qualify.
+SECTION_RELEASE_BASELINE = 'previous-de4c74037590d4ab52d5298900e7ac3f013300a6-52186313647-1'
+SECTION_RELEASE_CLIPS = (
+    (RETIRED_CLIP.with_name('clip-26.m4a'), '0231a9b57a9e828067ae0f0b12c65f1ccb5dd5cf60ea672c669fa58ea90cbd83'),
+    (RETIRED_CLIP.with_name('clip-17.m4a'), '696d4123d5f5d24c5eda61d35c2b60c416f025f71abfe4aabf197fc51b16a9be'),
+    (RETIRED_CLIP.with_name('clip-16.m4a'), 'c2cf268ca01a16f76e5fb21dcb9fb4e853599deb692d6c396cb7702bb62c0b21'),
+)
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
 UNMEASURED_UPLOAD_MARGIN = 256 * 1024**2
@@ -873,13 +881,18 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
                                               target - capacity + 4 * 1024**2, {row['paths'][0] for row in plans})
             metrics['retiredBookletSavingsMiB'] = saved // 1024**2
         validate_layout(live, releases, backups)
-    # Last resort after lossless compression. The extra clips are available
-    # only to this receipt-verified retry. Never walk a media directory.
+    # Last resort after lossless compression. Never walk a media directory.
     fixed = [(RETIRED_CLIP, RETIRED_CLIP_DIGEST)]
     if failed in roots and (FAILED_STAGE, PROTECTED) == FOCUS_RETRY_IDENTITIES:
         fixed.extend(FOCUS_RETRY_CLIPS)
+    directory_credit = directory_bytes
+    if PROTECTED == SECTION_RELEASE_BASELINE and capacity + directory_bytes < target - available():
+        fixed.extend(SECTION_RELEASE_CLIPS)
+        # Actual free space decides when to stop. Do not rely on estimated
+        # empty-directory blocks to cover the last part of this shortfall.
+        directory_credit = 0
     for relative, digest in fixed:
-        if capacity + directory_bytes >= target - available():
+        if capacity + directory_credit >= target - available():
             break
         for older in roots:
             if older.parent != releases:
