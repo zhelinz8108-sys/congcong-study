@@ -136,6 +136,10 @@ SECTION_ROLLBACK_CLIPS = (
 # Verified for the exam-directory rollout. Both failed stages have private
 # receipts; their previous builds are now the two named retained directories.
 DIRECTORY_BASELINE = 'previous-0d561a2227f849c18617065fa8d25a14b5aeb0be-52503045146-1'
+# The spring release ran out of root space after exhausting generated files
+# and the archive fallbacks. Reuse the reviewed fingerprints only on this
+# exact pair of deployments. Do not re-enable the old failed-stage cleanup.
+SPRING_BASELINE = ('previous-0914d8c541e4741a43e800ec2a02c0184d9bbe01-52508323993-1', DIRECTORY_BASELINE)
 DIRECTORY_STAGES = {
     FOCUS_RETRY_IDENTITIES[0]: ('preparation-failed', 'older', '3e0334daa45d9f5280ccc6c7dad7447183dd35ea'),
     SECTION_ROLLBACK: ('rolled-back', 'protected', 'de4c74037590d4ab52d5298900e7ac3f013300a6'),
@@ -972,7 +976,7 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         # Actual free space decides when to stop. Do not rely on estimated
         # empty-directory blocks to cover the last part of this shortfall.
         directory_credit = 0
-    if old_failed and capacity < target - available():
+    if (old_failed or (PROTECTED, OLDER) == SPRING_BASELINE) and capacity < target - available():
         fixed.extend(DIRECTORY_CLIPS)
         directory_credit = 0
     for relative, digest in fixed:

@@ -481,6 +481,26 @@ with tempfile.TemporaryDirectory() as directory:
                 assert snapshot(root) == before
     checks.append('section-release-only-fixed-verified-third-copy-on-its-baseline-until-enough-space')
 
+    # Spring may reuse the same reviewed hashes on the new deployed pair,
+    # without requiring or permitting either historical preflight directory.
+    clips = [path for path, _ in helper.DIRECTORY_CLIPS[:2]]
+    for location in (live, protected, older, retired):
+        for path in clips:
+            write(location / path, 'synthetic recording')
+    with patch.object(helper, 'DUPLICATE_ROOTS', ()), \
+            patch.object(helper, 'SPRING_BASELINE', (helper.PROTECTED, helper.OLDER)):
+        assert section_plan(False)['duplicateCandidates'] == 0
+        with patch.object(helper, 'DIRECTORY_CLIPS', tuple((p, pins[0][1]) for p in clips)):
+            for pair in (('other-release', helper.OLDER), (helper.PROTECTED, 'other-older')):
+                with patch.object(helper, 'SPRING_BASELINE', pair):
+                    expect_rejected(lambda: section_plan(True), root)
+            before = snapshot(root)
+            assert section_plan(False)['duplicateCandidates'] == 1 and snapshot(root) == before
+            assert section_plan(True)['duplicateFilesRemoved'] == 1
+            del before[str((retired / clips[0]).relative_to(root))]
+            assert snapshot(root) == before
+    checks.append('spring-only-matching-pair-and-reviewed-stripped-duplicate-until-enough-space')
+
 checkout = Path(__file__).resolve().parents[1] / 'study-plan'
 assert len(helper.AUTHORING_COPIES) == 99 and '020.mp3' not in helper.AUTHORING_COPIES
 for name in helper.AUTHORING_COPIES:
