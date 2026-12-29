@@ -7,7 +7,7 @@ export async function checkSubjectNavigation(base, headers) {
       ['/english/focus', '/english/final-exams', '/english/term-review', '/english-term/reading.webp', '/english/six', '/english/six-grammar', '/english/extension-practice/unit-', '/vocab', '/english/six-knowledge/'],
       ['/english/atlas', '/english/grammar', '/reading', '/listening/2026-11-09', '/phrases', '/grammar', '/sentences', '/sentence-structure', '/grammar-guide']],
     ['Math', '4ea6b4fe-bfd3-440f-b780-6d71c2011609',
-      ['/math/atlas', '/math/problem-bank', '/math/extension-bank', '/math/final-exams', '/math/week'], ['/national-day-math', '/national-day-math-practice', '/math/thinking']],
+      ['/math/six-lower', '/math/atlas', '/math/problem-bank', '/math/extension-bank', '/math/final-exams', '/math/week'], ['/national-day-math', '/national-day-math-practice', '/math/thinking']],
   ]) {
     const page = await fetch(base + '/subjects/' + id, {headers, signal: AbortSignal.timeout(10000)});
     assert.equal(page.status, 200);
@@ -56,6 +56,31 @@ export async function checkSubjectNavigation(base, headers) {
         assert.equal(new URL(oldPage.headers.get('location'), base).pathname, home, path);
       }
       console.log('Retired math thinking routes redirect to the subject homepage.');
+      const lower=base+home+'/math/six-lower';
+      const getLower=async (suffix) => {
+        const page=await fetch(lower+suffix,{headers,redirect:'error',signal:AbortSignal.timeout(15000)});
+        assert.equal(page.status,200,suffix);
+        return await page.text();
+      };
+      const lowerHome=await getLower('');
+      for(const group of ['review','practice','midterm','final']){
+        assert.ok(lowerHome.includes('/math/six-lower/'+group),group);
+        const html=await getLower('/'+group);
+        if(group==='review'){
+          assert.ok(html.includes('珍贵的水资源')&&html.includes('营养午餐'));
+        }else{
+          const total=group==='practice'?7:20;
+          for(let n=1;n<=total;n++)assert.ok(html.includes('/math/six-lower/'+group+'/'+n+'"'));
+        }
+      }
+      const lowerReview=await fetch(base+'/api/math/six-lower/review',{headers,signal:AbortSignal.timeout(15000)});
+      assert.equal(lowerReview.status,200);
+      assert.ok((await lowerReview.arrayBuffer()).byteLength>10000);
+      for(const route of ['/practice/2?q=4','/midterm/1','/final/20','/final/20/print']){
+        const page=await getLower(route);
+        assert.ok(page.includes('六下数学')||page.includes('六年级下册数学'));
+      }
+      console.log('Sixth grade spring math navigation, papers and review verified.');
       const week = home + '/math/week';
       const read = async (suffix) => {
         const response = await fetch(base + week + suffix, {headers, redirect:'error', signal:AbortSignal.timeout(10000)});

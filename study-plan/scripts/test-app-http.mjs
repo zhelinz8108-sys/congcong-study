@@ -31,6 +31,7 @@ globalThis.studyPlanPgPool = {
     if (sql.startsWith("SELECT ") && sql.includes("FROM math_thinking_v1 WHERE student_id=$1 AND track=ANY($2::text[])")) {
       return { rows: [] };
     }
+    if (sql.startsWith("SELECT ") && sql.replace(/\\s+/g, " ").includes("FROM math_six_lower_v1 WHERE student_id=$1")) return {rows:[]};
     throw new Error("Unexpected database query in HTTP test");
   }
 };

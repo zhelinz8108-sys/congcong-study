@@ -33,7 +33,7 @@ function mergeChanges(base: ExamValues, local: ExamValues, cloud: ExamValues) {
   }
   return { merged, conflict };
 }
-export function useExamDraft(number: number, student: string, initial: ExamState, legacy = false) {
+export function useExamDraft(number: number, student: string, initial: ExamState, legacy = false, lowerEndpoint?: string) {
   const [values, setValues] = useState(initial.values);
   const [result, setResult] = useState(initial.submittedAt ? initial : null);
   const [saving, setSaving] = useState("");
@@ -46,8 +46,8 @@ export function useExamDraft(number: number, student: string, initial: ExamState
   const closing = useRef(false), paused = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const queue = useRef(Promise.resolve());
-  const edition = examEdition(number, legacy);
-  const storageKey = backupKey(student, number, edition);
+  const edition = lowerEndpoint ? 1 : examEdition(number, legacy);
+  const storageKey = lowerEndpoint ? `math-lower-v1:${student}:${lowerEndpoint}` : backupKey(student, number, edition);
   const backup = useCallback(() => {
     try {
       if (dirty.current && !cloud.current.submittedAt)
@@ -61,7 +61,7 @@ export function useExamDraft(number: number, student: string, initial: ExamState
       if (paused.current || cloud.current.submittedAt || !submit && (!dirty.current || closing.current)) return;
       const snapshot = current.current, base = cloud.current;
       setSaving(submit ? "正在交卷…" : "正在保存…"); setFailure("");
-      const response = await fetch(`/api/math/final-exams/${number}`, {
+      const response = await fetch(lowerEndpoint ?? `/api/math/final-exams/${number}`, {
         method: submit ? "POST" : "PUT", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({values: snapshot, revision: base.revision, edition}), cache: "no-store",
       });
@@ -85,7 +85,7 @@ export function useExamDraft(number: number, student: string, initial: ExamState
       setSaving(""); setFailure(error instanceof Error && error.message !== "Failed to fetch" ? error.message : "网络未连接，恢复后可重试。");
     }).finally(() => { if (submit) { closing.current = false; setSending(false); } });
     return queue.current;
-  }, [backup, number, edition]);
+  }, [backup, number, edition, lowerEndpoint]);
   useEffect(() => {
     let mounted = true;
     queueMicrotask(() => {

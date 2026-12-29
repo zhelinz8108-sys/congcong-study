@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
     parallelServerBuildTraces: false,
   } : undefined,
   outputFileTracingIncludes: {
+    "/api/math/six-lower/review": ["./content/six-lower/review.pdf"],
     "/subjects/*/english/focus/*": ["./src/server/english-focus/*.json"],
     "/api/english/focus/*": ["./src/server/english-focus/*.json"],
     "/api/english/focus/audio/*": ["./content/english-focus/audio/*.mp3"],
