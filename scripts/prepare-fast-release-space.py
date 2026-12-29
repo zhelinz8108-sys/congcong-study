@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '0914d8c541e4741a43e800ec2a02c0184d9bbe01'
-PROTECTED = 'previous-' + COMMIT + '-52508323993-1'
-OLDER = 'previous-0d561a2227f849c18617065fa8d25a14b5aeb0be-52503045146-1'
+COMMIT = '5ca57d7ddde1b7dbed35dd7d653395d149eae18d'
+PROTECTED = 'previous-' + COMMIT + '-52579949467-1'
+OLDER = 'previous-0914d8c541e4741a43e800ec2a02c0184d9bbe01-52508323993-1'
 # Activation of this stage was rolled back after the old navigation log marker
 # was retired. Its private receipt must confirm restoration of this exact build.
 SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'
@@ -163,6 +163,26 @@ DIRECTORY_CLIPS = (
     (RETIRED_CLIP.with_name('clip-02.m4a'), '26c4650d29d5824fe574cea509cc15353197835a63f72244b8e788248f95f653'),
     (RETIRED_CLIP.with_name('clip-09.m4a'), 'a36c57659962f30c30bbb712f8bc08bdd56552d771853a8d74e4ddda737c4ece'),
     (RETIRED_CLIP.with_name('clip-07.m4a'), '1ed0cea91064a98c47e81cb524bf8d58cda8456bcacb91a668c9f8d14aa320ef'),
+)
+# The term selector update has one reviewed pair of deployments. As a last
+# resort only, check these exact third copies in previously stripped builds.
+# The hashes came from the read-only inventory of the catalogue's fixed paths.
+TERM_BASELINE = ('previous-5ca57d7ddde1b7dbed35dd7d653395d149eae18d-52579949467-1', SPRING_BASELINE[0])
+TERM_IMAGES = (
+    (RETIRED_CLIP.with_name('m2-q14.png'), 'ad8478ba880e8dfcca3f2c2fb203d0d65247ec330b11121115345329bb99def4'),
+    (RETIRED_CLIP.with_name('m2-q12.png'), 'fbf5cb0c3b9ece3cf8e2d919951c4828dcaee3765f32f5f0a451cc82eea88186'),
+    (RETIRED_CLIP.with_name('m2-q13.png'), 'c059377a335bf89df2e2a0f290ddac871a4917a7d883dbb851c151ff77cd7bfd'),
+    (RETIRED_CLIP.with_name('m2-q09.png'), '5d68f77ee4b8fcb173f6daae4e5e89c5aa134bbcd32c728bafe6f5d8020df33e'),
+    (RETIRED_CLIP.with_name('m1-q26.png'), '904f3abf424702253d215efef0ce461e3d49d58119d6ac2026a22db796044f3a'),
+    (RETIRED_CLIP.with_name('m1-q25.png'), '1c24444d8a7933bb57a69a9c76f4833eebbdf5bb7331cf5925304270eef5c561'),
+    (RETIRED_CLIP.with_name('m2-q15.png'), '227d7bdf9186df66658df9bfd165ef8c1ea4cba8cc5340145ca6103303c23bd4'),
+    (RETIRED_CLIP.with_name('m2-q10.png'), 'f15c5783b3b730334b23b1b48ad849d37fa6a332588258a983535f8f1cee75c0'),
+    (RETIRED_CLIP.with_name('m2-q08.png'), 'ff511be5378f815af9bebc638c214643fa2fd21cbd3b1e2edb11b8c9d5c23b8a'),
+    (RETIRED_CLIP.with_name('m2-q11.png'), 'fc624420fce99cd1c6a176af01be0022b24836ff2e2d106e2c9f3151b74cd877'),
+    (RETIRED_CLIP.with_name('m1-q30.png'), 'c8a010f01f24236cf7bec3ff98f7fb5ad662c48c1cd1d684468238ca8233ae85'),
+    (RETIRED_CLIP.with_name('m1-q21.png'), '9a617f5b4b88f80929dcb44c227b38ee36006a10ca91d0782087b8dfb115bcd2'),
+    (RETIRED_CLIP.with_name('m1-q19.png'), '24084d3feffcdafbc0bca7a6c21539bb14f5e214222230b01bfe2296f8ab0212'),
+    (RETIRED_CLIP.with_name('m2-q05.png'), '05a55c1b23d3a408afb51eda496ef9a698d11307532f9a439e1c3b52198a8274'),
 )
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
@@ -1045,6 +1065,9 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
     if (old_failed or (PROTECTED, OLDER) == SPRING_BASELINE) and capacity < target - available():
         fixed.extend(DIRECTORY_CLIPS)
         directory_credit = 0
+    if (PROTECTED, OLDER) == TERM_BASELINE and capacity + directory_bytes < target - available():
+        fixed.extend(TERM_IMAGES)
+        directory_credit = 0
     for relative, digest in fixed:
         if capacity + directory_credit >= target - available():
             break
@@ -1058,7 +1081,7 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
                 clip = inspect_duplicate(paths, device)
                 if (clip['allocated'] and clip['sha256'] == digest
                         and len({info[2:5] for info in clip['signatures']}) == 1):
-                    plans.append({**clip, 'clipRelease': older.name})
+                    plans.append({**clip, 'mediaRelease': older.name})
                     capacity += clip['allocated']
             except (SpaceError, OSError):
                 metrics['duplicateSkipped'] += 1
@@ -1096,11 +1119,11 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         for path in roots:
             no_links(path)
             require(identity(path.stat())[:5] == root_ids[path], 'Retained release root changed; remaining copies retained')
-        if 'clipRelease' in plan:
-            release = plan['clipRelease']
+        if 'mediaRelease' in plan:
+            release = plan['mediaRelease']
             require(validate_layout(live, releases, backups, release) == device
                     and stripped_audio_release(releases / release),
-                    'Retired audio release changed; remaining copies retained')
+                    'Retired media release changed; remaining copies retained')
         inspect_duplicate(plan['paths'], device, expected=plan, remove=True)
         removed += 1
     if archive_next:

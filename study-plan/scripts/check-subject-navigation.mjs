@@ -63,6 +63,12 @@ export async function checkSubjectNavigation(base, headers) {
         return await page.text();
       };
       const lowerHome=await getLower('');
+      const termNav = lowerHome.match(/<nav aria-label="数学学期"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+      assert.ok(termNav?.includes('href="' + home + '"') && termNav.includes('六年级上册'));
+      assert.ok(termNav.includes('href="' + home + '/math/six-lower"') && termNav.includes('六年级下册'));
+      assert.match(termNav, /aria-current="page"/);
+      assert.doesNotMatch(lowerHome, /\/math\/(?:problem-bank|extension-bank|final-exams|week|atlas)"/);
+      assert.ok(!navigation.includes("进入六下"), "Retire the mixed-term homepage banner");
       for(const group of ['review','practice','midterm','final']){
         assert.ok(lowerHome.includes('/math/six-lower/'+group),group);
         const html=await getLower('/'+group);

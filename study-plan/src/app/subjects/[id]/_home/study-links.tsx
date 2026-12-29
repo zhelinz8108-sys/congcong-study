@@ -173,19 +173,6 @@ export function EnglishLinks({ id }: { id: string }) {
 export function MathLinks({ id }: { id: string }) {
   return (
     <div className="space-y-4">
-      <Link href={`/subjects/${id}/math/six-lower`} className="relative block overflow-hidden rounded-2xl border border-teal-800/20 bg-[#e4f3eb] px-6 py-7 text-[#144d46] shadow-sm transition-colors hover:bg-[#d8eee4]" prefetch={false}>
-        <svg aria-hidden="true" viewBox="0 0 190 136" className="absolute top-2 right-1 h-32 w-44 opacity-20 sm:right-6 sm:opacity-90" fill="none" stroke="#297760" strokeWidth="2">
-          <circle cx="93" cy="65" r="61" fill="#fff5cf" stroke="none"/>
-          <path d="M23 35v61a32 11 0 0 0 64 0V35" fill="#85ceba"/><ellipse cx="55" cy="35" rx="32" ry="11" fill="#effcf5"/>
-          <path d="M23 96a32 11 0 0 1 64 0" strokeDasharray="5 4"/>
-          <path d="M88 107l39-79 39 79a39 13 0 0 1-78 0" stroke="#ae6130" fill="#f7ba74"/>
-          <path d="M88 107a39 13 0 0 1 78 0M127 28v79h39" stroke="#ae6130" strokeDasharray="4 4"/>
-        </svg>
-        <div className="relative"><h2 className="text-3xl font-bold">六下数学</h2>
-          <p className="mt-2 text-sm font-medium">全册图解 · 章节专项 · 期中和期末模拟</p>
-          <span className="mt-4 inline-block rounded-xl bg-[#176352] px-4 py-2 font-bold text-white">进入六下 →</span>
-        </div>
-      </Link>
       <GradeSixReview subject="math" href={`/subjects/${id}/math/atlas`} />
       <Link
         href={`/subjects/${id}/math/problem-bank`}

@@ -141,12 +141,44 @@ test("English links to the unified exam and score directory directly after vocab
   assert.equal((english.match(/aria-pressed=/g) ?? []).length, 8);
   assert.equal((english.match(/aria-pressed="true"/g) ?? []).length, 1);
   assert.doesNotMatch(english, /150 题|知识点图解|语法大全/);
-  links(MathLinks, ["math/six-lower", "math/atlas", "math/problem-bank", "math/extension-bank", "math/final-exams", "math/week"]);
+  const upper = links(MathLinks, ["math/atlas", "math/problem-bank", "math/extension-bank", "math/final-exams", "math/week"]);
+  assert.doesNotMatch(upper, /六下|六年级下册|期中模拟|six-lower/);
   const chinese = links(ChineseLinks, [
     "chinese/term-review", "chinese/methods", "chinese/methods?group=story", "chinese/reading",
     "chinese/methods?group=writing", "chinese", "chinese/annual-knowledge", "chinese/six",
   ]);
   assert.match(chinese, /chinese-term\/cover\.webp/);
+});
+
+test("Math keeps the two terms on distinct URLs with a single active term and isolated content", async () => {
+  const link = ({ href, children, ...props }) => createElement("a", { href, "aria-current": props["aria-current"] }, children);
+  const frame = load("subject-frame.tsx", { "next/link": link });
+  const upper = renderToStaticMarkup(createElement(frame.SubjectFrame, { id: "x", name: "数学", mathTerm: "upper" }));
+  const lowerPage = load("../math/six-lower/page.tsx", {
+    "next/link": link,
+    "../../_home/subject-frame": frame,
+    "./access": { access: async () => ({ root: "/subjects/x/math/six-lower", student: "student" }) },
+    "@/lib/six-lower": load("../../../../lib/six-lower.ts"),
+    "@/server/six-lower/records": { listRecords: async () => [
+      { series: "midterm", score: 0 }, { series: "final", score: null }, { series: "practice", score: 2 },
+    ] },
+  });
+  const lower = renderToStaticMarkup(await lowerPage.default({ params: Promise.resolve({ id: "x" }) }));
+  for (const [html, active] of [[upper, "/subjects/x"], [lower, "/subjects/x/math/six-lower"]]) {
+    const nav = html.match(/<nav aria-label="数学学期"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav?.includes("六年级上册") && nav.includes("六年级下册"));
+    assert.equal((nav.match(/aria-current="page"/g) ?? []).length, 1);
+    assert.ok(nav.includes('href="' + active + '" aria-current="page"'));
+    assert.equal((nav.match(/<a /g) ?? []).length, 2);
+  }
+  const content = lower.split("</nav>")[1];
+  assert.deepEqual([...content.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+    ["review", "practice", "midterm", "final"].map(path => "/subjects/x/math/six-lower/" + path));
+  assert.doesNotMatch(content, /六上|六年级上册|七天数学专项训练/);
+  assert.match(content, /已完成 1 \/ 700 题.*已完成 1 \/ 20 套.*已完成 0 \/ 20 套/);
+  for (const name of ["英语", "语文"]) {
+    assert.doesNotMatch(renderToStaticMarkup(createElement(frame.SubjectFrame, { id: "x", name })), /数学学期/);
+  }
 });
 
 test("English unit choice is scoped to the subject and robust to blocked session storage", () => {

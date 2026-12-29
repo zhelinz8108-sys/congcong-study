@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import { SubjectFrame } from "./_home/subject-frame";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AddUnit } from "./_home/add-unit";
@@ -23,7 +23,6 @@ function SubjectHome({ id }: { id: string }) {
   const [home, setHome] = useState<Awaited<ReturnType<typeof loadSubjectHome>>>();
   const [loadError, setLoadError] = useState("");
   const [attempt, setAttempt] = useState(0);
-  const [fontSize, setFontSize] = useState(100);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -56,28 +55,13 @@ function SubjectHome({ id }: { id: string }) {
   if (!home) return <Loading />;
 
   const { kind, subject } = home;
-  const scale = fontSize / 100;
   return (
-    <div data-school-subject={subject.name} className={`${kind === "english" ? "w-full max-w-3xl" : "max-w-lg"} ${kind === "math" ? "w-full" : ""} mx-auto px-5 py-8`} style={{
-      zoom: scale,
-      // The fixed profile bar outside this container does not scale with the lesson.
-      paddingTop: kind === "english" ? 68 / scale : undefined,
-    }}>
-      <div className={`flex flex-wrap items-center gap-3 mb-6 ${kind === "english" ? "" : "max-lg:pt-10"}`}>
-        <Link href="/" aria-label="返回首页" className="text-stone-400 hover:text-stone-600 text-xl">←</Link>
-        <div className="w-3 h-3 rounded-full" style={{ background: "var(--subject-accent)" }} />
-        <h1 className="text-2xl font-bold">{subject.name}</h1>
-        <div className="flex items-center gap-1 ml-auto" style={{ fontSize: "16px" }}>
-          <button aria-label="减小字号" onClick={() => setFontSize(s => Math.max(70, s - 10))} className="w-7 h-7 rounded-lg border border-stone-200 text-stone-500 hover:bg-stone-100 flex items-center justify-center text-sm">A-</button>
-          <span className="text-xs text-stone-400 w-8 text-center">{fontSize}%</span>
-          <button aria-label="增大字号" onClick={() => setFontSize(s => Math.min(150, s + 10))} className="w-7 h-7 rounded-lg border border-stone-200 text-stone-500 hover:bg-stone-100 flex items-center justify-center text-sm">A+</button>
-        </div>
-      </div>
+    <SubjectFrame id={id} name={subject.name} mathTerm={kind === "math" ? "upper" : undefined}>
       {kind === "english" && <><EnglishLinks id={id} /><AddUnit subjectId={id} inline /></>}
       {kind === "math" && <MathLinks id={id} />}
       {kind === "chinese" && <ChineseLinks id={id} />}
       {kind === "library" && <UnitLibrary subjectId={id} color="var(--subject-accent)" initialUnits={home.units} />}
-    </div>
+    </SubjectFrame>
   );
 }
 

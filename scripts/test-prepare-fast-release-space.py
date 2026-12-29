@@ -501,6 +501,33 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('spring-only-matching-pair-and-reviewed-stripped-duplicate-until-enough-space')
 
+    assert len({p for p, _ in helper.TERM_IMAGES}) == len(helper.TERM_IMAGES) == 14
+    for path, digest in helper.TERM_IMAGES:
+        assert path.parent == clip.parent and not helper.duplicate_allowed(path)
+        assert helper.re.fullmatch(r'm[12]-q[0-9]{2}\.png', path.name) and len(bytes.fromhex(digest)) == 32
+    clips = [path for path, _ in helper.TERM_IMAGES[:2]]
+    for location in (live, protected, older, retired):
+        for path in clips:
+            write(location / path, 'fixture illustration')
+    pins = tuple((p, helper.hashlib.sha256(b'fixture illustration').hexdigest()) for p in clips)
+    with patch.object(helper, 'DUPLICATE_ROOTS', ()), \
+            patch.object(helper, 'TERM_BASELINE', (helper.PROTECTED, helper.OLDER)):
+        expect_rejected(lambda: section_plan(True), root)  # No real digest matches.
+        with patch.object(helper, 'TERM_IMAGES', pins):
+            with patch.object(helper, 'TERM_BASELINE', ('wrong', helper.OLDER)):
+                expect_rejected(lambda: section_plan(True), root)
+            with patch.object(helper, 'TERM_BASELINE', (helper.PROTECTED, 'wrong')):
+                expect_rejected(lambda: section_plan(True), root)
+            (retired / 'node_modules').mkdir()
+            expect_rejected(lambda: section_plan(True), root)
+            (retired / 'node_modules').rmdir()
+            before = snapshot(root)
+            assert section_plan(False)['duplicateCandidates'] == 1 and snapshot(root) == before
+            assert section_plan(True)['duplicateFilesRemoved'] == 1
+            del before[str((retired / clips[0]).relative_to(root))]
+            assert snapshot(root) == before
+    checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
+
 checkout = Path(__file__).resolve().parents[1] / 'study-plan'
 assert len(helper.AUTHORING_COPIES) == 99 and '020.mp3' not in helper.AUTHORING_COPIES
 for name in helper.AUTHORING_COPIES:
