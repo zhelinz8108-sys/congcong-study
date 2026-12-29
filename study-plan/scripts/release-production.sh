@@ -713,7 +713,7 @@ if (( directory_only_paper_3 )); then grep -Fx 'Math paper 3 verified by directo
 sed -nE '/^Vocabulary book [1-3]: source=[0-9]+ retained=[0-9]+ removed=[0-9]+$/p' "$backup/verify.log"
 grep -Fx 'English homepage navigation verified.' "$backup/verify.log"
 grep -Fx 'Math homepage navigation verified.' "$backup/verify.log"
-grep -Fx 'Math thinking navigation verified.' "$backup/verify.log"
+grep -Fx 'Retired math thinking routes redirect to the subject homepage.' "$backup/verify.log"
 grep -Fx 'Math training week verified.' "$backup/verify.log"
 grep -Fx 'Complete HTML math atlas verified: 229 teaching diagrams and 2 illustrated scenes, 36 value tables, 74 editable bars, 1403 selectable labels, 58 sections and zero embedded images.' "$backup/verify.log"
 receipt deployed

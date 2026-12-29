@@ -28,10 +28,11 @@ LOCK = Path('/run/study-plan-release/lock')
 COMMIT = 'de4c74037590d4ab52d5298900e7ac3f013300a6'
 PROTECTED = 'previous-' + COMMIT + '-52186313647-1'
 OLDER = 'previous-3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1'
-# The focus preflight failed before activation. Do not carry this exception over
-# when a later release becomes the protected production baseline.
-FAILED_STAGE = '158b68454361e6f47a9b62914a9f0745eeaa4679-52184685171-1'
-FAILED_BASELINE = 'previous-3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1'
+# Activation of this stage was rolled back after the old navigation log marker
+# was retired. Its private receipt must confirm restoration of this exact build.
+SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'
+FAILED_STAGE = SECTION_ROLLBACK
+FAILED_BASELINE = 'previous-de4c74037590d4ab52d5298900e7ac3f013300a6-52186313647-1'
 # The PEP upload lost its connection after seeding but before build or activation.
 INTERRUPTED_SEED = '13673194050036093ecc68b578223a553ddc097e-48915898908-1'
 SEED_PACKAGE_SHA256 = '79299b9d0f500bae4c11da6c38e252038aa29486fa710f1ad14e62f16645a4b7'
@@ -124,6 +125,14 @@ SECTION_RELEASE_CLIPS = (
     (RETIRED_CLIP.with_name('clip-26.m4a'), '0231a9b57a9e828067ae0f0b12c65f1ccb5dd5cf60ea672c669fa58ea90cbd83'),
     (RETIRED_CLIP.with_name('clip-17.m4a'), '696d4123d5f5d24c5eda61d35c2b60c416f025f71abfe4aabf197fc51b16a9be'),
     (RETIRED_CLIP.with_name('clip-16.m4a'), 'c2cf268ca01a16f76e5fb21dcb9fb4e853599deb692d6c396cb7702bb62c0b21'),
+)
+SECTION_ROLLBACK_CLIPS = (
+    (RETIRED_CLIP.with_name('clip-24.m4a'), '1e7d612baa33803070c044a62b3a907ed61e74f8585d418692a15955de0c8488'),
+    (RETIRED_CLIP.with_name('clip-13.m4a'), '65e6c6d95dfd014d3dc30418b7a701e8a3b5a2d7d18b687884577454ddbccfff'),
+    (RETIRED_CLIP.with_name('clip-25.m4a'), 'db45f765085002cb55d3c29f0c835966222a9ebf5c7401c214bbb69f41d9e18e'),
+    (RETIRED_CLIP.with_name('clip-18.m4a'), '7d21f67f0065050dbe457e3500a591ff2828562febb66f21bb4a02fa3e14d04b'),
+    (RETIRED_CLIP.with_name('clip-15.m4a'), '783c6921a563c0edbafee4f48cf8e4d7a35aeb3d02510e514ce980689d8035b5'),
+    (RETIRED_CLIP.with_name('clip-14.m4a'), '134408f4c758d4b6838f0b1630d29472bc7a6534594e289f3bcc709cfb75a0bc'),
 )
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
@@ -293,7 +302,9 @@ def verify_failed_stage(live, releases, backups, device):
     metadata = json.loads(read_regular(stage / 'release-metadata.json'))
     commit = FAILED_STAGE.split('-')[0]
     old, new = build_id(live), build_id(stage)
-    require(isinstance(receipt, dict) and receipt.get('status') == 'preparation-failed' and
+    retry_rollback = FAILED_STAGE == SECTION_ROLLBACK and PROTECTED == SECTION_RELEASE_BASELINE
+    require(isinstance(receipt, dict) and receipt.get('status') == ('rolled-back' if retry_rollback else 'preparation-failed') and
+            (not retry_rollback or receipt.get('databaseRestorePerformed') is False) and
             receipt.get('release') == FAILED_STAGE and receipt.get('commit') == commit and
             receipt.get('previousDirectory') == str(previous) and old != new and
             receipt.get('oldBuildId') == old and receipt.get('newBuildId') == new and
@@ -888,6 +899,8 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
     directory_credit = directory_bytes
     if PROTECTED == SECTION_RELEASE_BASELINE and capacity + directory_bytes < target - available():
         fixed.extend(SECTION_RELEASE_CLIPS)
+        if failed in roots and FAILED_STAGE == SECTION_ROLLBACK:
+            fixed.extend(SECTION_ROLLBACK_CLIPS)
         # Actual free space decides when to stop. Do not rely on estimated
         # empty-directory blocks to cover the last part of this shortfall.
         directory_credit = 0

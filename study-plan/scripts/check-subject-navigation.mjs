@@ -38,6 +38,7 @@ export async function checkSubjectNavigation(base, headers) {
         assert.equal(oldPage.status, 308, path);
         assert.equal(new URL(oldPage.headers.get('location'), base).pathname, home, path);
       }
+      console.log('Retired math thinking routes redirect to the subject homepage.');
       const week = home + '/math/week';
       const read = async (suffix) => {
         const response = await fetch(base + week + suffix, {headers, redirect:'error', signal:AbortSignal.timeout(10000)});

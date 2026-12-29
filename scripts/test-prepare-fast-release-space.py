@@ -643,7 +643,9 @@ with tempfile.TemporaryDirectory() as directory:
     receipt = backups / ('before-main-' + stage.name) / 'receipt.json'
     metadata = stage / 'release-metadata.json'
     commit = stage.name.split('-')[0]
-    write(receipt, json.dumps({'release': stage.name, 'commit': commit, 'status': 'preparation-failed',
+    rollback = stage.name == helper.SECTION_ROLLBACK and helper.PROTECTED == helper.SECTION_RELEASE_BASELINE
+    status = 'rolled-back' if rollback else 'preparation-failed'
+    write(receipt, json.dumps({'release': stage.name, 'commit': commit, 'status': status, 'databaseRestorePerformed': False,
                                'oldBuildId': 'live-build', 'newBuildId': 'failed-build',
                                'previousDirectory': str(previous)}))
     receipt.chmod(0o600)
@@ -669,6 +671,12 @@ with tempfile.TemporaryDirectory() as directory:
         checks.append('new-release-keeps-unrelated-failed-stage-out-of-scope')
     # Exercise the receipt-bound retry rules independently of future baseline changes.
     with patch.object(helper, 'assert_inactive'), patch.object(helper, 'FAILED_BASELINE', helper.PROTECTED):
+        if rollback:
+            original = receipt.read_bytes()
+            for fields in ({'status':'preparation-failed'}, {'databaseRestorePerformed':True}):
+                write(receipt, json.dumps({**json.loads(original), **fields}))
+                expect_rejected(run, root)
+            receipt.write_bytes(original)
         for path, key, wrong in ((receipt, 'status', 'deployed'), (receipt, 'release', 'other'),
                                  (receipt, 'commit', helper.COMMIT), (receipt, 'previousDirectory', str(stage)),
                                  (receipt, 'oldBuildId', 'wrong'), (receipt, 'newBuildId', 'wrong'),
