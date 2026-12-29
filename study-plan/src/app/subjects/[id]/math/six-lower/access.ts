@@ -8,9 +8,11 @@ import {
   verifyFamilyAccessToken,
 } from "@/lib/family-access";
 
-export function bookEdition(value?: string | string[]): 1 | 2 {
+export function bookEdition(value?: string | string[]): 1 | 2 | 3 | undefined {
   if (value === "1") return 1;
-  if (value === "2" || value === undefined) return 2;
+  if (value === undefined) return;
+  if (value === "2") return 2;
+  if (value === "3") return 3;
   notFound();
 }
 

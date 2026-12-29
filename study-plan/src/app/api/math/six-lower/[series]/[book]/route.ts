@@ -6,7 +6,7 @@ import {
 import { validSeries, validIndex } from "@/lib/six-lower";
 import { holidayAccess, holidayHeaders } from "@/server/holiday-math-700/http";
 import { cleanExamValues, ExamInputError } from "@/server/math-final-grading";
-import { getBook, getLegacyBook } from "@/server/six-lower/books";
+import { bookAt, revised } from "@/server/six-lower/editions";
 import { save, Conflict } from "@/server/six-lower/records";
 
 const json = (body: unknown, status = 200) =>
@@ -34,7 +34,8 @@ async function write(
     const obj = JSON.parse(raw);
     if (
       !obj ||
-      (obj.edition !== 1 && obj.edition !== 2) ||
+      (obj.edition !== 1 && obj.edition !== 2 && obj.edition !== 3) ||
+      (obj.edition === 3 && !revised(series, +book, Number(index))) ||
       !Number.isSafeInteger(obj.revision) ||
       obj.revision < 0 ||
       obj.revision >= 2147483647 ||
@@ -46,8 +47,8 @@ async function write(
     const student = parseStudentProfileCookie(
       req.cookies.get(STUDENT_PROFILE_COOKIE)?.value,
     ).id;
-    const edition: 1 | 2 = obj.edition;
-    const paper = (edition === 1 ? getLegacyBook : getBook)(series, +book, Number(index)),
+    const edition: 1 | 2 | 3 = obj.edition;
+    const paper = bookAt(edition, series, +book, Number(index)),
       submit = req.method === "POST";
     const values = cleanExamValues(paper.questions, obj.values, submit);
     return json(

@@ -32,7 +32,14 @@ globalThis.studyPlanPgPool = {
       return { rows: [] };
     }
     const lower = sql.replace(/\\s+/g, " ");
-    if (sql.startsWith("SELECT ") && lower.includes("FROM math_six_lower_v2 WHERE student_id=$1")) return {rows:[]};
+    if (sql.startsWith("SELECT ") && lower.includes("FROM math_six_lower_v3 WHERE student_id=$1")) return {rows:[]};
+    if (sql.startsWith("SELECT ") && lower.includes("FROM math_six_lower_v2 WHERE student_id=$1")) {
+      if (args.length === 1) return {rows:[{series:"final", book:3, item:0, score:null, answered:1}]};
+      if (args[1] === "final" && args[2] === 3) return {rows:[{
+        answers:{"work.27":"prior-edition-draft"}, revision:1, submitted_at:null, grade:null
+      }]};
+      return {rows:[]};
+    }
     if (sql.startsWith("SELECT ") && lower.includes("FROM math_six_lower_v1 WHERE student_id=$1")) {
       if (args.length === 1) return {rows:[{series:"final", book:2, item:0, score:82, answered:50}]};
       if (args[1] === "final" && args[2] === 2) return {rows:[{
@@ -92,10 +99,18 @@ try {
   assert.match(await lowerPage("/final/2?edition=1"), /old-edition-fixture/);
   assert.match(await lowerPage("/final/2/print?edition=1&answers=1"), /原版.*答案解析/);
   await check(lower + "/final/2/print?answers=1", 404, {headers});
-  await check(lower + "/final/2?edition=3", 404, {headers});
+  await check(lower + "/final/2?edition=4", 404, {headers});
+  assert.match(await lowerPage("/final/3"), /prior-edition-draft/);
+  assert.doesNotMatch(await lowerPage("/final/3?edition=3"), /prior-edition-draft/);
+  await check(lower + "/final/3/print?answers=1", 404, {headers});
+  for (const endpoint of ["midterm/1", "practice/5?item=2"]) {
+    await check("/api/math/six-lower/" + endpoint, 400, {
+      method:"PUT", headers, body:JSON.stringify({edition:3, revision:0, values:{}})
+    });
+  }
   const writeLower = "/api/math/six-lower/final/2";
   await check(writeLower, 401, {method: "PUT"});
-  for (const edition of [undefined, 0, 3, "1", null]) {
+  for (const edition of [undefined, 0, 4, "1", null]) {
     await check(writeLower, 400, {headers, method:"PUT", body:JSON.stringify({edition, revision:0, values:{}})});
   }
   console.log("Verified independent lower math editions and answer print access.");

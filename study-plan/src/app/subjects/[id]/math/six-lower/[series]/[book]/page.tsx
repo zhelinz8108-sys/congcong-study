@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import { validSeries, validIndex, prefix, scope } from "@/lib/six-lower";
-import { getBook, skills, getLegacyBook, legacySkills } from "@/server/six-lower/books";
-import { listRecords, readRecord } from "@/server/six-lower/records";
+import { skills, legacySkills, priorSkills } from "@/server/six-lower/books";
+import { listRecords } from "@/server/six-lower/records";
+import { resumeBook } from "@/server/six-lower/editions";
 import PaperForm from "../../../final-exams/[paper]/PaperForm";
 import { access, bookEdition } from "../../access";
 import Practice from "../../Practice";
+import Resume from "../../Resume";
 export default async function Page({
   params,
   searchParams,
@@ -16,67 +18,86 @@ export default async function Page({
     { student, root } = await access(id);
   if (!validSeries(series) || !validIndex(series, book)) notFound();
   const { q, edition: requested } = await searchParams;
-  const edition = bookEdition(requested),
-    legacy = edition === 1,
-    getPaper = legacy ? getLegacyBook : getBook,
+  const selection = bookEdition(requested),
+    legacy = selection === 1,
     directory = root + "/" + series,
     n = +book;
+  const records = series === "practice"
+    ? (await listRecords(student, legacy ? 1 : undefined)).filter(
+        (r) => r.series === series && r.book === n,
+      )
+    : [];
+  if (series === "practice" && q !== undefined &&
+      (typeof q !== "string" || !/^([1-9]\d?|100)$/.test(q))) notFound();
+  const item = series !== "practice" ? 0 : q
+    ? +q
+    : (records.find((r) => r.score === null)?.item ??
+      Array.from({ length: 100 }, (_, i) => i + 1).find(
+        (i) => !records.some((r) => r.item === i),
+      ) ??
+      records.find((r) => r.score === 0)?.item ??
+      1);
+  const { paper, edition, initial, started, alternate, changed } = await resumeBook(
+    { student, series, book: n, item }, selection,
+  );
+  let content;
   if (series === "practice") {
-    const records = (await listRecords(student, edition)).filter(
-      (r) => r.series === series && r.book === n,
-    );
-    if (
-      q !== undefined &&
-      (typeof q !== "string" || !/^([1-9]\d?|100)$/.test(q))
-    )
-      notFound();
-    const item = q
-      ? +q
-      : (records.find((r) => r.score === null)?.item ??
-        Array.from({ length: 100 }, (_, i) => i + 1).find(
-          (i) => !records.some((r) => r.item === i),
-        ) ??
-        records.find((r) => r.score === 0)?.item ??
-        1);
-    const paper = getPaper(series, n, item);
-    const initial = await readRecord({ student, edition, series, book: n, item }, paper);
-    return (
+    const names = [...(legacy ? legacySkills(n) : skills(n))];
+    if (!legacy && n === 5) {
+      const old = priorSkills(n);
+      for (const row of records) {
+        if (row.edition === 2) names[row.item - 1] = old[row.item - 1];
+      }
+      names[item - 1] = (edition === 2 ? old : skills(n))[item - 1];
+    }
+    content = (
       <Practice
-        legacy={legacy}
+        edition={edition}
         student={student}
         root={root}
         n={n}
         item={item}
         records={records}
-        skills={legacy ? legacySkills(n) : skills(n)}
+        skills={names}
         initial={initial}
         question={paper.questions[0]}
       />
     );
+  } else {
+    content = (
+      <main className="final-exams exam-reader">
+        <PaperForm
+          lower={series}
+          lowerEdition={edition}
+          legacy={legacy}
+          key={[student, series, n, edition].join(":")}
+          number={n}
+          student={student}
+          questions={paper.questions}
+          initial={initial}
+          directory={directory}
+        >
+          <header className="exam-reader-title">
+            <p className="reader-course">六年级下册数学 · {scope(series, n)}</p>
+            <h1>{legacy && "原版 · "}{prefix(series, n)}</h1>
+            <p className="reader-spec">50 题 · 满分 100 分 · 建议 90 分钟</p>
+          </header>
+        </PaperForm>
+      </main>
+    );
   }
-  const paper = getPaper(series, n);
-  const initial = await readRecord(
-    { student, edition, series, book: n, item: 0 },
-    paper,
-  );
-  return (
-    <main className="final-exams exam-reader">
-      <PaperForm
-        lower={series}
-        legacy={legacy}
-        key={[student, series, n, edition].join(":")}
-        number={n}
-        student={student}
-        questions={paper.questions}
-        initial={initial}
-        directory={directory}
-      >
-        <header className="exam-reader-title">
-          <p className="reader-course">六年级下册数学 · {scope(series, n)}</p>
-          <h1>{legacy && "原版 · "}{prefix(series, n)}</h1>
-          <p className="reader-spec">50 题 · 满分 100 分 · 建议 90 分钟</p>
-        </header>
-      </PaperForm>
-    </main>
-  );
+  return changed ? (
+    <Resume
+      key={[student, series, n, item, edition].join(":")}
+      student={student}
+      endpoint={`/api/math/six-lower/${series}/${n}` + (item ? "?item=" + item : "")}
+      base={directory + "/" + n}
+      item={item}
+      edition={edition}
+      started={started}
+      alternate={alternate}
+    >
+      {content}
+    </Resume>
+  ) : content;
 }

@@ -569,6 +569,87 @@ with tempfile.TemporaryDirectory() as directory:
         assert snapshot(root) == before
     checks.append('english-spring-requires-both-verified-releases-and-never-changes-retained-originals')
 
+with tempfile.TemporaryDirectory() as folder:
+    root = Path(folder)
+    live, releases, backups, protected, older, _ = fixture(root)
+    device = live.stat().st_dev
+    assert (helper.PROTECTED, helper.OLDER) == helper.COVERAGE_BASELINE
+    assert len(set(helper.COVERAGE_RETIRED)) == 4
+    assert not set(helper.COVERAGE_RETIRED).intersection(
+        (helper.OLDER, helper.PROTECTED, *helper.DUPLICATE_RELEASES))
+    assert len(dict(helper.COVERAGE_MEDIA)) == len(helper.COVERAGE_MEDIA) >= 2
+    for path, sha in helper.COVERAGE_MEDIA:
+        assert path.parent == helper.RETIRED_CLIP.parent and not helper.duplicate_allowed(path)
+        assert helper.re.fullmatch(r'(m[12]-q[0-9]{2}\.png|clip-[0-9]{2}\.m4a|continuous\.m4a)', path.name)
+        assert path != helper.RETIRED_CLIP and len(bytes.fromhex(sha)) == 32
+    name = helper.COVERAGE_RETIRED[0]
+    retired = releases / name
+    write(retired / '.next/BUILD_ID', 'inactive')
+    receipt = backups / ('before-main-' + name.removeprefix('previous-')) / 'receipt.json'
+    write(receipt, json.dumps(dict(status='deployed', previousDirectory=str(retired),
+                                   commit=name.split('-')[1], oldBuildId='inactive')))
+    receipt.chmod(0o600)
+    selected = [path for path, _ in helper.COVERAGE_MEDIA[:2]]
+    for location in (live, protected, older, retired):
+        for path in (*selected, Path('src/course.ts'), Path('public/uploads/protected.png')):
+            write(location / path, 'synthetic matching bytes')
+    first = retired / selected[0]
+    budget = first.stat().st_blocks * 512
+    pins = tuple((p, helper.hashlib.sha256(first.read_bytes()).hexdigest()) for p in selected)
+
+    def coverage_plan(apply=True):
+        return helper.prune_duplicates(live, releases, backups, device,
+                                       lambda: 0 if first.exists() else budget, 1, apply=apply)
+
+    with patch.object(helper, 'DUPLICATE_ROOTS', ()):
+        expect_rejected(coverage_plan, root)
+        with patch.object(helper, 'COVERAGE_MEDIA', pins):
+            for pair in (('wrong', helper.OLDER), (helper.PROTECTED, 'wrong')):
+                with patch.object(helper, 'COVERAGE_BASELINE', pair):
+                    expect_rejected(coverage_plan, root)
+            for extra in ('node_modules', '.next/server'):
+                (retired / extra).mkdir()
+                expect_rejected(coverage_plan, root)
+                (retired / extra).rmdir()
+            receipt.chmod(0o644)
+            expect_rejected(coverage_plan, root)
+            receipt.chmod(0o600)
+            with patch.object(helper, 'COVERAGE_MEDIA', pins[:1]):
+                copy = protected / selected[0]
+                copy.write_text('unexpected data')
+                expect_rejected(coverage_plan, root)
+                copy.write_text('synthetic matching bytes')
+                keep = root / 'held-original'
+                first.rename(keep)
+                first.symlink_to(keep)
+                expect_rejected(coverage_plan, root)
+                first.unlink()
+                keep.rename(first)
+            check = helper.validate_layout
+            count = []
+
+            def recheck_retired(*args):
+                if args[-1] == name:
+                    count.append(name)
+                    if len(count) > 1:
+                        raise helper.SpaceError('Now active')
+                return check(*args)
+
+            with patch.object(helper, 'validate_layout', side_effect=recheck_retired):
+                expect_rejected(coverage_plan, root)
+            assert count == [name, name]
+            before = snapshot(root)
+            with patch.object(helper, 'ENGLISH_IMAGES', pins[:1]):
+                with patch.object(helper, 'COVERAGE_MEDIA', pins[:1]):
+                    overlap = helper.prune_duplicates(live, releases, backups, device,
+                                                      lambda: 0, budget + 1, apply=False)
+                    assert overlap['duplicateCandidates'] == 1 and snapshot(root) == before
+            assert coverage_plan(False)['duplicateCandidates'] == 1 and snapshot(root) == before
+            assert coverage_plan()['duplicateFilesRemoved'] == 1
+            del before[str(first.relative_to(root))]
+            assert snapshot(root) == before
+    checks.append('six-lower-coverage-retired-pins-only-with-two-independent-originals-and-matching-receipts')
+
 checkout = Path(__file__).resolve().parents[1] / 'study-plan'
 assert len(helper.AUTHORING_COPIES) == 99 and '020.mp3' not in helper.AUTHORING_COPIES
 for name in helper.AUTHORING_COPIES:

@@ -8,8 +8,7 @@ import {
   validSeries,
 } from "@/lib/six-lower";
 import { finalExamGroups } from "@/lib/math-final-exams";
-import { getBook, getLegacyBook } from "@/server/six-lower/books";
-import { readRecord } from "@/server/six-lower/records";
+import { resumeBook } from "@/server/six-lower/editions";
 import { access, bookEdition } from "../../../access";
 import Print from "../../../Print";
 
@@ -29,21 +28,17 @@ export default async function Printable({
   )
     notFound();
   const query = await searchParams;
-  const n = +book,
-    answers = query.answers === "1",
-    edition = bookEdition(query.edition),
-    legacy = edition === 1;
-  const paper = (legacy ? getLegacyBook : getBook)(series, n);
-  if (
-    answers &&
-    !(await readRecord({ student, edition, series, book: n, item: 0 }, paper))
-      .submittedAt
-  )
-    notFound();
+  const n = +book, answers = query.answers === "1";
+  const { paper, initial, edition } = await resumeBook(
+    { student, series, book: n, item: 0 }, bookEdition(query.edition),
+  );
+  const legacy = edition === 1;
+  if (answers && !initial.submittedAt) notFound();
+  const back = legacy || series === "final" ? "?edition=" + edition : "";
   return (
     <main className="final-exams lower lower-paper">
       <nav className="exam-breadcrumb">
-        <Link href={root + "/" + series + "/" + n + (legacy ? "?edition=1" : "")}>← 在线试卷</Link>
+        <Link href={root + "/" + series + "/" + n + back}>← 在线试卷</Link>
         <Print />
       </nav>
       <h1>

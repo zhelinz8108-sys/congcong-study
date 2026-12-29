@@ -4,7 +4,8 @@ import type { ExamPaper } from "../math-final-grading";
 import { recipes } from "./recipes";
 import { present, C, part, type Task } from "./items";
 import edition from "./edition.json";
-import current from "./edition-v2.json";
+import previous from "./edition-v2.json";
+import updates from "./edition-v3.json";
 import * as figures from "./figures";
 import { compare } from "./compare";
 const diagrams = { ...figures, compare };
@@ -55,7 +56,16 @@ type Entry = {
   parts?: string[][];
   fig?: unknown[];
 };
-const bank = current as Record<Series, Entry[][]>;
+type Bank = Record<Series, Entry[][]>;
+const prior = previous as Bank;
+const bank: Bank = {
+  practice: prior.practice.map((rows) => rows.slice()),
+  midterm: prior.midterm,
+  final: prior.final.map((rows) => rows.slice()),
+};
+for (const { series, book, item, entry } of updates) {
+  bank[series as Series][book - 1][item - 1] = entry as Entry;
+}
 
 function expand(row: Entry): Task {
   if (row.recipe) {
@@ -90,7 +100,25 @@ export function skills(topic: number) {
   return bank.practice[topic - 1].map((row) => row.name);
 }
 export function getBook(series: Series, book: number, item = 0): ExamPaper {
-  const group = bank[series][book - 1];
+  return renderBook(bank, series, book, item);
+}
+export function priorSkills(topic: number) {
+  return prior.practice[topic - 1].map((row) => row.name);
+}
+export function getPriorBook(
+  series: Series,
+  book: number,
+  item = 0,
+): ExamPaper {
+  return renderBook(prior, series, book, item);
+}
+function renderBook(
+  edition: Bank,
+  series: Series,
+  book: number,
+  item: number,
+): ExamPaper {
+  const group = edition[series][book - 1];
   const practice = series === "practice";
   const entries = practice ? [group[item - 1]] : group;
   const rows = entries.map((entry, index) => {

@@ -13,7 +13,7 @@ import { useExamDraft } from "../final-exams/[paper]/useExamDraft";
 import ExamDrawing from "../final-exams/[paper]/ExamDrawing";
 
 type Props = {
-  legacy: boolean;
+  edition: 1 | 2 | 3;
   student: string;
   root: string;
   n: number;
@@ -24,7 +24,7 @@ type Props = {
   question: ExamQuestion;
 };
 function Exercise({
-  legacy,
+  edition,
   student,
   root,
   n,
@@ -34,6 +34,7 @@ function Exercise({
   initial,
   question: q,
 }: Props) {
+  const legacy = edition === 1;
   const router = useRouter();
   const draft = useExamDraft(
     item,
@@ -41,6 +42,7 @@ function Exercise({
     initial,
     legacy,
     `/api/math/six-lower/practice/${n}?item=${item}`,
+    edition,
   );
   const { result, values } = draft;
   const [wrong, setWrong] = useState(false);
@@ -262,6 +264,6 @@ function Exercise({
 }
 export default function Practice(props: Props) {
   return (
-    <Exercise key={[props.student, props.legacy, props.n, props.item].join(":")} {...props} />
+    <Exercise key={[props.student, props.edition, props.n, props.item].join(":")} {...props} />
   );
 }

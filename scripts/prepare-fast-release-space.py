@@ -214,6 +214,40 @@ EDITION_IMAGES = (
 # Six-lower English may reuse only the previously reviewed image fingerprints.
 ENGLISH_BASELINE = ('previous-ad3982104b3f576062d767da657d3ae8bd59e529-52610638159-1', EDITION_BASELINE[0])
 ENGLISH_IMAGES = EDITION_IMAGES
+# Only for the follow-up to the six-lower edition. None of the four
+# additionally reviewed directories is part of the general duplicate walk.
+# These fixed paths matched both independent retained originals in a
+# read-only check after the release was activated.
+COVERAGE_BASELINE = ('previous-ad3982104b3f576062d767da657d3ae8bd59e529-52610638159-1', EDITION_BASELINE[0])
+COVERAGE_RETIRED = (TERM_BASELINE[0], SPRING_BASELINE[0], DIRECTORY_BASELINE, SECTION_RELEASE_BASELINE)
+COVERAGE_MEDIA = (
+    (RETIRED_CLIP.with_name('continuous.m4a'), 'c0ee75fde0a4facd6f3436dea5e39effa8d19d80586b8aa47248307d9a9d89a3'),
+    (RETIRED_CLIP.with_name('clip-19.m4a'), '0a4b227affd958b4591288128f642c4ea74cadcf7b5e88ecc2a188c032e4e514'),
+    (RETIRED_CLIP.with_name('clip-26.m4a'), '0231a9b57a9e828067ae0f0b12c65f1ccb5dd5cf60ea672c669fa58ea90cbd83'),
+    (RETIRED_CLIP.with_name('m1-q04.png'), 'eb4c767fd172669d0086a3c124c8501691a2f54374134033a060cf3c4a4f4f09'),
+    (RETIRED_CLIP.with_name('m2-q07.png'), 'dddc67328f34d0793a8fd71f689d006ccd8f3111e49f1c38ad9a056951077ebf'),
+    (RETIRED_CLIP.with_name('m1-q18.png'), '9debf49668f3f6e8659915651c0d0a55bb9f242175e647b2ea10e45c2c6e1751'),
+    (RETIRED_CLIP.with_name('m1-q12.png'), 'f5d0e6f969ff497feeae72eb02eaf9397edcbfbe960be062acefa9df51801d07'),
+    (RETIRED_CLIP.with_name('m1-q31.png'), 'eb9ddde46f6c4f8629dad8ef41b258c395ec296b0cd6d87f559b16b99baed9ec'),
+    (RETIRED_CLIP.with_name('m2-q02.png'), '89a3f538cd44c6407b17e8db7c14f6705d2a42b3bc9effcad7a6c69e46935aa4'),
+    (RETIRED_CLIP.with_name('m1-q11.png'), '7fb7dbba9c76aad3e0e54390e6a57b157083a3b671e00c11595978acc41333f9'),
+    (RETIRED_CLIP.with_name('m1-q07.png'), 'e6794a1ec8eb9e60d968ca3d37e3c8d0a20da7917207ccbdb8d88a5753f67040'),
+    (RETIRED_CLIP.with_name('m1-q10.png'), '0ac2029a3cc87201951f40e6a3b5b56d2bf03c4b70ee38213567055239f881af'),
+    (RETIRED_CLIP.with_name('m1-q08.png'), '23fb51d1a8b076a1f4412a919fd69e37e93223b0048e43eb84fbeba0fdde4116'),
+    (RETIRED_CLIP.with_name('m1-q06.png'), '0e9b330490fc54dfe09fb64bdff056c8a81372619dab4af71561f19fe7e4d40b'),
+    (RETIRED_CLIP.with_name('m1-q03.png'), '249083640f8c6a8d1a9af0dad9db009b9ecb99895b50858287d07450aa552084'),
+    (RETIRED_CLIP.with_name('m1-q17.png'), 'cd8b33905a74e740d4c802b8bc62a5683124233008b2d877a98bd55ea018b396'),
+    (RETIRED_CLIP.with_name('clip-27.m4a'), 'eb9a3173f5602dc0c9c1d5ae9281640edccf037d0e9155ced52ff584a5e7c8fb'),
+    (RETIRED_CLIP.with_name('m1-q05.png'), '32061144c33a3fb05bd5d9add7de6f85ac5b88dad5de745fd4f99bf34a4693b7'),
+    (RETIRED_CLIP.with_name('m1-q02.png'), '0939ea65c1a6c0a225ab9cc76aded74b758608a187c4f40e5d6483802213f15a'),
+    (RETIRED_CLIP.with_name('m1-q01.png'), '8751691cf0a133847cdbdc5c2aa3f4a986e9d992db716fbb814768d21c3ada82'),
+    (RETIRED_CLIP.with_name('clip-17.m4a'), '696d4123d5f5d24c5eda61d35c2b60c416f025f71abfe4aabf197fc51b16a9be'),
+    (RETIRED_CLIP.with_name('clip-16.m4a'), 'c2cf268ca01a16f76e5fb21dcb9fb4e853599deb692d6c396cb7702bb62c0b21'),
+    (RETIRED_CLIP.with_name('clip-24.m4a'), '1e7d612baa33803070c044a62b3a907ed61e74f8585d418692a15955de0c8488'),
+    (RETIRED_CLIP.with_name('clip-13.m4a'), '65e6c6d95dfd014d3dc30418b7a701e8a3b5a2d7d18b687884577454ddbccfff'),
+    (RETIRED_CLIP.with_name('clip-25.m4a'), 'db45f765085002cb55d3c29f0c835966222a9ebf5c7401c214bbb69f41d9e18e'),
+    (RETIRED_CLIP.with_name('clip-18.m4a'), '7d21f67f0065050dbe457e3500a591ff2828562febb66f21bb4a02fa3e14d04b'),
+)
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
 UNMEASURED_UPLOAD_MARGIN = 256 * 1024**2
@@ -307,9 +341,14 @@ def assert_inactive(directory):
             continue
 
 
+def coverage_retired(name):
+    return (PROTECTED, OLDER) == COVERAGE_BASELINE and name in COVERAGE_RETIRED and name not in (PROTECTED, OLDER)
+
+
 def validate_layout(live, releases, backups, older_release=OLDER):
     prior_spring_release = (PROTECTED, OLDER) == SPRING_BASELINE and older_release == SECTION_RELEASE_BASELINE
-    require(older_release in (OLDER, *DUPLICATE_RELEASES) or prior_spring_release, 'Unknown older release')
+    require(older_release in (OLDER, *DUPLICATE_RELEASES) or prior_spring_release or
+            coverage_retired(older_release), 'Unknown older release')
     for directory in (live, releases, backups, releases / PROTECTED, releases / older_release):
         no_links(directory)
         require(directory.is_dir(), 'Required intact release directory is unavailable')
@@ -571,7 +610,8 @@ def inspect_duplicate(paths, device, expected=None, remove=False):
 
 
 def stripped_audio_release(directory):
-    if directory.name not in RETIRED_TRACK_COPIES or directory.name in (OLDER, PROTECTED):
+    if ((directory.name not in RETIRED_TRACK_COPIES and not coverage_retired(directory.name))
+            or directory.name in (OLDER, PROTECTED)):
         return False
     no_links(directory / '.next')
     return not os.path.lexists(directory / 'node_modules') and os.listdir(directory / '.next') == ['BUILD_ID']
@@ -1101,11 +1141,33 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
     if (PROTECTED, OLDER) == ENGLISH_BASELINE and capacity + directory_bytes < target - available():
         fixed.extend(ENGLISH_IMAGES)
         directory_credit = 0
+    if (PROTECTED, OLDER) == COVERAGE_BASELINE and capacity + directory_bytes < target - available():
+        # Only add stripped, receipted builds to the final, pinned file lookup.
+        # Do not add them to the generated-file, duplicate or directory walks.
+        for name in COVERAGE_RETIRED:
+            retired = releases / name
+            if retired in roots or not os.path.lexists(retired):
+                continue
+            require(coverage_retired(name) and validate_layout(live, releases, backups, name) == device,
+                    'Invalid retired release identity')
+            if not stripped_audio_release(retired):
+                continue
+            roots.append(retired)
+            root_ids[retired] = identity(retired.stat())[:5]
+        require(len({row[:2] for row in root_ids.values()}) == len(roots), 'Release directories must be distinct')
+        fixed.extend(pair for pair in COVERAGE_MEDIA if pair not in fixed)
+        directory_credit = 0
     for relative, digest in fixed:
         if capacity + directory_credit >= target - available():
             break
         for older in roots:
             if older.parent != releases:
+                continue
+            # The general plan already includes continuous.m4a in older
+            # retired releases. Never count a file twice toward the budget.
+            if relative == CONTINUOUS_TRACK and not coverage_retired(older.name):
+                continue
+            if coverage_retired(older.name) and (relative, digest) not in COVERAGE_MEDIA:
                 continue
             try:
                 if not stripped_audio_release(older):

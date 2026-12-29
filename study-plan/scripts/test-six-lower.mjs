@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 const {
   getLegacyBook: getBook,
   getBook: currentBook,
+  getPriorBook,
+  priorSkills,
   skills,
 } = await load("src/server/six-lower/books.ts");
 const { gradeExam, cleanExamValues } = await load(
@@ -134,13 +136,55 @@ else
 const v2 = JSON.parse(
   readFileSync("src/server/six-lower/edition-v2.json", "utf8"),
 );
+const changes = JSON.parse(
+  readFileSync("src/server/six-lower/edition-v3.json", "utf8"),
+);
+const current = structuredClone(v2);
+const revised = new Set();
+for (const { series, book, item, entry } of changes) {
+  const id = [series, book, item].join("/");
+  const before = v2[series][book - 1][item - 1];
+  assert.equal(before.t, 4, id);
+  assert.equal(before.type, "O", id);
+  assert.equal(entry.type, "O", id);
+  assert.equal(entry.t, before.t, id);
+  assert.ok(!revised.has(id), id);
+  revised.add(id);
+  current[series][book - 1][item - 1] = entry;
+}
+assert.equal(revised.size, 31);
+for (const [series, groups] of Object.entries(v2)) {
+  for (const [index, rows] of groups.entries()) {
+    const n = index + 1;
+    if (series === "practice")
+      assert.deepEqual(
+        priorSkills(n),
+        rows.map((row) => row.name),
+      );
+    const old = series === "practice" ? undefined : getPriorBook(series, n);
+    const next = old ? currentBook(series, n) : undefined;
+    for (const [j] of rows.entries()) {
+      const i = old ? j : 0;
+      const a = old ?? getPriorBook(series, n, j + 1);
+      const b = next ?? currentBook(series, n, j + 1);
+      const key = [series, n, j + 1].join("/");
+      if (revised.has(key)) {
+        assert.notEqual(a.questions[i].stem, b.questions[i].stem, key);
+        assert.equal(a.questions[i].stem, rows[j].stem, key);
+      } else {
+        assert.deepEqual(a.questions[i], b.questions[i], key);
+        assert.deepEqual(a.keys[i], b.keys[i], key);
+      }
+    }
+  }
+}
 const unique = new Set(),
   topics = new Set(),
   files = new Set();
 let illustrations = 0,
   plots = 0,
   multiple = 0;
-for (const [series, groups] of Object.entries(v2)) {
+for (const [series, groups] of Object.entries(current)) {
   const practice = series === "practice";
   assert.equal(groups.length, practice ? 7 : 20);
   for (const [index, rows] of groups.entries()) {
@@ -261,7 +305,7 @@ for (const [series, groups] of Object.entries(v2)) {
 assert.equal(unique.size, 2700);
 assert.ok(illustrations >= 1400 && plots >= 40 && multiple > 200);
 console.log({
-  edition: 2,
+  edition: 3,
   items: unique.size,
   topics: topics.size,
   files: files.size,
