@@ -10,7 +10,7 @@ import { dayProgress, week, skills, dailyMinutes, revisitExamples } from "@/lib/
 import { weeklyBank } from "@/server/math-week/bank";
 import { evaluate } from "@/server/math-thinking/bank";
 import { history } from "@/server/math-thinking/progress";
-import s from "../thinking/thinking.module.css";
+import s from "./practice.module.css";
 import w from "./week.module.css";
 
 export const metadata = { title: "七天数学专项训练 · 六上数学" };

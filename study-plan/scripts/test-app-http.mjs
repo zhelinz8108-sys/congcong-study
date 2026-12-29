@@ -25,6 +25,9 @@ globalThis.studyPlanPgPool = {
     if (sql.includes("FROM study_subjects s")) {
       return { rows: [{id: "${id}", name: "测试科目", unit_count: 13, material_count: 17}] };
     }
+    if (sql.startsWith("SELECT ") && sql.includes("FROM math_thinking_v1 WHERE student_id=$1 AND track=ANY($2::text[])")) {
+      return { rows: [] };
+    }
     throw new Error("Unexpected database query in HTTP test");
   }
 };
@@ -68,6 +71,13 @@ try {
   await check("/api/progress/bookmarks", 400, { method: "PUT", headers, body: "[]" });
   await check("/api/progress/bookmarks", 413, { method: "PUT", headers, body: "测".repeat(710000) });
   await checkSubjectNavigation(base, headers);
+  for (const method of ["POST", "PATCH"]) {
+    for (const track of ["open", "reason", "geometry", "transfer", "traps"]) {
+      await check("/api/math/thinking", 404, { method, headers, body: JSON.stringify({ track, item: 0, revision: 0 }) });
+    }
+    // A valid weekly item still reaches revision validation without creating an attempt.
+    await check("/api/math/thinking", 400, { method, headers, body: JSON.stringify({ track: "day1", item: 0, revision: -1 }) });
+  }
   const chinese = "/subjects/" + id + "/chinese";
   const cases = [
     ["/methods", "一句话概括主要内容"],

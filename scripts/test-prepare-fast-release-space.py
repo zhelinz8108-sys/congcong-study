@@ -732,7 +732,15 @@ with tempfile.TemporaryDirectory() as directory:
 
         with patch.object(helper, 'DUPLICATE_ROOTS', ()):
             expect_rejected(clip_retry, root)
+            assert helper.FOCUS_RETRY_IDENTITIES == (
+                '158b68454361e6f47a9b62914a9f0745eeaa4679-52184685171-1',
+                'previous-3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1')
             with patch.object(helper, 'FOCUS_RETRY_CLIPS', tuple((p, digest) for p in clips)):
+                with patch.object(helper, 'FOCUS_RETRY_IDENTITIES', (helper.FAILED_STAGE, 'other-baseline')):
+                    assert clip_retry(False)['duplicateCandidates'] == 0
+                    expect_rejected(clip_retry, root)
+            with patch.object(helper, 'FOCUS_RETRY_CLIPS', tuple((p, digest) for p in clips)), \
+                    patch.object(helper, 'FOCUS_RETRY_IDENTITIES', (helper.FAILED_STAGE, helper.PROTECTED)):
                 with patch.object(helper, 'FAILED_BASELINE', 'different-production-release'):
                     expect_rejected(clip_retry, root)
                 before = snapshot(root)
@@ -851,7 +859,8 @@ with tempfile.TemporaryDirectory() as folder:
         return helper.compact_retired_booklets(live, releases, backups, device,
                                                lambda: 1 if not source.exists() else 0, 1, set(planned))
 
-    with patch.object(helper, 'BOOKLET_RELEASES', (chosen,)):
+    # Exercise the historical operation on this fixture, even after production advances.
+    with patch.object(helper, 'BOOKLET_RELEASES', (chosen,)), patch.object(helper, 'BOOKLET_BASELINE', helper.COMMIT):
         assert run_booklets([source]) == 0 and source.exists() and not output.exists()
         with patch.object(helper, 'COMMIT', 'unrelated'):
             assert run_booklets() == 0

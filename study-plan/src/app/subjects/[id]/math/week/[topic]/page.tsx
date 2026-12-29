@@ -10,7 +10,7 @@ import { dayProgress, getDay } from "@/lib/math-week";
 import { weeklyBank } from "@/server/math-week/bank";
 import { prompt } from "@/server/math-thinking/bank";
 import { history } from "@/server/math-thinking/progress";
-import Practice from "../../thinking/[topic]/Practice";
+import Practice from "./Practice";
 
 export const metadata = { title: "每日练习 · 七天数学专项训练" };
 export const viewport = { width: "device-width", initialScale: 1, maximumScale: 5 };
@@ -37,7 +37,7 @@ export default async function DayPage({
     <Practice
       key={student + ":" + topic}
       student={student}
-      topic={day.id}
+      day={day}
       initial={rows}
       prompts={prompts}
       start={start}

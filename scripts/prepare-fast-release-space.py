@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '3e0334daa45d9f5280ccc6c7dad7447183dd35ea'
-PROTECTED = 'previous-' + COMMIT + '-52180372787-1'
-OLDER = 'previous-1e7b646158418364edc23dcae782ea71aebaea53-52153391550-1'
+COMMIT = 'de4c74037590d4ab52d5298900e7ac3f013300a6'
+PROTECTED = 'previous-' + COMMIT + '-52186313647-1'
+OLDER = 'previous-3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1'
 # The focus preflight failed before activation. Do not carry this exception over
 # when a later release becomes the protected production baseline.
 FAILED_STAGE = '158b68454361e6f47a9b62914a9f0745eeaa4679-52184685171-1'
@@ -103,6 +103,7 @@ RETIRED_TRACK_COPIES = (
     'previous-37adda11b81ee4c73c90d931656c0f5d22902103-43653324834-1',
 )
 DUPLICATE_RELEASES = (
+    'previous-1e7b646158418364edc23dcae782ea71aebaea53-52153391550-1',
     *RETIRED_TRACK_COPIES,
 )
 CONTINUOUS_TRACK = Path('content/toefl-listening/6.6/continuous.m4a')
@@ -110,6 +111,8 @@ CONTINUOUS_DIGEST = 'c0ee75fde0a4facd6f3436dea5e39effa8d19d80586b8aa47248307d9a9
 RETIRED_CLIP = Path('content/toefl-listening/6.6/clip-20.m4a')
 RETIRED_CLIP_DIGEST = '1efe261e865e79a1358030b9425179cc2e713d04cc88e4d28d5c5cf91c83dde5'
 # Additional fixed duplicate paths for the failed focus attempt only.
+FOCUS_RETRY_IDENTITIES = ('158b68454361e6f47a9b62914a9f0745eeaa4679-52184685171-1',
+                          'previous-3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1')
 FOCUS_RETRY_CLIPS = (
     (RETIRED_CLIP.with_name('clip-19.m4a'), '0a4b227affd958b4591288128f642c4ea74cadcf7b5e88ecc2a188c032e4e514'),
     (RETIRED_CLIP.with_name('clip-27.m4a'), 'eb9a3173f5602dc0c9c1d5ae9281640edccf037d0e9155ced52ff584a5e7c8fb'),
@@ -873,8 +876,7 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
     # Last resort after lossless compression. The extra clips are available
     # only to this receipt-verified retry. Never walk a media directory.
     fixed = [(RETIRED_CLIP, RETIRED_CLIP_DIGEST)]
-    if (failed in roots and FAILED_STAGE == '158b68454361e6f47a9b62914a9f0745eeaa4679-52184685171-1'
-            and PROTECTED == 'previous-3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1'):
+    if failed in roots and (FAILED_STAGE, PROTECTED) == FOCUS_RETRY_IDENTITIES:
         fixed.extend(FOCUS_RETRY_CLIPS)
     for relative, digest in fixed:
         if capacity + directory_bytes >= target - available():

@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     return [
       { source, destination, permanent: true },
       { source: source + "/:slug", destination: destination + "/topics/:slug", permanent: true },
+      { source: "/subjects/:id/math/thinking/:path*", destination: "/subjects/:id", permanent: true },
     ];
   },
   // Isolated production builds never reuse the previous release's webpack cache.

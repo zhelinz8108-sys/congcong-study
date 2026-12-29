@@ -3,8 +3,6 @@
 import { useState, useRef, useEffect } from "react";
 import {
   statusText,
-  levels,
-  levelAt,
   letters,
   needsWork,
   type Attempt,
@@ -12,9 +10,9 @@ import {
   type History,
   type Prompt,
 } from "@/lib/math-thinking";
-import { getDay, getLesson, phase, type Lesson } from "@/lib/math-week";
-import { Pace } from "../../week/Pace";
-import s from "../thinking.module.css";
+import { phase, type Day } from "@/lib/math-week";
+import { Pace } from "../Pace";
+import s from "../practice.module.css";
 
 function Diagram({ svg, label }: { svg: string; label: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -51,14 +49,14 @@ function display(field: Prompt["fields"][number], v: string) {
 
 type Props = {
   student: string;
-  topic: Lesson;
+  day: Day;
   initial: History;
   prompts: Prompt[];
   directory: string;
   start: number;
 };
 type Draft = { revision: number; values: string[] };
-export default function Practice({ student, topic, initial, prompts, directory, start }: Props) {
+export default function Practice({ student, day, initial, prompts, directory, start }: Props) {
   const [records, setRecords] = useState(initial);
   const [index, setIndex] = useState(start);
   const [drafts, setDrafts] = useState<Record<number, Draft>>({});
@@ -72,10 +70,9 @@ export default function Practice({ student, topic, initial, prompts, directory, 
   const feedback = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const lock = useRef(false);
+  const topic = day.id;
   const prefix = "thinking-v1:" + student + ":" + topic + ":";
-  const lesson = getLesson(topic)!;
-  const day = getDay(topic);
-  const level = (i: number) => (day ? (day.id === "day7" ? "独立复测" : phase(i)) : levels[levelAt(i)]);
+  const level = (i: number) => (topic === "day7" ? "独立复测" : phase(i));
   const p = prompts[index],
     prior = records[index];
   const draft = drafts[index];
@@ -202,7 +199,7 @@ export default function Practice({ student, topic, initial, prompts, directory, 
     <main className={s.main}>
       <div className={s.topline}>
         <a className={s.back} href={directory}>
-          ← {day ? "七天安排" : "全部专项"}
+          ← 七天安排
         </a>
         <span>
           已练 {completed} / {prompts.length} 题
@@ -210,7 +207,7 @@ export default function Practice({ student, topic, initial, prompts, directory, 
       </div>
       <header className={s.heading}>
         <h1 ref={heading} tabIndex={-1}>
-          {lesson.title}
+          {day.title}
         </h1>
         <button
           className={s.outline}
@@ -225,7 +222,7 @@ export default function Practice({ student, topic, initial, prompts, directory, 
         </button>
       </header>
       <progress value={completed} max={prompts.length} aria-label="本组已练题数" />
-      {day && <Pace day={day} index={index} storageKey={prefix + "timer"} />}
+      <Pace day={day} index={index} storageKey={prefix + "timer"} />
       {list && (
         <section className={s.picker} aria-label="选题">
           <div className={s.topline}>
@@ -505,7 +502,7 @@ export default function Practice({ student, topic, initial, prompts, directory, 
           </div>
         )}
       </article>
-      {day && completed === prompts.length && record && (
+      {completed === prompts.length && record && (
         <aside className={s.sheet}>
           <h2>今天的 {completed} 题都练过了</h2>
           <p className={s.muted}>
@@ -552,7 +549,7 @@ export default function Practice({ student, topic, initial, prompts, directory, 
           </button>
         ) : (
           <a className={s.outline} href={directory}>
-            {day ? "回七天安排" : "回专项首页"} →
+            回七天安排 →
           </a>
         )}
       </nav>
