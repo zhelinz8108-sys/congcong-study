@@ -35,3 +35,12 @@ export const letter = (index: number) => String.fromCharCode(65 + index);
 export function validPaper(value: string) {
   return /^(?:[1-9]|[123][0-9]|40)$/.test(value);
 }
+
+export type FinalScore = {
+  paper: number; objective: number; writing: number | null; attemptId: string; submittedAt: string;
+};
+export const finalSet = (number: number) => number <= 10 ? "listening" : number <= 20 ? "written" : number <= 30 ? "advanced" : "sprint";
+export function finalTotal(score: Pick<FinalScore, "paper" | "objective" | "writing">) {
+  if (score.paper > 10) return score.objective;
+  return score.writing === null ? null : score.objective + score.writing;
+}

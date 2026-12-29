@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GradeSixReview } from "@/components/grade-six-review";
 import { scenes } from "@/lib/english-knowledge-guide";
 import { rememberEnglishUnit, selectedEnglishUnit } from "@/lib/english-unit-selection";
+import { scoreChanged, useDirectoryRecords } from "../english/final-exams/progress";
 import s from "./english-home.module.css";
 
 const prompts = [
@@ -65,32 +66,41 @@ function UnitPicker({ id }: { id: string }) {
 
 function FinalExams({ id }: { id: string }) {
   const directory = `/subjects/${id}/english/final-exams`;
+  const [preview, setPreview] = useState("");
+  const [profile, setProfile] = useState<string | null>(null);
+  const records = useDirectoryRecords(profile);
+  useEffect(() => {
+    const controller = new AbortController();
+    const refresh = async () => {
+      try {
+        const res = await fetch("/api/english/final-exams/scores", { cache: "no-store", signal: controller.signal });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!controller.signal.aborted) {
+          setProfile(data.profile);
+          setPreview(data.preview ?? "");
+        }
+      } catch { /* The catalogue can still be opened when progress is unavailable. */ }
+    };
+    void refresh();
+    window.addEventListener(scoreChanged, refresh);
+    window.addEventListener("pageshow", refresh);
+    window.addEventListener("focus", refresh);
+    return () => {
+      controller.abort();
+      window.removeEventListener(scoreChanged, refresh);
+      window.removeEventListener("pageshow", refresh);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  const previous = Object.entries(records).find(([, row]) => row.oldScore);
+  const visibleScore = preview || (previous ? `第 ${previous[0]} 卷 · 旧版成绩 ${previous[1].oldScore}` : "");
   return <section className={s.finals} aria-labelledby="english-finals-title">
     <Image src="/english-knowledge/9.webp" width={762} height={506} unoptimized loading="eager" alt="" />
     <h2 id="english-finals-title">期末模拟卷</h2>
-    <p>共 40 套 · 满分 100 分<span>每卷 60 分钟</span></p>
-    <div className={s.examLinks}>
-      <Link href={directory} prefetch={false}>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path d="M3 16v-4a9 9 0 1 1 18 0v4" />
-          <rect x="3" y="12" width="5" height="9" rx="2" />
-          <rect x="16" y="12" width="5" height="9" rx="2" />
-        </svg>
-        含听力 10 套
-      </Link>
-      <Link href={directory + "?set=written"} prefetch={false}>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5M4 15l5 5M14 21h7" />
-        </svg>
-        无听力 10 套
-      </Link>
-      <Link href={directory + "?set=advanced"} prefetch={false}>
-        无听力提高卷 · 第 21–30 卷 <span aria-hidden="true">→</span>
-      </Link>
-      <Link href={directory + "?set=sprint"} prefetch={false}>
-        无听力冲刺卷 · 第 31–40 卷 <span aria-hidden="true">→</span>
-      </Link>
-    </div>
+    <p>共 40 套 · 满分 100 分</p>
+    {visibleScore && <p>{visibleScore}</p>}
+    <div className={s.examLinks}><Link href={directory} prefetch={false}>我的试卷与成绩 <span aria-hidden="true">→</span></Link></div>
   </section>;
 }
 

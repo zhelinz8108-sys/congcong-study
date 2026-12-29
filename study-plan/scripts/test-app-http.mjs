@@ -25,6 +25,9 @@ globalThis.studyPlanPgPool = {
     if (sql.includes("FROM study_subjects s")) {
       return { rows: [{id: "${id}", name: "测试科目", unit_count: 13, material_count: 17}] };
     }
+    if (sql.startsWith("SELECT DISTINCT ON (payload->>'paper')") && sql.includes("FROM student_cloud_state")) {
+      return { rows: [{ scope: "english:finals:score:v3:31:legacy", payload: { paper: 31, objective: 84, writing: 0 }, updated_at: new Date(0) }] };
+    }
     if (sql.startsWith("SELECT ") && sql.includes("FROM math_thinking_v1 WHERE student_id=$1 AND track=ANY($2::text[])")) {
       return { rows: [] };
     }
@@ -71,6 +74,13 @@ try {
   await check("/api/progress/bookmarks", 400, { method: "PUT", headers, body: "[]" });
   await check("/api/progress/bookmarks", 413, { method: "PUT", headers, body: "测".repeat(710000) });
   await checkSubjectNavigation(base, headers);
+  const englishDirectory = "/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams";
+  const directory = await (await check(englishDirectory + "?set=sprint", 200, { headers })).text();
+  assert.match(directory, /<b>84 分<\/b>/);
+  assert.match(directory, /<small>已交卷<\/small>/);
+  const scoreDirectory = await (await check("/api/english/final-exams/scores", 200, { headers })).json();
+  assert.equal(scoreDirectory.preview, "第 31 卷 · 84 分");
+
   for (const method of ["POST", "PATCH"]) {
     for (const track of ["open", "reason", "geometry", "transfer", "traps"]) {
       await check("/api/math/thinking", 404, { method, headers, body: JSON.stringify({ track, item: 0, revision: 0 }) });

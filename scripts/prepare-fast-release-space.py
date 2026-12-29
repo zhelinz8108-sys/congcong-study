@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = 'de4c74037590d4ab52d5298900e7ac3f013300a6'
-PROTECTED = 'previous-' + COMMIT + '-52186313647-1'
-OLDER = 'previous-3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1'
+COMMIT = '0d561a2227f849c18617065fa8d25a14b5aeb0be'
+PROTECTED = 'previous-' + COMMIT + '-52503045146-1'
+OLDER = 'previous-de4c74037590d4ab52d5298900e7ac3f013300a6-52186313647-1'
 # Activation of this stage was rolled back after the old navigation log marker
 # was retired. Its private receipt must confirm restoration of this exact build.
 SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'
@@ -48,6 +48,8 @@ AUTHORING_COPIES = frozenset(f'{n:03d}.mp3' for n in range(1, 101) if n != 20)
 # Only these stripped builds have been reviewed for redundant audio.
 # Never enumerate the independent runtime collection.
 RETIRED_TRACK_COPIES = (
+    'previous-3e0334daa45d9f5280ccc6c7dad7447183dd35ea-52180372787-1',
+    'previous-1e7b646158418364edc23dcae782ea71aebaea53-52153391550-1',
     'previous-ed84e58ac2401ac2ad88147add6f64ab90db68b1-52147073331-1',
     'previous-ffe62e8cf1c5eebaf0c8b7767b2ec0631f31e57f-52139339495-1',
     'previous-12dde7673f4e05b224f0cef4e51ff8c43648f4d1-52134146888-1',
@@ -103,10 +105,7 @@ RETIRED_TRACK_COPIES = (
     'previous-c64ae9005711af6475daf44698224ba85048916a-43834284884-1',
     'previous-37adda11b81ee4c73c90d931656c0f5d22902103-43653324834-1',
 )
-DUPLICATE_RELEASES = (
-    'previous-1e7b646158418364edc23dcae782ea71aebaea53-52153391550-1',
-    *RETIRED_TRACK_COPIES,
-)
+DUPLICATE_RELEASES = RETIRED_TRACK_COPIES
 CONTINUOUS_TRACK = Path('content/toefl-listening/6.6/continuous.m4a')
 CONTINUOUS_DIGEST = 'c0ee75fde0a4facd6f3436dea5e39effa8d19d80586b8aa47248307d9a9d89a3'
 RETIRED_CLIP = Path('content/toefl-listening/6.6/clip-20.m4a')
@@ -133,6 +132,33 @@ SECTION_ROLLBACK_CLIPS = (
     (RETIRED_CLIP.with_name('clip-18.m4a'), '7d21f67f0065050dbe457e3500a591ff2828562febb66f21bb4a02fa3e14d04b'),
     (RETIRED_CLIP.with_name('clip-15.m4a'), '783c6921a563c0edbafee4f48cf8e4d7a35aeb3d02510e514ce980689d8035b5'),
     (RETIRED_CLIP.with_name('clip-14.m4a'), '134408f4c758d4b6838f0b1630d29472bc7a6534594e289f3bcc709cfb75a0bc'),
+)
+# Verified for the exam-directory rollout. Both failed stages have private
+# receipts; their previous builds are now the two named retained directories.
+DIRECTORY_BASELINE = 'previous-0d561a2227f849c18617065fa8d25a14b5aeb0be-52503045146-1'
+DIRECTORY_STAGES = {
+    FOCUS_RETRY_IDENTITIES[0]: ('preparation-failed', 'older', '3e0334daa45d9f5280ccc6c7dad7447183dd35ea'),
+    SECTION_ROLLBACK: ('rolled-back', 'protected', 'de4c74037590d4ab52d5298900e7ac3f013300a6'),
+}
+DIRECTORY_CLIPS = (
+    (RETIRED_CLIP.with_name('clip-15.m4a'), '783c6921a563c0edbafee4f48cf8e4d7a35aeb3d02510e514ce980689d8035b5'),
+    (RETIRED_CLIP.with_name('clip-14.m4a'), '134408f4c758d4b6838f0b1630d29472bc7a6534594e289f3bcc709cfb75a0bc'),
+    (RETIRED_CLIP.with_name('clip-27.m4a'), 'eb9a3173f5602dc0c9c1d5ae9281640edccf037d0e9155ced52ff584a5e7c8fb'),
+    (RETIRED_CLIP.with_name('clip-11.m4a'), '934b006aa0f3dde22c62c6ad5d419575854ca3976ca90cfc97e694255d149bcc'),
+    (RETIRED_CLIP.with_name('clip-01.m4a'), '49a4a331d33028f5cb7c922c0bf5eabf97b387d42cd39a8dcf69bb1512cd936b'),
+    (RETIRED_CLIP.with_name('clip-06.m4a'), '7b9a70a3c2939ed9bc6e3baceba1c7f1a918d4cbfd165eba3ed1afe3895703a0'),
+    (RETIRED_CLIP.with_name('clip-22.m4a'), '6c04af4de0c206023166e9161aeb9ce26a8fc548fad61528e7c71fafb8c73781'),
+    (RETIRED_CLIP.with_name('clip-12.m4a'), 'e1f38e49430a53fe339ba7f988e3e6c65e48df754b97492cae45011eea53d78f'),
+    (RETIRED_CLIP.with_name('clip-10.m4a'), 'c150a134ef04bf92bd4c9e412c243a8d1c9d27089eb25e959f8d611e68369fac'),
+    (RETIRED_CLIP.with_name('clip-03.m4a'), '7cbd881b4159f7a110e8679c739b546c94967d010ea4f25559f89e7b23d6f183'),
+    (RETIRED_CLIP.with_name('clip-05.m4a'), '8a04e07a120ae05c9695ba0e1cdea2e6da516abe31f6ca66e512f3fda2569baa'),
+    (RETIRED_CLIP.with_name('clip-04.m4a'), 'aeafa369a6763863b44495feed8043ed29955864a1ce38e2cd0204b48f9e1aa0'),
+    (RETIRED_CLIP.with_name('clip-08.m4a'), '2cafaa954a59b766f25d8fc748627249414e1dabfdbad21412c6eb4a84c72bcf'),
+    (RETIRED_CLIP.with_name('clip-21.m4a'), 'b5635dbd6d6abd0ed22882e0bcba5a6e06e1496a903df5366f10b64c193818b0'),
+    (RETIRED_CLIP.with_name('clip-18.m4a'), '7d21f67f0065050dbe457e3500a591ff2828562febb66f21bb4a02fa3e14d04b'),
+    (RETIRED_CLIP.with_name('clip-02.m4a'), '26c4650d29d5824fe574cea509cc15353197835a63f72244b8e788248f95f653'),
+    (RETIRED_CLIP.with_name('clip-09.m4a'), 'a36c57659962f30c30bbb712f8bc08bdd56552d771853a8d74e4ddda737c4ece'),
+    (RETIRED_CLIP.with_name('clip-07.m4a'), '1ed0cea91064a98c47e81cb524bf8d58cda8456bcacb91a668c9f8d14aa320ef'),
 )
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
@@ -310,6 +336,32 @@ def verify_failed_stage(live, releases, backups, device):
             receipt.get('oldBuildId') == old and receipt.get('newBuildId') == new and
             isinstance(metadata, dict) and metadata.get('commit') == commit and metadata.get('buildId') == new,
             'Failed preflight receipt or build identity differs')
+    assert_inactive(stage)
+
+
+def verify_directory_stage(live, releases, backups, device, release):
+    require(PROTECTED == DIRECTORY_BASELINE and release in DIRECTORY_STAGES,
+            'Unknown historical preflight for this baseline')
+    status, which, previous_commit = DIRECTORY_STAGES[release]
+    prior = releases / (PROTECTED if which == 'protected' else OLDER)
+    stage = releases / release
+    no_links(stage)
+    previous = releases / ('previous-' + release)
+    require(stage.is_dir() and stage.stat().st_dev == device and not os.path.lexists(previous)
+            and not os.path.lexists(stage / 'node_modules') and os.listdir(stage / '.next') == ['BUILD_ID']
+            and len({root.stat().st_ino for root in (stage, live, releases / PROTECTED, releases / OLDER)}) == 4,
+            'Expected a distinct, stripped failed preflight')
+    old = json.loads(read_regular(prior / 'release-metadata.json'))
+    new = json.loads(read_regular(stage / 'release-metadata.json'))
+    receipt = json.loads(read_regular(backups / ('before-main-' + release) / 'receipt.json', private=True))
+    require(old.get('commit') == previous_commit and old.get('buildId') == build_id(prior)
+            and new.get('commit') == release.split('-')[0] and new.get('buildId') == build_id(stage)
+            and old['buildId'] != new['buildId'] and receipt.get('status') == status
+            and (status != 'rolled-back' or receipt.get('databaseRestorePerformed') is False)
+            and receipt.get('commit') == new['commit'] and receipt.get('release') == release
+            and receipt.get('previousDirectory') == str(previous)
+            and receipt.get('oldBuildId') == old['buildId'] and receipt.get('newBuildId') == new['buildId'],
+            'Historical preflight receipt or build identity differs')
     assert_inactive(stage)
 
 
@@ -869,12 +921,28 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         capacity += sum(row['allocated'] for row in extra)
         skipped += extra_skipped
         roots.append(earlier)
+    old_failed = []
+    if PROTECTED == DIRECTORY_BASELINE:
+        for release in DIRECTORY_STAGES:
+            if capacity >= target - available():
+                break
+            stage_root = releases / release
+            if not os.path.lexists(stage_root) or stage_root in roots:
+                continue
+            verify_directory_stage(live, releases, backups, device, release)
+            extra, extra_skipped = duplicate_plan(live, releases, device, release)
+            extra = [row for row in extra if len({info[2:5] for info in row['signatures']}) == 1]
+            plans.extend(extra)
+            capacity += sum(row['allocated'] for row in extra)
+            skipped += extra_skipped
+            old_failed.append(release)
+            roots.append(releases / release)
     root_ids = {path: identity(path.stat())[:5] for path in roots}
     require(len({row[:2] for row in root_ids.values()}) == len(roots), 'Release directories must be distinct')
     directories = []
     if capacity < target - available():
         for older in roots:
-            if older.parent == releases and older.name not in (PROTECTED, INTERRUPTED_SEED, FAILED_STAGE):
+            if older.parent == releases and older.name not in (PROTECTED, INTERRUPTED_SEED, FAILED_STAGE, *old_failed):
                 directories.extend(empty_source_directories(older, device))
     directory_bytes = sum(allocated for _, _, allocated in directories)
     metrics = {'duplicateCandidates': len(plans), 'duplicateCandidateMiB': capacity // 1024**2,
@@ -903,6 +971,9 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
             fixed.extend(SECTION_ROLLBACK_CLIPS)
         # Actual free space decides when to stop. Do not rely on estimated
         # empty-directory blocks to cover the last part of this shortfall.
+        directory_credit = 0
+    if old_failed and capacity < target - available():
+        fixed.extend(DIRECTORY_CLIPS)
         directory_credit = 0
     for relative, digest in fixed:
         if capacity + directory_credit >= target - available():
@@ -944,8 +1015,10 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         raise InsufficientCapacity('Verified duplicate capacity is insufficient; no duplicate files were removed', **metrics)
     if stage in roots:
         verify_interrupted_seed(releases, backups, device)
-    if failed in roots:
+    if failed in roots and FAILED_STAGE not in old_failed:
         verify_failed_stage(live, releases, backups, device)
+    for release in old_failed:
+        verify_directory_stage(live, releases, backups, device, release)
     removed = 0
     for plan in plans:
         if available() >= target:

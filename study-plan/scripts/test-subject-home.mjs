@@ -102,11 +102,12 @@ test("persist only confirmed uploads and never infer successful deletion", async
   await deletion.removeItem("units", "u");
 });
 
-test("English features all four final exam sets directly after vocabulary, above review and unit study", () => {
+test("English links to the unified exam and score directory directly after vocabulary", () => {
   const link = ({ href, children }) => createElement("a", { href }, children);
   const dependencies = {
     "next/link": link,
     "./english-home.module.css": {},
+    "../english/final-exams/progress": { scoreChanged: "english-final-score-synced", useDirectoryRecords: () => ({}) },
     "@/lib/english-knowledge-guide": load("../../../../lib/english-knowledge-guide.ts"),
     "@/lib/english-unit-selection": load("../../../../lib/english-unit-selection.ts"),
     "next/image": ({ src, alt }) => createElement("img", { src, alt }),
@@ -125,18 +126,16 @@ test("English features all four final exam sets directly after vocabulary, above
     return html;
   }
   const english = links(EnglishLinks, [
-    "vocab", "english/final-exams", "english/final-exams?set=written", "english/final-exams?set=advanced", "english/final-exams?set=sprint",
+    "vocab", "english/final-exams",
     "english/focus", "english/term-review", "english/six-knowledge/1", "english/extension-practice/unit-1",
     "english/term-review/1", "english/six-knowledge", "english/six-grammar", "english/six",
   ]);
   assert.match(english, /<a href="\/subjects\/x\/vocab">[^]*?reading-bird\.svg[^]*?<strong>单词学习<\/strong>/);
   const finals = english.match(/<section aria-labelledby="english-finals-title">([^]*?)<\/section>/)?.[1];
   assert.ok(finals?.includes('<h2 id="english-finals-title">期末模拟卷</h2>'));
-  assert.match(finals, /href="[^"]*final-exams">[^]*?含听力 10 套<\/a>/);
-  assert.match(finals, /href="[^"]*final-exams\?set=written">[^]*?无听力 10 套<\/a>/);
+  assert.match(finals, /href="[^"]*final-exams">我的试卷与成绩/);
+  assert.equal((finals.match(/<a href=/g) ?? []).length, 1);
   assert.match(finals, /共 40 套/);
-  assert.match(finals, /href="[^"]*final-exams\?set=advanced">无听力提高卷 · 第 21–30 卷/);
-  assert.match(finals, /href="[^"]*final-exams\?set=sprint">无听力冲刺卷 · 第 31–40 卷/);
   assert.ok(english.includes('/english-term/reading.webp'));
   assert.match(english, /english-knowledge\/1\.webp/);
   assert.equal((english.match(/aria-pressed=/g) ?? []).length, 8);

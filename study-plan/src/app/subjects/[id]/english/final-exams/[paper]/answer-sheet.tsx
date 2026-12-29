@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { bands as listeningBands, criteria, examRevision, letter, skillFor as listeningSkillFor, skills as listeningSkills,
+import { useEffect, useRef, useState } from "react";
+import { bands as listeningBands, criteria, examRevision, finalTotal, letter, skillFor as listeningSkillFor, skills as listeningSkills,
   sprintBands, sprintSkills, writtenBands, writtenPdf, writtenSkillFor, writtenSkills, writingGuide, type ListeningPaper,
-  type Assessment, type EnglishPaper, type Explanation, type Prompt } from "@/lib/english-finals";
+  type Assessment, type FinalScore, type EnglishPaper, type Explanation, type Prompt } from "@/lib/english-finals";
 import { examTargets, focusTitle } from "@/lib/english-focus";
-import { blank, score, useAttempt, PreviousAttempt } from "../progress";
+import { blank, markScoreSynced, score, syncResult, useAttempt, PreviousAttempt } from "../progress";
 import s from "../exams.module.css";
 
 const numerals = "一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五".split(" ");
@@ -100,7 +100,7 @@ function Item({ paperNumber, question: q, response, set, mark, base, disabled, m
   </div>;
 }
 
-export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; profile: string; subject: string }) {
+export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: EnglishPaper; profile: string; subject: string; sharedScore?: FinalScore }) {
   const base = "/subjects/" + subject + "/english";
   const { attempt, save, ready, temporary } = useAttempt(profile, paper.number);
   const { answers, essay, report, rubric } = attempt;
@@ -113,7 +113,17 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
   const bands = listening ? listeningBands : sprint ? sprintBands : writtenBands;
   const skillFor = listening ? listeningSkillFor : writtenSkillFor;
   const count = answers.length + (listening ? 1 : 0);
-  const total = score(attempt);
+  const total = score(attempt, paper.number);
+  const [syncFailed, setSyncFailed] = useState(false);
+  useEffect(() => {
+    if (!ready || !attempt.report) return;
+    let active = true;
+    const send = () => { void syncResult(profile, paper.number, attempt).then(
+      () => { if (active) setSyncFailed(false); }, () => { if (active) setSyncFailed(true); }); };
+    send();
+    window.addEventListener("online", send);
+    return () => { active = false; window.removeEventListener("online", send); };
+  }, [attempt, paper.number, profile, ready]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [confirm, setConfirm] = useState(false);
@@ -128,7 +138,7 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
   function answer(id: number, value: string) {
     const next = answers.slice();
     next[id - 1] = value;
-    save({ ...attempt, answers: next });
+    save({ ...attempt, attemptId: undefined, answers: next });
     setConfirm(false);
   }
 
@@ -138,13 +148,18 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
     setError("");
     try {
       // Only objective responses leave the device. The composition stays in the browser.
+      const attemptId = attempt.attemptId ?? globalThis.crypto?.randomUUID?.();
+      const writingMarks = listening && essay.trim() ? rubric : ["0", "0", "0", "0"];
+      if (attemptId && !attempt.attemptId) save({ ...attempt, attemptId });
       const result = await fetch("/api/english/final-exams/" + paper.number, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ profile, answers, revision: examRevision }), signal: AbortSignal.timeout(25000),
+        body: JSON.stringify({ profile, answers, attemptId, rubric: writingMarks, revision: examRevision }), signal: AbortSignal.timeout(25000),
       });
       const data = await result.json();
       if (!result.ok || !data.marks) throw new Error(data.error ?? "交卷失败，请稍后再试。");
-      save({ ...attempt, report: data as Assessment, rubric: essay.trim() ? rubric : ["0", "0", "0", "0"] });
+      const completed = { ...attempt, attemptId: data.attemptId, report: data as Assessment, rubric: writingMarks };
+      if (data.scoreSaved) markScoreSynced(profile, paper.number, completed);
+      save(completed);
       setConfirm(false);
       requestAnimationFrame(() => target("result"));
     } catch (reason) {
@@ -166,9 +181,12 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
       <p>建议 60 分钟　·　满分 100 分　·　{sprint ? "八单元综合" : advanced ? "综合提高" : "中等偏难"}</p>
       <div className={s.print}>班级 __________　姓名 __________　得分 ________</div>
     </header>
-    <PreviousAttempt profile={profile} number={paper.number} />
+    {sharedScore && (!report || (sharedScore.attemptId !== "legacy" && sharedScore.attemptId !== (attempt.attemptId ?? "legacy"))) && <section className={s.result} aria-label="最近一次交卷">
+      <strong>上次成绩 · {finalTotal(sharedScore) === null ? `客观题 ${sharedScore.objective}/90，作文待评` : `${finalTotal(sharedScore)} / 100 分`}</strong>
+    </section>}
+    <div id="previous-attempts"><PreviousAttempt profile={profile} number={paper.number} /></div>
     {!report && <p className={s.note}>{listening ? "听力可分段播放，每段读两遍。首字母填空请写完整单词。" :
-      "25 道单选，15 道填空。每空填 1–2 个单词，交卷后自动评分。"}答卷自动保存在当前浏览器，切换设备不会同步。</p>}
+      "25 道单选，15 道填空。每空填 1–2 个单词，交卷后自动评分。"}草稿保存在本机。交卷后可在英语首页和试卷列表查看成绩。</p>}
     {temporary && <p role="alert" className={s.warning}>浏览器禁止保存，关闭本页会丢失本次作答。</p>}
     <div className={s.jump}>
       <select aria-label="跳到大题" value="" onChange={e => target(e.target.value)}>
@@ -181,6 +199,7 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
     </div>
     {report && <section className={s.result} id="result" aria-live="polite">
       <p className={s.kicker}>模拟卷 {paper.number} · 本次成绩</p>
+      {syncFailed && <p role="status">成绩已保存在本机，联网后会再次同步。</p>}
       <h2>{total === null ? "客观题 " + report.score + " / 90" : "总分 " + total + " / 100"}</h2>
       <div className={s.distribution}>
         {subtotals.map((n, i) => <span key={i}>{skills[i]} {n}/{bands[i]}</span>)}
@@ -229,7 +248,7 @@ export function AnswerSheet({ paper, profile, subject }: { paper: EnglishPaper; 
         <h3>十五、英语写作</h3><p className={s.instruction}>{writingGuide}</p>
         <label className={s.task} htmlFor="essay">71. {paper.task}</label>
         <textarea rows={9} id="essay" value={essay} maxLength={3000} disabled={blocked} autoCorrect="off" spellCheck={false}
-          placeholder="Write here..." onChange={e => { save({ ...attempt, essay: e.target.value }); setConfirm(false); }} />
+          placeholder="Write here..." onChange={e => { save({ ...attempt, attemptId: undefined, essay: e.target.value }); setConfirm(false); }} />
         <div className={s.print}>{Array.from({ length: 10 }, (_, n) => <hr key={n} />)}</div>
         <p className={s.note}>共 {words(essay)} 词（含标题和称呼） · 作文只保存在本机</p>
         {report && <div className={s.review}>

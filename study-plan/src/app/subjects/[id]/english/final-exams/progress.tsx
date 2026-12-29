@@ -1,19 +1,22 @@
 "use client";
-import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { examRevision, itemCount, writtenCount, type Assessment } from "@/lib/english-finals";
 
 export type Attempt = {
-  answers: string[]; essay: string; report: Assessment | null; rubric: string[];
+  answers: string[]; essay: string; report: Assessment | null; rubric: string[]; attemptId?: string;
 };
 export function blank(count = itemCount): Attempt {
   return { answers: Array(count).fill(""), essay: "", report: null, rubric: ["", "", "", ""] };
 }
-export function score(attempt: Attempt) {
-  if (!attempt.report || attempt.rubric.includes("")) return null;
+export function score(attempt: Attempt, number: number) {
+  if (!attempt.report) return null;
+  if (number > 10) return attempt.report.score;
+  if (attempt.rubric.includes("")) return null;
   return attempt.rubric.reduce((sum, n) => sum + Number(n), attempt.report.score);
 }
 const temporary = new Map<string, string>();
 const event = "english-exam-progress";
+export const scoreChanged = "english-final-score-synced";
 const subscribe = (update: () => void) => {
   window.addEventListener(event, update);
   window.addEventListener("storage", update);
@@ -23,27 +26,31 @@ const subscribe = (update: () => void) => {
   };
 };
 const server = () => null;
+const recordKey = (profile: string, number: number, revision = examRevision) =>
+  `english:finals:2026:v${revision}:${profile}:${number}`;
+function raw(key: string) {
+  if (temporary.has(key)) return temporary.get(key)!;
+  try { return localStorage.getItem(key) ?? ""; } catch { return ""; }
+}
+function parseAttempt(data: string | null, count: number): Attempt | null {
+  if (!data) return null;
+  try {
+    const value = JSON.parse(data) as Attempt;
+    if (Array.isArray(value.answers) && value.answers.length === count && value.answers.every(a => typeof a === "string")
+      && typeof value.essay === "string" && Array.isArray(value.rubric) && value.rubric.length === 4
+      && value.rubric.every(v => typeof v === "string")
+      && (!value.report || (Number.isFinite(value.report.score) && value.report.marks?.length === count))) return value;
+  } catch { /* Ignore malformed local records. */ }
+  return null;
+}
 function useStoredAttempt(key: string, count: number) {
-  const read = useCallback(() => {
-    if (temporary.has(key)) return temporary.get(key)!;
-    try { return localStorage.getItem(key) ?? ""; } catch { return ""; }
-  }, [key]);
+  const read = useCallback(() => raw(key), [key]);
   const data = useSyncExternalStore(subscribe, read, server);
-  const attempt = useMemo(() => {
-    if (data) {
-      try {
-        const value = JSON.parse(data) as Attempt;
-        if (Array.isArray(value.answers) && value.answers.length === count && value.answers.every(a => typeof a === "string")
-          && typeof value.essay === "string" && Array.isArray(value.rubric) && value.rubric.length === 4
-          && (!value.report || value.report.marks?.length === count)) return value;
-      } catch { /* A damaged browser record must not block the paper. */ }
-    }
-    return blank(count);
-  }, [data, count]);
+  const attempt = useMemo(() => parseAttempt(data, count) ?? blank(count), [data, count]);
   return { data, attempt };
 }
 export function useAttempt(profile: string, number: number) {
-  const key = `english:finals:2026:v${examRevision}:${profile}:${number}`;
+  const key = recordKey(profile, number);
   const { data, attempt } = useStoredAttempt(key, number > 10 ? writtenCount : itemCount);
   function save(value: Attempt) {
     const encoded = JSON.stringify(value);
@@ -57,12 +64,95 @@ export function useAttempt(profile: string, number: number) {
   }
   return { attempt, save, ready: data !== null, temporary: data !== null && temporary.has(key) };
 }
-export function PaperStatus({ profile, number }: { profile: string; number: number }) {
-  const { attempt } = useAttempt(profile, number);
-  const total = score(attempt);
-  const done = [...attempt.answers, attempt.essay].filter(x => x.trim()).length;
-  return <strong>{total !== null ? `总分 ${total} / 100 · 看解析` : attempt.report
-    ? `客观题 ${attempt.report.score} / 90 · 作文待评` : done ? `继续答题 · 已答 ${done} / ${attempt.answers.length + (number > 10 ? 0 : 1)}` : "开始答题"}</strong>;
+// Store only verified marks in the learning profile. The essay and full report stay on the device.
+const syncing = new Map<string, Promise<void>>();
+export function markScoreSynced(profile: string, number: number, attempt: Attempt) {
+  if (!attempt.report) return;
+  const key = recordKey(profile, number) + ":score:" + (attempt.attemptId ?? "legacy");
+  const mark = JSON.stringify([attempt.report.score, ...attempt.rubric]);
+  try { localStorage.setItem(key, mark); temporary.delete(key); } catch { temporary.set(key, mark); }
+  window.dispatchEvent(new Event(scoreChanged));
+}
+export function syncResult(profile: string, number: number, attempt: Attempt): Promise<void> {
+  if (!attempt.report) return Promise.resolve();
+  const id = attempt.attemptId ?? "legacy";
+  const key = recordKey(profile, number) + ":score:" + id;
+  const mark = JSON.stringify([attempt.report.score, ...attempt.rubric]);
+  const inFlight = syncing.get(key);
+  if (raw(key) === mark) return Promise.resolve();
+  if (inFlight) return inFlight.catch(() => {}).then(() => {
+    const current = parseAttempt(raw(recordKey(profile, number)), number > 10 ? writtenCount : itemCount);
+    if (!current?.report || (current.attemptId ?? "legacy") !== id || JSON.stringify([current.report.score, ...current.rubric]) !== mark) return;
+    return syncResult(profile, number, current);
+  });
+  const write = async () => {
+    const response = await fetch("/api/english/final-exams/" + number, {
+      method: "PUT", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ profile, revision: examRevision, attemptId: id, answers: attempt.answers, rubric: attempt.rubric }),
+      signal: AbortSignal.timeout(18000),
+    });
+    if (!response.ok) throw new Error("成绩尚未同步");
+    markScoreSynced(profile, number, attempt);
+  };
+  const pending = write().finally(() => syncing.delete(key));
+  syncing.set(key, pending);
+  return pending;
+}
+export type LocalPaper = { answered: number; objective?: number; total: number | null; attemptId?: string; oldScore?: string; synced?: boolean };
+export function useDirectoryRecords(profile: string | null) {
+  const [local, setLocal] = useState<Record<number, LocalPaper>>({});
+  useEffect(() => {
+    if (!profile) return;
+    const profileId = profile;
+    let alive = true;
+    function refresh(alsoSync = true) {
+      const next: Record<number, LocalPaper> = {};
+      const pending: [number, Attempt][] = [];
+      for (let n = 1; n <= 40; n++) {
+        const count = n > 10 ? writtenCount : itemCount;
+        const current = parseAttempt(raw(recordKey(profileId, n)), count);
+        const answered = current ? current.answers.filter(a => a.trim()).length + Number(n <= 10 && !!current.essay.trim()) : 0;
+        const row: LocalPaper = { answered, total: null };
+        if (current?.report) {
+          row.objective = current.report.score; row.total = score(current, n); row.attemptId = current.attemptId ?? "legacy";
+          row.synced = raw(recordKey(profileId, n) + ":score:" + row.attemptId) === JSON.stringify([current.report.score, ...current.rubric]);
+          if (!row.synced) pending.push([n, current]);
+        }
+        for (const revision of (n <= 10 ? [2, 1] : [2])) {
+          const previous = parseAttempt(raw(recordKey(profileId, n, revision)), revision === 1 ? 65 : count);
+          if (!previous?.report) continue;
+          const total = score(previous, n);
+          row.oldScore = total === null ? `客观题 ${previous.report.score}/90` : `${total} 分`;
+          break;
+        }
+        if (answered || current?.report || row.oldScore) next[n] = row;
+      }
+      setLocal(next);
+      // Older versions stored completed results only in this browser. Import
+      // just those reports, in order, without ever uploading a draft or essay.
+      if (!alsoSync || !pending.length) return;
+      void (async () => {
+        for (const [n, attempt] of pending) {
+          if (!alive) break;
+          try { await syncResult(profileId, n, attempt); } catch { break; }
+        }
+      })();
+    }
+    queueMicrotask(() => { if (alive) refresh(); });
+    const reload = () => refresh();
+    const updated = () => refresh(false);
+    const off = subscribe(reload);
+    window.addEventListener(scoreChanged, updated);
+    window.addEventListener("pageshow", reload);
+    window.addEventListener("online", reload);
+    return () => {
+      alive = false; off();
+      window.removeEventListener(scoreChanged, updated);
+      window.removeEventListener("pageshow", reload);
+      window.removeEventListener("online", reload);
+    };
+  }, [profile]);
+  return local;
 }
 
 // Never score a previous edition against a new answer key, even if the lengths match.
@@ -78,7 +168,7 @@ function SavedPaper({ profile, number, revision }: HistoryProps & { revision: 1 
   const { attempt } = useStoredAttempt(`english:finals:2026:v${revision}:${profile}:${number}`, count);
   const { essay, answers, report } = attempt;
   if (!essay && !report && !answers.some(a => a.trim())) return null;
-  const total = score(attempt);
+  const total = score(attempt, number);
   return <details data-old-exam="">
     <summary>查看{revision === 1 ? "初版" : "上一版"}作答记录 · {total !== null ? `总分 ${total} / 100` :
       report ? `客观题 ${report.score} / 90` : "未交卷"}</summary>

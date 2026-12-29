@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getFamilySession } from "@/server/family-session";
+import { readFinalScores } from "@/server/english-finals/scores";
 import { getPaper } from "@/server/english-finals/papers";
 import { validPaper } from "@/lib/english-finals";
 import { WrittenReview } from "../written";
@@ -16,5 +17,6 @@ export default async function Page({ params, searchParams }: {
   if (Number(paper) > 10 && (await searchParams).review === "1") {
     return <WrittenReview base={`/subjects/${id}/english`} number={Number(paper)} />;
   }
-  return <AnswerSheet key={profile.id + ":" + paper} paper={getPaper(Number(paper))} profile={profile.id} subject={id} />;
+  const [sharedScore] = await readFinalScores(profile.id, Number(paper)).catch(() => []);
+  return <AnswerSheet sharedScore={sharedScore} key={profile.id + ":" + paper} paper={getPaper(Number(paper))} profile={profile.id} subject={id} />;
 }

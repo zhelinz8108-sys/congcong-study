@@ -349,7 +349,7 @@ with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     live, releases, backups, protected, older, _ = fixture(root)
     selected = helper.RETIRED_TRACK_COPIES[0]
-    assert len(set(helper.RETIRED_TRACK_COPIES)) == len(helper.RETIRED_TRACK_COPIES) == 55
+    assert len(set(helper.RETIRED_TRACK_COPIES)) == len(helper.RETIRED_TRACK_COPIES) == 57
     assert len(set(helper.DUPLICATE_RELEASES)) == len(helper.DUPLICATE_RELEASES)
     assert set(helper.RETIRED_TRACK_COPIES).issubset(helper.DUPLICATE_RELEASES)
     assert not set(helper.RETIRED_TRACK_COPIES).intersection((helper.PROTECTED, helper.OLDER))
@@ -636,7 +636,8 @@ with tempfile.TemporaryDirectory() as directory:
             assert retained == (snapshot(live), snapshot(protected))
             checks.append('interrupted-seed-only-inactive-unbuilt-checkout-and-triple-verified-copies')
 
-with tempfile.TemporaryDirectory() as directory:
+# Exercise the historical recovery protocol on its own simulated baseline.
+with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'DIRECTORY_BASELINE', 'different-baseline'):
     root = Path(directory); live, releases, backups, protected, older, _ = fixture(root)
     stage = releases / helper.FAILED_STAGE
     previous = releases / ('previous-' + stage.name)
@@ -784,6 +785,50 @@ with tempfile.TemporaryDirectory() as directory:
                 del before[str((retired / clips[1]).relative_to(root))]
                 assert snapshot(root) == before
         checks.append('focus-retry-only-two-extra-pinned-retired-files-and-stop-at-first-sufficient-measurement')
+
+# A later successful release can verify a discarded build against its actual
+# previous build, without treating either historical receipt as a current one.
+with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'DIRECTORY_BASELINE', helper.PROTECTED):
+    root = Path(directory); live, releases, backups, protected, older, _ = fixture(root)
+    device = live.stat().st_dev
+    for release, (status, which, previous_commit) in helper.DIRECTORY_STAGES.items():
+        original = protected if which == 'protected' else older
+        write(original / 'release-metadata.json', json.dumps({'commit': previous_commit, 'buildId': helper.build_id(original)}))
+        stage = releases / release
+        build = release[:8] + '-build'
+        write(stage / '.next/BUILD_ID', build)
+        write(stage / 'release-metadata.json', json.dumps({'commit': release.split('-')[0], 'buildId': build}))
+        receipt = backups / ('before-main-' + release) / 'receipt.json'
+        valid = {'release': release, 'commit': release.split('-')[0], 'oldBuildId': helper.build_id(original),
+                 'newBuildId': build, 'status': status, 'databaseRestorePerformed': False,
+                 'previousDirectory': str(releases / ('previous-' + release))}
+        write(receipt, json.dumps(valid)); receipt.chmod(0o600)
+        check = lambda: helper.verify_directory_stage(live, releases, backups, device, release)
+        check()
+        write(receipt, json.dumps({**valid, 'oldBuildId': 'different-build'}))
+        expect_rejected(check, root)
+        write(receipt, json.dumps(valid))
+        (stage / 'node_modules').mkdir()
+        expect_rejected(check, root)
+        (stage / 'node_modules').rmdir()
+    relative = Path('public/catalogue.png')
+    stage = releases / next(iter(helper.DIRECTORY_STAGES))
+    (older / 'public/listening/sound.mp3').unlink()
+    for folder in (live, protected, stage): write(folder / relative, 'same catalogue asset')
+    amount = (stage / relative).stat().st_blocks * 512
+    def planned(apply):
+        return helper.prune_duplicates(live, releases, backups, device,
+                                       lambda: 0 if (stage / relative).exists() else amount, amount, apply=apply)
+    with patch.object(helper, 'DUPLICATE_ROOTS', ('public',)):
+        before = snapshot(root)
+        assert planned(False)['duplicateCandidates'] == 1 and snapshot(root) == before
+        with patch.object(helper, 'DIRECTORY_BASELINE', 'unrelated-deployment'):
+            expect_rejected(lambda: planned(True), root)
+        assert planned(True)['duplicateFilesRemoved'] == 1
+        del before[str((stage / relative).relative_to(root))]
+        assert snapshot(root) == before
+    assert len({path for path, _ in helper.DIRECTORY_CLIPS}) == len(helper.DIRECTORY_CLIPS)
+    checks.append('exam-directory-rollout-verified-historical-receipts-previous-builds-and-third-copies-only')
 
 # The restore helper, archive, current inventory, and older checksum receipt
 # stay at their original paths. Only the retired, redundant index is encoded.

@@ -19,8 +19,25 @@ export async function checkSubjectNavigation(base, headers) {
     assert.equal(asset.status, 200);
     const navigation = await asset.text();
     if (subject === 'English') {
-      assert.ok(navigation.includes('english-finals-title') && navigation.includes('?set=written') && navigation.includes('?set=advanced') && navigation.includes('?set=sprint'),
-        'Missing featured exam set navigation');
+      assert.ok(navigation.includes('english-finals-title') && navigation.includes('我的试卷与成绩'),
+        'Missing English exam and score directory');
+      const path = '/subjects/' + id + '/english/final-exams';
+      const list = await fetch(base + path, { headers, signal: AbortSignal.timeout(15000) });
+      assert.equal(list.status, 200);
+      const html = await list.text();
+      const rows = html.match(/<ol[^>]+aria-label="模拟试卷"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+      assert.ok(rows, 'Missing English exam directory');
+      for (let paper = 1; paper <= 40; paper++) assert.ok(rows.includes('href="' + path + '/' + paper + '"'));
+      assert.equal((rows.match(/<li>/g) ?? []).length, 40);
+      assert.ok(!rows.includes('download=') && html.includes('打印试卷') && html.includes('按作答状态筛选'));
+      const scoresUrl = base + '/api/english/final-exams/scores';
+      const scores = await fetch(scoresUrl, { headers, signal: AbortSignal.timeout(10000) });
+      assert.equal(scores.status, 200);
+      assert.match(scores.headers.get('cache-control') ?? '', /no-store/);
+      assert.ok(Array.isArray((await scores.json()).scores));
+      const anonymous = await fetch(scoresUrl, { redirect: 'manual', signal: AbortSignal.timeout(10000) });
+      assert.equal(anonymous.status, 401);
+      console.log('English exam directory and private score access verified.');
       assert.ok(navigation.includes('/english-knowledge/') && navigation.includes('选择单元'), 'Missing illustrated unit picker');
       assert.ok(!navigation.includes('/english/annual-knowledge'), 'Duplicate English knowledge entry');
       assert.doesNotMatch(navigation, /desc:"(?:Reading|Listening|Speaking|Writing)"/, 'Retired English skill shortcut');
