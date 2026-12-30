@@ -1,16 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { AnnualSectionSummary } from "@/lib/annual-knowledge";
 import { rememberEnglishUnit } from "@/lib/english-unit-selection";
 import { scenes } from "@/lib/english-knowledge-guide";
 import type {
-  EnglishSixKnowledgeInline, EnglishSixKnowledgeSection, EnglishSixKnowledgeUnit, EnglishSixKnowledgeUnitSummary,
+  EnglishSixKnowledgeInline, EnglishSixKnowledgeSection, EnglishSixKnowledgeUnit,
 } from "@/lib/english-six-knowledge";
 import { speechForRuns } from "@/lib/english-six-knowledge-speech";
 import { KnowledgePicture } from "./english-knowledge-picture";
-import { InlineText, KnowledgeReference, ReadingFrame } from "./english-six-knowledge";
+import { InlineText, KnowledgeReference, ReadingFrame, type ReaderUnitLink } from "./english-six-knowledge";
 import { KnowledgeAudioProvider, useKnowledgeSpeech } from "./english-six-knowledge-audio";
 import s from "./english-six-knowledge.module.css";
 
@@ -158,7 +159,8 @@ function SectionCards({ section }: { section: EnglishSixKnowledgeSection }) {
 type ReaderProps = {
   subjectId: string;
   unit: EnglishSixKnowledgeUnit;
-  units: EnglishSixKnowledgeUnitSummary[];
+  units: ReaderUnitLink[];
+  spring?: { label: string; image: string; subtitle: string; prompt?: string };
   related: AnnualSectionSummary[];
 };
 
@@ -168,20 +170,37 @@ function subscribeHash(callback: () => void) {
 }
 
 function UnitReader(props: ReaderProps) {
-  const { unit, subjectId } = props;
-  useEffect(() => { rememberEnglishUnit(subjectId, unit.number); }, [subjectId, unit.number]);
+  const { unit, subjectId, spring } = props;
+  useEffect(() => {
+    if (!spring) rememberEnglishUnit(subjectId, unit.number);
+  }, [subjectId, unit.number, spring]);
   const hash = useSyncExternalStore(subscribeHash, () => location.hash.slice(1), () => "");
-  const practice = `/subjects/${subjectId}/english/extension-practice/unit-${unit.number}`;
-  const index = unit.sections.findIndex(section => section.id === hash);
+  const english = `/subjects/${subjectId}/english`;
+  const base = english + (spring ? "/six-b" : "/six-knowledge");
+  const directory = spring ? base + "/knowledge" : base;
+  const practice = spring ? `${base}/${unit.number}/practice` : `${english}/extension-practice/unit-${unit.number}`;
+  const label = spring?.label ?? `Unit ${unit.number}`;
+  const hasPicture = !spring || !!spring.prompt;
+  // Keep existing #spring-N-sN bookmarks on the complete, read-aloud text.
+  const cardId = spring ? hash.replace(/^learn-/, "") : hash;
+  const cardHash = (id: string) => "#" + (spring ? "learn-" : "") + id;
+  const index = Math.max(hasPicture ? -1 : 0, unit.sections.findIndex(section => section.id === cardId));
   const current = unit.sections[index];
   const next = unit.sections[index + 1];
-  const [reference, setReference] = useState(false);
+  const [original, setReference] = useState(false);
+  const reference = spring ? hash === "text" || hash.startsWith("spring-") : original;
+  function changeMode() {
+    if (!spring) setReference(!reference);
+    else if (reference) location.hash = cardHash(current?.id ?? "picture");
+    else location.hash = current?.id ?? "text";
+  }
   const returnToCards = useCallback(() => setReference(false), []);
   const heading = useRef<HTMLHeadingElement>(null);
   const { stop, error } = useKnowledgeSpeech();
   useEffect(() => {
     stop();
-    if (reference && current) document.getElementById(current.id)?.scrollIntoView();
+    if (hash === "text") window.scrollTo(0, 0);
+    else if (reference && current) document.getElementById(current.id)?.scrollIntoView();
     else if (hash) {
       heading.current?.focus({ preventScroll: true });
       heading.current?.scrollIntoView({ block: "nearest" });
@@ -190,39 +209,49 @@ function UnitReader(props: ReaderProps) {
 
   return <>
     <header className={s.readerHeader}>
-      <h1 tabIndex={-1} ref={heading} lang="en"><span>Unit {unit.number}</span>{unit.title}</h1>
-      <Link href={`/subjects/${subjectId}/english/six-knowledge`}>全部单元</Link>
+      <h1 tabIndex={-1} ref={heading} lang="en"><span>{label}</span>{unit.title}</h1>
+      <Link href={directory} prefetch={false}>全部单元</Link>
     </header>
-    <Link className={s.pointLink} prefetch={false} href={`/subjects/${subjectId}/english/term-review/${unit.number}`}>
+    {spring ? <Link className={s.pointLink} prefetch={false} href={base + "?lesson=" + unit.number}>
+      {label} · 练习目录 →
+    </Link> : <Link className={s.pointLink} prefetch={false} href={`/subjects/${subjectId}/english/term-review/${unit.number}`}>
       Unit {unit.number} · 逐点精讲与练习 →
-    </Link>
+    </Link>}
     <div className={s.mode}>
       {reference ? <strong>单元原文</strong> :
-        <select aria-label="选择本单元章节" value={current?.id ?? "picture"} onChange={event => { location.hash = event.target.value; }}>
-          <option value="picture">看图说一句</option>
+        <select aria-label="选择本单元章节" value={current?.id ?? "picture"} onChange={event => { location.hash = cardHash(event.target.value); }}>
+          {hasPicture && <option value="picture">看图说一句</option>}
           {unit.sections.map((section, i) => <option key={section.id} value={section.id}>{i + 1}/{unit.sections.length} · {section.title}</option>)}
         </select>}
-      <button type="button" onClick={() => setReference(!reference)}>{reference ? "返回学习卡" : "查看原文"}</button>
+      <button type="button" onClick={changeMode}>{reference ? "返回学习卡" : "查看原文"}</button>
     </div>
     <div className={s.guided} hidden={reference}>
-      <PictureChallenge number={unit.number} hidden={!!current} />
+      {spring ? hasPicture && !current && <figure className={s.studyCard} data-picture-prompt={unit.number}>
+        <Image src={spring.image} width={762} height={508} unoptimized loading="eager" alt={spring.subtitle} />
+        <figcaption>
+          <div className={s.studyTools}><strong>{spring.subtitle}</strong><Listen text={unit.title} label="听标题" /></div>
+          <p className={s.question}>{spring.prompt}</p>
+        </figcaption>
+      </figure> : <PictureChallenge number={unit.number} hidden={!!current} />}
       {current && <SectionCards key={current.id} section={current} />}
       {error && <p role="alert">{error}</p>}
       <nav className={s.stepNav} aria-label="学习步骤">
-        {current ? <a href={"#" + (unit.sections[index - 1]?.id ?? "picture")}>{index ? "← 上一节" : "← 回到图片"}</a> :
-          <Link href={practice} prefetch={false}>练 5 题</Link>}
-        {next ? <a href={"#" + next.id}>{current ? "下一节" : "开始学第 1 节"} →</a> :
+        {current ? (index > 0 || hasPicture) && <a href={cardHash(unit.sections[index - 1]?.id ?? "picture")}>{index ? "← 上一节" : "← 回到图片"}</a> :
+          <Link href={spring ? `${base}/${unit.number}/picture` : practice} prefetch={false}>练 5 题</Link>}
+        {next ? <a href={cardHash(next.id)}>{current ? "下一节" : "开始学第 1 节"} →</a> :
           <Link href={practice} prefetch={false}>练一练本单元 →</Link>}
       </nav>
     </div>
     <div className={s.reference} hidden={!reference}>
-      <KnowledgeReference {...props} returnToCards={returnToCards} />
+      <KnowledgeReference unit={unit} units={props.units} related={props.related}
+        base={base} directory={directory} spring={!!spring} returnToCards={returnToCards} />
     </div>
   </>;
 }
 
 export default function EnglishSixKnowledgeReader(props: ReaderProps) {
-  return <ReadingFrame subjectId={props.subjectId} readerUnit={props.unit.number}>
+  const lowerHome = props.spring ? `/subjects/${props.subjectId}/english/six-b?lesson=${props.unit.number}` : undefined;
+  return <ReadingFrame subjectId={props.subjectId} readerUnit={props.unit.number} lowerHome={lowerHome}>
     <KnowledgeAudioProvider key={props.unit.number} unit={props.unit}>
       <UnitReader {...props} />
     </KnowledgeAudioProvider>

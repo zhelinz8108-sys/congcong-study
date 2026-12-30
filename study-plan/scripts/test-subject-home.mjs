@@ -117,6 +117,7 @@ test("English links to the unified exam and score directory directly after vocab
     },
     "@/lib/chinese-curriculum": { countChineseTopics: () => 1 },
   };
+  dependencies["./english-unit-card"] = load("english-unit-card.tsx", dependencies);
   const { EnglishLinks, MathLinks } = load("study-links.tsx", dependencies);
   const { default: ChineseLinks } = load("chinese-links.tsx", dependencies);
   function links(Component, expected) {
@@ -127,7 +128,7 @@ test("English links to the unified exam and score directory directly after vocab
   }
   const english = links(EnglishLinks, [
     "vocab", "english/final-exams",
-    "english/focus", "english/term-review", "english/six-b", "english/six-knowledge/1", "english/extension-practice/unit-1",
+    "english/focus", "english/term-review", "english/six-knowledge/1", "english/extension-practice/unit-1",
     "english/term-review/1", "english/six-knowledge", "english/six-grammar", "english/six",
   ]);
   assert.match(english, /<a href="\/subjects\/x\/vocab">[^]*?reading-bird\.svg[^]*?<strong>单词学习<\/strong>/);
@@ -140,7 +141,7 @@ test("English links to the unified exam and score directory directly after vocab
   assert.match(english, /english-knowledge\/1\.webp/);
   assert.equal((english.match(/aria-pressed=/g) ?? []).length, 8);
   assert.equal((english.match(/aria-pressed="true"/g) ?? []).length, 1);
-  assert.doesNotMatch(english, /150 题|知识点图解|语法大全/);
+  assert.doesNotMatch(english, /150 题|知识点图解|语法大全|六下|六年级下册|six-b\//);
   const upper = links(MathLinks, ["math/atlas", "math/problem-bank", "math/extension-bank", "math/final-exams", "math/week"]);
   assert.doesNotMatch(upper, /六下|六年级下册|期中模拟|six-lower/);
   const chinese = links(ChineseLinks, [
@@ -153,7 +154,7 @@ test("English links to the unified exam and score directory directly after vocab
 test("Math keeps the two terms on distinct URLs with a single active term and isolated content", async () => {
   const link = ({ href, children, ...props }) => createElement("a", { href, "aria-current": props["aria-current"] }, children);
   const frame = load("subject-frame.tsx", { "next/link": link });
-  const upper = renderToStaticMarkup(createElement(frame.SubjectFrame, { id: "x", name: "数学", mathTerm: "upper" }));
+  const upper = renderToStaticMarkup(createElement(frame.SubjectFrame, { id: "x", name: "数学", term: "upper" }));
   const lowerPage = load("../math/six-lower/page.tsx", {
     "next/link": link,
     "../../_home/subject-frame": frame,
@@ -178,6 +179,27 @@ test("Math keeps the two terms on distinct URLs with a single active term and is
   assert.match(content, /已完成 1 \/ 700 题.*已完成 1 \/ 20 套.*已完成 0 \/ 20 套/);
   for (const name of ["英语", "语文"]) {
     assert.doesNotMatch(renderToStaticMarkup(createElement(frame.SubjectFrame, { id: "x", name })), /数学学期/);
+  }
+});
+
+test("English uses the math term switch with only one active term and no mixed directory", async () => {
+  const link = ({ href, children, ...props }) => createElement("a", { href, "aria-current": props["aria-current"] }, children);
+  const frame = load("subject-frame.tsx", { "next/link": link });
+  const upper = renderToStaticMarkup(createElement(frame.SubjectFrame, { id: "x", name: "英语", term: "upper" }));
+  const lowerPage = load("../english/six-b/page.tsx", {
+    "../../_home/subject-frame": frame,
+    "@/server/family-session": { getFamilySession: async () => ({ access: { allowed: true } }) },
+    "@/server/english-six-b/course": { directory: [], catalogue: [] },
+    "./directory": () => createElement("main", null, "六下英语"),
+  });
+  const lower = renderToStaticMarkup(await lowerPage.default({ params: Promise.resolve({ id: "x" }) }));
+  for (const [html, active] of [[upper, "/subjects/x"], [lower, "/subjects/x/english/six-b"]]) {
+    const nav = html.match(/<nav aria-label="英语学期"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav?.includes("六年级上册") && nav.includes("六年级下册"));
+    assert.equal((nav.match(/aria-current="page"/g) ?? []).length, 1);
+    assert.ok(nav.includes('href="' + active + '" aria-current="page"'));
+    assert.equal((nav.match(/<a /g) ?? []).length, 2);
+    assert.doesNotMatch(html, /数学学期|math\/six-lower/);
   }
 });
 

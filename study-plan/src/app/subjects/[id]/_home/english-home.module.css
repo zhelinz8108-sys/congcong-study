@@ -147,6 +147,8 @@
   border-color: var(--study-accent);
   box-shadow: 0 0 0 3px #ffdfbe;
 }
+.numbers:has(> button:nth-child(2):last-child) { max-width: 9rem; margin-inline: auto; }
+.numbers:has(> button:nth-child(2):last-child) button { width: 2.75rem; }
 .tools { border-radius: 1rem; }
 .tools a {
   position: relative;
@@ -421,8 +423,3 @@
   .breakthrough img { width:56%; right:-3%; }
   .breakthrough > span {font-size:.83rem}
 }
-
-.termReview.spring { background:#fff2d1; border-color:#e8cd8d; }
-.termReview.spring img { width:55%; right:0; object-position:60% 56%; }
-.termReview.spring::before { background:linear-gradient(90deg,#fff2d1 45%,transparent 68%); }
-.termReview.spring > span { color:#276047; }

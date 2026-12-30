@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { KnowledgeSearch } from "./english-knowledge-search";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { AnnualSectionSummary } from "@/lib/annual-knowledge";
@@ -57,21 +57,7 @@ export default function EnglishSixKnowledgeHub({ subjectId, units, chapters }: {
   const groupId = (group: string) => "group-" + chapters.find(item => item.group === group)!.slug;
 
   return <ReadingFrame subjectId={subjectId}>
-    <header className={s.cover}>
-      <Image src="/english-knowledge/cover.webp" alt="" width={1540} height={593} unoptimized loading="eager" />
-      <div>
-        <p>英语 · 六年级上册</p>
-        <h1>查知识点</h1>
-      </div>
-    </header>
-    <div className={s.search}>
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5" />
-      </svg>
-      <input type="search" value={query} aria-label="查找知识点" onChange={event => setFilter({ hash, value: event.target.value })}
-        placeholder="搜单元、知识点或英文单词" />
-      {query && <button type="button" onClick={() => setFilter({ hash, value: "" })}>清空</button>}
-    </div>
+    <KnowledgeSearch edition="六年级上册" query={query} onChange={value => setFilter({ hash, value })} />
     {visible.length + groups.length ? <>
       {search ? <p role="status" className={s.result}>找到 {visible.length} 个单元、{topics.length} 篇专题</p> :
         <div className={s.switcher} role="group" aria-label="查找方式">

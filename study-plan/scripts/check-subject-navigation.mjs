@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 export async function checkSubjectNavigation(base, headers) {
   for (const [subject, id, visible, removed] of [
     ['English', '8bd6f79b-99f5-4e68-a961-872d60d260b1',
-      ['/english/focus', '/english/final-exams', '/english/term-review', '/english-term/reading.webp', '/english/six', '/english/six-grammar', '/english/extension-practice/unit-', '/vocab', '/english/six-knowledge/'],
+      ['/english/six-b', '/english/focus', '/english/final-exams', '/english/term-review', '/english-term/reading.webp', '/english/six', '/english/six-grammar', '/english/extension-practice/unit-', '/vocab', '/english/six-knowledge/'],
       ['/english/atlas', '/english/grammar', '/reading', '/listening/2026-11-09', '/phrases', '/grammar', '/sentences', '/sentence-structure', '/grammar-guide']],
     ['Math', '4ea6b4fe-bfd3-440f-b780-6d71c2011609',
       ['/math/six-lower', '/math/atlas', '/math/problem-bank', '/math/extension-bank', '/math/final-exams', '/math/week'], ['/national-day-math', '/national-day-math-practice', '/math/thinking']],
@@ -21,6 +21,34 @@ export async function checkSubjectNavigation(base, headers) {
     if (subject === 'English') {
       assert.ok(navigation.includes('english-finals-title') && navigation.includes('我的试卷与成绩'),
         'Missing English exam and score directory');
+      const subjectHome = "/subjects/" + id;
+      const spring = subjectHome + "/english/six-b";
+      const readSpring = async suffix => {
+        const response = await fetch(base + spring + suffix, { headers, redirect: "error", signal: AbortSignal.timeout(15000) });
+        assert.equal(response.status, 200, suffix);
+        return response.text();
+      };
+      const lower = await readSpring("");
+      const terms = lower.match(/<nav aria-label="英语学期"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+      assert.ok(terms?.includes(`href="${subjectHome}"`) && terms.includes(`href="${spring}"`));
+      assert.match(terms, /aria-current="page"/);
+      assert.ok(lower.includes(`href="${spring}/knowledge"`) && lower.includes(`href="${spring}/1/picture"`));
+      assert.doesNotMatch(lower, /\/english\/(?:six-knowledge|term-review|final-exams|extension-practice)/);
+      const guide = await readSpring("/knowledge");
+      assert.ok(guide.includes("data-knowledge-hub") && guide.includes("查找知识点"));
+      for (let n = 1; n <= 10; n++) {
+        assert.ok(guide.includes(`href="${spring}/${n}"`) && guide.includes(`href="${spring}/${n}#spring-${n}-s1"`));
+      }
+      for (const n of [1, 10]) {
+        const reader = await readSpring("/" + n);
+        assert.ok(reader.includes("data-knowledge-reader") && reader.includes("data-knowledge-audio-controls"));
+        assert.ok(reader.includes(`id="spring-${n}-s1"`) && reader.includes(`href="${spring}/${n}/practice"`));
+        assert.ok(reader.includes(`href="${spring}?lesson=${n}"`) && !reader.includes("data-picture-words"));
+      }
+      const springPapers = await readSpring("?lesson=11");
+      for (const paper of ["mid-a","mid-b","final-a","final-b"]) assert.ok(springPapers.includes(`href="${spring}/11/${paper}"`));
+      const guest = await fetch(base + spring + "/knowledge", { signal: AbortSignal.timeout(10000) });
+      assert.doesNotMatch(await guest.text(), /data-knowledge-hub|spring-1-s1/);
       const path = '/subjects/' + id + '/english/final-exams';
       const list = await fetch(base + path, { headers, signal: AbortSignal.timeout(15000) });
       assert.equal(list.status, 200);

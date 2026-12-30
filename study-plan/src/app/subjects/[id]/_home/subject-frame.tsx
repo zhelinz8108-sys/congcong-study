@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
-type MathTerm = "upper" | "lower";
+type Term = "upper" | "lower";
 
-function MathTerms({ id, current }: { id: string; current: MathTerm }) {
+function SubjectTerms({ id, name, current }: { id: string; name: string; current: Term }) {
   const home = "/subjects/" + encodeURIComponent(id);
   const terms = [
     { term: "upper", label: "六年级上册", href: home },
-    { term: "lower", label: "六年级下册", href: home + "/math/six-lower" },
+    { term: "lower", label: "六年级下册", href: home + (name === "英语" ? "/english/six-b" : "/math/six-lower") },
   ];
   return (
-    <nav aria-label="数学学期" className="@container mb-5 flex gap-1 rounded-2xl border border-[#edd7bc] bg-[#f9ecdc] p-1">
+    <nav aria-label={name + "学期"} className="@container mb-5 flex gap-1 rounded-2xl border border-[#edd7bc] bg-[#f9ecdc] p-1">
       {terms.map(({ term, label, href }) => {
         const active = current === term;
         return (
@@ -41,13 +41,14 @@ function MathTerms({ id, current }: { id: string; current: MathTerm }) {
 type FrameProps = {
   id: string;
   name: string;
-  mathTerm?: MathTerm;
+  term?: Term;
   children: ReactNode;
 };
 
-export function SubjectFrame({ id, name, mathTerm, children }: FrameProps) {
+export function SubjectFrame({ id, name, term, children }: FrameProps) {
   const [fontSize, setFontSize] = useState(100);
   const english = name === "英语";
+  const mathTerm = name === "数学" && term;
   const scale = fontSize / 100;
   return (
     <div data-school-subject={name} className={`${english ? "w-full max-w-3xl" : "max-w-lg"} ${mathTerm ? "w-full max-xl:pt-[var(--math-header-space)]" : ""} mx-auto px-5 py-8`} style={{
@@ -66,7 +67,7 @@ export function SubjectFrame({ id, name, mathTerm, children }: FrameProps) {
           <button aria-label="增大字号" onClick={() => setFontSize(s => Math.min(150, s + 10))} className="w-7 h-7 rounded-lg border border-stone-200 text-stone-500 hover:bg-stone-100 flex items-center justify-center text-sm">A+</button>
         </div>
       </div>
-      {mathTerm && <MathTerms id={id} current={mathTerm} />}
+      {term && <SubjectTerms id={id} name={name} current={term} />}
       {children}
     </div>
   );

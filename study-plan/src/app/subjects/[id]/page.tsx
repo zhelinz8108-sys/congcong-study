@@ -56,7 +56,7 @@ function SubjectHome({ id }: { id: string }) {
 
   const { kind, subject } = home;
   return (
-    <SubjectFrame id={id} name={subject.name} mathTerm={kind === "math" ? "upper" : undefined}>
+    <SubjectFrame id={id} name={subject.name} term={kind === "math" || kind === "english" ? "upper" : undefined}>
       {kind === "english" && <><EnglishLinks id={id} /><AddUnit subjectId={id} inline /></>}
       {kind === "math" && <MathLinks id={id} />}
       {kind === "chinese" && <ChineseLinks id={id} />}

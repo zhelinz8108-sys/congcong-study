@@ -7,13 +7,10 @@ import { useEnglishLocked } from "@/lib/use-english-locked";
 import type { directory, catalogue } from "@/server/english-six-b/course";
 import s from "@/components/english-six.module.css";
 import d from "./spring.module.css";
-
-const prompts = [
-  "这么小的老鼠，能怎样帮助狮子？", "哪些习惯让房间保持整洁？",
-  "午餐盘里有哪些食物？怎样说它们的数量？", "这两个孩子为什么停在路边？",
-  "用 be going to 说说聚会的安排。", "怎样向朋友介绍澳大利亚？",
-  "她打算去哪儿？去多久？", "你长大以后想做什么？",
-];
+import { EnglishUnitCard } from "../../_home/english-unit-card";
+import home from "../../_home/english-home.module.css";
+import guide from "@/components/english-knowledge-guide.module.css";
+import { prompts, lessonImage } from "./presentation";
 
 export default function Directory({subject,lessons,papers}: {
   subject:string; lessons:typeof directory; papers:typeof catalogue;
@@ -26,34 +23,45 @@ export default function Directory({subject,lessons,papers}: {
   const lesson = lessons[n-1];
   const rows = papers.filter(row=>row.unit===n);
   const switchTo = (value:number) => window.history.replaceState(null,"",`${base}?lesson=${value}`);
-  return <main className={`${s.page} ${s.library}`}>
-    <Link className={s.back} href={`/subjects/${subject}`}>← 返回英语主页</Link>
-    <header className={s.header}><h1>六下英语</h1><p>译林版 · 三年级起点</p></header>
-    <nav className={s.navigationBand} aria-label="六下目录">
-      <div className={s.collections}>{["单元学习","综合项目","期中期末"].map((label,i)=>
-        <button key={label} aria-pressed={i===(n<=8?0:n<=10?1:2)} onClick={()=>switchTo([1,9,11][i])}><strong>{label}</strong></button>)}</div>
-      {lesson && <div className={n<=8?s.units:s.periods}>{lessons.filter(row=>(row.number<=8)===(n<=8)).map(row=>
-        <button key={row.number} aria-label={`${row.label} ${row.title}`} title={row.title} aria-pressed={row.number===n} onClick={()=>switchTo(row.number)}>
-          {n<=8?row.number:row.label}
-        </button>)}</div>}
+  const project = n > 8;
+  return <main className={home.home}>
+    <Link href={base + "/knowledge"} className={home.termReview} prefetch={false}>
+      <Image src="/english-term/reading.webp" width={2021} height={778} alt="" loading="eager" unoptimized />
+      <strong>六下英语知识点总结</strong>
+      <small>译林版 · 8 个单元 · 2 个项目</small>
+      <span>查知识点 <span aria-hidden="true">→</span></span>
+    </Link>
+    <nav className={`${guide.switcher} ${d.switcher}`} aria-label="六下目录">
+      {["单元学习","综合项目","期中期末"].map((label,i)=>
+        <button type="button" key={label} aria-pressed={i===(n<=8?0:n<=10?1:2)} onClick={()=>switchTo([1,9,11][i])}>
+          {label}
+        </button>)}
     </nav>
-    {lesson ? <>
-      <section className={d.scene} aria-live="polite">
-        {n<=8 && <Image key={n} width={762} height={508} loading="eager" unoptimized src={`/english-knowledge/${n===1?"lion":"spring-"+n}.webp`} alt={lesson.subtitle} />}
-        <div><p>{lesson.label} · {lesson.subtitle} · 第 {lesson.page} 页</p>
-        <h2 lang="en">{lesson.title}</h2>
-        {prompts[n-1] && <p>{prompts[n-1]}</p>}
-        <Link className={s.primary} href={`${base}/${n}`} prefetch={false}>知识精讲与听读 →</Link></div>
-      </section>
-      <details className={d.outline}>
-        <summary>{lesson.words} 条词汇 · {lesson.phrases} 个短语 · 展开知识点</summary>
+    {lesson ? <EnglishUnitCard label={project ? "六下综合项目" : "六下单元学习"} edition="六年级下册"
+      unit={n} unitLabel={lesson.label} group={project ? "项目" : "单元"}
+      options={lessons.filter(row => (row.number > 8) === project).map(row => ({
+        number: row.number, name: row.label + " " + row.title,
+      }))} select={switchTo}
+      image={lessonImage(n)} alt={lesson.subtitle} title={lesson.subtitle}
+      description={<div className={d.description}>
+        <p lang="en">{lesson.title}</p>
+        {prompts[n-1] && <p className={home.prompt}>{prompts[n-1]}</p>}
+      </div>}
+      learn={{ href: `${base}/${n}`, label: "知识精讲与听读" }}
+      practice={{ href: `${base}/${n}/${project ? "practice" : "picture"}`, label: project ? "基础练习" : "练 5 题" }}>
+      <details key={n} className={d.chapters}>
+        <summary className={home.points}>
+          <strong>第 {lesson.page} 页 · {lesson.words} 条词汇 · {lesson.phrases} 个短语</strong>
+          <span>查看章节</span>
+        </summary>
         {["核心词汇与用法","重点短语与搭配",...lesson.headings,...(n<=8?["学习方法"]:[])].map((heading,i)=>
           <Link key={i} href={`${base}/${n}#spring-${n}-s${i+1}`} prefetch={false}>{heading} →</Link>)}
       </details>
-    </> : <p className={s.eyebrow}>期中覆盖 Unit 1–4，期末覆盖 Unit 1–8。每卷均含两篇听力，按题提交后查看解析。</p>}
+    </EnglishUnitCard> : <p className={s.eyebrow}>期中覆盖 Unit 1–4，期末覆盖 Unit 1–8。每卷均含两篇听力，按题提交后查看解析。</p>}
+    <section className={d.practice}>
     <div className={s.sectionHead}><h2>{lesson?"同步练习":"原创模拟卷"}</h2><span>共 {rows.reduce((count,row)=>count+row.ids.length,0)} 题</span></div>
     {error && <p role="alert" className={s.warning}>{error}</p>}
-    <div className={s.resourceList}>{rows.map(row=>{
+    <div className={`${s.resourceList} ${d.resources}`}>{rows.map(row=>{
       const answers = row.ids.map(id=>records[id]?.feedback).filter(Boolean);
       const wrong = answers.filter(r=>r.correct===false).length;
       const href = `${base}/${n}/${row.slug}`;
@@ -64,6 +72,7 @@ export default function Directory({subject,lessons,papers}: {
         <Link prefetch={false} href={href} className={s.secondary}>{answers.length===row.ids.length?"回顾":answers.length?"继续":"开始"} →</Link>
       </div>;
     })}</div>
+    </section>
     <details className={d.outline}><summary>教材版本与题目来源</summary>
       <p>按译林出版社《英语》六年级下册（三年级起点）2014 年第 2 版、2025 年 12 月印次整理，ISBN 978-7-5447-2452-4。请核对第一单元是否为 The lion and the mouse。</p>
       <a href="https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=2b63b996-3f8c-439a-bb0c-3f127c9507af&catalogType=tchMaterial&subCatalog=dzjc" target="_blank" rel="noreferrer">国家中小学智慧教育平台 · 查看教材 ↗</a>

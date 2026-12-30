@@ -5,6 +5,7 @@ import { GradeSixReview } from "@/components/grade-six-review";
 import { scenes } from "@/lib/english-knowledge-guide";
 import { rememberEnglishUnit, selectedEnglishUnit } from "@/lib/english-unit-selection";
 import { scoreChanged, useDirectoryRecords } from "../english/final-exams/progress";
+import { EnglishUnitCard } from "./english-unit-card";
 import s from "./english-home.module.css";
 
 const prompts = [
@@ -21,47 +22,20 @@ const prompts = [
 function UnitPicker({ id }: { id: string }) {
   const [unit, setUnit] = useState(() => selectedEnglishUnit(id));
   const scene = scenes[unit];
-  return <section className={s.lesson} aria-label="六上单元学习">
-    <div className={s.story}>
-      <Image key={unit} src={`/english-knowledge/${unit}.webp`} alt={scene.alt}
-        width={762} height={506} unoptimized loading="eager" className={s.picture} />
-      <div className={s.copy} aria-live="polite" aria-atomic="true">
-        <p className={s.edition}>六年级上册 <span lang="en">Unit {unit}</span></p>
-        <h2>{scene.name}</h2>
-        <p className={s.prompt}>{prompts[unit - 1]}</p>
-      </div>
-      <div className={s.actions}>
-        <Link href={`/subjects/${id}/english/six-knowledge/${unit}`} prefetch={false}>
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
-            <path d="M4 4.1c0-1.5 1.6-2.4 2.9-1.6l9.4 5.9c1.2.7 1.2 2.5 0 3.2l-9.4 5.9C5.6 18.3 4 17.4 4 15.9Z" />
-          </svg>
-          看图学英语
-        </Link>
-        <Link href={`/subjects/${id}/english/extension-practice/unit-${unit}`} prefetch={false}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" strokeWidth="2" strokeLinejoin="round">
-            <path d="M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5M4 15l5 5" />
-          </svg>
-          练 5 题
-        </Link>
-      </div>
-    </div>
-    <div role="group" aria-label="选择单元" className={s.selector}>
-      <span>选单元</span>
-      <div className={s.numbers}>
-        {prompts.map((_, index) => {
-          const number = index + 1;
-          return <button key={number} type="button" aria-label={`Unit ${number} ${scenes[number].name}`}
-            aria-pressed={unit === number} onClick={() => {
-              setUnit(number);
-              rememberEnglishUnit(id, number);
-            }}>{number}</button>;
-        })}
-      </div>
-    </div>
+  return <EnglishUnitCard label="六上单元学习" edition="六年级上册" unit={unit} unitLabel={`Unit ${unit}`}
+    image={`/english-knowledge/${unit}.webp`} alt={scene.alt} title={scene.name}
+    description={<p className={s.prompt}>{prompts[unit - 1]}</p>}
+    learn={{ href: `/subjects/${id}/english/six-knowledge/${unit}`, label: "看图学英语" }}
+    practice={{ href: `/subjects/${id}/english/extension-practice/unit-${unit}`, label: "练 5 题" }}
+    options={prompts.map((_, i) => ({ number: i + 1, name: `Unit ${i + 1} ${scenes[i + 1].name}` }))}
+    select={number => {
+      setUnit(number);
+      rememberEnglishUnit(id, number);
+    }}>
     <Link className={s.points} href={`/subjects/${id}/english/term-review/${unit}`} prefetch={false}>
       <strong>Unit {unit} · 逐点精讲与练习</strong><span>看例句，做练习 →</span>
     </Link>
-  </section>;
+  </EnglishUnitCard>;
 }
 
 function FinalExams({ id }: { id: string }) {
@@ -163,12 +137,6 @@ export function EnglishLinks({ id }: { id: string }) {
         <strong>六上英语期末总复习</strong>
         <small>全册连读 · 考点详解 · 期末自测</small>
         <span>开始复习 <span aria-hidden="true">→</span></span>
-      </Link>
-      <Link href={`/subjects/${id}/english/six-b`} className={`${s.termReview} ${s.spring}`} prefetch={false}>
-        <Image src="/english-knowledge/lion.webp" width={850} height={567} alt="" unoptimized />
-        <strong>六下英语 · 译林版</strong>
-        <small>8 个单元 · 2 个项目 · 期中期末卷</small>
-        <span>看图听读，学完就练 →</span>
       </Link>
       <UnitPicker id={id} />
       <StudyTools id={id} />

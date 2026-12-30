@@ -14,7 +14,9 @@ import styles from "./english-six-knowledge.module.css";
 import { KnowledgeAudioControls, KnowledgeAudioButton, KnowledgeAudioPlaylistButton, knowledgeSpeechBlockId, useKnowledgeAudioActiveItem } from "./english-six-knowledge-audio";
 import { layoutKnowledgePhonetics, phoneticOnlyRuns, type KnowledgePhoneticRun } from "@/lib/english-six-knowledge-phonetics";
 
-export function ReadingFrame({ children, subjectId, readerUnit }: { children: ReactNode; subjectId: string; readerUnit?: number }) {
+export function ReadingFrame({ children, subjectId, readerUnit, lowerHome }: {
+  children: ReactNode; subjectId: string; readerUnit?: number; lowerHome?: string;
+}) {
   const [fontScale, setFontScale] = useState(100);
   return <main
     className={styles.page}
@@ -25,7 +27,9 @@ export function ReadingFrame({ children, subjectId, readerUnit }: { children: Re
   >
     <div className={styles.wrap}>
       <div className={styles.topBar}>
-        <Link href={`/subjects/${subjectId}`} className={styles.back}>← 返回英语主页</Link>
+        <Link href={lowerHome ?? `/subjects/${subjectId}`} className={styles.back}>
+          {lowerHome ? "← 返回六下英语" : "← 返回英语主页"}
+        </Link>
         <div className={styles.fontControls} role="group" aria-label="阅读字号">
           <button type="button" onClick={() => setFontScale(value => Math.max(70, value - 10))} disabled={fontScale === 70} aria-label="减小字号">A−</button>
           <output aria-live="polite" aria-label="当前字号">{fontScale}%</output>
@@ -135,8 +139,15 @@ function KnowledgeContent({ blocks, sectionTitle, sectionId }: { blocks: English
   });
 }
 
-export const KnowledgeReference = memo(function KnowledgeReference({ subjectId, unit, units, related, returnToCards }: { subjectId: string; unit: EnglishSixKnowledgeUnit; units: EnglishSixKnowledgeUnitSummary[]; related: AnnualSectionSummary[]; returnToCards: () => void }) {
-  const base = `/subjects/${subjectId}/english/six-knowledge`;
+export type ReaderUnitLink = Pick<EnglishSixKnowledgeUnitSummary, "number" | "title"> & { label?: string };
+const unitLabel = (item: ReaderUnitLink) => item.label ?? `Unit ${item.number}`;
+
+export const KnowledgeReference = memo(function KnowledgeReference({
+  base, directory, unit, units, related, returnToCards, spring,
+}: {
+  base: string; directory: string; unit: EnglishSixKnowledgeUnit; units: ReaderUnitLink[];
+  related: AnnualSectionSummary[]; returnToCards: () => void; spring: boolean;
+}) {
   const currentIndex = units.findIndex(item => item.number === unit.number);
   const previous = currentIndex > 0 ? units[currentIndex - 1] : undefined;
   const next = currentIndex >= 0 ? units[currentIndex + 1] : undefined;
@@ -147,21 +158,23 @@ export const KnowledgeReference = memo(function KnowledgeReference({ subjectId, 
       prefetch={false}
       className={styles.unitTab}
       aria-current={item.number === unit.number ? "page" : undefined}
-      aria-label={`Unit ${item.number} ${item.title}`}
+      aria-label={`${unitLabel(item)} ${item.title}`}
       title={item.title}
-    >Unit {item.number}</Link>)}</nav>
-    <KnowledgeSections unit={unit} base={base} related={related} returnToCards={returnToCards} />
+    >{unitLabel(item)}</Link>)}</nav>
+    <KnowledgeSections unit={unit} label={units[currentIndex]?.label} base={base}
+      related={related} returnToCards={returnToCards} spring={spring} />
+    {spring && <Link className={styles.extension} href={`${base}/${unit.number}/practice`} prefetch={false}>学完了，做基础练习 →</Link>}
     <nav className={styles.previousNext} aria-label="前后单元">
-      {previous && <Link href={`${base}/${previous.number}`} prefetch={false} rel="prev" className={styles.neighbor}><span>← 上一单元</span><strong>Unit {previous.number} · {previous.title}</strong></Link>}
-      <Link href={base} className={styles.allUnits}>全部单元</Link>
-      {next && <Link href={`${base}/${next.number}`} prefetch={false} rel="next" className={styles.neighbor}><span>下一单元 →</span><strong>Unit {next.number} · {next.title}</strong></Link>}
+      {previous && <Link href={`${base}/${previous.number}`} prefetch={false} rel="prev" className={styles.neighbor}><span>← 上一单元</span><strong>{unitLabel(previous)} · {previous.title}</strong></Link>}
+      <Link href={directory} className={styles.allUnits}>全部单元</Link>
+      {next && <Link href={`${base}/${next.number}`} prefetch={false} rel="next" className={styles.neighbor}><span>下一单元 →</span><strong>{unitLabel(next)} · {next.title}</strong></Link>}
     </nav>
   </>;
 });
 
-export function KnowledgeSections({ unit, label = `Unit ${unit.number}`, base, related = [], returnToCards }: {
+function KnowledgeSections({ unit, label = `Unit ${unit.number}`, base, related, returnToCards, spring }: {
   unit: EnglishSixKnowledgeUnit; label?: string; base: string;
-  related?: AnnualSectionSummary[]; returnToCards?: () => void;
+  related: AnnualSectionSummary[]; returnToCards: () => void; spring: boolean;
 }) {
   return <>
     <nav className={styles.chapterNavigation} aria-label="本单元章节">
@@ -178,11 +191,11 @@ export function KnowledgeSections({ unit, label = `Unit ${unit.number}`, base, r
       {unit.sections.map((section, index) => <Fragment key={section.id}>
       <section className={styles.section} id={section.id} data-knowledge-section data-knowledge-tone={knowledgeTone(section.title)}>
         <header className={styles.sectionHeading}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h2>{section.title}</h2><KnowledgeAudioPlaylistButton sectionId={section.id} label="整节播放" /></header>
-        {returnToCards && <a href={`#${section.id}`} className={styles.returnToCards} onClick={returnToCards}>← 回到本节学习卡</a>}
+        <a href={spring ? "#learn-" + section.id : "#" + section.id} className={styles.returnToCards} onClick={returnToCards}>← 回到本节学习卡</a>
         <div className={styles.sectionContent}><KnowledgeContent blocks={section.blocks} sectionTitle={section.title} sectionId={section.id} /></div>
-        <a href="#" className={styles.backToDirectory}>返回页首 ↑</a>
+        <a href={spring ? "#text" : "#"} className={styles.backToDirectory}>返回页首 ↑</a>
       </section>
-      {returnToCards && index === 0 && <PictureWords unit={unit.number} />}
+      {!spring && index === 0 && <PictureWords unit={unit.number} />}
       </Fragment>)}
     </article>
   </>;

@@ -30,7 +30,7 @@ export default async function Home({ params }: { params: Promise<{ id: string }>
   const { root, student } = await access(id);
   const records = await listRecords(student);
   return (
-    <SubjectFrame id={id} name="数学" mathTerm="lower">
+    <SubjectFrame id={id} name="数学" term="lower">
       <section aria-label="六下数学" className="space-y-4">
         <Link
           href={root + "/review"}
