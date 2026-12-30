@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '5ef3149268356d9350e2aec255c9f1c191fbde48'
-PROTECTED = 'previous-' + COMMIT + '-52615672272-1'
-OLDER = 'previous-ad3982104b3f576062d767da657d3ae8bd59e529-52610638159-1'
+COMMIT = '34b642771161ccec045eba38f921bd3e888860b7'
+PROTECTED = 'previous-' + COMMIT + '-52689113528-1'
+OLDER = 'previous-5ef3149268356d9350e2aec255c9f1c191fbde48-52615672272-1'
 # Activation of this stage was rolled back after the old navigation log marker
 # was retired. Its private receipt must confirm restoration of this exact build.
 SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'
@@ -214,12 +214,14 @@ EDITION_IMAGES = (
 # Six-lower English may reuse only the previously reviewed image fingerprints.
 ENGLISH_BASELINE = ('previous-ad3982104b3f576062d767da657d3ae8bd59e529-52610638159-1', EDITION_BASELINE[0])
 ENGLISH_IMAGES = EDITION_IMAGES
-# The review follows the successful coverage deployment. None of these
+# The English term switch follows the successful math atlas deployment. None of these
 # stripped versions joins the general duplicate walk. Keep the actual pair
 # independently pinned so a future release cannot inherit this fallback.
-COVERAGE_BASELINE = ('previous-5ef3149268356d9350e2aec255c9f1c191fbde48-52615672272-1', ENGLISH_BASELINE[0])
-COVERAGE_RETIRED = (EDITION_BASELINE[0], TERM_BASELINE[0], SPRING_BASELINE[0], DIRECTORY_BASELINE, SECTION_RELEASE_BASELINE)
-REVIEW_BOOKLETS = (SPRING_BASELINE[0], TERM_BASELINE[0], EDITION_BASELINE[0], COVERAGE_BASELINE[1])
+COVERAGE_BASELINE = ('previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1',
+                     'previous-5ef3149268356d9350e2aec255c9f1c191fbde48-52615672272-1')
+COVERAGE_RETIRED = (ENGLISH_BASELINE[0], EDITION_BASELINE[0], TERM_BASELINE[0], SPRING_BASELINE[0],
+                    DIRECTORY_BASELINE, SECTION_RELEASE_BASELINE)
+REVIEW_BOOKLETS = (SPRING_BASELINE[0], TERM_BASELINE[0], EDITION_BASELINE[0], ENGLISH_BASELINE[0], COVERAGE_BASELINE[1])
 COVERAGE_MEDIA = (
     (RETIRED_CLIP.with_name('continuous.m4a'), 'c0ee75fde0a4facd6f3436dea5e39effa8d19d80586b8aa47248307d9a9d89a3'),
     (RETIRED_CLIP.with_name('clip-19.m4a'), '0a4b227affd958b4591288128f642c4ea74cadcf7b5e88ecc2a188c032e4e514'),
@@ -248,7 +250,7 @@ COVERAGE_MEDIA = (
     (RETIRED_CLIP.with_name('clip-25.m4a'), 'db45f765085002cb55d3c29f0c835966222a9ebf5c7401c214bbb69f41d9e18e'),
     (RETIRED_CLIP.with_name('clip-18.m4a'), '7d21f67f0065050dbe457e3500a591ff2828562febb66f21bb4a02fa3e14d04b'),
 )
-# Previously pinned paths, only for the five stripped builds above.
+# Previously pinned paths, only for the six stripped builds above.
 REVIEW_EXTRA = tuple(pair for pair in dict.fromkeys((*TERM_IMAGES, *EDITION_IMAGES, *DIRECTORY_CLIPS))
                      if pair not in COVERAGE_MEDIA)
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2

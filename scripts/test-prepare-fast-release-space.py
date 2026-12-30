@@ -528,7 +528,7 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
 
-    assert helper.OLDER == helper.ENGLISH_BASELINE[0]
+    assert helper.OLDER == helper.COVERAGE_BASELINE[1] == "previous-5ef3149268356d9350e2aec255c9f1c191fbde48-52615672272-1"
     assert helper.ENGLISH_IMAGES == helper.EDITION_IMAGES
     assert len({p for p, _ in helper.EDITION_IMAGES}) == len(helper.EDITION_IMAGES) == 23
     assert helper.EDITION_IMAGES[:3] == helper.TERM_IMAGES[-3:]
@@ -575,7 +575,8 @@ with tempfile.TemporaryDirectory() as folder:
     live, releases, backups, protected, older, _ = fixture(root)
     device = live.stat().st_dev
     assert (helper.PROTECTED, helper.OLDER) == helper.COVERAGE_BASELINE
-    assert len(set(helper.COVERAGE_RETIRED)) == 5
+    assert len(set(helper.COVERAGE_RETIRED)) == 6
+    assert helper.COVERAGE_RETIRED[0] == helper.ENGLISH_BASELINE[0]
     assert not set(helper.COVERAGE_RETIRED).intersection(
         (helper.OLDER, helper.PROTECTED, *helper.DUPLICATE_RELEASES))
     reviewed = (*helper.COVERAGE_MEDIA, *helper.REVIEW_EXTRA)
@@ -1213,7 +1214,7 @@ with tempfile.TemporaryDirectory() as folder:
     root = Path(folder)
     live, releases, backups, protected, older, _ = fixture(root)
     assert set(helper.REVIEW_BOOKLETS) == {helper.SPRING_BASELINE[0], helper.TERM_BASELINE[0],
-                                           helper.EDITION_BASELINE[0], helper.OLDER}
+                                           helper.EDITION_BASELINE[0], helper.ENGLISH_BASELINE[0], helper.OLDER}
     assert helper.PROTECTED not in helper.REVIEW_BOOKLETS
     raw = b'illustrated exam fixture' * 512
     outputs = []
@@ -1254,6 +1255,6 @@ with tempfile.TemporaryDirectory() as folder:
         del before[str(paper.relative_to(root))]
         before[str(packed.relative_to(root))] = ('file', packed.read_bytes(), packed.stat().st_mode)
     assert snapshot(root) == before
-    checks.append('math-review-deployment-lossless-packing-only-in-four-verified-nonrunnable-releases')
+    checks.append('english-term-deployment-lossless-packing-only-in-five-verified-nonrunnable-releases')
 
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))
