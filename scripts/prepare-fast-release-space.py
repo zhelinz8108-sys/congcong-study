@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = 'ad3982104b3f576062d767da657d3ae8bd59e529'
-PROTECTED = 'previous-' + COMMIT + '-52610638159-1'
-OLDER = 'previous-4e791c6b2b975275cc3a642e7128541206ecdf9b-52588180059-1'
+COMMIT = '5ef3149268356d9350e2aec255c9f1c191fbde48'
+PROTECTED = 'previous-' + COMMIT + '-52615672272-1'
+OLDER = 'previous-ad3982104b3f576062d767da657d3ae8bd59e529-52610638159-1'
 # Activation of this stage was rolled back after the old navigation log marker
 # was retired. Its private receipt must confirm restoration of this exact build.
 SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'
@@ -214,12 +214,12 @@ EDITION_IMAGES = (
 # Six-lower English may reuse only the previously reviewed image fingerprints.
 ENGLISH_BASELINE = ('previous-ad3982104b3f576062d767da657d3ae8bd59e529-52610638159-1', EDITION_BASELINE[0])
 ENGLISH_IMAGES = EDITION_IMAGES
-# Only for the follow-up to the six-lower edition. None of the four
-# additionally reviewed directories is part of the general duplicate walk.
-# These fixed paths matched both independent retained originals in a
-# read-only check after the release was activated.
-COVERAGE_BASELINE = ('previous-ad3982104b3f576062d767da657d3ae8bd59e529-52610638159-1', EDITION_BASELINE[0])
-COVERAGE_RETIRED = (TERM_BASELINE[0], SPRING_BASELINE[0], DIRECTORY_BASELINE, SECTION_RELEASE_BASELINE)
+# The review follows the successful coverage deployment. None of these
+# stripped versions joins the general duplicate walk. Keep the actual pair
+# independently pinned so a future release cannot inherit this fallback.
+COVERAGE_BASELINE = ('previous-5ef3149268356d9350e2aec255c9f1c191fbde48-52615672272-1', ENGLISH_BASELINE[0])
+COVERAGE_RETIRED = (EDITION_BASELINE[0], TERM_BASELINE[0], SPRING_BASELINE[0], DIRECTORY_BASELINE, SECTION_RELEASE_BASELINE)
+REVIEW_BOOKLETS = (SPRING_BASELINE[0], TERM_BASELINE[0], EDITION_BASELINE[0], COVERAGE_BASELINE[1])
 COVERAGE_MEDIA = (
     (RETIRED_CLIP.with_name('continuous.m4a'), 'c0ee75fde0a4facd6f3436dea5e39effa8d19d80586b8aa47248307d9a9d89a3'),
     (RETIRED_CLIP.with_name('clip-19.m4a'), '0a4b227affd958b4591288128f642c4ea74cadcf7b5e88ecc2a188c032e4e514'),
@@ -248,6 +248,9 @@ COVERAGE_MEDIA = (
     (RETIRED_CLIP.with_name('clip-25.m4a'), 'db45f765085002cb55d3c29f0c835966222a9ebf5c7401c214bbb69f41d9e18e'),
     (RETIRED_CLIP.with_name('clip-18.m4a'), '7d21f67f0065050dbe457e3500a591ff2828562febb66f21bb4a02fa3e14d04b'),
 )
+# Previously pinned paths, only for the five stripped builds above.
+REVIEW_EXTRA = tuple(pair for pair in dict.fromkeys((*TERM_IMAGES, *EDITION_IMAGES, *DIRECTORY_CLIPS))
+                     if pair not in COVERAGE_MEDIA)
 TARGET_FREE = 5 * 1024**3 + 64 * 1024**2
 BUILD_HEADROOM = 4 * 1024**3
 UNMEASURED_UPLOAD_MARGIN = 256 * 1024**2
@@ -1004,10 +1007,14 @@ SPRING_PARTS = (
 
 
 def compact_spring_booklets(live, releases, backups, device, available, required, planned):
-    if (PROTECTED, OLDER) != SPRING_BASELINE:
+    if (PROTECTED, OLDER) == SPRING_BASELINE:
+        selected = (*SPRING_BOOKLETS, *SPRING_PARTS)
+    elif (PROTECTED, OLDER) == COVERAGE_BASELINE:
+        selected = REVIEW_BOOKLETS
+    else:
         return 0
     saved = 0
-    for release in (*SPRING_BOOKLETS, *SPRING_PARTS):
+    for release in selected:
         if available() >= required:
             break
         root = releases / release
@@ -1141,6 +1148,7 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
     if (PROTECTED, OLDER) == ENGLISH_BASELINE and capacity + directory_bytes < target - available():
         fixed.extend(ENGLISH_IMAGES)
         directory_credit = 0
+    review_extra = ()
     if (PROTECTED, OLDER) == COVERAGE_BASELINE and capacity + directory_bytes < target - available():
         # Only add stripped, receipted builds to the final, pinned file lookup.
         # Do not add them to the generated-file, duplicate or directory walks.
@@ -1155,7 +1163,8 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
             roots.append(retired)
             root_ids[retired] = identity(retired.stat())[:5]
         require(len({row[:2] for row in root_ids.values()}) == len(roots), 'Release directories must be distinct')
-        fixed.extend(pair for pair in COVERAGE_MEDIA if pair not in fixed)
+        review_extra = REVIEW_EXTRA
+        fixed.extend(pair for pair in (*COVERAGE_MEDIA, *review_extra) if pair not in fixed)
         directory_credit = 0
     for relative, digest in fixed:
         if capacity + directory_credit >= target - available():
@@ -1165,9 +1174,10 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
                 continue
             # The general plan already includes continuous.m4a in older
             # retired releases. Never count a file twice toward the budget.
-            if relative == CONTINUOUS_TRACK and not coverage_retired(older.name):
-                continue
-            if coverage_retired(older.name) and (relative, digest) not in COVERAGE_MEDIA:
+            if coverage_retired(older.name):
+                if (relative, digest) not in (*COVERAGE_MEDIA, *review_extra):
+                    continue
+            elif relative == CONTINUOUS_TRACK or (relative, digest) in review_extra:
                 continue
             try:
                 if not stripped_audio_release(older):

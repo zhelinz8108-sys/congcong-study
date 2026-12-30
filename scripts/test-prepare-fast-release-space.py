@@ -528,7 +528,7 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
 
-    assert (helper.PROTECTED, helper.OLDER) == helper.ENGLISH_BASELINE
+    assert helper.OLDER == helper.ENGLISH_BASELINE[0]
     assert helper.ENGLISH_IMAGES == helper.EDITION_IMAGES
     assert len({p for p, _ in helper.EDITION_IMAGES}) == len(helper.EDITION_IMAGES) == 23
     assert helper.EDITION_IMAGES[:3] == helper.TERM_IMAGES[-3:]
@@ -558,7 +558,8 @@ with tempfile.TemporaryDirectory() as directory:
     checks.append('six-lower-edition-only-confirmed-pins-and-retired-copy-removed-until-budget-met')
 
     write(retired / clips[0], 'synthetic second-term image')
-    with patch.object(helper, 'DUPLICATE_ROOTS', ()), patch.object(helper, 'ENGLISH_IMAGES', pins):
+    with patch.object(helper, 'DUPLICATE_ROOTS', ()), patch.object(helper, 'ENGLISH_IMAGES', pins), \
+            patch.object(helper, 'ENGLISH_BASELINE', (helper.PROTECTED, helper.OLDER)):
         for pair in (('wrong', helper.OLDER), (helper.PROTECTED, 'wrong')):
             with patch.object(helper, 'ENGLISH_BASELINE', pair):
                 expect_rejected(lambda: section_plan(True), root)
@@ -574,11 +575,13 @@ with tempfile.TemporaryDirectory() as folder:
     live, releases, backups, protected, older, _ = fixture(root)
     device = live.stat().st_dev
     assert (helper.PROTECTED, helper.OLDER) == helper.COVERAGE_BASELINE
-    assert len(set(helper.COVERAGE_RETIRED)) == 4
+    assert len(set(helper.COVERAGE_RETIRED)) == 5
     assert not set(helper.COVERAGE_RETIRED).intersection(
         (helper.OLDER, helper.PROTECTED, *helper.DUPLICATE_RELEASES))
-    assert len(dict(helper.COVERAGE_MEDIA)) == len(helper.COVERAGE_MEDIA) >= 2
-    for path, sha in helper.COVERAGE_MEDIA:
+    reviewed = (*helper.COVERAGE_MEDIA, *helper.REVIEW_EXTRA)
+    assert len(dict(reviewed)) == len(reviewed) >= 2
+    assert set(helper.REVIEW_EXTRA) <= set((*helper.EDITION_IMAGES, *helper.TERM_IMAGES, *helper.DIRECTORY_CLIPS))
+    for path, sha in reviewed:
         assert path.parent == helper.RETIRED_CLIP.parent and not helper.duplicate_allowed(path)
         assert helper.re.fullmatch(r'(m[12]-q[0-9]{2}\.png|clip-[0-9]{2}\.m4a|continuous\.m4a)', path.name)
         assert path != helper.RETIRED_CLIP and len(bytes.fromhex(sha)) == 32
@@ -1203,5 +1206,54 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'PROTECTED', 
         before[str(output.relative_to(base))] = ('file', output.read_bytes(), output.stat().st_mode)
     assert spring(paths[0:1]) == 0 and snapshot(base) == before
     checks.append('spring-both-stage-receipts-exact-rollback-pair-lossless-booklets-and-unrelated-files-preserved')
+
+with tempfile.TemporaryDirectory() as folder:
+    import gzip
+    import shutil
+    root = Path(folder)
+    live, releases, backups, protected, older, _ = fixture(root)
+    assert set(helper.REVIEW_BOOKLETS) == {helper.SPRING_BASELINE[0], helper.TERM_BASELINE[0],
+                                           helper.EDITION_BASELINE[0], helper.OLDER}
+    assert helper.PROTECTED not in helper.REVIEW_BOOKLETS
+    raw = b'illustrated exam fixture' * 512
+    outputs = []
+    for identity in helper.REVIEW_BOOKLETS:
+        retired = releases / identity
+        if retired == older:
+            shutil.rmtree(retired / 'node_modules')
+            for name in ('server', 'cache'):
+                shutil.rmtree(retired / '.next' / name)
+        else:
+            write(retired / '.next/BUILD_ID', 'build-' + identity[:18])
+            receipt = backups / ('before-main-' + identity.removeprefix('previous-')) / 'receipt.json'
+            write(receipt, json.dumps(dict(status='deployed', previousDirectory=str(retired),
+                                           commit=identity.split('-')[1], oldBuildId=helper.build_id(retired))))
+            receipt.chmod(0o600)
+        paper = retired / 'content/grade-six-reviews/math-final-pack-2.encrypted.json'
+        paper.parent.mkdir(parents=True)
+        paper.write_bytes(raw)
+        (paper.parent / 'different.encrypted.json').write_bytes(raw)
+        outputs.append(paper)
+
+    def pack_review(skip=()):
+        return helper.compact_spring_booklets(live, releases, backups, live.stat().st_dev, lambda: 0,
+                                              1 << 20, set(skip))
+
+    first = releases / helper.REVIEW_BOOKLETS[0]
+    (first / 'node_modules').mkdir()
+    expect_rejected(pack_review, root)
+    (first / 'node_modules').rmdir()
+    with patch.object(helper, 'COVERAGE_BASELINE', ('wrong', helper.OLDER)):
+        assert pack_review() == 0
+    before = snapshot(root)
+    assert pack_review(outputs) == 0 and snapshot(root) == before
+    assert pack_review() > 0 and pack_review() == 0
+    for paper in outputs:
+        packed = Path(str(paper) + '.gz')
+        assert gzip.decompress(packed.read_bytes()) == raw
+        del before[str(paper.relative_to(root))]
+        before[str(packed.relative_to(root))] = ('file', packed.read_bytes(), packed.stat().st_mode)
+    assert snapshot(root) == before
+    checks.append('math-review-deployment-lossless-packing-only-in-four-verified-nonrunnable-releases')
 
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))
