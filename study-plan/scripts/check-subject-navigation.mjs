@@ -73,7 +73,16 @@ export async function checkSubjectNavigation(base, headers) {
         assert.ok(lowerHome.includes('/math/six-lower/'+group),group);
         const html=await getLower('/'+group);
         if(group==='review'){
-          assert.ok(html.includes('珍贵的水资源')&&html.includes('营养午餐'));
+          const article = html.match(/<article class="atlas-article"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+          assert.ok(article?.includes('珍贵的水资源') && article.includes('营养午餐'));
+          assert.equal((article.match(/class="toc-row"/g) ?? []).length, 7);
+          assert.equal((article.match(/class="indexrow"/g) ?? []).length, 45);
+          assert.equal((article.match(/<details>/g) ?? []).length, 7);
+          assert.ok(article.includes('<mfrac>') && article.includes('千米/时'));
+          for (const [, target] of article.matchAll(/href="#([^"]+)"/g)) {
+            assert.ok(article.includes('id="' + target + '"'), 'Missing math review destination ' + target);
+          }
+          for (let i = 1; i <= 7; i++) assert.ok(article.includes('/math/six-lower/practice/' + i + '"'));
         }else{
           const total=group==='practice'?7:20;
           for(let n=1;n<=total;n++)assert.ok(html.includes('/math/six-lower/'+group+'/'+n+'"'));

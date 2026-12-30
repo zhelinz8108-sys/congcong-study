@@ -1,0 +1,116 @@
+/* Typography, reading width, navigation and lesson blocks come from math-atlas.css. */
+.lower-review .print-outline,
+.lower-review .print-answers {
+  display: none;
+}
+@media screen and (max-width: 74rem) {
+  .lower-review .atlas-site-nav { padding-top: 4rem; }
+}
+.lower-review .atlas-topic.review-contents {
+  padding-bottom: 0;
+}
+.lower-review .toc-row:last-child { border-bottom: none; }
+.lower-review .toc-row b { text-wrap: balance; }
+.lower-review p { text-wrap: pretty; }
+@media screen and (min-width: 42rem) {
+  .lower-review .review-contents .lead { text-wrap: balance; }
+}
+.lower-review .review-calculation,
+.lower-review .toc-row .unit,
+.lower-review .toc-row .pages {
+  white-space: nowrap;
+}
+.lower-review .worked figure {
+  margin: 0 auto .8rem;
+  border: 0;
+  border-radius: 0;
+  background: #fffefd;
+}
+.lower-review .worked figcaption {
+  border-radius: 0;
+  border-color: var(--rule);
+  background: #fffefd;
+  padding: .25rem .75rem;
+  font-weight: 650;
+}
+.lower-review .worked figcaption,
+.lower-review .worked button {
+  color: var(--clay);
+}
+.lower-review .worked svg[fill="#264c4a"],
+.lower-review .worked svg [fill="#264c4a"] { fill: var(--ink); }
+.lower-review .worked svg [stroke="#264c4a"] { stroke: var(--ink); }
+.lower-review .worked svg [stroke="#128470"] { stroke: var(--clay); }
+.lower-review .worked svg text[fill="#cc572d"] { fill: #80351e; }
+.lower-review .worked svg [fill="#bfe9df"] { fill: #efbf94; }
+.lower-review .worked svg [fill="#e3f4ee"] { fill: #f4e4cf; }
+.lower-review .worked svg [stroke="#aac4bf"] { stroke: #cfbda2; }
+.lower-review .testrow {
+  margin-top: 1.4rem;
+}
+.lower-review summary {
+  width: fit-content;
+  padding-block: .5rem;
+  font-weight: 650;
+  color: var(--clay);
+  cursor: pointer;
+}
+.lower-review .foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 0;
+}
+
+@media print {
+  body:has(.lower-review) > :is(footer, button),
+  .lower-review :is(.atlas-site-nav, footer, details, figcaption, dialog, #knowledge) {
+    display: none !important;
+  }
+  .lower-review {
+    background: white;
+    print-color-adjust: exact;
+  }
+  .lower-review .atlas-article {
+    width: 100%;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+  .lower-review .atlas-article .atlas-topic {
+    padding-block: 10pt;
+    break-inside: avoid;
+  }
+  .lower-review h1 { font-size: 20pt; }
+  .lower-review h2 { font-size: 15pt; margin: 3pt 0 5pt; }
+  .lower-review h3 { font-size: 12pt; }
+  .lower-review .stack { margin-top: 7pt; }
+  .lower-review .toc-row {
+    grid-template-columns: 6em 1fr auto;
+    min-height: 0;
+    padding: 8pt 0;
+    gap: 2pt;
+  }
+  .lower-review .print-outline {
+    display: block;
+    line-height: 1.85;
+    grid-column: 1 / -1;
+    font-size: 10pt;
+    color: var(--muted);
+  }
+  .lower-review .print-outline span { display: inline-block; }
+  .lower-review .print-outline span:not(:last-child)::after { content: " / "; margin-inline: .65em; }
+  .lower-review #t1,
+  .lower-review .print-answers {
+    break-before: page;
+    border-top: none;
+  }
+  .lower-review .worked, .lower-review .check { padding: 4pt 8pt; }
+  .lower-review .prompt { display: inline; }
+  .lower-review .worked > .tag { margin-right: .65em; }
+  .lower-review .worked > p:last-child { margin-top: 2pt; }
+  .lower-review .worked figure { margin: 4pt auto; }
+  .lower-review .worked figure svg { width: auto; max-width: 100%; max-height: 30mm; margin: auto; }
+  .lower-review .check, .lower-review .testrow { margin-top: 6pt; }
+  .lower-review .testrow { break-inside: avoid; padding: 5pt 0; }
+  .lower-review .print-answers { display: block; }
+}
