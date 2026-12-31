@@ -6,6 +6,8 @@ export function verifyChoicePaper(original,paper,number) {
   const {questions,keys}=paper;
   assert.deepEqual(questions.map(q=>q.sourceNumber).sort((a,b)=>a-b),Array.from({length:50},(_,i)=>i+1));
   assert.deepEqual(examGroupsFor(questions)[0],[0,25]);
+  const wholeChoices = questions.filter(q=>!q.grid && q.fields.length && q.fields.every(f=>f.options?.length));
+  assert.deepEqual(wholeChoices.map(q=>q.sourceNumber),questions.slice(0,25).map(q=>q.sourceNumber));
   const values={};
   for (const [i,q] of questions.entries()) {
     const source = original.questions[q.sourceNumber-1];
@@ -14,13 +16,16 @@ export function verifyChoicePaper(original,paper,number) {
     assert.deepEqual(q.grid,source.grid);
     assert.equal(keys[i].explanation,original.keys[q.sourceNumber-1].explanation);
     if (i<25) {
-      assert.equal(q.fields.length,1);
-      const [f]=q.fields;
-      assert.ok(f.kind==="choice" || (q.sourceNumber<=12 && f.kind==="multi"));
-      if (q.sourceNumber<=12) assert.deepEqual(f.options,source.fields[0].options);
-      else assert.equal(f.options.length,4);
-      assert.equal(new Set(f.options.map(x=>x.html)).size,f.options.length);
-      for(const pick of keys[i].values[0].split(",")) assert.equal(f.options.filter(o=>o.value===pick).length,1);
+      const preserved = source.fields.every(f=>f.options?.length);
+      if (preserved) assert.equal(q.fields.length,source.fields.length);
+      else assert.equal(q.fields.length,1);
+      for (const [j,f] of q.fields.entries()) {
+        assert.ok(f.kind==="choice" || f.kind==="multi");
+        if (preserved) assert.deepEqual(f.options,source.fields[j].options);
+        else assert.equal(f.options.length,4);
+        assert.equal(new Set(f.options.map(x=>x.html)).size,f.options.length);
+        for(const pick of keys[i].values[j].split(",")) assert.equal(f.options.filter(o=>o.value===pick).length,1);
+      }
     }
     q.fields.forEach((f,j)=>{ assert.ok(!(f.id in values)); values[f.id]=keys[i].values[j]; });
   }

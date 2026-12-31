@@ -103,7 +103,8 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
     if(number>=7) {
       const choices=article.slice(article.indexOf('<section id="part-1"'),article.indexOf('<section id="part-2"'));
       assert.equal((choices.match(/<li id="q/g)??[]).length,25);
-      assert.equal((choices.match(/class="exam-field answers-choice"/g)??[]).length,25);
+      const entries=[...choices.matchAll(/<li id="q\d+"[\s\S]*?<\/li>/g)];
+      assert.equal(entries.filter(([q])=>q.includes('class="exam-field answers-choice"') && !q.includes('class="exam-field written"')).length,25);
     }
     if (number >= 6) {
       assert.match(focus, /综合探究/);

@@ -319,7 +319,7 @@ with tempfile.TemporaryDirectory() as folder:
         helper.prepare_cache(releases, data, device, lambda: helper.DATA_FLOOR - 1)
         assert recover.call_args.kwargs['target'] == helper.DATA_FLOOR
         helper.prepare_cache(releases, data, device, lambda: 10 * 1024**3 - 1)
-        assert 'target' not in recover.call_args.kwargs
+        assert recover.call_args.kwargs['target'] == helper.DATA_FLOOR
         first.unlink()
         full_reserve()
     checks.append('measured-last-review-includes-every-block-and-both-margins-only-for-verified-archive-links')

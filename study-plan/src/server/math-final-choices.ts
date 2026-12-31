@@ -81,7 +81,14 @@ function revisedQuestion(q: ExamQuestion, key: PaperKey, position: number, seat:
 // original explanations and the 12 original choices come from the published paper.
 export function halfChoicePaper(paper: ExamPaper, number: number): ExamPaper {
   if (paper.questions.length !== 50 || paper.keys.length !== 50) throw new Error("Expected a whole final paper");
-  const selected = new Map<number, NonNullable<ReturnType<typeof revisedQuestion>>>();
+  const selected = new Map<number, {question:ExamQuestion;key:PaperKey}>();
+  // Some investigations already require only selecting answers. Count each whole
+  // exercise once; a choice paired with a written response remains an investigation.
+  paper.questions.forEach((q,idx)=>{
+    if (idx>=12 && !q.grid && q.fields.length && q.fields.every(f=>f.options?.length)) {
+      selected.set(idx,{question:q,key:paper.keys[idx]});
+    }
+  });
   const quotas = [7,3,3];
   const pools = [1,2,3].map((group)=>{
     const [start,end] = finalExamGroups[group];
@@ -99,7 +106,7 @@ export function halfChoicePaper(paper: ExamPaper, number: number): ExamPaper {
       if (row) { selected.set(idx,row); added++; }
     }
   }
-  pools.forEach((indices,i)=>take(indices,quotas[i]));
+  pools.forEach((indices,i)=>take(indices,Math.max(0,quotas[i]-indices.filter(idx=>selected.has(idx)).length)));
   for (const indices of pools) take(indices,13-selected.size);
   if (selected.size !== 13) throw new Error("Insufficient suitable choice questions in final paper "+number);
   const sections = finalExamGroups.map(([a,b],section)=>Array.from({length:b-a},(_,i)=>({idx:a+i,section})));

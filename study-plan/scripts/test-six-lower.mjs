@@ -321,3 +321,17 @@ for(let n=7;n<=20;n++){
   verifyChoicePaper(source,halfChoicePaper(source,n),n);
 }
 console.log("Verified all 14 new final papers and their original grading inputs.");
+
+// A selection-only investigation and a mixed written/selection investigation
+// both contain option lists, but only the former belongs to the choice section.
+const mixedPaper=structuredClone(currentBook("final",7));
+for (const index of [28,29]) {
+  const q=mixedPaper.questions[index], key=mixedPaper.keys[index];
+  const original=mixedPaper.questions[0].fields[0];
+  if (index===28) { q.fields=[{...original,id:"existing-choice"}]; key.values=[mixedPaper.keys[0].values[0]]; }
+  else { q.fields=[{...original,id:"mixed-choice"},{id:"mixed-number",label:"数量",kind:"number"}]; key.values=[mixedPaper.keys[0].values[0],"7"]; }
+}
+const grouped=halfChoicePaper(mixedPaper,7);
+verifyChoicePaper(mixedPaper,grouped,7);
+assert.ok(grouped.questions[0].section===0 && grouped.questions.find(q=>q.sourceNumber===29).section===0);
+assert.notEqual(grouped.questions.find(q=>q.sourceNumber===30).section,0);

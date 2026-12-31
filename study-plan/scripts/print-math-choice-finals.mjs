@@ -23,8 +23,8 @@ export function printable(paper,number,solutions,font,term="六上") {
     const rows=paper.questions.slice(a,b).map((q,j)=>{
       const n=a+j+1,key=paper.keys[n-1];
       const figure=q.figure ?? (term==="六上" && number<=10 ? renderQuestionFigure({stem:q.stem}).match(/<svg\b[\s\S]*?<\/svg>/)?.[0] : "");
-      const controls=q.fields.map(f=>f.options ? '<div class="opts">'+f.options.map(o=>'<span><b>'+esc(o.value)+'.</b> '+formatChoiceFractions(o.html)+'</span>').join('')+'</div>' : '<span class="blank">'+esc(f.label)+' ______ '+esc(f.unit??"")+'</span>').join("");
-      return '<article><div class="stem"><b>'+n+'.</b> '+q.stem+'</div>'+(figure ? '<figure>'+figure+'</figure>':'')+(q.choiceHint ? '<small>'+esc(q.choiceHint)+'</small>':'')+
+      const controls=q.fields.map(f=>f.options ? (f.label && f.label!=="选择答案" ? "<small>"+esc(f.label)+"</small>" : "")+'<div class="opts">'+f.options.map(o=>'<span><b>'+esc(o.value)+'.</b> '+formatChoiceFractions(o.html)+'</span>').join('')+'</div>' : '<span class="blank">'+esc(f.label)+' ______ '+esc(f.unit??"")+'</span>').join("");
+      return '<article data-section="'+i+'"><div class="stem"><b>'+n+'.</b> '+q.stem+'</div>'+(figure ? '<figure>'+figure+'</figure>':'')+(q.choiceHint ? '<small>'+esc(q.choiceHint)+'</small>':'')+
         (solutions ? '<p><b>答案　</b>'+key.answer+'</p><p><b>解析　</b>'+key.explanation+'</p>'+(key.figure?'<figure>'+key.figure+'</figure>':'') : controls+(i>=2?'<div class="work"></div>':''))+'</article>';
     }).join("");
     return '<section><h2>'+sectionNames[i]+'　'+(b-a)+' 题 · '+2*(b-a)+' 分</h2>'+rows+'</section>';
@@ -50,7 +50,11 @@ export async function withPrintPage(render) {
       await page.setContent(printable(paper,n,solutions,font,term),{waitUntil:"load"});
       await page.evaluate(()=>document.fonts.ready.then(()=>true));
       assert.equal(await page.$$eval("article",els=>els.length),50);
-      if (!solutions) assert.equal(await page.$$eval("article .opts",els=>els.length),25);
+      if (!solutions) {
+        const count=await page.$$eval("article",items=>items.filter(q=>q.querySelector(".opts") && !q.querySelector(".blank")).length);
+        assert.equal(count,25);
+        assert.equal(await page.$$eval('article[data-section="0"]',items=>items.filter(q=>q.querySelector(".opts") && !q.querySelector(".blank")).length),25);
+      }
       return Buffer.from(await page.pdf({format:"A4",preferCSSPageSize:true,printBackground:true,tagged:false,
         displayHeaderFooter:true,headerTemplate:"<span></span>",footerTemplate:'<div style="width:100%;text-align:center;font:9px sans-serif"><span class="pageNumber"></span> / <span class="totalPages"></span></div>'}));
     });
