@@ -23,6 +23,13 @@ for(let n=1;n<=44;n++) {
 }
 assert.equal(examAtRoute("45"),null);
 assert.equal(examAtRoute("41","5"),null);
+// The same problem can occur under different source IDs with minor edits.
+// Flag repeated numeric choice sets and repeated groups of diagrams for review.
+const signatures=new Map();
+function checkUnique(key,id) {
+  assert.ok(!signatures.has(key), "Check possible duplicate: "+signatures.get(key)+" / "+id);
+  signatures.set(key,id);
+}
 const papers=[];
 for(let k=1;k<=4;k++) {
   assert.equal(examEdition(40+k),6);
@@ -34,6 +41,13 @@ for(let k=1;k<=4;k++) {
     const q={...raw.get(id),...native.get(id)};
     const original=JSON.stringify(q.native.blocks);
     stems.push(original);
+    const diagrams=q.native.blocks.filter(b=>b.type==="diagram").map(b=>JSON.stringify(b.shapes)).sort();
+    if(diagrams.length) checkUnique("figures:"+JSON.stringify(diagrams),id);
+    if (i<25 && q.inputs[0].kind==="choice") {
+      const body=JSON.stringify(q.native.blocks.filter(b=>b.type==="paragraph")).normalize("NFKC");
+      const numbers=body.match(/\d+(?:\.\d+)?/g)??[];
+      if(numbers.length>=4) checkUnique("choice:"+numbers.join(","),id);
+    }
     chapters.add(q.chapter);
     difficulty[q.difficulty-1]++;
     if (i<25 && q.inputs[0].kind!=="choice") {
