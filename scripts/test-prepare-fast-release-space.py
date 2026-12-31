@@ -528,8 +528,8 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
 
-    assert helper.PROTECTED == "previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1"
-    assert helper.OLDER == "previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1"
+    assert helper.PROTECTED == "previous-e59439b035269331b3d84441470856453bd20349-53036844860-1"
+    assert helper.OLDER == "previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1"
     assert helper.COVERAGE_BASELINE[1] == "previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1"
     assert helper.ENGLISH_IMAGES == helper.EDITION_IMAGES
     assert len({p for p, _ in helper.EDITION_IMAGES}) == len(helper.EDITION_IMAGES) == 23
@@ -1265,8 +1265,8 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, "PROTECTED", 
 # The disposable print inventory is bound to one retired build and its exact
 # deployment manifest. Temporary fixtures replace the digest, never production files.
 assert helper.PRINT_BASELINE == (helper.PROTECTED, helper.OLDER)
-assert helper.PRINT_MANIFEST == '758c730b511e7701dbc5df7f641b1d80ead93adb0dc8289838df86fff6459ece'
-assert helper.PRINT_COMMIT == '7654a6f44172747e077bb8a0a99f80380efade14'
+assert helper.PRINT_MANIFEST == '73fa54f449c535a2658880f5b5621c6b71730671d01092a79713f3632b5e57a2'
+assert helper.PRINT_COMMIT == 'f58592918f1ce477a16a5183d1ea645e282aa0ce'
 assert not set(helper.PRINT_DUPLICATES).intersection((*helper.PRINT_BASELINE, *helper.DUPLICATE_RELEASES))
 with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_inactive'), \
         patch.object(helper, 'PRINT_OWNER', os.getuid()):
@@ -1277,18 +1277,18 @@ with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_in
     manifest = older / 'src/data/math-final-choice-print.json'
     write(manifest, json.dumps({
         'assets': [{'id': 'math-choice-print-' + kind, 'parts': 2}
-                   for kind in ('student', 'answers', 'pack')],
+                   for kind in ('student', 'answers', 'pack')] + [{'id': 'math-source-assessment', 'parts': 1}],
         'papers': [{'number': n, 'files': {} if n < 7 else {
             key: {'id': f'math-choice-paper-{n}-{key}', 'parts': 1} for key in ('student', 'answers')
-        }} for n in range(1, 41)]
+        }} for n in range(1, 45)]
     }))
     pin = helper.hashlib.sha256(manifest.read_bytes()).hexdigest()
     review = older / 'content/grade-six-reviews'
     chosen = [review / (name + '.encrypted.json') for name in
-              ('math-choice-print-pack-2', 'math-choice-paper-10-answers', 'math-choice-paper-40-student')]
+              ('math-choice-print-pack-2', 'math-choice-paper-10-answers', 'math-choice-paper-44-student')]
     keep = [review / (name + '.encrypted.json') for name in
             ('math-final-original', 'math-final-assessment', 'math-final-student', 'math-choice-print-pack-3',
-             'math-choice-paper-6-student', 'math-choice-paper-41-answers', 'math-choice-print-assessment')]
+             'math-choice-paper-6-student', 'math-choice-paper-45-answers', 'math-source-assessment', 'math-choice-print-assessment')]
     for item in [*chosen, *keep]:
         write(item, helper.PRINT_HEADER.decode() + '"synthetic":true}')
         item.chmod(0o600)
@@ -1345,7 +1345,7 @@ with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_in
             write(directory / 'content/shared.txt', 'third checked copy')
         write(retired / 'content/unique.txt', 'unique')
         files.append(retired / 'content/shared.txt')
-    assert len(files) == 2
+    assert len(files) == 3
     targets = [p['paths'][0] for p in helper.duplicate_plan(live, releases, live.stat().st_dev)[0]] + files
     budget = sum(path.stat().st_blocks * 512 for path in targets)
     def extra():
@@ -1365,6 +1365,29 @@ with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_in
     for path in targets:
         del before[str(path.relative_to(root))]
     assert snapshot(root) == before
-    checks.append('two-stripped-predecessors-require-private-receipts-and-two-independent-retained-copies')
+    checks.append('three-stripped-predecessors-require-private-receipts-and-two-independent-retained-copies')
+
+with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'assert_inactive'):
+    root = Path(folder)
+    live, releases, backups, protected, older, _ = fixture(root)
+    selected = older / 'content/grade-six-reviews/math-final-student.encrypted.json'
+    untouched = ['math-final-assessment', 'math-final-original', 'math-source-assessment', 'math-choice-print-student']
+    for name in untouched:
+        write(selected.with_name(name + '.encrypted.json'), 'preserve' * 3000)
+    write(selected, 'test' * 4096)
+    def compact(skip=()):
+        return helper.compact_spring_booklets(live, releases, backups, live.stat().st_dev, lambda: 0, 1, set(skip))
+    expect_rejected(compact, root)
+    shutil.rmtree(older / 'node_modules')
+    shutil.rmtree(older / '.next/server')
+    shutil.rmtree(older / '.next/cache')
+    before = snapshot(root)
+    assert compact([selected]) == 0 and snapshot(root) == before
+    assert compact() > 0
+    packed = Path(str(selected) + '.gz')
+    assert gzip.decompress(packed.read_bytes()) == before.pop(str(selected.relative_to(root)))[1]
+    before[str(packed.relative_to(root))] = ('file', packed.read_bytes(), packed.stat().st_mode)
+    assert snapshot(root) == before
+    checks.append('only-verified-retired-print-exports-packed-source-and-assessments-preserved')
 
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))
