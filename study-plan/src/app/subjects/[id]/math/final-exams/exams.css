@@ -183,3 +183,16 @@ body:has(.answer-sheet-dialog[open]) {overflow:hidden;}
 }
 
 .exam-sheet .choice-order { margin: .5rem 0; font-size: .9rem; color: #624632; }
+
+.exam-source { color:var(--muted); margin:0 0 .7rem; font-size:.83rem; }
+.exam-stem .bank-row { display:block; margin:.28rem 0; }
+.exam-stem .bank-chart { display:block; margin:.75rem auto; overflow:auto; max-width:100%; }
+.exam-stem .bank-chart svg { display:block; margin:auto; max-width:100%; height:auto; }
+.exam-stem .bank-chart table { border-collapse:collapse; font-size:.9em; }
+.exam-stem .bank-chart td { padding:.3rem .5rem; border:1px solid #ab9982; }
+.exam-stem .bank-slot { border-bottom:1px solid; display:inline-block; text-align:center; min-width:2.5em; font-size:.82em; color:var(--clay); }
+.source-stem .bank-row math, .exam-source ~ .exam-feedback math { font-size:1.08em; }
+.exam-source ~ .exam-inputs .exam-option > span, .source-stem .bank-row { min-width:0; max-width:100%; overflow-x:auto; }
+.exam-source ~ .exam-inputs .exam-option > span { padding:.1rem 0; }
+.source-stem .bank-row { padding:.12em 0; }
+.source-stem figure { font-size:1rem; font-weight:400; }

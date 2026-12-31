@@ -528,7 +528,9 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
 
-    assert helper.OLDER == helper.COVERAGE_BASELINE[1] == "previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1"
+    assert helper.PROTECTED == "previous-7654a6f44172747e077bb8a0a99f80380efade14-53011119138-1"
+    assert helper.OLDER == helper.COVERAGE_BASELINE[0]
+    assert helper.COVERAGE_BASELINE[1] == "previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1"
     assert helper.ENGLISH_IMAGES == helper.EDITION_IMAGES
     assert len({p for p, _ in helper.EDITION_IMAGES}) == len(helper.EDITION_IMAGES) == 23
     assert helper.EDITION_IMAGES[:3] == helper.TERM_IMAGES[-3:]
@@ -570,7 +572,9 @@ with tempfile.TemporaryDirectory() as directory:
         assert snapshot(root) == before
     checks.append('english-spring-requires-both-verified-releases-and-never-changes-retained-originals')
 
-with tempfile.TemporaryDirectory() as folder:
+# Exercise the pinned previous release only in its original fixture.
+assert (helper.PROTECTED, helper.OLDER) != helper.COVERAGE_BASELINE
+with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'COVERAGE_BASELINE', (helper.PROTECTED, helper.OLDER)):
     root = Path(folder)
     live, releases, backups, protected, older, _ = fixture(root)
     device = live.stat().st_dev
@@ -1208,7 +1212,8 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'PROTECTED', 
     assert spring(paths[0:1]) == 0 and snapshot(base) == before
     checks.append('spring-both-stage-receipts-exact-rollback-pair-lossless-booklets-and-unrelated-files-preserved')
 
-with tempfile.TemporaryDirectory() as folder:
+with tempfile.TemporaryDirectory() as folder, patch.object(helper, "PROTECTED", helper.COVERAGE_BASELINE[0]), \
+        patch.object(helper, "OLDER", helper.COVERAGE_BASELINE[1]), patch.object(helper, "COMMIT", helper.COVERAGE_BASELINE[0].split("-")[1]):
     import gzip
     import shutil
     root = Path(folder)

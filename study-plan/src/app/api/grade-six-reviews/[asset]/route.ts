@@ -19,7 +19,7 @@ async function serve(request: NextRequest, context: Context) {
   if (/^math-final-(?:answers(?:-\d+)?|pack)$/.test(id)) {
     headers.set("Cache-Control", "private, no-store");
     const student = parseStudentProfileCookie(request.cookies.get(STUDENT_PROFILE_COOKIE)?.value).id;
-    if (!mayDownloadExam(id, await examSummary(student,false,false,prior ? 4 : 5))) return new Response(null, { status: 403, headers });
+    if (!mayDownloadExam(id, await examSummary(student,false,false,prior ? 4 : 5),prior)) return new Response(null, { status: 403, headers });
   }
   const asset = await openReviewDownload(id, prior);
   if (!asset) return new Response(null, { status: 404, headers });

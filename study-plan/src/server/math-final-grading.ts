@@ -1,6 +1,7 @@
+import { gradeBankFinalAnswers, type BankRule } from "@/lib/grade6-bank-grader";
 import { finalExamQuestionPoints, readPath, readPoint, type ExamField, type ExamQuestion, type ExamValues, type GridPoint } from "@/lib/math-final-exams";
 
-export type PaperKey = { values: string[]; answer: string; explanation: string; figure?: string; rule?: "rectangle" | "shortestPath" | "triangleRow" };
+export type PaperKey = { bank?: { rules: BankRule[]; fractionGroups?: { numeratorId: string; denominatorId: string }[] }; values: string[]; answer: string; explanation: string; figure?: string; rule?: "rectangle" | "shortestPath" | "triangleRow" };
 export type ExamPaper = { questions: ExamQuestion[]; keys: PaperKey[] };
 export type ExamGrade = { correct: boolean[]; score: number };
 export class ExamInputError extends Error {}
@@ -109,6 +110,7 @@ export function fieldCorrect(field: ExamField, raw: string, expected: string) {
 export function gradeExam(paper: ExamPaper, values: ExamValues): ExamGrade {
   const correct = paper.questions.map((question, n) => {
     const key = paper.keys[n];
+    if (key.bank) return gradeBankFinalAnswers(null, values, key.bank.rules, key.bank.fractionGroups).outcome === "correct";
     return question.fields.every((field, i) => {
       const raw = values[field.id];
       if (key.rule === "triangleRow" && i === 0) { const p = readPoint(raw); return !!p && p[0] >= 0 && p[0] <= 8 && p[1] === 6; }

@@ -1,7 +1,7 @@
 """Recover only verified, unneeded npm content-addressed download objects.
 
-Current package-lock objects, cache indexes, logs, dependencies and learner
-files are never candidates. Production paths and recovery limits are fixed.
+Installed dependencies, production downloads, cache indexes, logs and learner
+files are never candidates. Two pinned, retired build downloads are a last resort. Production paths and recovery limits are fixed.
 """
 import argparse
 import base64
@@ -207,6 +207,27 @@ def collect_candidates(cache_descriptor, owner, protected):
     return sorted(candidates, key=lambda candidate: (candidate['modified'], candidate['parts']))
 
 
+# These two registry tarballs are for the isolated print worker and a
+# musl-only compiler. Neither is installed in the running glibc deployment
+# (retire-final-print-tools.py). npm ci can fetch both with lock integrity.
+# Restrict the fallback to this audited lock and exact public tarballs.
+PRINT_LOCK = '133266341224f8d6f97cb168300ae79d8ec035826656e8aba231ba4ef39ea872'
+PRINT_DOWNLOADS = tuple(base64.b64decode(value, validate=True).hex() for value in (
+    '2d8Sa5sZDOBtsPFZs4PonzFU6Od5uVLWofba7ZbUVVIBk6mDnimAtyYoU8RK9JfgUJYolBRJWRaAL7lmATh8xA==',
+    '/6I7uQTRhRDD2/gGPQ1Gkf+Dqk0RYDACPJDZfSzz0OWk4JmUTonNHPXbrn6UIklOHlnDLf8xAAzkOZKB/cJpLA==',
+))
+
+
+def retired_print_downloads(package_lock, lock_digest):
+    if package_lock != PACKAGE_LOCK or lock_digest != PRINT_LOCK or not os.confstr('CS_GNU_LIBC_VERSION'):
+        return ()
+    modules = PACKAGE_LOCK.parent / 'node_modules'
+    no_longer_installed = ('@next/swc-linux-x64-musl', '@sparticuz/chromium')
+    if not modules.is_dir() or any(os.path.lexists(modules / name) for name in no_longer_installed):
+        return ()
+    return PRINT_DOWNLOADS
+
+
 def recover_cache(cache, package_lock, available, owner=OWNER, target=TARGET_FREE,
                   maximum=MAX_RECOVERY, device=None):
     """Parameters permit synthetic tests; the CLI always uses fixed paths."""
@@ -225,6 +246,17 @@ def recover_cache(cache, package_lock, available, owner=OWNER, target=TARGET_FRE
         candidates = collect_candidates(descriptor, owner, protected)
         selected, allocated = [], 0
         needed = target - initial
+        excluded = protected
+        if sum(row['allocated'] for row in candidates) < needed:
+            allowed = retired_print_downloads(package_lock, lock_digest)
+            excluded = protected.difference(allowed)
+            for digest in allowed:
+                if digest not in protected:
+                    continue
+                parts = ('content-v2', 'sha512', digest[:2], digest[2:4], digest[4:])
+                candidate = inspect_object(descriptor, parts, owner, excluded)
+                if candidate:
+                    candidates.append(candidate)
         for candidate in candidates:
             if allocated + candidate['allocated'] > maximum:
                 continue
@@ -238,7 +270,7 @@ def recover_cache(cache, package_lock, available, owner=OWNER, target=TARGET_FRE
         # Complete planning and verification precede any deletion. A changed
         # object, lock or cache directory causes a stop without starting cleanup.
         for candidate in selected:
-            current = inspect_object(descriptor, candidate['parts'], owner, protected)
+            current = inspect_object(descriptor, candidate['parts'], owner, excluded)
             require(current is not None and current['signature'] == candidate['signature'],
                     'Planned download-cache object changed; no objects were removed')
         current_protected, current_signature, current_digest = read_package_lock(package_lock)

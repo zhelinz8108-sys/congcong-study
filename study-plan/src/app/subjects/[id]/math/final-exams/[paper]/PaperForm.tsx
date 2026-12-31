@@ -18,6 +18,14 @@ export function ExamFigure({ html, zoom, caption }: { html: string; zoom: boolea
   </ZoomableFigure>;
 }
 
+function SourceStem({ html }: { html: string }) {
+  // Standalone charts can be interleaved with several subquestions.
+  const parts = html.split(/(<span class="bank-chart"><svg\b[\s\S]*?<\/svg><\/span>)/);
+  return <div className="exam-stem source-stem">{parts.map((part, i) => !part ? null : i % 2
+    ? <ExamFigure key={i} html={part} zoom caption="题目示意图" />
+    : <div key={i} dangerouslySetInnerHTML={{ __html: part }} />)}</div>;
+}
+
 export function Field({ field, value, locked, change, fractions = false }: { fractions?: boolean; field: ExamField; value: string; locked: boolean; change: (v: string) => void }) {
   const id = "field-" + field.id;
   if (field.options) {
@@ -148,7 +156,8 @@ export default function PaperForm({ number, legacy = false, student, initial, qu
               if (onlyWrong && mark?.correct) return null;
               return <li id={"q"+n} key={n} value={n} tabIndex={-1} hidden={!result && n !== current+1}>
                 <div className="question-line"><span>第 <b>{String(n).padStart(2,"0")}</b> 题</span><i/> {sections[k]}<small>2 分</small></div>
-                <div className="exam-stem" dangerouslySetInnerHTML={{ __html: question.stem }} />
+                {question.sourcePage && <p className="exam-source">{question.sourcePage}</p>}
+                {question.sourcePage ? <SourceStem html={question.stem} /> : <div className="exam-stem" dangerouslySetInnerHTML={{ __html: question.stem }} />}
                 {question.grid ? <ExamDrawing question={question} values={values} locked={locked} change={draft.change} />
                   : question.figure ? <ExamFigure html={question.figure} zoom={zoomFigures} />
                   : !lower && number <= 10 ? <QuestionFigure stem={question.stem} /> : null}

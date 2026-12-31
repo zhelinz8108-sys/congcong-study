@@ -7,7 +7,7 @@ import AdmZip from "adm-zip";
 import choicePrint from "@/data/math-final-choice-print.json";
 import assets from "@/data/grade-six-reviews.json";
 import index from "@/data/math-atlas-index.json";
-import { finalExamNumber } from "@/lib/math-final-exams";
+import { finalExamNumber, displayExamNumber } from "@/lib/math-final-exams";
 import { ReviewFileCache, reviewStream } from "./review-file-cache";
 import { decryptEnglishSixKnowledge } from "./english-six-knowledge-envelope";
 
@@ -87,6 +87,12 @@ export function getSchoolGrammarPages() {
 // Reuse the ZIP index only while its verified bytes are reachable.
 const archives = new WeakMap<Buffer, AdmZip>();
 
+export function sourceAssessment() {
+  const asset = (choicePrint.assets as ReviewFile[]).find(item => item.id === "math-source-assessment");
+  if (!asset) throw new Error("Source paper edition missing");
+  return asset;
+}
+
 export async function openReviewDownload(id: string, prior = false) {
   const current = (kind:string):ReviewFile => {
     const asset = (choicePrint.assets as ReviewFile[]).find(a=>a.id==="math-choice-print-"+kind);
@@ -104,14 +110,14 @@ export async function openReviewDownload(id: string, prior = false) {
   }
   const match = /^math-final-(student|answers)-(\d+)$/.exec(id);
   const number = match && finalExamNumber(match[2]);
-  if (!match || !number) return null;
+  if (!match || !number || (prior && number > 40)) return null;
 
   if (!prior && number>=7) {
     const paper=(choicePrint.papers as {number:number;files:Record<string,ReviewFile>}[]).find(p=>p.number===number);
     const asset=paper?.files[match[1]];
     if (!asset) throw new Error("Missing individual revised print edition");
     const file=await openReviewFile(asset);
-    return { filename:`第${String(number).padStart(2,"0")}卷-${match[1]==="student"?"学生卷":"答案解析"}.pdf`,
+    return { filename:`第${String(displayExamNumber(number)).padStart(2,"0")}卷-${match[1]==="student"?"学生卷":"答案解析"}.pdf`,
       type:"application/pdf",length:file.length,stream:(start:number,end:number)=>reviewStream(file.parts,start,end)};
   }
   // Serve the original individual PDFs directly from the verified print bundle.

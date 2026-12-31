@@ -4,9 +4,9 @@ import type { PoolClient } from "pg";
 import { pool } from "@/lib/db";
 import originalAsset from "@/data/math-final-original.json";
 import assessmentAsset from "@/data/math-final-assessment.json";
-import { examEdition, finalExamNames, hasOriginalExam, isSprintExam, questionAnswered, type ExamState, type ExamValues, type ExamSummary } from "@/lib/math-final-exams";
+import { examEdition, examTitle, isSourceExam, finalExamOrder, finalExamNames, hasOriginalExam, isSprintExam, questionAnswered, type ExamState, type ExamValues, type ExamSummary } from "@/lib/math-final-exams";
 import { halfChoicePaper } from "./math-final-choices";
-import { readReviewFile } from "./grade-six-reviews";
+import { readReviewFile, sourceAssessment } from "./grade-six-reviews";
 import { gradeExam, type ExamGrade, type ExamPaper } from "./math-final-grading";
 
 // The previous edition only contains papers 11–30. Keep its keys paired
@@ -15,13 +15,14 @@ const books = new Map<string, Promise<ExamPaper[]>>();
 const choiceBooks = new Map<number, ExamPaper>();
 export async function getExamPaper(number: number, legacy = false, prior = false) {
   const original = hasOriginalExam(number) && legacy;
-  const asset = original ? originalAsset : assessmentAsset;
-  const offset = original ? 10 : 0;
+  const imported = isSourceExam(number);
+  const asset = imported ? sourceAssessment() : original ? originalAsset : assessmentAsset;
+  const offset = imported ? 40 : original ? 10 : 0;
   let book = books.get(asset.id);
   if (!book) {
     book = readReviewFile(asset).then(bytes => {
       const papers: ExamPaper[] = JSON.parse(brotliDecompressSync(bytes, { maxOutputLength: 5_000_000 }).toString("utf8"));
-      if (papers.length !== (original ? 20 : finalExamNames.length) || papers.some(p => p.questions.length !== 50 || p.keys.length !== 50)) {
+      if (papers.length !== (imported ? 4 : original ? 20 : finalExamNames.length) || papers.some(p => p.questions.length !== 50 || p.keys.length !== 50)) {
         throw new Error("Invalid final exam edition");
       }
       return papers;
@@ -37,6 +38,7 @@ export async function getExamPaper(number: number, legacy = false, prior = false
 // Only fixed SQL identifiers are used. Old releases can continue to read
 // the original table during rollout or rollback without seeing new answers.
 function examTable(number: number, legacy: boolean, prior = false) {
+  if (isSourceExam(number)) return "math_final_papers_v6";
   if (examEdition(number, legacy, prior) === 5) return "math_final_papers_v5";
   return examEdition(number, legacy, prior) === 4 ? "math_final_papers_v4" : "math_final_papers";
 }
@@ -58,16 +60,17 @@ async function summaries(student: string, includeProgress: boolean, first: numbe
 }
 export async function examSummary(student: string, includeProgress = false, legacy = false, edition?: 4 | 5): Promise<ExamSummary[]> {
   if (legacy) return summaries(student, includeProgress, 11, 30, true);
-  const [base, sixth, old, current] = await Promise.all([
+  const [base, sixth, old, current, source] = await Promise.all([
     summaries(student, includeProgress, 1, 5, false),
     summaries(student, includeProgress, 6, 6, false),
     edition === 5 ? [] : summaries(student, includeProgress, 7, 40, false, true),
     edition === 4 ? [] : summaries(student, includeProgress, 7, 40, false),
+    edition === 4 ? [] : summaries(student, includeProgress, 41, 44, false),
   ]);
-  return [...new Map([...base,...sixth,...old,...current].map(row=>[row.paper,row])).values()];
+  return [...new Map([...base,...sixth,...old,...current,...source].map(row=>[row.paper,row])).values()];
 }
-export function mayDownloadExam(id: string, rows: SummaryRow[]) {
-  if (id === "math-final-pack" || id === "math-final-answers") return rows.filter(row => row.score !== null).length === finalExamNames.length;
+export function mayDownloadExam(id: string, rows: SummaryRow[], prior = false) {
+  if (id === "math-final-pack" || id === "math-final-answers") return finalExamOrder.every(n => (prior && isSourceExam(n)) || rows.some(row => row.paper === n && row.score !== null));
   return rows.some(row => row.score !== null && id === `math-final-answers-${row.paper}`);
 }
 function stateFromRow(row: RecordRow | undefined, paper: ExamPaper): ExamState {
@@ -130,6 +133,9 @@ async function prepareTable() {
       await client.query(`CREATE TABLE IF NOT EXISTS math_final_papers_v5 (
         LIKE math_final_papers INCLUDING INDEXES, CHECK (paper BETWEEN 7 AND 40),
         CHECK ((grade IS NULL) = (submitted_at IS NULL)))`);
+      await client.query(`CREATE TABLE IF NOT EXISTS math_final_papers_v6 (
+        LIKE math_final_papers INCLUDING INDEXES, CHECK (paper BETWEEN 41 AND 44),
+        CHECK ((grade IS NULL) = (submitted_at IS NULL)))`);
       await client.query("COMMIT");
     } catch (error) { await client.query("ROLLBACK"); throw error; }
     finally { client.release(); }
@@ -145,7 +151,7 @@ async function recordFinishedPaper(client: PoolClient, student: string, number: 
   const version = examEdition(number, legacy, prior);
   const prefix = version === 1 ? "math-final:" : "math-final:v"+version+":";
   const created = await client.query(`INSERT INTO practice_rounds(student_id, activity, session_key, answered, due_at)
-    VALUES($1,$2,$3,50,now()) RETURNING id`, [student, "数学期末模拟 · " + finalExamNames[number - 1] + suffix, prefix + number]);
+    VALUES($1,$2,$3,50,now()) RETURNING id`, [student, "数学期末模拟 · " + examTitle(number) + suffix, prefix + number]);
   await client.query("UPDATE practice_rounds SET finished_at=now() WHERE id=$1", [created.rows[0].id]);
 }
 export async function saveExam(student: string, number: number, paper: ExamPaper, values: ExamValues, revision: number, submit: boolean, legacy = false, prior = false) {

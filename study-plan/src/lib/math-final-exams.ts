@@ -5,6 +5,26 @@ export const finalExamNames = [
   "卷三十一", "卷三十二", "卷三十三", "卷三十四", "卷三十五", "卷三十六", "卷三十七", "卷三十八", "卷三十九", "卷四十",
 ];
 
+// Permanent IDs are used for saves, browser backups, versioned links and PDFs.
+// Inserting a volume in the directory must never renumber those records.
+export const sourceExamIds = [41, 42, 43, 44] as const;
+export const finalExamOrder = [1, 2, 3, 4, 5, 6, ...sourceExamIds, ...Array.from({ length: 34 }, (_, i) => i + 7)];
+const displayNames = [...finalExamNames, "卷四十一", "卷四十二", "卷四十三", "卷四十四"];
+export function isSourceExam(id: number) { return sourceExamIds.some(n => n === id); }
+export function displayExamNumber(id: number) { return finalExamOrder.indexOf(id) + 1; }
+export function examTitle(id: number) {
+  const prefix = isSourceExam(id) ? "教辅原题" : isSprintExam(id) ? "冲刺" : "模拟";
+  return prefix + displayNames[displayExamNumber(id) - 1];
+}
+export function examAtRoute(value: string, edition?: string | string[]) {
+  const n = finalExamNumber(value);
+  if (!n) return null;
+  if (edition === undefined) return finalExamOrder[n - 1];
+  // Existing explicit edition links refer to the stored paper ID.
+  if (edition === "original") return hasOriginalExam(n) ? n : null;
+  return (edition === "4" || edition === "5") && n >= 7 && n <= 40 ? n : null;
+}
+
 export function hasOriginalExam(number: number) {
   return number >= 11 && number <= 30;
 }
@@ -15,10 +35,12 @@ export function isSprintExam(number: number) {
 // Edition 4 has a new set of fields at the old 27–32 positions. Never
 // interpret answers cached by earlier versions as work on these questions.
 export function examEdition(number: number, legacy = false, prior = false) {
+  if (isSourceExam(number)) return 6;
   if (number >= 7 && !legacy && !prior) return 5;
   return number >= 6 && !legacy ? 4 : 1;
 }
 export function finalExamSections(number: number, legacy = false) {
+  if (isSourceExam(number)) return ["选择题", "填空题", "综合探究", "计算与方程", "读图与计算", "解决问题"];
   return ["选择题", "填空题", examEdition(number, legacy) >= 4 ? "综合探究" : "判断并说明理由", "计算与方程", "读图与作图", "解决问题"];
 }
 export type FinalExamEdition = "student" | "answers";
@@ -26,7 +48,7 @@ export type FinalExamEdition = "student" | "answers";
 export function finalExamNumber(value: string) {
   if (!/^[1-9]\d*$/.test(value)) return null;
   const number = Number(value);
-  return number <= finalExamNames.length ? number : null;
+  return number <= finalExamOrder.length ? number : null;
 }
 
 export function finalExamPdf(number: number, edition: FinalExamEdition, prior = false) {
@@ -46,7 +68,7 @@ export type ExamField = {
 };
 export type GridPoint = [number, number];
 export type ExamGrid = { points: Record<string, GridPoint>; edges: [string, string][]; circle: boolean; route?: boolean };
-export type ExamQuestion = { section?: number; sourceNumber?: number; choiceHint?: string; stem: string; figure?: string; grid?: ExamGrid; fields: ExamField[] };
+export type ExamQuestion = { sourcePage?: string; section?: number; sourceNumber?: number; choiceHint?: string; stem: string; figure?: string; grid?: ExamGrid; fields: ExamField[] };
 export type ExamMark = { correct: boolean; answer: string; explanation: string; figure?: string; fieldAnswers: string[] };
 export type ExamState = { values: ExamValues; revision: number; submittedAt?: string; score?: number; marks?: ExamMark[] };
 

@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '11576d5585f47c964faa0b399908a4e9f98ef370'
-PROTECTED = 'previous-' + COMMIT + '-52695945541-1'
-OLDER = 'previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1'
+COMMIT = '7654a6f44172747e077bb8a0a99f80380efade14'
+PROTECTED = 'previous-' + COMMIT + '-53011119138-1'
+OLDER = 'previous-11576d5585f47c964faa0b399908a4e9f98ef370-52695945541-1'
 # Activation of this stage was rolled back after the old navigation log marker
 # was retired. Its private receipt must confirm restoration of this exact build.
 SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'

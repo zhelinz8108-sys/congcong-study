@@ -86,7 +86,7 @@ function matchesRule(raw: string, rule: BankRule, exact: boolean) {
   });
 }
 
-export function gradeBankAnswer(privateAnswer: BankPrivateAnswer, answers: BankAnswers) {
+export function gradeBankAnswer(privateAnswer: Pick<BankPrivateAnswer, "answerStatus" | "reviewRequired" | "rules">, answers: BankAnswers) {
   if (privateAnswer.answerStatus === "missing" || privateAnswer.answerStatus === "mismatch") {
     return { outcome: "missing" as BankOutcome, score: null, maxScore: 0, fields: [], message: "答案待核对，不计入正确率。" };
   }
@@ -179,7 +179,7 @@ function finalResultParts(raw: string, count: number) {
   return value.split(/[；;，,、\r\n]+/).map(part => part.trim()).filter(Boolean);
 }
 
-export function gradeBankFinalAnswers(privateAnswer: BankPrivateAnswer, answers: BankAnswers, rules: BankRule[], fractionGroups: { numeratorId: string; denominatorId: string }[] = []) {
+export function gradeBankFinalAnswers(privateAnswer: BankPrivateAnswer | null, answers: BankAnswers, rules: BankRule[], fractionGroups: { numeratorId: string; denominatorId: string }[] = []) {
   if (!rules.length) throw new Error("Missing final-result rules");
   if (rules.some(rule => !rule.expected.length || rule.expected.some(expected => !expected.trim()) ||
     rule.numeric && (!rule.expected.some(expected => bankExactNumber(expected) !== null) || rule.expected.some(expected => {

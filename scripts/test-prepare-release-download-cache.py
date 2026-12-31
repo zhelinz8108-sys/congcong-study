@@ -324,4 +324,25 @@ with tempfile.TemporaryDirectory() as folder:
         full_reserve()
     checks.append('measured-last-review-includes-every-block-and-both-margins-only-for-verified-archive-links')
 
+# A different lock or an installed copy must never qualify.
+import hashlib
+source = Path(__file__).resolve().parents[1] / 'study-plan/package-lock.json'
+if hashlib.sha256(source.read_bytes()).hexdigest() == helper.PRINT_LOCK:
+    packages = json.loads(source.read_bytes())["packages"]
+    for name, digest in zip(('@next/swc-linux-x64-musl', '@sparticuz/chromium'), helper.PRINT_DOWNLOADS):
+        item = packages["node_modules/" + name]
+        assert item.get("dev") or (item.get("optional") and name.endswith("-musl"))
+        assert item["resolved"].startswith("https://registry.npmjs.org/" + name + "/-/")
+        assert item["integrity"] == "sha512-" + helper.base64.b64encode(bytes.fromhex(digest)).decode()
+with tempfile.TemporaryDirectory() as tmp:
+    lock = Path(tmp) / "package-lock.json"
+    with patch.object(helper, "PACKAGE_LOCK", lock), patch.object(helper.os, "confstr", return_value="glibc"):
+        assert not helper.retired_print_downloads(lock, helper.PRINT_LOCK)
+        folder = Path(tmp) / "node_modules"
+        folder.mkdir()
+        assert not helper.retired_print_downloads(lock, "other")
+        assert helper.retired_print_downloads(lock, helper.PRINT_LOCK) == helper.PRINT_DOWNLOADS
+        (folder / "@sparticuz/chromium").mkdir(parents=True)
+        assert not helper.retired_print_downloads(lock, helper.PRINT_LOCK)
+checks.append('pinned-print-cache-only-when-not-installed')
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))
