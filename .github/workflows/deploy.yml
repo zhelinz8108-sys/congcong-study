@@ -1,233 +1,41 @@
-name: Deploy to Tencent Lighthouse
-
+name: Prepare private English source questions
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch:
-
-# Never interrupt a release between stopping the service and its health check.
+    branches: [ops/english15-catalog]
+permissions:
+  contents: read
 concurrency:
   group: production-deploy
   cancel-in-progress: false
-
 jobs:
-  deploy:
+  counts:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    env:
-      SERVER_HOST: ${{ secrets.SERVER_HOST }}
-      SERVER_USER: ${{ secrets.SERVER_USER }}
-      SERVER_PORT: ${{ secrets.SERVER_PORT || '22' }}
-      SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
-      RELEASE_NAME: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-      REMOTE_RELEASE_DIR: /www/study-plan-releases/${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-
+    timeout-minutes: 13
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Test isolated release seeding with synthetic files
-        shell: bash
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Collect new edition material without student data
         env:
-          SERVER_HOST: ''
-          SERVER_USER: ''
-          SERVER_PORT: ''
-          SERVER_SSH_KEY: ''
-        run: |
-          set -euo pipefail
-          unset SERVER_HOST SERVER_USER SERVER_PORT SERVER_SSH_KEY
-          python3 -B scripts/test-ensure-release-data-mount.py
-          python3 -B scripts/test-prepare-release-root-reserve.py
-          python3 -B scripts/test-prepare-release-download-cache.py
-          python3 -B scripts/test-prepare-fast-release-space.py
-          python3 -B scripts/test-compact-extension-rollback.py
-          python3 -B scripts/test-compact-vocab-legacy.py
-          python3 -B scripts/test-seed-release-upload.py
-          python3 -B scripts/test-seed-math-final-inputs.py
-          python3 -B scripts/test-archive-failed-release-stages.py
-
-      - name: Check deployment secrets
-        shell: bash
-        run: |
-          for name in SERVER_HOST SERVER_USER SERVER_SSH_KEY; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Required secret $name is not configured."
-              exit 1
-            fi
-          done
-
-      - name: Ensure rsync is available
-        shell: bash
-        run: |
-          if ! command -v rsync >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y rsync
-          fi
-
-      - name: Configure SSH
-        shell: bash
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' 'Host *' '  ServerAliveInterval 15' '  ServerAliveCountMax 6' '  ConnectTimeout 30' '  BatchMode yes' > ~/.ssh/config
-          chmod 600 ~/.ssh/config
-          ssh-keyscan -p "$SERVER_PORT" "$SERVER_HOST" >> ~/.ssh/known_hosts
-
-      - name: Restore the existing configured data mount if absent
-        shell: bash
-        run: |
-          set -euo pipefail
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" "sudo -n python3 -" < scripts/ensure-release-data-mount.py
-
-      - name: Read deployment storage and mount diagnostics
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-            "sudo -n python3 -" < scripts/diagnose-release-storage.py
-
-      - name: Prepare the existing two rebuildable APT binary indexes if needed
-        shell: bash
-        run: |
-          set -euo pipefail
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-            "sudo -n python3 - --prepare-indexes" < scripts/archive-failed-release-stages.py
-
-      - name: Prepare only verified unused npm download objects
-        shell: bash
-        run: |
-          set -euo pipefail
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-            "sudo -n python3 - --apply" < scripts/prepare-release-download-cache.py
-
-      - name: Prepare only reviewed obsolete generated release files
-        shell: bash
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT || '22' }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
         run: |
           set -euo pipefail
           umask 077
-          # Measure the exact directory that rsync will send.
-          payload="$RUNNER_TEMP/release-payload-$RELEASE_NAME"
-          playback="$RUNNER_TEMP/release-playback-$RELEASE_NAME.json"
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-            "python3 - --inventory" < study-plan/scripts/stage-playback.py > "$playback"
-          python3 scripts/seed-release-upload.py manifest --output "$RUNNER_TEMP/release-seed-$RELEASE_NAME.nul" \
-            --payload "$payload" --playback-inventory "$playback"
-          upload_bytes=$(du -s -B1 --count-links -- "$payload" | cut -f1)
-          largest_file_bytes=$(find "$payload" -type f -printf '%s\n' | sort -n | tail -n 1)
-          [[ $upload_bytes =~ ^[1-9][0-9]*$ && $largest_file_bytes =~ ^[1-9][0-9]*$ ]]
-          playback_sha=$(sha256sum -- "$payload/scripts/staged-playback.json" | cut -d' ' -f1)
-          [[ $playback_sha =~ ^[0-9a-f]{64}$ ]]
-          prepare_space() {
-            ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-              "sudo -n python3 - --apply --upload-bytes $upload_bytes --largest-file-bytes $largest_file_bytes --playback-sha $playback_sha" < scripts/prepare-fast-release-space.py
-          }
-          status=0
-          prepare_space || status=$?
-          if [[ $status == 75 ]]; then
-            ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-              "sudo -n python3 - --preserve-interrupted-upload" < scripts/archive-failed-release-stages.py
-            status=0
-            prepare_space || status=$?
-          fi
-          # Preserve the complete inactive preflight only if the normal
-          # duplicate checks cannot meet this checkout's measured budget.
-          if [[ $status == 75 ]]; then
-            ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-              "sudo -n python3 - --preserve-failed-preflight" < scripts/archive-failed-release-stages.py
-            status=0
-            prepare_space || status=$?
-          fi
-          # Only if measured capacity still falls short, losslessly compact one
-          # previously reviewed gzip at a time. Stop as soon as preflight passes.
-          for archive in \
-            ebcd96e84e7cbd2fe1f5722b30b4ba398e21ce38 \
-            4965b74cab6699ed5cd84a9f1d22c7636a35ddb4 \
-            7540ccd7cee2d07796cce61318e79d1d1be9e923; do
-            [[ $status == 75 ]] || break
-            ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-              "sudo -n python3 -u -c 'import sys; _SOURCE=sys.stdin.read(); exec(compile(_SOURCE,\"<verified-archive>\",\"exec\"))' --recompress-release-archive $archive" < scripts/compact-extension-rollback.py
-            status=0
-            prepare_space || status=$?
-          done
-          exit "$status"
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          printf '%s\n' "$SERVER_SSH_KEY" > "$work/key"
+          printf '%s ssh-ed25519 %s\n' "$SERVER_HOST" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' > "$work/hosts"
+          printf '[%s]:%s ssh-ed25519 %s\n' "$SERVER_HOST" "$SERVER_PORT" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' >> "$work/hosts"
+          ssh_args=(-i "$work/key" -p "$SERVER_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o "UserKnownHostsFile=$work/hosts" -o GlobalKnownHostsFile=/dev/null)
 
-      - name: Prepare bounded root capacity while retaining emergency reserve
-        shell: bash
-        run: |
-          set -euo pipefail
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" "sudo -n python3 -" < scripts/prepare-release-root-reserve.py
-
-      - name: Archive only this task's unused failed stages with full verification
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Remeasure the immutable rsync input for the independent upload check.
-          payload="$RUNNER_TEMP/release-payload-$RELEASE_NAME"
-          upload_bytes=$(du -s -B1 --count-links -- "$payload" | cut -f1)
-          largest_file_bytes=$(find "$payload" -type f -printf '%s\n' | sort -n | tail -n 1)
-          [[ $upload_bytes =~ ^[1-9][0-9]*$ && $largest_file_bytes =~ ^[1-9][0-9]*$ ]]
-          playback_sha=$(sha256sum -- "$payload/scripts/staged-playback.json" | cut -d' ' -f1)
-          [[ $playback_sha =~ ^[0-9a-f]{64}$ ]]
-          archive_code="$(base64 -w0 scripts/archive-failed-release-stages.py)"
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-            "sudo -n python3 -u -c 'import base64;exec(compile(base64.b64decode(\"$archive_code\"),\"<archive-failed-stages>\",\"exec\"))' --apply --upload-bytes $upload_bytes --largest-file-bytes $largest_file_bytes --playback-sha $playback_sha"
-
-      - name: Prepare isolated release directory
-        shell: bash
-        run: |
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" "
-            set -e
-            sudo install -d -m 0755 -o ubuntu -g ubuntu /www/study-plan-releases
-            test ! -e '$REMOTE_RELEASE_DIR'
-            install -d -m 0755 '$REMOTE_RELEASE_DIR'
-          "
-
-      - name: Seed tracked regular files from the current release into the empty stage
-        shell: bash
-        run: |
-          set -euo pipefail
-          umask 077
-          manifest="$RUNNER_TEMP/release-seed-$RELEASE_NAME.nul"
-          seed_code="$(base64 -w0 scripts/seed-release-upload.py)"
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-            "python3 -c 'import base64;exec(compile(base64.b64decode(\"$seed_code\"),\"<release-seed>\",\"exec\"))' seed --release '$RELEASE_NAME'" < "$manifest"
-          rm -f -- "$manifest"
-          # Compiled print editions differ byte-for-byte from their Git inputs.
-          # Seed only exact verified Git bytes; full rsync below runs in all cases.
-          python3 scripts/seed-math-final-inputs.py manifest "$RUNNER_TEMP/release-payload-$RELEASE_NAME" > "$RUNNER_TEMP/original-math-$RELEASE_NAME.json"
-          math_seed=$(base64 -w0 scripts/seed-math-final-inputs.py)
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-            "python3 -c 'import base64;exec(compile(base64.b64decode(\"$math_seed\"),\"<math-inputs>\",\"exec\"))' seed '$RELEASE_NAME'" < "$RUNNER_TEMP/original-math-$RELEASE_NAME.json"
-      - name: Upload release without touching the running application
-        shell: bash
-        run: |
-          # A dropped SSH connection can leave a large, otherwise complete
-          # seed. Resume only in this job's isolated directory and recheck it.
-          for attempt in 1 2 3; do
-            status=0
-            rsync -az --checksum --partial \
-              -e "ssh -i ~/.ssh/deploy_key -p $SERVER_PORT" \
-              --exclude ".env*" \
-              --exclude ".data/" \
-              --exclude "node_modules/" \
-              --exclude ".next/" \
-              --exclude ".next-*/" \
-              --exclude "*.log" \
-              --exclude "public/listening/" \
-              --exclude "public/uploads/" \
-              --exclude "content/english-six" \
-              --exclude "content/toefl-listening/" \
-              "$RUNNER_TEMP/release-payload-$RELEASE_NAME/" "$SERVER_USER@$SERVER_HOST:$REMOTE_RELEASE_DIR/" || status=$?
-            if ((status == 0)); then break; fi
-            if ((status != 255 || attempt == 3)); then exit "$status"; fi
-            sleep 15
-          done
-
-      - name: Build, verify, and activate with rollback
-        shell: bash
-        run: |
-          ssh -i ~/.ssh/deploy_key -p "$SERVER_PORT" "$SERVER_USER@$SERVER_HOST" \
-            "sudo -n bash '$REMOTE_RELEASE_DIR/scripts/release-production.sh' '$RELEASE_NAME' '$GITHUB_SHA'"
+          ssh "${ssh_args[@]}" "$SERVER_USER@$SERVER_HOST" "test -d /www/study-plan/node_modules && test ! -L /www/study-plan && sudo -n systemd-run --quiet --wait --collect --pipe --uid=ubuntu --gid=ubuntu --working-directory=/www/study-plan --property=EnvironmentFile=/etc/study-plan.env --property=ProtectSystem=strict --property=ProtectHome=yes --property=PrivateNetwork=yes --property=PrivateTmp=yes --property=NoNewPrivileges=yes --property=MemoryMax=660M --property=CPUQuota=55% --property=Nice=12 --property=RuntimeMaxSec=300 /usr/bin/node --input-type=module -" < scripts/english-export.mjs | openssl cms -encrypt -aes-256-cbc -binary -outform DER -out "$RUNNER_TEMP/english.der" scripts/receipt.pem
+          test -s "$RUNNER_TEMP/english.der"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-catalog
+          path: ${{ runner.temp }}/english.der
+          if-no-files-found: error
+          retention-days: 1
