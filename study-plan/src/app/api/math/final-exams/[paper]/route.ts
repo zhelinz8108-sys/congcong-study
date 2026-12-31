@@ -21,13 +21,14 @@ async function write(request: NextRequest, context: Context) {
     // An old tab must not save binary choices into new numeric fields.
     const edition = number <= 5 && body.edition === undefined ? 1 : body.edition;
     const legacy = hasOriginalExam(number) && edition === 1;
-    if (edition !== examEdition(number, legacy)) {
+    const prior = number >= 7 && edition === 4;
+    if (edition !== examEdition(number, legacy, prior)) {
       return respond({ error: "试卷已更新，请刷新页面后从试卷目录继续作答。" }, 409);
     }
     const student = parseStudentProfileCookie(request.cookies.get(STUDENT_PROFILE_COOKIE)?.value).id;
-    const paper = await getExamPaper(number, legacy), submit = request.method === "POST";
+    const paper = await getExamPaper(number, legacy, prior), submit = request.method === "POST";
     const values = cleanExamValues(paper.questions, body.values, submit);
-    return respond(await saveExam(student, number, paper, values, body.revision, submit, legacy));
+    return respond(await saveExam(student, number, paper, values, body.revision, submit, legacy, prior));
   } catch (error) {
     if (error instanceof ExamRevisionConflict) return respond({ error: error.message, state: error.state }, 409);
     if (error instanceof SyntaxError || error instanceof ExamInputError) return respond({ error: error instanceof ExamInputError ? error.message : "作答格式无效。" }, 400);

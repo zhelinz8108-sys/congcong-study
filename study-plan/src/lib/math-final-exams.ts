@@ -14,11 +14,12 @@ export function isSprintExam(number: number) {
 }
 // Edition 4 has a new set of fields at the old 27–32 positions. Never
 // interpret answers cached by earlier versions as work on these questions.
-export function examEdition(number: number, legacy = false) {
+export function examEdition(number: number, legacy = false, prior = false) {
+  if (number >= 7 && !legacy && !prior) return 5;
   return number >= 6 && !legacy ? 4 : 1;
 }
 export function finalExamSections(number: number, legacy = false) {
-  return ["选择题", "填空题", examEdition(number, legacy) === 4 ? "综合探究" : "判断并说明理由", "计算与方程", "读图与作图", "解决问题"];
+  return ["选择题", "填空题", examEdition(number, legacy) >= 4 ? "综合探究" : "判断并说明理由", "计算与方程", "读图与作图", "解决问题"];
 }
 export type FinalExamEdition = "student" | "answers";
 
@@ -28,8 +29,8 @@ export function finalExamNumber(value: string) {
   return number <= finalExamNames.length ? number : null;
 }
 
-export function finalExamPdf(number: number, edition: FinalExamEdition) {
-  return `/api/grade-six-reviews/math-final-${edition}-${number}?download=1`;
+export function finalExamPdf(number: number, edition: FinalExamEdition, prior = false) {
+  return `/api/grade-six-reviews/math-final-${edition}-${number}?download=1${prior ? "&edition=4" : ""}`;
 }
 
 export const finalExamGroups = [[0, 12], [12, 26], [26, 32], [32, 38], [38, 43], [43, 50]] as const;
@@ -45,7 +46,7 @@ export type ExamField = {
 };
 export type GridPoint = [number, number];
 export type ExamGrid = { points: Record<string, GridPoint>; edges: [string, string][]; circle: boolean; route?: boolean };
-export type ExamQuestion = { stem: string; figure?: string; grid?: ExamGrid; fields: ExamField[] };
+export type ExamQuestion = { section?: number; sourceNumber?: number; choiceHint?: string; stem: string; figure?: string; grid?: ExamGrid; fields: ExamField[] };
 export type ExamMark = { correct: boolean; answer: string; explanation: string; figure?: string; fieldAnswers: string[] };
 export type ExamState = { values: ExamValues; revision: number; submittedAt?: string; score?: number; marks?: ExamMark[] };
 
@@ -61,4 +62,22 @@ export function readPath(value: string): GridPoint[] | null {
   const parts = value.normalize("NFKC").split(/\s*(?:;|→|->)\s*/);
   const points = parts.map(readPoint);
   return points.length >= 2 && points.length <= 32 && points.every(point => point !== null) ? points : null;
+}
+
+export function examGroupsFor(questions: ExamQuestion[]): readonly (readonly [number,number])[] {
+  if (questions[0]?.section === undefined) return finalExamGroups;
+  let end = 0;
+  return finalExamGroups.map((_, section) => {
+    const start = end;
+    while (end < questions.length && questions[end].section === section) end++;
+    return [start,end] as const;
+  });
+}
+
+// Existing MathML and element attributes are already typeset. Convert only
+// fraction literals in the text of an option in the revised papers.
+export function formatChoiceFractions(html: string) {
+  return html.split(/(<math\b[\s\S]*?<\/math>|<[^>]*>)/gi).map((part,i)=>i%2 ? part :
+    part.replace(/(?<![\d/])(-?\d+π?)\/(\d+)(?![\d/])/g,
+      "<math><mfrac><mtext>$1</mtext><mn>$2</mn></mfrac></math>")).join("");
 }

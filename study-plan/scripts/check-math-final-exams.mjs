@@ -77,6 +77,8 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
   const extension = JSON.parse(await readFile(new URL("../content/math-final-extension/edition.json", import.meta.url), "utf8"));
   const sprint = JSON.parse(await readFile(new URL("../content/math-final-sprint/edition.json", import.meta.url), "utf8"));
   const inquiry = JSON.parse(await readFile(new URL("../content/math-final-inquiry/edition.json", import.meta.url), "utf8"));
+  const current = JSON.parse(await readFile(new URL("../src/data/math-final-choice-print.json", import.meta.url), "utf8"));
+  assert.equal(current.papers.length,40);
   const reviewed = [...edition.papers.slice(0, 4), ...inquiry.papers, ...extension.papers, ...sprint.papers];
   assert.equal(sprint.papers.length, 10);
   let finished = 0;
@@ -87,7 +89,7 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
       if (thirdPaperSubmitted(listing, path)) finished++;
       continue;
     }
-    const page = await get(path + "?view=answers");
+    const page = await get(path + (number>=7 ? "?edition=5" : "?view=answers"));
     assert.equal(page.status, 200, path);
     const html = await page.text();
     const article = html.match(/<article class="exam-sheet"[^>]*>([\s\S]*?)<\/article>/)?.[1];
@@ -96,12 +98,18 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
     assert.ok(article.includes("<mfrac>") && article.includes("<svg") && article.includes('class="draw-layer"'));
     const options = article.match(/type="radio"/g) ?? [];
     assert.ok(options.length >= (number < 6 ? 60 : 48) && article.includes('name="field-50.'));
-    const focus = article.slice(article.indexOf('<li id="q27"'), article.indexOf('<li id="q33"'));
+    const focus = number>=7 ? article.slice(article.indexOf('<section id="part-3"'),article.indexOf('<section id="part-4"')) :
+      article.slice(article.indexOf('<li id="q27"'),article.indexOf('<li id="q33"'));
+    if(number>=7) {
+      const choices=article.slice(article.indexOf('<section id="part-1"'),article.indexOf('<section id="part-2"'));
+      assert.equal((choices.match(/<li id="q/g)??[]).length,25);
+      assert.equal((choices.match(/class="exam-field answers-choice"/g)??[]).length,25);
+    }
     if (number >= 6) {
       assert.match(focus, /综合探究/);
       assert.match(html, /<legend>综合探究<\/legend>/);
       assert.doesNotMatch(article, /判断并说明理由|<legend>判断<|<span>(正确|错误)<\/span>/);
-      assert.ok((focus.match(/aria-label="放大示意图"/g) ?? []).length >= 3, path);
+      assert.ok(((number>=7 ? article : focus).match(/aria-label="放大示意图"/g) ?? []).length >= 3, path);
     } else assert.match(focus, /判断并说明理由/);
     const coverage = auditExamFigures(article, number);
     if (number >= 6) assert.equal(coverage.missing + coverage.pending, 0, path);
@@ -119,7 +127,7 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
       }
     }
     if (number >= 2) {
-      const expected = reviewed[number - 2];
+      const expected = number>=7 ? current.papers[number-1] : reviewed[number - 2];
       assert.equal(expected.number, number);
       verifyEditedStems(article, expected);
       const printable = await get(files + "student-" + number);
@@ -142,6 +150,21 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
     assert.equal(listing.includes(`href="${files}${id}?download=1"`), finished === 40);
     assert.equal((await get(files + id, {method:"HEAD"})).status, finished === 40 ? 200 : 403);
   }
+  const lower = directory.replace("/final-exams","/six-lower/final");
+  for(let n=7;n<=20;n++){
+    const path=lower+"/"+n;
+    const page=await get(path+"?edition=4");
+    assert.equal(page.status,200,path);
+    const html=await page.text();
+    const choices=html.slice(html.indexOf('<section id="part-1"'),html.indexOf('<section id="part-2"'));
+    assert.equal((choices.match(/class="exam-field answers-choice"/g)??[]).length,25,path);
+    assert.equal((html.match(/<li id="q\d+"/g)??[]).length,50,path);
+    const print=await get(path+"/print?edition=4");
+    assert.equal(print.status,200,path);
+    const sheet=await print.text();
+    assert.match(sheet,/选择题.{0,90}50.{0,35}分/);
+    assert.equal((sheet.match(/<article>/g)??[]).length,50,path);
+  }
   const incomplete = await get("/api/math/final-exams/1", {method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({revision:0,values:{}})});
   assert.equal(incomplete.status,400);
   const error = await incomplete.json();
@@ -150,7 +173,7 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
   for (const [number, edition, expected] of [
     [5, 1, 400], [5, 4, 409], [6, undefined, 409], [6, 1, 409], [6, 4, 400],
     [11, undefined, 409], [11, 2, 409], [11, 1, 400], [11, 4, 400],
-    [31, 1, 409], [40, 2, 409], [31, 3, 409], [40, 3, 409], [40, 4, 400],
+    [6, 5, 409], [7, 5, 400], [40, 5, 400], [31, 1, 409], [40, 2, 409], [31, 3, 409], [40, 3, 409], [40, 4, 400],
   ]) {
     const attempt = await get("/api/math/final-exams/" + number, {
       method: "POST", headers: { ...headers, "Content-Type": "application/json" },

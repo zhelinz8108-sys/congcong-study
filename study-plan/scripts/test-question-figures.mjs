@@ -1,36 +1,14 @@
 // Render the actual React component for every public prompt. No answer key,
 // personal record, storage service or online session is required.
+import { renderQuestionFigure as render } from "./render-question-figure.mjs";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
-import { createRequire } from "node:module";
-import { resolve, dirname } from "node:path";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import ts from "typescript";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { appRoot, loadHolidayTestModule as load } from "./holiday-math-test-utils.mjs";
 import { auditExamFigures } from "./check-math-final-exams.mjs";
 
-const require = createRequire(import.meta.url);
-const modules = new Map();
 const read = file => readFileSync(resolve(appRoot,file), "utf8");
 const json = file => JSON.parse(read(file));
-function component(file) {
-  if (modules.has(file)) return modules.get(file);
-  const exports = {};
-  const code = ts.transpileModule(read(file), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
-  }).outputText;
-  new Function("exports","require",code)(exports, name=>{
-    if (name.endsWith(".css")) return { default: {figure:"figure"} };
-    if (!name.startsWith(".")) return require(name);
-    const base = resolve(appRoot, dirname(file), name);
-    return component(base+(existsSync(base+".tsx")?".tsx":".ts"));
-  });
-  modules.set(file,exports);
-  return exports;
-}
-const {QuestionFigure} = component("src/components/question-figure.tsx");
-const render = props => renderToStaticMarkup(createElement(QuestionFigure,props));
 const {bankPositionDiagram} = await load("src/lib/position-bank.ts");
 const {holidayPositions,workbookPositions} = await load("src/lib/position-holiday.ts");
 const bySource = {}, byKind = {};

@@ -34,7 +34,8 @@ async function write(
     const obj = JSON.parse(raw);
     if (
       !obj ||
-      (obj.edition !== 1 && obj.edition !== 2 && obj.edition !== 3) ||
+      (obj.edition !== 1 && obj.edition !== 2 && obj.edition !== 3 && obj.edition !== 4) ||
+      (obj.edition === 4 && (series !== "final" || +book < 7)) ||
       (obj.edition === 3 && !revised(series, +book, Number(index))) ||
       !Number.isSafeInteger(obj.revision) ||
       obj.revision < 0 ||
@@ -47,7 +48,7 @@ async function write(
     const student = parseStudentProfileCookie(
       req.cookies.get(STUDENT_PROFILE_COOKIE)?.value,
     ).id;
-    const edition: 1 | 2 | 3 = obj.edition;
+    const edition: 1 | 2 | 3 | 4 = obj.edition;
     const paper = bookAt(edition, series, +book, Number(index)),
       submit = req.method === "POST";
     const values = cleanExamValues(paper.questions, obj.values, submit);

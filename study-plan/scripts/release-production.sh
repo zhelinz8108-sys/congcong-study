@@ -33,6 +33,7 @@ if [[ ${1:-} == --worker ]]; then
       build_check english-vocab-feedback node scripts/test-interactive-vocab-feedback.mjs
       build_check version npm run test:version
       build_check final-exam-grading node scripts/prepare-math-final-edition.mjs
+      build_check final-choice-print node scripts/prepare-math-final-edition.mjs --choices
       build_check final-exam-grading node scripts/test-math-final-grading.mjs
       build_check final-results node scripts/test-grade6-bank-result-release.mjs
       build_check grammar-reader node scripts/test-english-six-reader-practice.mjs --source
@@ -146,7 +147,9 @@ if (port === '3001') {
   await verifyGradedWordbookRoutes(base, headers);
 }
 const guides = JSON.parse(await readFile('src/data/grade-six-reviews.json', 'utf8'));
+const printEdition = JSON.parse(await readFile('src/data/math-final-choice-print.json','utf8'));
 for (const guide of guides) {
+  const currentPrint = printEdition.assets.find(a=>a.id === guide.id.replace(/^math-final-/,'math-choice-print-'));
   const url = `${base}/api/grade-six-reviews/${guide.id}`;
   // These combined downloads include paper 3. HEAD verifies the edition
   // hash server-side without streaming any part of the paper or answer key.
@@ -166,7 +169,7 @@ for (const guide of guides) {
     continue;
   }
   const bytes = new Uint8Array(await response.arrayBuffer());
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), guide.sha256, guide.id);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), currentPrint?.sha256 ?? guide.sha256, guide.id);
   assert.equal((await fetch(url, {method: 'HEAD'})).status, 401);
   if (guide.id === 'math') {
     assert.match(response.headers.get('content-disposition'), /^inline;/);
@@ -554,7 +557,7 @@ run_worker() {
     # logs remain private because they may contain production configuration.
     python3 - "$backup/$mode.log" "$mode" <<'PY'
 import json, re, sys
-stages = {'dependencies', 'version', 'architecture', 'final-exam-grading', 'english-vocab-rounds', 'english-vocab-feedback',
+stages = {'dependencies', 'version', 'architecture', 'final-exam-grading', 'final-choice-print', 'english-vocab-rounds', 'english-vocab-feedback',
           'extension-content', 'english-short-choices', 'dated-listening', 'mathematics', 'final-results', 'chinese-seal', 'chinese', 'grammar-reader', 'english-knowledge', 'english-six-new-only', 'next-build'}
 # Do not forward error messages or payloads. Only known script names and line numbers.
 CHECKS = (
@@ -567,6 +570,16 @@ locations = set()
 prefix = '::error title=Grammar lecture verification::'
 for line in open(sys.argv[1], encoding='utf-8', errors='replace'):
     line = line.strip()
+    if sys.argv[2] == 'build' and re.fullmatch(r'Final choice print paper (?:[1-9]|[1-3][0-9]|40)', line):
+        last_choice_paper = line
+    if sys.argv[2] == 'build' and line == '::error title=Release validation stage::final-choice-print' and 'last_choice_paper' in locals():
+        print('::notice title=Print verification::' + last_choice_paper)
+    if sys.argv[2] == 'build' and line.startswith('at '):
+        for script in ('verify-math-choice-paper.mjs', 'print-math-choice-finals.mjs'):
+            m = re.search(r'/' + re.escape(script) + r':([1-9][0-9]{0,3})\b', line[:1024])
+            if m and (script,m[1]) not in locations:
+                locations.add((script,m[1]))
+                print('::notice title=Print verification location::' + script + ' line ' + m[1])
     if sys.argv[2] == 'verify' and line.startswith(('at ', 'file:')) and len(locations) < 6:
         for name in (*CHECKS, '[eval1]', '[eval]'):
             match = re.search(r'/' + re.escape(name) + r':([1-9][0-9]{0,3})\b', line[:1024])

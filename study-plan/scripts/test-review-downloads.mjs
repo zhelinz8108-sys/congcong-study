@@ -53,10 +53,10 @@ const key = envelope.englishSixKnowledgePublicKey(secret);
 const assets = [];
 const packages = new Map();
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
-function add(id, parts) {
+function add(id, parts, publicName = true) {
   const asset = { id, filename: "测试.pdf", type: "application/pdf", parts: parts.length,
     sha256: digest(Buffer.concat(parts)) };
-  assets.push(asset);
+  if (publicName) assets.push(asset);
   parts.forEach((part, index) => {
     const name = id + (index ? "-" + (index + 1) : "") + ".encrypted.json";
     packages.set(name, JSON.stringify(envelope.encryptEnglishSixKnowledge(part.toString("base64"), key)));
@@ -68,7 +68,13 @@ const file = add("guide", chunks);
 const zip = new AdmZip();
 zip.addFile("学生卷/第01卷-学生卷.pdf", Buffer.from("%PDF-student"));
 zip.addFile("答案解析/第01卷-答案解析.pdf", Buffer.from("%PDF-answer"));
+zip.addFile("学生卷/第07卷-学生卷.pdf", Buffer.from("%PDF-old-seven"));
+zip.addFile("答案解析/第07卷-答案解析.pdf", Buffer.from("%PDF-old-solution"));
 add("math-final-pack", [zip.toBuffer()]);
+const seventh = {
+  student:add("math-choice-print-student-7",[Buffer.from("%PDF-current-seven")],false),
+  answers:add("math-choice-print-answers-7",[Buffer.from("%PDF-current-solution")],false),
+};
 let reads = 0, extracts = 0, parses = 0;
 function Archive(bytes) {
   parses++;
@@ -83,7 +89,7 @@ const reviews = load("server/grade-six-reviews", {
   "node:fs/promises": { readFile: async file => { reads++; return packages.get(path.basename(file)); } },
   "adm-zip": Archive, "./english-six-knowledge-envelope": envelope, "./review-file-cache": cacheModule,
   "@/lib/math-final-exams": load("lib/math-final-exams"), "@/data/math-atlas-index.json": [],
-  "@/data/grade-six-reviews.json": assets,
+  "@/data/grade-six-reviews.json": assets, "@/data/math-final-choice-print.json":{assets:[],papers:[{number:7,files:seventh}]},
 });
 const handler = load("app/api/grade-six-reviews/[asset]/route", {
   "node:path": path,
@@ -93,17 +99,17 @@ const handler = load("app/api/grade-six-reviews/[asset]/route", {
     parseStudentProfileCookie: id => ({ id }),
   },
   "@/server/math-final-exams": {
-    examSummary: async student => student, mayDownloadExam: (_, student) => student === "complete",
+    examSummary: async (student,_a,_b,edition) => ({student,edition}), mayDownloadExam: (_, {student,edition}) => student === "complete" || student==="old-only" && edition===4,
   },
   "@/server/grade-six-reviews": reviews,
   "@/server/byte-response": load("server/byte-response"),
 });
 
-function serve(asset, { method = "GET", range, profile = "draft", access = "valid", download = false } = {}) {
+function serve(asset, { method = "GET", range, profile = "draft", access = "valid", download = false, prior = false } = {}) {
   return handler[method]({
     method, cookies: { get: name => ({ value: name === "access" ? access : profile }) },
     headers: new Headers(range ? { range } : {}),
-    nextUrl: new URL("https://example.invalid/" + (download ? "?download=1" : "")),
+    nextUrl: new URL("https://example.invalid/?" + (download ? "download=1&" : "") + (prior ? "edition=4" : "")),
   }, { params: Promise.resolve({ asset }) });
 }
 assert.equal((await serve("guide", { access: "" })).status, 401);
@@ -165,3 +171,10 @@ assert.equal((await serve("math-final-answers-1")).status, 403);
 assert.equal(extracts, 2);
 assert.equal(parses, 1);
 console.log("Review downloads passed: bounded cache, 20 concurrent reads, verified multipart ranges, ZIP metadata, per-request access.");
+
+assert.equal(await (await serve("math-final-student-7")).text(),"%PDF-current-seven");
+assert.equal(await (await serve("math-final-student-7",{prior:true})).text(),"%PDF-old-seven");
+assert.equal((await serve("math-final-answers-7",{profile:"old-only"})).status,403);
+assert.equal(await (await serve("math-final-answers-7",{profile:"old-only",prior:true})).text(),"%PDF-old-solution");
+assert.equal(await (await serve("math-final-answers-7",{profile:"complete"})).text(),"%PDF-current-solution");
+assert.equal((await serve("math-choice-print-answers-7")).status,404);

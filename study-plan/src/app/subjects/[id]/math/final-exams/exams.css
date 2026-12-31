@@ -181,3 +181,5 @@ body:has(.answer-sheet-dialog[open]) {overflow:hidden;}
   .exam-breadcrumb,.exam-cover-actions,.exam-jumps,.exam-filters,.exam-progress,.question-pager,.exam-utilities,.exam-tools,.exam-end,.answer-sheet-dialog,.exam-save-error {display:none!important;}
   .exam-reader .exam-sheet [hidden] {display:block!important;}.exam-sheet section>ol>li {break-inside:avoid;box-shadow:none;margin:.6rem 0;}
 }
+
+.exam-sheet .choice-order { margin: .5rem 0; font-size: .9rem; color: #624632; }

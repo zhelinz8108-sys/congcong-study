@@ -7,7 +7,7 @@ import {
   validIndex,
   validSeries,
 } from "@/lib/six-lower";
-import { finalExamGroups } from "@/lib/math-final-exams";
+import { examGroupsFor, formatChoiceFractions } from "@/lib/math-final-exams";
 import { resumeBook } from "@/server/six-lower/editions";
 import { access, bookEdition } from "../../../access";
 import Print from "../../../Print";
@@ -29,6 +29,7 @@ export default async function Printable({
     notFound();
   const query = await searchParams;
   const n = +book, answers = query.answers === "1";
+  if (query.edition === "4" && (series !== "final" || n < 7)) notFound();
   const { paper, initial, edition } = await resumeBook(
     { student, series, book: n, item: 0 }, bookEdition(query.edition),
   );
@@ -48,7 +49,7 @@ export default async function Printable({
       {!answers && (
         <p>姓名 ____________　日期 ____________　成绩 ______ / 100</p>
       )}
-      {finalExamGroups.map(([a, b], j) => (
+      {examGroupsFor(paper.questions).map(([a, b], j) => (
         <section key={a}>
           <h2>
             {"一二三四五六"[j]}、{sections[j]}（{2 * (b - a)} 分）
@@ -59,20 +60,21 @@ export default async function Printable({
             return (
               <article key={k}>
                 <strong>
-                  {a + k + 1}.　{answers ? key.answer : q.stem}
+                  {a + k + 1}.　<span dangerouslySetInnerHTML={{__html:answers ? key.answer : q.stem}}/>
                 </strong>
+                {!answers && q.choiceHint && <p>{q.choiceHint}</p>}
                 {figure && (
                   <figure dangerouslySetInnerHTML={{ __html: figure }} />
                 )}
                 {answers ? (
-                  <p>{key.explanation}</p>
+                  <p dangerouslySetInnerHTML={{__html:key.explanation}}/>
                 ) : (
                   q.fields.map((f) => (
                     <div key={f.id}>
                       {f.options
                         ? f.options.map((o) => (
                             <span key={o.value}>
-                              {o.value}. {o.html}　　
+                              {o.value}. <span dangerouslySetInnerHTML={{__html:edition===4 ? formatChoiceFractions(o.html) : o.html}}/>　　
                             </span>
                           ))
                         : f.label + " ________ " + (f.unit ?? "")}

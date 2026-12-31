@@ -313,3 +313,11 @@ console.log({
   plots,
   multiple,
 });
+
+const {halfChoicePaper}=await load("src/server/math-final-choices.ts");
+const {verifyChoicePaper}=await import("./verify-math-choice-paper.mjs");
+for(let n=7;n<=20;n++){
+  const source=currentBook("final",n);
+  verifyChoicePaper(source,halfChoicePaper(source,n),n);
+}
+console.log("Verified all 14 new final papers and their original grading inputs.");

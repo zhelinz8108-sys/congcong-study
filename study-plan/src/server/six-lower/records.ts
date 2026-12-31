@@ -21,7 +21,7 @@ type Row = {
 };
 export type Location = {
   student: string;
-  edition: 1 | 2 | 3;
+  edition: 1 | 2 | 3 | 4;
   series: Series;
   book: number;
   item: number;
@@ -31,7 +31,7 @@ const ids = (v: Location) => [v.student, v.series, v.book, v.item];
 // from a v1 tab left open during deployment. Never rename or rewrite v1 rows.
 type Edition = Location["edition"];
 const table = (edition: Edition) =>
-  (["math_six_lower_v1", "math_six_lower_v2", "math_six_lower_v3"] as const)[edition - 1];
+  (["math_six_lower_v1", "math_six_lower_v2", "math_six_lower_v3", "math_six_lower_v4"] as const)[edition - 1];
 const select = (edition: Edition) =>
   `SELECT answers,grade,revision,submitted_at FROM ${table(edition)}
  WHERE student_id=$1 AND series=$2 AND book=$3 AND item=$4`;
@@ -87,9 +87,9 @@ export async function listRecords(student: string, edition?: Edition): Promise<L
   if (edition === undefined) {
     // A student keeps each paper or exercise they started before the revision.
     // Count it once, even if two browser tabs started different editions.
-    const [prior, current] = await Promise.all([listRecords(student, 2), listRecords(student, 3)]);
+    const [prior, current, choices] = await Promise.all([listRecords(student, 2), listRecords(student, 3), listRecords(student, 4)]);
     const rows = new Map<string, Listed>();
-    for (const row of [...current, ...prior]) {
+    for (const row of [...current, ...prior, ...choices]) {
       rows.set([row.series, row.book, row.item].join(":"), row);
     }
     return [...rows.values()].sort((a, b) => a.book - b.book || a.item - b.item);

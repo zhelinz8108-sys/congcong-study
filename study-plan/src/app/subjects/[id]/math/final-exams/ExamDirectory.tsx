@@ -107,7 +107,7 @@ export default function ExamDirectory({ directory, student, records, originalRec
       <div className="exam-cover-content">
         <p className="exam-course"><i aria-hidden="true" />六年级上册 · 数学</p>
         <h1>期末模拟</h1>
-        <p className="exam-cover-spec">每卷 50 题<span>·</span>每题 2 分<span>·</span>满分 100 分</p>
+        <p className="exam-cover-spec">每卷 50 题<span>·</span>满分 100 分<span>·</span>第 7 套起新版含 25 道选择题</p>
         <div className="exam-cover-actions">
           <Link className="exam-cover-go" href={selected.href} prefetch={false}>{primary}{selected.title}<span aria-hidden="true">→</span></Link>
           <span className="cover-completion">已交 <b>{finished}</b> / {papers.length} 卷</span>

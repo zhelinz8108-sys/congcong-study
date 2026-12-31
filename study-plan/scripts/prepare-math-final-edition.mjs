@@ -39,7 +39,7 @@ function applyEdits(paper, { changes }, checks) {
   assert.equal(digest(JSON.stringify(paper.questions.map(q => q.stem))), checks.stems);
 }
 
-export async function compileMathFinalEdition(root, secret) {
+export async function compileMathFinalEdition(root, secret, choices = false) {
   const base = path.join(root, "content/grade-six-reviews");
   const revision = path.join(root, "content/math-final-revision");
   const metadata = path.join(root, "src/data/math-final-assessment.json");
@@ -50,7 +50,6 @@ export async function compileMathFinalEdition(root, secret) {
   const answers = guides.find(g => g.id === "math-final-answers");
   const pack = guides.find(g => g.id === "math-final-pack");
   const manifest = await loadJSON(path.join(revision, "edition.json"));
-  assert.equal(assessment.sha256, manifest.source, "Rebase the editorial changes on the new edition");
   const recipient = codec.englishSixKnowledgePublicKey(secret);
   const open = async file => Buffer.from(codec.decryptEnglishSixKnowledge(await loadJSON(file), secret), "base64");
   const fileFor = (asset, i) => path.join(base, asset.id + (i ? "-" + (i + 1) : "") + ".encrypted.json");
@@ -61,6 +60,13 @@ export async function compileMathFinalEdition(root, secret) {
     assert.equal(digest(bytes), asset.sha256);
     return bytes;
   }
+  if (choices) {
+    const { choicePrintAssets } = await import("./print-math-choice-finals.mjs");
+    const book = JSON.parse(brotliDecompressSync(await readAsset(assessment), { maxOutputLength: 5_000_000 }));
+    assert.equal(book.length, 40);
+    return choicePrintAssets(book, new AdmZip(await readAsset(pack)), saveAsset, replaceJSON, root);
+  }
+  assert.equal(assessment.sha256, manifest.source, "Rebase the editorial changes on the new edition");
   const packed = await open(path.join(revision, "revision.encrypted.json"));
   assert.equal(digest(packed), manifest.revision);
   const updates = JSON.parse(brotliDecompressSync(packed, { maxOutputLength: 12_000_000 }));
@@ -164,5 +170,5 @@ export async function compileMathFinalEdition(root, secret) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   assert.equal(path.dirname(appRoot), "/www/study-plan-releases", "Run only in isolated staging");
-  await compileMathFinalEdition(appRoot, process.env.HOLIDAY_MATH_700_KEY?.trim());
+  await compileMathFinalEdition(appRoot, process.env.HOLIDAY_MATH_700_KEY?.trim(), process.argv.includes("--choices"));
 }

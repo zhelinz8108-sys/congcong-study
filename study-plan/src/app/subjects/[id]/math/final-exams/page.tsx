@@ -11,11 +11,11 @@ export default async function FinalExamsPage({ params }: { params: Promise<{ id:
   const jar = await cookies();
   if (!verifyFamilyAccessToken(jar.get(FAMILY_ACCESS_COOKIE)?.value).allowed) return null;
   const student = parseStudentProfileCookie(jar.get(STUDENT_PROFILE_COOKIE)?.value).id;
-  const [records, originalRecords] = await Promise.all([examSummary(student, true), examSummary(student, true, true)]);
+  const [records, originalRecords, current] = await Promise.all([examSummary(student, true), examSummary(student, true, true), examSummary(student,false,false,5)]);
   const subject = "/subjects/" + encodeURIComponent((await params).id);
   return <main className="final-exams exam-directory">
     <nav className="exam-breadcrumb" aria-label="返回"><Link href={subject}>← 数学首页</Link></nav>
     <ExamDirectory key={student} directory={subject + "/math/final-exams"} student={student} records={records}
-      originalRecords={originalRecords} canPrintKeys={mayDownloadExam("math-final-pack", records)} />
+      originalRecords={originalRecords} canPrintKeys={mayDownloadExam("math-final-pack", current)} />
   </main>;
 }

@@ -3,6 +3,7 @@ import { validSeries, validIndex, prefix, scope } from "@/lib/six-lower";
 import { skills, legacySkills, priorSkills } from "@/server/six-lower/books";
 import { listRecords } from "@/server/six-lower/records";
 import { resumeBook } from "@/server/six-lower/editions";
+import EditionLinks from "../../../final-exams/[paper]/EditionLinks";
 import PaperForm from "../../../final-exams/[paper]/PaperForm";
 import { access, bookEdition } from "../../access";
 import Practice from "../../Practice";
@@ -22,6 +23,7 @@ export default async function Page({
     legacy = selection === 1,
     directory = root + "/" + series,
     n = +book;
+  if (selection === 4 && (series !== "final" || n < 7)) notFound();
   const records = series === "practice"
     ? (await listRecords(student, legacy ? 1 : undefined)).filter(
         (r) => r.series === series && r.book === n,
@@ -37,11 +39,13 @@ export default async function Page({
       ) ??
       records.find((r) => r.score === 0)?.item ??
       1);
-  const { paper, edition, initial, started, alternate, changed } = await resumeBook(
+  const resumed = await resumeBook(
     { student, series, book: n, item }, selection,
   );
+  const {paper,edition,initial,started,alternate,changed} = resumed;
   let content;
   if (series === "practice") {
+    if (edition===4) notFound();
     const names = [...(legacy ? legacySkills(n) : skills(n))];
     if (!legacy && n === 5) {
       const old = priorSkills(n);
@@ -80,13 +84,14 @@ export default async function Page({
           <header className="exam-reader-title">
             <p className="reader-course">六年级下册数学 · {scope(series, n)}</p>
             <h1>{legacy && "原版 · "}{prefix(series, n)}</h1>
-            <p className="reader-spec">50 题 · 满分 100 分 · 建议 90 分钟</p>
+            <p className="reader-spec">50 题 · {edition===4 && "25 道选择题 · "}满分 100 分 · 建议 90 分钟</p>
+            {"choices" in resumed && <EditionLinks lower base={directory+"/"+n} student={student} number={n} edition={edition} history={resumed.history ?? []}/>}
           </header>
         </PaperForm>
       </main>
     );
   }
-  return changed ? (
+  return changed && edition!==4 ? (
     <Resume
       key={[student, series, n, item, edition].join(":")}
       student={student}

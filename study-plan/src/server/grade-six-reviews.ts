@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 import AdmZip from "adm-zip";
+import choicePrint from "@/data/math-final-choice-print.json";
 import assets from "@/data/grade-six-reviews.json";
 import index from "@/data/math-atlas-index.json";
 import { finalExamNumber } from "@/lib/math-final-exams";
@@ -86,10 +87,16 @@ export function getSchoolGrammarPages() {
 // Reuse the ZIP index only while its verified bytes are reachable.
 const archives = new WeakMap<Buffer, AdmZip>();
 
-export async function openReviewDownload(id: string) {
+export async function openReviewDownload(id: string, prior = false) {
+  const current = (kind:string):ReviewFile => {
+    const asset = (choicePrint.assets as ReviewFile[]).find(a=>a.id==="math-choice-print-"+kind);
+    if (!asset) throw new Error("Revised print edition has not been built");
+    return asset;
+  };
   const asset = assets.find(entry => entry.id === id);
   if (asset) {
-    const file = await openReviewFile(asset);
+    const revised = !prior && /^math-final-(student|answers|pack)$/.test(id);
+    const file = await openReviewFile(revised ? current(id.slice(11)) : asset);
     return {
       filename: asset.filename, type: asset.type, length: file.length,
       stream: (start: number, end: number) => reviewStream(file.parts, start, end),
@@ -99,6 +106,14 @@ export async function openReviewDownload(id: string) {
   const number = match && finalExamNumber(match[2]);
   if (!match || !number) return null;
 
+  if (!prior && number>=7) {
+    const paper=(choicePrint.papers as {number:number;files:Record<string,ReviewFile>}[]).find(p=>p.number===number);
+    const asset=paper?.files[match[1]];
+    if (!asset) throw new Error("Missing individual revised print edition");
+    const file=await openReviewFile(asset);
+    return { filename:`第${String(number).padStart(2,"0")}卷-${match[1]==="student"?"学生卷":"答案解析"}.pdf`,
+      type:"application/pdf",length:file.length,stream:(start:number,end:number)=>reviewStream(file.parts,start,end)};
+  }
   // Serve the original individual PDFs directly from the verified print bundle.
   const bundle = assets.find(asset => asset.id === "math-final-pack");
   if (!bundle) throw new Error("Missing final exam print bundle");

@@ -55,6 +55,7 @@
     "uuid": "13.0.2"
   },
   "devDependencies": {
+    "@sparticuz/chromium": "143.0.4",
     "@tailwindcss/postcss": "^4",
     "@types/adm-zip": "^0.5.8",
     "@types/katex": "^0.16.8",
@@ -66,6 +67,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.5.1",
     "pdf-lib": "1.17.1",
+    "puppeteer-core": "24.34.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

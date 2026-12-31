@@ -22,6 +22,10 @@ function hasAnswers(cached: Backup | null) {
 export function hasOriginalDraft(student: string, number: number) {
   return hasOriginalExam(number) && hasAnswers(readBackup(backupKey(student, number, 1)));
 }
+export function hasFinalDraft(student:string, number:number, edition:number, lower:boolean) {
+  const key = lower ? `math-lower-v${edition}:${student}:/api/math/six-lower/final/${number}` : backupKey(student,number,edition);
+  return hasAnswers(readBackup(key));
+}
 export function hasLowerDraft(student: string, endpoint: string, edition: 2 | 3) {
   return hasAnswers(readBackup(`math-lower-v${edition}:${student}:${endpoint}`));
 }
@@ -52,7 +56,7 @@ function mergeChanges(base: ExamValues, local: ExamValues, cloud: ExamValues) {
   }
   return { merged, conflict };
 }
-export function useExamDraft(number: number, student: string, initial: ExamState, legacy = false, lowerEndpoint?: string, lowerEdition: 1 | 2 | 3 = 2) {
+export function useExamDraft(number: number, student: string, initial: ExamState, legacy = false, lowerEndpoint?: string, lowerEdition: 1 | 2 | 3 | 4 = 2, prior = false) {
   const [values, setValues] = useState(initial.values);
   const [result, setResult] = useState(initial.submittedAt ? initial : null);
   const [saving, setSaving] = useState("");
@@ -65,7 +69,7 @@ export function useExamDraft(number: number, student: string, initial: ExamState
   const closing = useRef(false), paused = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const queue = useRef(Promise.resolve());
-  const edition = lowerEndpoint ? (legacy ? 1 : lowerEdition) : examEdition(number, legacy);
+  const edition = lowerEndpoint ? (legacy ? 1 : lowerEdition) : examEdition(number, legacy, prior);
   const storageKey = lowerEndpoint ? `math-lower-v${edition}:${student}:${lowerEndpoint}` : backupKey(student, number, edition);
   const backup = useCallback(() => {
     try {

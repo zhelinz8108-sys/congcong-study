@@ -33,7 +33,7 @@ export default async function Page({
           <p>
             {series === "practice"
               ? "7 个专题 · 由浅入深 · 提交后看解析"
-              : "20 套 · 每卷 50 题 · 满分 100 分"}
+              : "20 套 · 每卷 50 题 · 满分 100 分" + (series === "final" ? " · 第 7 套起新版含 25 道选择题" : "")}
           </p>
         </div>
       </header>

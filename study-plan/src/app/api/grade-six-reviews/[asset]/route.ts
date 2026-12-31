@@ -15,12 +15,13 @@ async function serve(request: NextRequest, context: Context) {
     return new Response(null, { status: 401, headers });
   }
   const { asset: id } = await context.params;
+  const prior = request.nextUrl.searchParams.get("edition") === "4";
   if (/^math-final-(?:answers(?:-\d+)?|pack)$/.test(id)) {
     headers.set("Cache-Control", "private, no-store");
     const student = parseStudentProfileCookie(request.cookies.get(STUDENT_PROFILE_COOKIE)?.value).id;
-    if (!mayDownloadExam(id, await examSummary(student))) return new Response(null, { status: 403, headers });
+    if (!mayDownloadExam(id, await examSummary(student,false,false,prior ? 4 : 5))) return new Response(null, { status: 403, headers });
   }
-  const asset = await openReviewDownload(id);
+  const asset = await openReviewDownload(id, prior);
   if (!asset) return new Response(null, { status: 404, headers });
 
   const disposition = request.nextUrl.searchParams.get("download") === "1" ? "attachment" : "inline";
