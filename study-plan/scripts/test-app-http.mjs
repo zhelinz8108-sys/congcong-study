@@ -32,7 +32,7 @@ globalThis.studyPlanPgPool = {
       return { rows: [] };
     }
     const lower = sql.replace(/\\s+/g, " ");
-    if (sql.startsWith("SELECT ") && lower.includes("FROM math_six_lower_v3 WHERE student_id=$1")) return {rows:[]};
+    if (sql.startsWith("SELECT ") && (lower.includes("FROM math_six_lower_v3 WHERE student_id=$1") || lower.includes("FROM math_six_lower_v4 WHERE student_id=$1"))) return {rows:[]};
     if (sql.startsWith("SELECT ") && lower.includes("FROM math_six_lower_v2 WHERE student_id=$1")) {
       if (args.length === 1) return {rows:[{series:"final", book:3, item:0, score:null, answered:1}]};
       if (args[1] === "final" && args[2] === 3) return {rows:[{
@@ -108,6 +108,12 @@ try {
       method:"PUT", headers, body:JSON.stringify({edition:3, revision:0, values:{}})
     });
   }
+  const revised = await (await check(lower+"/final/7?edition=4",200,{headers})).text();
+  const revisedChoices=revised.slice(revised.indexOf('<section id="part-1"'),revised.indexOf('<section id="part-2"'));
+  assert.equal((revisedChoices.match(/class="exam-field answers-choice"/g)??[]).length,25);
+  const previous = await (await check(lower+"/final/7?edition=2",200,{headers})).text();
+  const previousChoices=previous.slice(previous.indexOf('<section id="part-1"'),previous.indexOf('<section id="part-2"'));
+  assert.equal((previousChoices.match(/class="exam-field answers-choice"/g)??[]).length,12);
   const writeLower = "/api/math/six-lower/final/2";
   await check(writeLower, 401, {method: "PUT"});
   for (const edition of [undefined, 0, 4, "1", null]) {
