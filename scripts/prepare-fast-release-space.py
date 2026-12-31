@@ -219,6 +219,15 @@ ENGLISH_IMAGES = EDITION_IMAGES
 # independently pinned so a future release cannot inherit this fallback.
 COVERAGE_BASELINE = ('previous-11576d5585f47c964faa0b399908a4e9f98ef370-52695945541-1',
                      'previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1')
+# Only this audited release may retire the generated 40-paper print cache.
+# The old app metadata describes the build moved aside by f585929.
+PRINT_BASELINE = ('previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1',
+                  'previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1')
+PRINT_COMMIT = '7654a6f44172747e077bb8a0a99f80380efade14'
+PRINT_MANIFEST = '758c730b511e7701dbc5df7f641b1d80ead93adb0dc8289838df86fff6459ece'
+PRINT_OWNER = 1000
+PRINT_HEADER = b'{"version":1,"algorithm":"X25519-HKDF-SHA256+A256GCM",'
+PRINT_DUPLICATES = ('previous-' + PRINT_COMMIT + '-53011119138-1', COVERAGE_BASELINE[0])
 ATLAS_PREDECESSOR = 'previous-5ef3149268356d9350e2aec255c9f1c191fbde48-52615672272-1'
 COVERAGE_RETIRED = (ATLAS_PREDECESSOR, ENGLISH_BASELINE[0], EDITION_BASELINE[0], TERM_BASELINE[0], SPRING_BASELINE[0],
                     DIRECTORY_BASELINE, SECTION_RELEASE_BASELINE)
@@ -351,9 +360,13 @@ def coverage_retired(name):
     return (PROTECTED, OLDER) == COVERAGE_BASELINE and name in COVERAGE_RETIRED and name not in (PROTECTED, OLDER)
 
 
+def print_duplicates():
+    return PRINT_DUPLICATES if (PROTECTED, OLDER) == PRINT_BASELINE else ()
+
+
 def validate_layout(live, releases, backups, older_release=OLDER):
     prior_spring_release = (PROTECTED, OLDER) == SPRING_BASELINE and older_release == SECTION_RELEASE_BASELINE
-    require(older_release in (OLDER, *DUPLICATE_RELEASES) or prior_spring_release or
+    require(older_release in (OLDER, *DUPLICATE_RELEASES, *print_duplicates()) or prior_spring_release or
             coverage_retired(older_release), 'Unknown older release')
     for directory in (live, releases, backups, releases / PROTECTED, releases / older_release):
         no_links(directory)
@@ -377,6 +390,9 @@ def validate_layout(live, releases, backups, older_release=OLDER):
         if release == PROTECTED:
             require(receipt.get('commit') == COMMIT and receipt.get('newBuildId') == current_build,
                     'Latest successful release receipt does not match the current application')
+        if release in print_duplicates():
+            require(not os.path.lexists(directory / 'node_modules') and os.listdir(directory / '.next') == ['BUILD_ID'],
+                    'An additional duplicate source must already be stripped')
         assert_inactive(directory)
     return device
 
@@ -469,6 +485,67 @@ def verify_directory_stage(live, releases, backups, device, release, *, spring_b
     assert_inactive(stage)
 
 
+def print_cache_spec(older):
+    metadata = json.loads(read_regular(older / 'release-metadata.json'))
+    require(isinstance(metadata, dict) and metadata.get('commit') == PRINT_COMMIT and metadata.get('buildId') == build_id(older),
+            'Unexpected historical math print build')
+    raw = read_regular(older / 'src/data/math-final-choice-print.json')
+    require(hashlib.sha256(raw).hexdigest() == PRINT_MANIFEST, 'Historical math print manifest changed')
+    manifest = json.loads(raw)
+    papers = manifest['papers']
+    require([p['number'] for p in papers] == list(range(1, 41)), 'Unexpected historical print count')
+    assets = list(manifest['assets'])
+    for paper in papers:
+        assets.extend(paper['files'].values())
+    expected = {f'math-choice-paper-{n}-{kind}' for n in range(7, 41) for kind in ('student', 'answers')}
+    expected.update(('math-choice-print-student', 'math-choice-print-answers', 'math-choice-print-pack'))
+    require(len(assets) == len(expected) and {a['id'] for a in assets} == expected,
+            'Unexpected historical print assets')
+    return [asset['id'] + (f'-{i}' if i > 1 else '') + '.encrypted.json'
+            for asset in assets for i in range(1, asset['parts'] + 1)]
+
+
+def retired_print_files(older, device):
+    """Only build-time PDF exports. Never include original math-final-* materials or grading data."""
+    if ((PROTECTED, OLDER) != PRINT_BASELINE or older.name != OLDER or
+            not os.path.lexists(older / 'src/data/math-final-choice-print.json')):
+        return []
+    folder = older / 'content/grade-six-reviews'
+    parent = open_directory(folder)
+    try:
+        require(os.fstat(parent).st_dev == device, 'Unexpected historical print filesystem')
+        files = []
+        for name in print_cache_spec(older):
+            try:
+                descriptor = os.open(name, FILE_FLAGS, dir_fd=parent)
+            except FileNotFoundError:
+                continue  # A retry may have reached the measured target partway through.
+            with os.fdopen(descriptor, 'rb') as stream:
+                info = os.fstat(descriptor)
+                require(stat.S_ISREG(info.st_mode) and info.st_dev == device and info.st_nlink == 1
+                        and info.st_uid == PRINT_OWNER and stat.S_IMODE(info.st_mode) == 0o600
+                        and 0 < info.st_size <= 8 * 1024**2 and stream.read(len(PRINT_HEADER)) == PRINT_HEADER,
+                        'Unexpected historical math print output')
+                files.append(('older-choice-print', folder / name, {'.': identity(info)}))
+        return files
+    finally:
+        os.close(parent)
+
+
+def remove_print_file(older, path, expected):
+    require((PROTECTED, OLDER) == PRINT_BASELINE and older.name == OLDER
+            and not os.path.lexists(older / 'node_modules') and os.listdir(older / '.next') == ['BUILD_ID']
+            and path.parent == older / 'content/grade-six-reviews' and path.name in print_cache_spec(older),
+            'Old generated print no longer eligible')
+    parent = open_directory(path.parent)
+    try:
+        require(identity(os.stat(path.name, dir_fd=parent, follow_symlinks=False)) == expected,
+                'Old generated print changed before removal')
+        os.unlink(path.name, dir_fd=parent)
+    finally:
+        os.close(parent)
+
+
 def deletion_plan(live, releases, device, include_failed=False):
     older = releases / OLDER
     candidates = []
@@ -508,7 +585,8 @@ def deletion_plan(live, releases, device, include_failed=False):
     if os.path.lexists(webpack):
         require(webpack.is_dir() and not webpack.is_symlink(), 'Live webpack cache must be a real directory')
         candidates.append(('live-webpack-cache', webpack))
-    return [(label, path, scan_generated(path, device)) for label, path in candidates]
+    plan = [(label, path, scan_generated(path, device)) for label, path in candidates]
+    return plan + retired_print_files(older, device)
 
 
 # Offline curriculum authoring tools and their guides. As for the verification scripts,
@@ -1077,7 +1155,7 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         capacity += sum(row['allocated'] for row in extra)
         skipped += extra_skipped
         roots.append(failed)
-    for release in DUPLICATE_RELEASES:
+    for release in (*print_duplicates(), *DUPLICATE_RELEASES):
         if capacity >= target - available():
             break
         earlier = releases / release
@@ -1322,7 +1400,9 @@ def recover_space(live, releases, backups, available, apply=False, target=TARGET
         if (releases / FAILED_STAGE) in path.parents:
             verify_failed_stage(live, releases, backups, device)
         require(scan_generated(path, device) == rows, 'Generated content changed; remaining targets retained')
-        if stat.S_ISDIR(path.lstat().st_mode):
+        if _label == 'older-choice-print':
+            remove_print_file(releases / OLDER, path, rows['.'])
+        elif stat.S_ISDIR(path.lstat().st_mode):
             shutil.rmtree(path)
         else:
             path.unlink()
