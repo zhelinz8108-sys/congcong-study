@@ -1,11 +1,7 @@
-from collections import Counter
 device=validate_layout(LIVE,RELEASES,BACKUPS)
-names=(OLDER,'previous-7654a6f44172747e077bb8a0a99f80380efade14-53011119138-1',COVERAGE_BASELINE[0],PROTECTED)
-for name in names:
- base=RELEASES/name
- groups=Counter()
- for f in (base/'content/grade-six-reviews').glob("math-*.json*"):
-  if f.is_symlink() or not f.is_file():continue
-  groups[re.sub(r'[0-9]+','n',f.name.split('.')[0])]+=f.stat().st_blocks*512
- print('Print build',name[9:16],[(k,round(v/2**20,2))for k,v in groups.items()])
-print('Available',*[shutil.disk_usage(v).free//2**20 for v in (LIVE,BACKUPS)])
+dir=RELEASES/OLDER
+m=dir/'src/data/math-final-choice-print.json'
+print('manifest-digest',hashlib.sha256(m.read_bytes()).hexdigest(),m.stat().st_size)
+print('permissions',set((f.stat().st_uid,oct(f.stat().st_mode&511),f.stat().st_nlink)for f in (dir/'content/grade-six-reviews').glob('math-choice-*')))
+print('original build',json.loads((dir/'release-metadata.json').read_bytes())['commit'])
+print('retained',[(k[9:16],os.path.lexists(RELEASES/k)) for k in (COVERAGE_BASELINE[0],'previous-7654a6f44172747e077bb8a0a99f80380efade14-53011119138-1')])
