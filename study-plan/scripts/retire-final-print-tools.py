@@ -4,6 +4,7 @@ The production app serves the exported files. A fresh npm ci provides the
 pinned browser tools again for the next isolated print build. On glibc,
 independently verified musl variants cannot execute on this host.
 """
+import hashlib
 import json
 import os
 import platform
@@ -48,6 +49,38 @@ def validate_prints(stage):
             part = resource['id'] + ('-' + str(i + 1) if i else '') + '.encrypted.json'
             path = stage / 'content/grade-six-reviews' / part
             assert path.resolve(strict=True) == path and stat.S_ISREG(path.lstat().st_mode) and path.stat().st_size > 0
+
+
+def unused_debug_maps(stage, locked, mounts):
+    """Only Next 16.5.1 dev tools, dev, Turbo and experimental source maps.
+
+    This release uses production webpack. Keep the matching production maps,
+    all JavaScript, and the application's own output. A clean npm ci reinstalls
+    these optional debugging files for development. Skip any changed package.
+    """
+    if locked['node_modules/next']['version'] != '16.5.1':
+        return []
+    root = stage / 'node_modules/next/dist/compiled'
+    paths = []
+    manifest = hashlib.sha256()
+    for folder in ('next-devtools', 'next-server'):
+        parent = root / folder
+        if parent.resolve() != parent or not parent.is_dir() or any(m.is_relative_to(parent) for m in mounts):
+            return []
+        for path in sorted(parent.glob('*.js.map')):
+            if folder != 'next-devtools' and not (path.name.endswith('.dev.js.map') or
+                                                  '-turbo' in path.name or '-experimental' in path.name):
+                continue
+            info = path.lstat()
+            if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_dev != stage.stat().st_dev or
+                    info.st_size > 6 * 1024**2 or not path.with_suffix('').is_file()):
+                return []
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            manifest.update(f'{folder}/{path.name} {digest}\n'.encode())
+            paths.append(path)
+    if len(paths) != 33 or manifest.hexdigest() != '71ab09bda930731878901706274eb15e8f8d978c349766c67964065817679c62':
+        return []
+    return paths
 
 
 def retire(stage):
@@ -95,10 +128,13 @@ require('sharp')({create:{width:1,height:1,channels:3,background:'white'}}).png(
                 assert info.st_dev == device and any(f(info.st_mode) for f in (stat.S_ISDIR, stat.S_ISREG, stat.S_ISLNK))
         paths.append(root)
     assert shutil.rmtree.avoids_symlink_attacks
+    debug_maps = unused_debug_maps(stage, locked, mounts)
     before = shutil.disk_usage(stage).free
     for path in paths:
         shutil.rmtree(path)
-    print('Retired verified print tools and host-incompatible binaries, freed MiB:', (shutil.disk_usage(stage).free - before) // 2**20)
+    for path in debug_maps:
+        path.unlink()
+    print('Retired unused tools, incompatible binaries and optional debug maps:', len(debug_maps), 'freed MiB:', (shutil.disk_usage(stage).free - before) // 2**20)
 
 
 if __name__ == '__main__':
