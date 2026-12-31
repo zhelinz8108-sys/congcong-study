@@ -25,6 +25,7 @@ function loadServer(name, dependencies) {
 }
 
 const reviews = loadServer("grade-six-reviews", {
+  "@/data/math-final-choice-print.json": nativeRequire("../src/data/math-final-choice-print.json"),
   "./english-six-knowledge-envelope": envelope,
   "./review-file-cache": loadServer("review-file-cache", {}),
   "@/lib/math-final-exams": {},
