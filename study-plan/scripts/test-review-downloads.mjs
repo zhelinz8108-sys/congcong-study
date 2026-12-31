@@ -72,8 +72,8 @@ zip.addFile("学生卷/第07卷-学生卷.pdf", Buffer.from("%PDF-old-seven"));
 zip.addFile("答案解析/第07卷-答案解析.pdf", Buffer.from("%PDF-old-solution"));
 add("math-final-pack", [zip.toBuffer()]);
 const seventh = {
-  student:add("math-choice-print-student-7",[Buffer.from("%PDF-current-seven")],false),
-  answers:add("math-choice-print-answers-7",[Buffer.from("%PDF-current-solution")],false),
+  student:add("math-choice-paper-7-student",[Buffer.from("%PDF-current-seven")],false),
+  answers:add("math-choice-paper-7-answers",[Buffer.from("%PDF-current-solution")],false),
 };
 let reads = 0, extracts = 0, parses = 0;
 function Archive(bytes) {
@@ -177,4 +177,4 @@ assert.equal(await (await serve("math-final-student-7",{prior:true})).text(),"%P
 assert.equal((await serve("math-final-answers-7",{profile:"old-only"})).status,403);
 assert.equal(await (await serve("math-final-answers-7",{profile:"old-only",prior:true})).text(),"%PDF-old-solution");
 assert.equal(await (await serve("math-final-answers-7",{profile:"complete"})).text(),"%PDF-current-solution");
-assert.equal((await serve("math-choice-print-answers-7")).status,404);
+assert.equal((await serve("math-choice-paper-7-answers")).status,404);

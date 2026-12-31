@@ -34,6 +34,7 @@ if [[ ${1:-} == --worker ]]; then
       build_check version npm run test:version
       build_check final-exam-grading node scripts/prepare-math-final-edition.mjs
       build_check final-choice-print node scripts/prepare-math-final-edition.mjs --choices
+      build_check final-choice-print python3 -I scripts/retire-final-print-tools.py
       build_check final-exam-grading node scripts/test-math-final-grading.mjs
       build_check final-results node scripts/test-grade6-bank-result-release.mjs
       build_check grammar-reader node scripts/test-english-six-reader-practice.mjs --source
@@ -558,7 +559,7 @@ run_worker() {
     python3 - "$backup/$mode.log" "$mode" <<'PY'
 import json, re, sys
 stages = {'dependencies', 'version', 'architecture', 'final-exam-grading', 'final-choice-print', 'english-vocab-rounds', 'english-vocab-feedback',
-          'extension-content', 'english-short-choices', 'dated-listening', 'mathematics', 'final-results', 'chinese-seal', 'chinese', 'grammar-reader', 'english-knowledge', 'english-six-new-only', 'next-build'}
+          'extension-content', 'english-short-choices', 'dated-listening', 'mathematics', 'final-results', 'chinese-seal', 'chinese', 'grammar-reader', 'english-knowledge', 'english-six-new-only', 'next-build', 'public-playback'}
 # Do not forward error messages or payloads. Only known script names and line numbers.
 CHECKS = (
     'check-release-version.mjs', 'check-extension-practice-content.mjs',

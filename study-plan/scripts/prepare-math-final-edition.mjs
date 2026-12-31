@@ -64,7 +64,30 @@ export async function compileMathFinalEdition(root, secret, choices = false) {
     const { choicePrintAssets } = await import("./print-math-choice-finals.mjs");
     const book = JSON.parse(brotliDecompressSync(await readAsset(assessment), { maxOutputLength: 5_000_000 }));
     assert.equal(book.length, 40);
-    return choicePrintAssets(book, new AdmZip(await readAsset(pack)), saveAsset, replaceJSON, root);
+    await choicePrintAssets(book, new AdmZip(await readAsset(pack)), saveAsset, replaceJSON, root);
+    // Check the final files on disk after all individual and combined writes.
+    // A combined volume part and an individual paper must never share a path.
+    const printed = await loadJSON(path.join(root, "src/data/math-final-choice-print.json"));
+    const physical = new Set();
+    const resources = [...printed.assets];
+    for (const paper of printed.papers) {
+      for (const [kind, resource] of Object.entries(paper.files)) {
+        assert.equal(resource.id, "math-choice-paper-"+paper.number+"-"+kind);
+        assert.equal(resource.sha256, paper[kind]);
+        resources.push(resource);
+      }
+    }
+    assert.equal(resources.length, 71);
+    for (const resource of resources) {
+      for (let i=0;i<resource.parts;i++) {
+        const filename=fileFor(resource,i);
+        assert.ok(!physical.has(filename), "Overlapping print file path");
+        physical.add(filename);
+      }
+      await readAsset(resource);
+    }
+    console.log("Verified 68 separate paper PDFs and 3 complete downloads on disk.");
+    return;
   }
   assert.equal(assessment.sha256, manifest.source, "Rebase the editorial changes on the new edition");
   const packed = await open(path.join(revision, "revision.encrypted.json"));

@@ -26,6 +26,8 @@ with TemporaryDirectory() as folder:
         assert (output / name).read_bytes() == data[name]
     assert seed(stage, 'a'*40, {last: manifest[last]}, lambda _, name, *args: data[name]) == 1
     (output / last).unlink()
+    assert seed(stage,'a'*40,{last:manifest[last]},lambda *args: None,lambda n,*args:data[n]) == 1
+    (output / last).unlink()
     (output / last).symlink_to(output / names[0])
     try:
         seed(stage, 'a'*40, manifest, offered)

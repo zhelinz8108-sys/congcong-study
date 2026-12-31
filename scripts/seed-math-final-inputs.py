@@ -48,7 +48,24 @@ def fetch(commit, name, size, digest, stop):
     return None
 
 
-def seed(stage, commit, values, loader=fetch):
+def from_cache(name, size, digest):
+    cache = Path('/dev/shm/study-plan-math-print-inputs')
+    try:
+        info = cache.lstat()
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o700 or cache.resolve() != cache:
+            return None
+        fd = os.open(cache / name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as stream:
+            info = os.fstat(stream.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_uid != os.getuid() or info.st_size != size:
+                return None
+            data = stream.read(size + 1)
+            return data if len(data) == size and sha(data) == digest else None
+    except OSError:
+        return None
+
+
+def seed(stage, commit, values, loader=fetch, cache_reader=from_cache):
     folder = stage / REL
     if not values:
         return 0
@@ -69,8 +86,14 @@ def seed(stage, commit, values, loader=fetch):
         pending.append(name)
     stop = time.monotonic() + 45
     installed = 0
+    def materialize(name):
+        size, digest = values[name]
+        cached = cache_reader(name, size, digest)
+        if cached is not None and len(cached) == size and sha(cached) == digest:
+            return cached
+        return loader(commit, name, size, digest, stop)
     with ThreadPoolExecutor(max_workers=5) as pool:
-        jobs = {name: pool.submit(loader, commit, name, *values[name], stop) for name in pending}
+        jobs = {name: pool.submit(materialize, name) for name in pending}
         for name, job in jobs.items():
             data = job.result()
             if data is None or len(data) != values[name][0] or sha(data) != values[name][1]:

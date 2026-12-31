@@ -84,7 +84,7 @@ export async function choicePrintAssets(book,oldArchive,save,replace,root) {
         printPack.addFile(filename,bytes);
         if(n>=7){
           const kind=i===0?"student":"answers";
-          const resource={id:"math-choice-print-"+kind+"-"+n,sha256:"",parts:1};
+          const resource={id:"math-choice-paper-"+n+"-"+kind,sha256:"",parts:1};
           await save(resource,bytes);
           item.files[kind]=resource;
         }
