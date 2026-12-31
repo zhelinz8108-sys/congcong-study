@@ -149,24 +149,6 @@ export function MathLinks({ id }: { id: string }) {
   return (
     <div className="space-y-4">
       <GradeSixReview subject="math" href={`/subjects/${id}/math/atlas`} />
-      <Link
-        href={`/subjects/${id}/math/problem-bank`}
-        className="block rounded-2xl border border-caramel-200 bg-white p-5 shadow-sm transition-colors hover:border-caramel-300 hover:bg-caramel-50"
-        style={{ borderLeftWidth: 4, borderLeftColor: "var(--subject-accent)" }}
-      >
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-bold text-stone-900">题库</h2>
-            <p className="mt-1 text-sm text-stone-400">
-              六上 · 章节专项 · 综合练习 · 由易到难
-            </p>
-          </div>
-          <span className="text-stone-400">→</span>
-        </div>
-      </Link>
-      <Link href={`/subjects/${id}/math/extension-bank`} className="block rounded-2xl border border-amber-200 bg-amber-50/60 p-5 shadow-sm transition-colors hover:bg-amber-100/60" style={{ borderLeftWidth: 4, borderLeftColor: '#b87835' }}>
-        <div className="flex items-center justify-between gap-4"><div><h2 className="text-2xl font-bold text-stone-900">拓展题库</h2><p className="mt-1 text-sm leading-6 text-stone-500">六上 8 个章节 · 每章 100 题 · 选择与填空 · 提交后看解析</p></div><span aria-hidden="true" className="text-amber-600">→</span></div>
-      </Link>
       <Link href={`/subjects/${id}/math/final-exams`} className="block rounded-2xl border border-[#e1cdbb] border-l-4 border-l-[#945a3d] bg-[#fffaf5] p-5 shadow-sm transition-colors hover:bg-[#fbf1e7]">
         <div className="flex items-center justify-between gap-4">
           <div>
@@ -174,15 +156,6 @@ export function MathLinks({ id }: { id: string }) {
             <p className="mt-1 text-sm leading-6 text-stone-600">六上数学 · 共 52 套 · 第 7–18 套为教辅原题卷 · 每卷 50 题，交卷后看成绩和解析</p>
           </div>
           <span aria-hidden="true" className="text-[#945a3d]">→</span>
-        </div>
-      </Link>
-      <Link href={`/subjects/${id}/math/week`} className="block rounded-2xl border border-[#bfdcd5] border-l-4 border-l-[#167566] bg-[#f3faf6] p-5 shadow-sm transition-colors hover:bg-[#e9f6f0]" prefetch={false}>
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-bold text-stone-900">七天数学专项训练</h2>
-            <p className="mt-1 text-sm leading-6 text-stone-600">六上 · 每天 30–40 分钟 · 审题与说理、计费、圆、行程、位置和综合应用 · 第七天复测</p>
-          </div>
-          <span aria-hidden="true" className="text-[#17675d]">→</span>
         </div>
       </Link>
     </div>

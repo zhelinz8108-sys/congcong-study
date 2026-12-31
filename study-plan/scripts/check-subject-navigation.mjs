@@ -7,7 +7,8 @@ export async function checkSubjectNavigation(base, headers) {
       ['/english/six-b', '/english/focus', '/english/final-exams', '/english/term-review', '/english-term/reading.webp', '/english/six', '/english/six-grammar', '/english/extension-practice/unit-', '/vocab', '/english/six-knowledge/'],
       ['/english/atlas', '/english/grammar', '/reading', '/listening/2026-11-09', '/phrases', '/grammar', '/sentences', '/sentence-structure', '/grammar-guide']],
     ['Math', '4ea6b4fe-bfd3-440f-b780-6d71c2011609',
-      ['/math/six-lower', '/math/atlas', '/math/problem-bank', '/math/extension-bank', '/math/final-exams', '/math/week'], ['/national-day-math', '/national-day-math-practice', '/math/thinking']],
+      ['/math/six-lower', '/math/atlas', '/math/final-exams'],
+      ['/national-day-math', '/national-day-math-practice', '/math/thinking', '/math/problem-bank', '/math/extension-bank', '/math/week']],
   ]) {
     const page = await fetch(base + '/subjects/' + id, {headers, signal: AbortSignal.timeout(10000)});
     assert.equal(page.status, 200);

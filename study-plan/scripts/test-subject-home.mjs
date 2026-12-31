@@ -143,8 +143,9 @@ test("English links to the unified exam and score directory directly after vocab
   assert.equal((english.match(/aria-pressed=/g) ?? []).length, 8);
   assert.equal((english.match(/aria-pressed="true"/g) ?? []).length, 1);
   assert.doesNotMatch(english, /150 题|知识点图解|语法大全|六下|六年级下册|six-b\//);
-  const upper = links(MathLinks, ["math/atlas", "math/problem-bank", "math/extension-bank", "math/final-exams", "math/week"]);
-  assert.doesNotMatch(upper, /六下|六年级下册|期中模拟|six-lower/);
+  const upper = links(MathLinks, ["math/atlas", "math/final-exams"]);
+  assert.match(upper, /期末模拟/);
+  assert.doesNotMatch(upper, /题库|七天数学专项训练|六下|六年级下册|期中模拟|six-lower/);
   const chinese = links(ChineseLinks, [
     "chinese/term-review", "chinese/methods", "chinese/methods?group=story", "chinese/reading",
     "chinese/methods?group=writing", "chinese", "chinese/annual-knowledge", "chinese/six",
