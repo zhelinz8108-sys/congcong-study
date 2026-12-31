@@ -78,15 +78,15 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
   const sprint = JSON.parse(await readFile(new URL("../content/math-final-sprint/edition.json", import.meta.url), "utf8"));
   const inquiry = JSON.parse(await readFile(new URL("../content/math-final-inquiry/edition.json", import.meta.url), "utf8"));
   const current = JSON.parse(await readFile(new URL("../src/data/math-final-choice-print.json", import.meta.url), "utf8"));
-  assert.equal(current.papers.length,44);
+  assert.equal(current.papers.length,52);
   let finished = 0;
   const rows=[...listing.matchAll(/<li id="paper-(\d+)">([\s\S]*?)<\/li>/g)];
-  assert.deepEqual(rows.map(m=>Number(m[1])),Array.from({length:44},(_,i)=>i+1));
+  assert.deepEqual(rows.map(m=>Number(m[1])),Array.from({length:52},(_,i)=>i+1));
   for (const [,position,markup] of rows) {
     assert.ok(markup.includes('href="'+directory+'/'+position+'"'));
-    assert.equal(markup.includes("教辅原题"),Number(position)>=7 && Number(position)<=10);
+    assert.equal(markup.includes("教辅原题"),Number(position)>=7 && Number(position)<=18);
   }
-  for (let position=7;position<=10;position++) {
+  for (let position=7;position<=18;position++) {
     const id=position+34;
     const page=await get(directory+"/"+position);
     assert.equal(page.status,200);
@@ -94,6 +94,7 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
     const article=html.match(/<article class="exam-sheet"[^>]*>([\s\S]*?)<\/article>/)?.[1];
     assert.ok(article && article.includes("<svg") && article.includes("<mfrac>"));
     assert.equal((article.match(/class="exam-source"/g)??[]).length,50);
+    assert.equal(article.includes("黄金比追问（补充）"),position>=11);
     assert.ok(article.includes('aria-label="放大示意图"'));
     const items=[...article.matchAll(/<li id="q(\d+)"[\s\S]*?<\/li>/g)];
     assert.equal(items.length,50);
@@ -114,7 +115,7 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
   assert.equal(sprint.papers.length, 10);
   for (let number = 1; number <= 40; number++) {
     const path = directory + "/" + number;
-    assert.ok(listing.includes(`href="${directory}/${number<7?number:number+4}"`), path);
+    assert.ok(listing.includes(`href="${directory}/${number<7?number:number+12}"`), path);
     if (directoryOnlyPaper3 && number === 3) {
       if (thirdPaperSubmitted(listing, path)) finished++;
       continue;
@@ -178,8 +179,8 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
     assert.equal(await pdf.text(), "%PDF-");
   }
   for (const id of ["pack","answers"]) {
-    assert.equal(listing.includes(`href="${files}${id}?download=1"`), finished === 44);
-    assert.equal((await get(files + id, {method:"HEAD"})).status, finished === 44 ? 200 : 403);
+    assert.equal(listing.includes(`href="${files}${id}?download=1"`), finished === 52);
+    assert.equal((await get(files + id, {method:"HEAD"})).status, finished === 52 ? 200 : 403);
   }
   const lower = directory.replace("/final-exams","/six-lower/final");
   for(let n=7;n<=20;n++){
@@ -204,7 +205,7 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
   for (const [number, edition, expected] of [
     [5, 1, 400], [5, 4, 409], [6, undefined, 409], [6, 1, 409], [6, 4, 400],
     [11, undefined, 409], [11, 2, 409], [11, 1, 400], [11, 4, 400],
-    [41, 6, 400], [44, 6, 400], [41, 5, 409], [7, 6, 409], [6, 5, 409], [7, 5, 400], [40, 5, 400], [31, 1, 409], [40, 2, 409], [31, 3, 409], [40, 3, 409], [40, 4, 400],
+    [41, 6, 400], [44, 6, 400], [45, 6, 400], [52, 6, 400], [52, 5, 409], [41, 5, 409], [7, 6, 409], [6, 5, 409], [7, 5, 400], [40, 5, 400], [31, 1, 409], [40, 2, 409], [31, 3, 409], [40, 3, 409], [40, 4, 400],
   ]) {
     const attempt = await get("/api/math/final-exams/" + number, {
       method: "POST", headers: { ...headers, "Content-Type": "application/json" },
@@ -217,8 +218,8 @@ export async function verifyMathFinalExams(base, headers, { directoryOnlyPaper3 
   for (const file of ["student-1","answers-10","pack"]) assert.equal((await get(files+file,{method:"HEAD",headers:{}})).status,401);
   const signedOut = await get(directory+"/1",{headers:{}});
   assert.doesNotMatch(await signedOut.text(),/class="exam-sheet"|id="q50"/);
-  assert.equal((await get(files+"student-45")).status,404);
-  const checked = directoryOnlyPaper3 ? 43 : 44;
+  assert.equal((await get(files+"student-53")).status,404);
+  const checked = directoryOnlyPaper3 ? 51 : 52;
   console.log("Verified " + checked + " interactive final exams, " + checked * 50 + " online questions, answer gates, PDF access and incomplete-submission protection on "+new URL(base).host);
   if (directoryOnlyPaper3) console.log("Math paper 3 verified by directory entry only.");
 }

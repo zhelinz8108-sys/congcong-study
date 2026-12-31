@@ -4,7 +4,7 @@ import type { PoolClient } from "pg";
 import { pool } from "@/lib/db";
 import originalAsset from "@/data/math-final-original.json";
 import assessmentAsset from "@/data/math-final-assessment.json";
-import { examEdition, examTitle, isSourceExam, finalExamOrder, finalExamNames, hasOriginalExam, isSprintExam, questionAnswered, type ExamState, type ExamValues, type ExamSummary } from "@/lib/math-final-exams";
+import { examEdition, examTitle, isSourceExam, sourceExamIds, finalExamOrder, finalExamNames, hasOriginalExam, isSprintExam, questionAnswered, type ExamState, type ExamValues, type ExamSummary } from "@/lib/math-final-exams";
 import { halfChoicePaper } from "./math-final-choices";
 import { readReviewFile, sourceAssessment } from "./grade-six-reviews";
 import { gradeExam, type ExamGrade, type ExamPaper } from "./math-final-grading";
@@ -21,8 +21,8 @@ export async function getExamPaper(number: number, legacy = false, prior = false
   let book = books.get(asset.id);
   if (!book) {
     book = readReviewFile(asset).then(bytes => {
-      const papers: ExamPaper[] = JSON.parse(brotliDecompressSync(bytes, { maxOutputLength: 5_000_000 }).toString("utf8"));
-      if (papers.length !== (imported ? 4 : original ? 20 : finalExamNames.length) || papers.some(p => p.questions.length !== 50 || p.keys.length !== 50)) {
+      const papers: ExamPaper[] = JSON.parse(brotliDecompressSync(bytes, { maxOutputLength: imported ? 16_000_000 : 5_000_000 }).toString("utf8"));
+      if (papers.length !== (imported ? sourceExamIds.length : original ? 20 : finalExamNames.length) || papers.some(p => p.questions.length !== 50 || p.keys.length !== 50)) {
         throw new Error("Invalid final exam edition");
       }
       return papers;
@@ -38,7 +38,7 @@ export async function getExamPaper(number: number, legacy = false, prior = false
 // Only fixed SQL identifiers are used. Old releases can continue to read
 // the original table during rollout or rollback without seeing new answers.
 function examTable(number: number, legacy: boolean, prior = false) {
-  if (isSourceExam(number)) return "math_final_papers_v6";
+  if (isSourceExam(number)) return number <= 44 ? "math_final_papers_v6" : "math_final_papers_v7";
   if (examEdition(number, legacy, prior) === 5) return "math_final_papers_v5";
   return examEdition(number, legacy, prior) === 4 ? "math_final_papers_v4" : "math_final_papers";
 }
@@ -60,14 +60,15 @@ async function summaries(student: string, includeProgress: boolean, first: numbe
 }
 export async function examSummary(student: string, includeProgress = false, legacy = false, edition?: 4 | 5): Promise<ExamSummary[]> {
   if (legacy) return summaries(student, includeProgress, 11, 30, true);
-  const [base, sixth, old, current, source] = await Promise.all([
+  const [base, sixth, old, current, source, extended] = await Promise.all([
     summaries(student, includeProgress, 1, 5, false),
     summaries(student, includeProgress, 6, 6, false),
     edition === 5 ? [] : summaries(student, includeProgress, 7, 40, false, true),
     edition === 4 ? [] : summaries(student, includeProgress, 7, 40, false),
     edition === 4 ? [] : summaries(student, includeProgress, 41, 44, false),
+    edition === 4 ? [] : summaries(student, includeProgress, 45, 52, false),
   ]);
-  return [...new Map([...base,...sixth,...old,...current,...source].map(row=>[row.paper,row])).values()];
+  return [...new Map([...base,...sixth,...old,...current,...source,...extended].map(row=>[row.paper,row])).values()];
 }
 export function mayDownloadExam(id: string, rows: SummaryRow[], prior = false) {
   if (id === "math-final-pack" || id === "math-final-answers") return finalExamOrder.every(n => (prior && isSourceExam(n)) || rows.some(row => row.paper === n && row.score !== null));
@@ -135,6 +136,9 @@ async function prepareTable() {
         CHECK ((grade IS NULL) = (submitted_at IS NULL)))`);
       await client.query(`CREATE TABLE IF NOT EXISTS math_final_papers_v6 (
         LIKE math_final_papers INCLUDING INDEXES, CHECK (paper BETWEEN 41 AND 44),
+        CHECK ((grade IS NULL) = (submitted_at IS NULL)))`);
+      await client.query(`CREATE TABLE IF NOT EXISTS math_final_papers_v7 (
+        LIKE math_final_papers INCLUDING INDEXES, CHECK (paper BETWEEN 45 AND 52),
         CHECK ((grade IS NULL) = (submitted_at IS NULL)))`);
       await client.query("COMMIT");
     } catch (error) { await client.query("ROLLBACK"); throw error; }

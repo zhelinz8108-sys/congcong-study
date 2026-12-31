@@ -7,9 +7,10 @@ export const finalExamNames = [
 
 // Permanent IDs are used for saves, browser backups, versioned links and PDFs.
 // Inserting a volume in the directory must never renumber those records.
-export const sourceExamIds = [41, 42, 43, 44] as const;
+export const sourceExamIds = Array.from({ length: 12 }, (_, i) => i + 41);
 export const finalExamOrder = [1, 2, 3, 4, 5, 6, ...sourceExamIds, ...Array.from({ length: 34 }, (_, i) => i + 7)];
-const displayNames = [...finalExamNames, "卷四十一", "卷四十二", "卷四十三", "卷四十四"];
+const displayNames = [...finalExamNames, "卷四十一", "卷四十二", "卷四十三", "卷四十四",
+  "卷四十五", "卷四十六", "卷四十七", "卷四十八", "卷四十九", "卷五十", "卷五十一", "卷五十二"];
 export function isSourceExam(id: number) { return sourceExamIds.some(n => n === id); }
 export function displayExamNumber(id: number) { return finalExamOrder.indexOf(id) + 1; }
 export function examTitle(id: number) {

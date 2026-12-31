@@ -117,7 +117,7 @@ assert.equal((await serve("math-final-answers-1", { method: "HEAD" })).status, 4
 for (const n of [11, 20, 30, 31, 40]) {
   assert.equal((await serve("math-final-answers-" + n)).status, 403);
 }
-assert.equal((await serve("math-final-student-45")).status, 404);
+assert.equal((await serve("math-final-student-53")).status, 404);
 assert.equal((await serve("missing")).status, 404);
 assert.equal(reads, 0);
 

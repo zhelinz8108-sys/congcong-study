@@ -528,8 +528,8 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
 
-    assert helper.PROTECTED == "previous-7654a6f44172747e077bb8a0a99f80380efade14-53011119138-1"
-    assert helper.OLDER == helper.COVERAGE_BASELINE[0]
+    assert helper.PROTECTED == "previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1"
+    assert helper.OLDER == "previous-7654a6f44172747e077bb8a0a99f80380efade14-53011119138-1"
     assert helper.COVERAGE_BASELINE[1] == "previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1"
     assert helper.ENGLISH_IMAGES == helper.EDITION_IMAGES
     assert len({p for p, _ in helper.EDITION_IMAGES}) == len(helper.EDITION_IMAGES) == 23

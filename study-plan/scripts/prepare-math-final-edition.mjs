@@ -77,7 +77,7 @@ export async function compileMathFinalEdition(root, secret, choices = false) {
         resources.push(resource);
       }
     }
-    assert.equal(resources.length, 80);
+    assert.equal(resources.length, 96);
     for (const resource of resources) {
       for (let i=0;i<resource.parts;i++) {
         const filename=fileFor(resource,i);
@@ -86,7 +86,7 @@ export async function compileMathFinalEdition(root, secret, choices = false) {
       }
       await readAsset(resource);
     }
-    console.log("Verified 76 separate paper PDFs, 3 complete downloads and the original-question assessment on disk.");
+    console.log("Verified 92 separate paper PDFs, 3 complete downloads and the original-question assessment on disk.");
     return;
   }
   assert.equal(assessment.sha256, manifest.source, "Rebase the editorial changes on the new edition");

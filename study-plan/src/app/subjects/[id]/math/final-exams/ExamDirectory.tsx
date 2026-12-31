@@ -52,6 +52,14 @@ const sourceTopics = [
   "阶梯水价 · 圆环扩建 · 进排水问题",
   "黄金分割 · 操场面积 · 地图上的相遇",
   "黄金长方形 · 重合脚印 · 药水配比",
+  "操场周长 · 阶梯电价 · 师徒合作",
+  "龙舟计时 · 自驾路线 · 盐水混合",
+  "圆形花坛 · 海上定位 · 仓库调配",
+  "滑雪射击 · 拱桥长度 · 蓄水池",
+  "分段电费 · 纸片滚动 · 校园运动",
+  "内外跑道 · 列车过桥 · 停车计费",
+  "短跑速度 · 阴影周长 · 猴群数量",
+  "球赛票价 · 田地分工 · 半圆广场",
 ];
 const filters = ["全部", "待开始", "作答中", "已交卷"] as const;
 type Filter = typeof filters[number];
@@ -130,10 +138,10 @@ export default function ExamDirectory({ directory, student, records, originalRec
       </div>
       {filter === "全部" && <nav className="exam-jumps" aria-label="按卷号定位">
         <a href="#paper-1">第 1–6 卷</a>
-        <a href="#paper-7"><strong>第 7–10 卷 · 教辅原题</strong></a>
-        <a href="#paper-11">第 11–24 卷</a>
-        <a href="#paper-25">第 25–34 卷</a>
-        <a href="#paper-35">第 35–44 卷 · 冲刺提高</a>
+        <a href="#paper-7"><strong>第 7–18 卷 · 教辅原题</strong></a>
+        <a href="#paper-19">第 19–32 卷</a>
+        <a href="#paper-33">第 33–42 卷</a>
+        <a href="#paper-43">第 43–52 卷 · 冲刺提高</a>
         {originals.length > 0 && <a href="#original-library">原版作答记录</a>}
       </nav>}
       {visible.length ? <ol className="exam-list" aria-label="模拟试卷">{visible.map(p => row(p))}</ol> : <div className="exam-empty" role="status"><p>{filter === "已交卷" ? "交卷后，可以在这里查看成绩和解析。" : filter === "作答中" ? "还没有作答中的试卷。" : "所有试卷都已开始。"}</p>

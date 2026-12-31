@@ -5,7 +5,14 @@ import { readFile } from "node:fs/promises";
 import katex from "katex";
 import { loadHolidayTestModule as load } from "./holiday-math-test-utils.mjs";
 
-export const blueprint = JSON.parse(await readFile(new URL("./math-source-finals.json",import.meta.url),"utf8"));
+const readPlan=async name=>JSON.parse(await readFile(new URL(name,import.meta.url),"utf8"));
+const original=await readPlan("./math-source-finals.json");
+const extension=await readPlan("./math-source-extension.json");
+assert.equal(extension.length,50);
+export const blueprint=original.map((row,i)=>{
+  assert.equal(row.length,5); assert.equal(extension[i].length,9);
+  return [...row,...extension[i].slice(1)];
+});
 const { gradeBankFinalAnswers } = await load("src/lib/grade6-bank-grader.ts");
 const { cleanExamValues, gradeExam, ExamInputError } = await load("src/server/math-final-grading.ts");
 const { formatChoiceFractions } = await load("src/lib/math-final-exams.ts");
@@ -78,7 +85,9 @@ export function sourceQuestion(q,index) {
     if(removed.has(i))return "";
     if(b.type==="diagram")return diagram(b);
     if(b.type==="table")return '<span class="bank-chart"><table><tbody>'+b.rows.map(row=>"<tr>"+row.map(cell=>"<td>"+inline(cell)+"</td>").join("")+"</tr>").join("")+"</tbody></table></span>";
-    if(b.type==="response")return choice?"":slot(b.fieldId);
+    // The bank also stores optional scratch work. The exam already supplies
+    // its own scratchpad, so only render required answer slots here.
+    if(b.type==="response")return choice||!q.resultInputIds.includes(b.fieldId)?"":slot(b.fieldId);
     if(b.type==="heading")return '<strong>'+escape(b.text)+'</strong>';
     assert.equal(b.type,"paragraph");
     const text=inline(b.content).trim();
@@ -114,6 +123,61 @@ export function sourceKey(q,question,plan,teaching) {
   return {values,answer,explanation,bank:{rules,fractionGroups}};
 }
 
+// The bank has four distinct golden-ratio items. Keep each further source
+// intact and score the explicitly marked follow-up within that same question.
+const goldenFollowups = new Map([
+  ["SYNC-CH04-P165-0156", ["米",
+    "保持菜地的宽不变，向长的一端扩建成黄金长方形。按长是宽的 1.618 倍计算，长还要增加多少米？",
+    "周长的一半是 12 米，按 7∶5 分成 7 米和 5 米。目标长为 5 × 1.618 米，减去原长 7 米。",
+    5 * 1.618 - 7]],
+  ["SYNC-CH06-P203-0026", ["厘米",
+    "把图纸上的零件外框改成黄金长方形，长不变，宽取长的 0.618 倍。图上的宽要减小多少厘米？",
+    "图纸按同一比例放大，原图宽为 10 × 3.2 ÷ 5 厘米。用原图宽减去新宽 10 × 0.618 厘米。",
+    10 * 3.2 / 5 - 10 * .618]],
+  ["SYNC-CH05-P191-0111", ["厘米",
+    "将这根铁丝拉直，在黄金分割点剪开。较长的一段按全长的 0.618 计算，长多少厘米？保留两位小数。",
+    "铁丝全长等于原长方形的周长。先算（8 ＋ 4.56）× 2，再乘 0.618，最后保留两位小数。",
+    Number(((8 + 4.56) * 2 * .618).toFixed(2))]],
+  ["SYNC-CH04-P165-0157", ["厘米",
+    "在框架里加一根平行于宽的分隔条，按黄金比分割长边。左侧占长边的 0.618，分隔条离左边多少厘米？",
+    "长与宽的和是 250 ÷ 2 厘米，长占其中的五分之三。用长边的长度乘 0.618。",
+    250 / 2 * 3 / 5 * .618]],
+  ["G6E-CH05-Q066", ["厘米",
+    "在方框内居中画一个等长的黄金长方形，宽为长的 0.618 倍。沿宽的方向两侧留白相等，每侧留白多少厘米？",
+    "新宽为 12 × 0.618 厘米。原宽 8 厘米减去新宽是两侧留白的合计，还要除以 2。",
+    (8 - 12 * .618) / 2]],
+  ["G6-T13-Q001", ["平方厘米",
+    "保留缩小后的长，把宽改为这条长边的 0.618 倍。得到的黄金长方形面积是多少平方厘米？",
+    "先求缩小后的长 8 ÷ 2 ＝ 4 厘米。再求新宽 4 × 0.618 厘米，最后用长乘宽。",
+    4 * 4 * .618]],
+  ["G6-T10-Q009", ["平方厘米",
+    "另取一张同样大的纸，宽不变，裁成黄金长方形，长按宽的 1.618 倍取值。裁去的纸有多少平方厘米？",
+    "新长为 8 × 1.618 厘米。裁去的长条长 8 厘米，宽是 14 厘米与新长的差，二者相乘。",
+    (14 - 8 * 1.618) * 8]],
+  ["SYNC-CH04-P165-0158", ["厘米",
+    "保持原来的长不变，另做一个黄金长方形框架，宽为长的 0.618 倍。新框架一共要用多少厘米铁丝？",
+    "长与宽之和为 96 ÷ 2 厘米，其中长占八分之五。先求长，再求新宽，将长与新宽相加后乘 2。",
+    96 * 5 / 8 * (1 + .618)]],
+]);
+
+export function appendFollowup(sourceId,question,key) {
+  const extra=goldenFollowups.get(sourceId);
+  if (!extra) return;
+  const [unit,prompt,why,computed]=extra;
+  assert.equal(question.fields.length,1);
+  const first=question.fields[0];
+  assert.equal(first.id,"33.1");
+  assert.equal(first.kind,"number");
+  const id="33.2", value=String(Number(computed.toFixed(6)));
+  first.label="原题答案";
+  question.stem+='<span class="bank-row"><strong>黄金比追问（补充）</strong>　'+prose(prompt)+'</span>';
+  question.fields.push({id,kind:"number",label:"追问答案",unit});
+  key.bank.rules.push({id,expected:[value],numeric:true,unit});
+  key.values.push(value);
+  key.answer+="<br>追问　"+value+" "+unit;
+  key.explanation+="<br><strong>黄金比追问</strong>　"+why+"结果为 "+value+" "+unit+"。";
+}
+
 export function verifySourcePaper(paper) {
   const {questions,keys}=paper;
   assert.equal(questions.length,50);
@@ -135,18 +199,21 @@ export async function compileSourceFinals() {
   const { getBankDetailedSolution }=await load("src/server/grade6-bank/detailed-solution.ts");
   const { bankResultTeaching }=await load("src/server/grade6-bank/result-teaching.ts");
   assert.equal(blueprint.length,50);
-  assert.equal(new Set(blueprint.flatMap(row=>row.slice(1))).size,200);
+  assert.equal(new Set(blueprint.flatMap(row=>row.slice(1))).size,600);
   const papers=[];
-  for(let k=1;k<=4;k++){
+  for(let k=1;k<=12;k++){
     const questions=[],keys=[];
     for(const row of blueprint) {
       const id=row[k],q=await getBankQuestion(id),plan=await getBankResultPlan(id);
       assert.ok(q?.native && plan?.ready,id);
       const question=sourceQuestion(q,questions.length);
       const teaching=await bankResultTeaching(id,await getBankDetailedSolution(id),(await getPrivateBankAnswer(id)).answerText);
-      keys.push(sourceKey(q,question,plan,teaching));
+      const key=sourceKey(q,question,plan,teaching);
+      appendFollowup(id,question,key);
+      keys.push(key);
       questions.push(question);
     }
+    assert.equal(questions.filter(q=>q.stem.includes("黄金比追问")).length, k>4 ? 1 : 0);
     const paper={questions,keys};
     verifySourcePaper(paper);
     papers.push(paper);

@@ -30,7 +30,7 @@ LIBC_PAIRS = [
 def validate_prints(stage):
     manifest = json.loads((stage / 'src/data/math-final-choice-print.json').read_bytes())
     papers = manifest['papers']
-    assert [p['number'] for p in papers] == list(range(1, 45))
+    assert [p['number'] for p in papers] == list(range(1, 53))
     assets = list(manifest['assets'])
     assert {r['id'] for r in assets} == {'math-choice-print-' + k for k in ('student', 'answers', 'pack')} | {'math-source-assessment'}
     for p in papers:
@@ -40,7 +40,7 @@ def validate_prints(stage):
             asset = p['files'][key]
             assert asset['id'] == f"math-choice-paper-{p['number']}-{key}"
             assets.append(asset)
-    assert len(assets) == 80
+    assert len(assets) == 96
     for resource in assets:
         assert re.fullmatch(r'[0-9a-f]{64}', resource['sha256'])
         assert 1 <= resource['parts'] <= 64

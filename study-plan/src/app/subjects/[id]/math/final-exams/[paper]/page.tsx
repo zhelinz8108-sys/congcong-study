@@ -42,7 +42,7 @@ export default async function FinalExamPaper({ params, searchParams }: PaperProp
       <PaperForm key={`${student}:${number}:${legacy}:${prior}`} prior={prior} number={number} legacy={legacy} student={student} questions={book.questions} initial={initial} directory={directory}>
         <header className="exam-reader-title"><p className="reader-course">六年级上册数学 · {sprint ? "冲刺提高" : "期末模拟"}</p>
           <h1>{examTitle(number)}{legacy && "（原版）"}</h1><p className="reader-spec">50 题{book.questions[0].section !== undefined && <> · 25 道选择题</>}<span>·</span>每题 2 分<span>·</span>满分 100 分</p>
-          {source && <p className="reader-spec">取自六上教辅 · 部分操作题改为看图选择</p>}
+          {source && <p className="reader-spec">取自六上教辅 · 部分题改为选择作答{number >= 45 && " · 第 33 题含补充追问"}</p>}
           {old && <EditionLinks base={directory+"/"+number} student={student} number={number} edition={prior?4:5} history={old.initial.revision?[4]:[]} />}
           {legacy && <p className="reader-spec">原版的作答和成绩单独保存。</p>}</header>
       </PaperForm>
