@@ -1,4 +1,4 @@
-name: Locate new edition unit passages
+name: Check release headroom
 on:
   push:
     branches: [ops/english15-catalog]
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Match the eight unit assessments to their original pages
+      - name: Read release sizes only
         env:
           SERVER_HOST: ${{ secrets.SERVER_HOST }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -31,11 +31,6 @@ jobs:
           printf '[%s]:%s ssh-ed25519 %s\n' "$SERVER_HOST" "$SERVER_PORT" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' >> "$work/hosts"
           ssh_args=(-i "$work/key" -p "$SERVER_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o "UserKnownHostsFile=$work/hosts" -o GlobalKnownHostsFile=/dev/null)
 
-          ssh "${ssh_args[@]}" "$SERVER_USER@$SERVER_HOST" "test -d /www/study-plan/node_modules && test ! -L /www/study-plan && sudo -n systemd-run --quiet --wait --collect --pipe --uid=ubuntu --gid=ubuntu --working-directory=/www/study-plan --property=EnvironmentFile=/etc/study-plan.env --property=ProtectSystem=strict --property=ProtectHome=yes --property=PrivateNetwork=yes --property=PrivateTmp=yes --property=NoNewPrivileges=yes --property=MemoryMax=660M --property=CPUQuota=55% --property=Nice=12 --property=RuntimeMaxSec=300 /usr/bin/node --input-type=module -" < scripts/english-export.mjs | openssl cms -encrypt -aes-256-cbc -binary -outform DER -out "$RUNNER_TEMP/english.der" scripts/receipt.pem
-          test -s "$RUNNER_TEMP/english.der"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: source-catalog
-          path: ${{ runner.temp }}/english.der
-          if-no-files-found: error
-          retention-days: 1
+          sed '/^if __name__/,$d' scripts/prepare-fast-release-space.py > "$work/prep"
+          cat scripts/english-capacity.py >> "$work/prep"
+          ssh "${ssh_args[@]}" "$SERVER_USER@$SERVER_HOST" "sudo -n python3 -" < "$work/prep"
