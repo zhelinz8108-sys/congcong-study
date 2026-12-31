@@ -178,3 +178,52 @@ assert.equal((await serve("math-final-answers-7",{profile:"old-only"})).status,4
 assert.equal(await (await serve("math-final-answers-7",{profile:"old-only",prior:true})).text(),"%PDF-old-solution");
 assert.equal(await (await serve("math-final-answers-7",{profile:"complete"})).text(),"%PDF-current-solution");
 assert.equal((await serve("math-choice-paper-7-answers")).status,404);
+
+// English source papers have independent, stable download IDs. Check the real
+// cookie gate and verified archive with all 17 entries, including partial GETs.
+const booklets = new AdmZip();
+const names = ["source-student", "source-answers", ...Array.from({ length: 15 }, (_, i) => String(i + 41))];
+for (const name of names) booklets.addFile(`written-${name}.pdf`, Buffer.from("%PDF-" + name));
+const print = add("english-source-print", [booklets.toBuffer()], false);
+const byteResponse = load("server/byte-response");
+const media = load("server/media-response", {
+  "node:fs": await import("node:fs"), "node:fs/promises": await import("node:fs/promises"),
+  "node:stream": await import("node:stream"), "./byte-response": byteResponse,
+  "@/lib/family-access": { FAMILY_ACCESS_COOKIE: "access", verifyFamilyAccessToken: value => ({ allowed: value === "valid" }) },
+});
+const english = load("app/api/english/final-exams/media/[asset]/route", {
+  "node:path": path, "adm-zip": Archive, "@/data/english-source-print.json": print,
+  "@/lib/english-finals": load("lib/english-finals"), "@/server/media-response": media,
+  "@/server/byte-response": byteResponse, "@/server/grade-six-reviews": reviews,
+  "@/server/review-file-cache": cacheModule,
+});
+function pdf(id, { method = "GET", access = "valid", range } = {}) {
+  return english[method]({
+    method, headers: new Headers(range ? { range } : {}),
+    cookies: { get: () => ({ value: access }) },
+  }, { params: Promise.resolve({ asset: "written-" + id + ".pdf" }) });
+}
+const readsBefore = reads;
+assert.equal((await pdf("41", { access: "" })).status, 401);
+assert.equal((await pdf("source-answers", { access: "", method: "HEAD" })).status, 401);
+for (const id of ["56", "041", "source-41", "../41", "source-answers-2"]) assert.equal((await pdf(id)).status, 404);
+assert.equal(reads, readsBefore);
+for (const id of names) {
+  const before = extracts;
+  const response = await pdf(id, { method: "HEAD" });
+  assert.equal(response.status, 200);
+  assert.equal(response.body, null);
+  assert.equal(response.headers.get("content-type"), "application/pdf");
+  assert.equal(response.headers.get("cache-control"), "private, no-store");
+  const label = id.startsWith("source-") ? id.slice(7) : String(Number(id) - 40).padStart(2, "0");
+  assert.equal(response.headers.get("content-disposition"), `attachment; filename="english-finals-source-${label}.pdf"`);
+  assert.equal((await pdf(id, { range: "bytes=9000-" })).status, 416);
+  assert.equal(extracts, before, "HEAD and invalid ranges never inflate a PDF");
+  const slice = await pdf(id, { range: "bytes=0-4" });
+  assert.equal(slice.status, 206);
+  assert.equal(await slice.text(), "%PDF-");
+  assert.equal(await (await pdf(id)).text(), "%PDF-" + id);
+}
+assert.equal(reads - readsBefore, 1);
+assert.equal((await pdf("source-answers", { access: "" })).status, 401);
+console.log("English source finals: all 17 PDFs passed auth, names, ranges and archive checks.");

@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { bands as listeningBands, criteria, examRevision, finalTotal, letter, skillFor as listeningSkillFor, skills as listeningSkills,
+import { Fragment, useEffect, useRef, useState } from "react";
+import { bands as listeningBands, criteria, displayNumber, examRevision, finalSet, finalTotal, letter, orderedPaperNumbers, skillFor as listeningSkillFor, skills as listeningSkills,
   sprintBands, sprintSkills, writtenBands, writtenPdf, writtenSkillFor, writtenSkills, writingGuide, type ListeningPaper,
   type Assessment, type FinalScore, type EnglishPaper, type Explanation, type Prompt } from "@/lib/english-finals";
 import { examTargets, focusTitle } from "@/lib/english-focus";
-import { blank, markScoreSynced, score, syncResult, useAttempt, PreviousAttempt } from "../progress";
+import { answerComplete, blank, markScoreSynced, score, syncResult, useAttempt, PreviousAttempt } from "../progress";
+import { AnswerText, questionBank, ReviewLinks, Topic } from "../review-links";
 import s from "../exams.module.css";
 
 const numerals = "一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五".split(" ");
@@ -38,23 +39,19 @@ function AudioPlayer({ paper }: { paper: ListeningPaper }) {
   </div>;
 }
 
-function Topic({ point, base, label }: { point: string; base: string; label: string }) {
-  const [unit, n] = point.split(".").map(Number);
-  return <Link prefetch={false} href={base + "/term-review/" + unit + "?point=" + n}>
-    Unit {unit} · {label} →</Link>;
-}
-
-function Gap({ id, value, disabled, set }: {
-  id: number; value: string; disabled: boolean; set: (value: string) => void;
+function Gap({ id, value, disabled, set, index = 0, count = 1 }: {
+  id: number; value: string; disabled: boolean; set: (value: string) => void; index?: number; count?: number;
 }) {
-  return <span className={s.gap}>
-    <input type="text" lang="en" aria-label={`第 ${id} 空`} autoCorrect="off" autoComplete="off"
-      autoCapitalize="off" spellCheck={false} maxLength={64} value={value} disabled={disabled}
+  const label = count === 1 ? `第 ${id} 空` : `第 ${id} 题第 ${index + 1} 空`;
+  const next = index + 1 < count ? `#gap-${id}-${index + 1}` : `#q-${id + 1} input`;
+  // The API accepts 180 characters per question including slot separators.
+  const limit = Math.min(64, Math.floor((180 - 3 * (count - 1)) / count));
+  return <span className={s.gap} data-multi={count > 1}>
+    <input type="text" id={`gap-${id}-${index}`} lang="en" aria-label={label} autoCorrect="off" autoComplete="off"
+      autoCapitalize="off" spellCheck={false} maxLength={limit} value={value} disabled={disabled}
       onChange={e => set(e.target.value)} enterKeyHint="next"
       onKeyDown={e => {
-        if (e.key === "Enter" && !e.nativeEvent.isComposing) {
-          document.querySelector<HTMLInputElement>(`#q-${id + 1} input`)?.focus();
-        }
+        if (e.key === "Enter" && !e.nativeEvent.isComposing) document.querySelector<HTMLInputElement>(next)?.focus();
       }} />
   </span>;
 }
@@ -64,38 +61,49 @@ function Item({ paperNumber, question: q, response, set, mark, base, disabled, m
   base: string; disabled: boolean; matching: boolean; written: boolean;
 }) {
   const group = "question-" + q.id;
-  const inline = written && !q.options.length && q.stem.includes("___");
-  const [before, after] = q.stem.split("___");
+  const split = q.stem.split(/_{3,}/);
+  const source = finalSet(paperNumber) === "source";
+  const slots = split.length - 1;
+  const inline = written && !q.options.length && (slots === 1 || (source && slots > 1));
+  // Keep a whole question in one draft entry, including any empty middle slots.
+  const values = slots > 1 ? response.split(" | ") : [response];
+  function fill(index: number, value: string) {
+    if (slots === 1) return set(value);
+    const fields = Array.from({ length: slots }, (_, i) => i === index ? value.replaceAll("|", "") : values[i] ?? "");
+    set(fields.some(v => v.trim()) ? fields.join(" | ") : "");
+  }
   return <div className={s.item} id={"q-" + q.id} data-question={q.id}>
     <div className={s.stem} id={group}><b>{q.id}.</b><span>{inline
-      ? <>{before}<Gap id={q.id} value={response} disabled={disabled} set={set} />{after}</>
+      ? split.map((fragment, i) => <Fragment key={i}>{fragment}{i < slots &&
+          <Gap id={q.id} index={i} count={slots} value={values[i] ?? ""} disabled={disabled} set={value => fill(i, value)} />}</Fragment>)
       : q.stem}</span></div>
     {q.options.length
       ? <div role="radiogroup" aria-labelledby={group} className={matching ? s.match : q.pictures ? s.options + " " + s.pictures : s.options}>
         {q.options.map((option, i) => <label key={option} data-checked={option === response}
           data-right={mark?.answers.includes(option)}>
           <input type="radio" name={group} value={option} checked={option === response} disabled={disabled}
+            aria-label={source && matching ? letter(i) + ". " + option : undefined}
             onChange={() => set(option)} />
           {!matching && <b>{letter(i)}.</b>}
           {q.pictures ? <Image src={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(q.pictures[i])}
-            width={100} height={60} unoptimized loading="eager" alt={option} /> : option}
+            width={100} height={60} unoptimized loading="eager" alt={option} /> : source && matching ? letter(i) : option}
         </label>)}
       </div>
       : !inline && <input type="text" className={s.fill} aria-labelledby={group} placeholder={q.id >= 41 && q.id <= 45 ? "写完整单词，含首字母" : "在此填入答案"} autoCorrect="off"
         autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={180}
         value={response} disabled={disabled} onChange={e => set(e.target.value)} />}
+    {source && matching && response && <p className={s.selection}>{response}</p>}
     {mark && <div className={s.explain} data-wrong={!mark.correct}>
       <strong>{mark.correct ? "答对了" : response.trim() ? "再想一想" : "未作答"} · {mark.correct ? q.points : 0}/{q.points} 分</strong>
-      <p>参考答案　{written && q.options.length > 0 ? letter(q.options.indexOf(mark.answers[0])) + ". " : ""}{mark.answers.join(" / ")}</p>
+      <p>参考答案　<AnswerText mark={mark} options={written ? q.options : []} /></p>
       {mark.script && <p className={s.text} lang="en">{mark.script}</p>}
       <p>{mark.why}</p>
-      {!mark.correct && <nav className={s.focusLinks} aria-label="专项突破">
+      {!mark.correct && mark.point && <nav className={s.focusLinks} aria-label="专项突破">
         {(mark.focus ?? examTargets(paperNumber, q.id, mark.point, "", q.stem)).map(id =>
           <Link prefetch={false} href={base + "/focus/" + id + "?point=" + mark.point} key={id}>
             练习 · {focusTitle(id)} →</Link>)}
       </nav>}
-      <Topic point={mark.point} base={base} label={mark.lesson} />
-      {mark.related && <div><Topic point={mark.related.point} base={base} label={mark.related.lesson} /></div>}
+      <ReviewLinks mark={mark} base={base} />
     </div>}
   </div>;
 }
@@ -105,13 +113,21 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
   const { attempt, save, ready, temporary } = useAttempt(profile, paper.number);
   const { answers, essay, report, rubric } = attempt;
   const listening = "times" in paper;
-  const sprint = paper.number > 30;
-  const advanced = paper.number > 20;
-  const gapSection = sprint ? 4 : 3;
-  const indexUrl = base + "/final-exams" + (listening ? "" : sprint ? "?set=sprint" : advanced ? "?set=advanced" : "?set=written");
-  const skills = listening ? listeningSkills.slice(0, 3) : sprint ? sprintSkills : writtenSkills;
-  const bands = listening ? listeningBands : sprint ? sprintBands : writtenBands;
-  const skillFor = listening ? listeningSkillFor : writtenSkillFor;
+  const set = finalSet(paper.number);
+  const source = set === "source";
+  const sprint = set === "sprint";
+  const advanced = set === "advanced";
+  const number = displayNumber(paper.number);
+  const nextPaper = orderedPaperNumbers[number];
+  const gapSection = source ? -1 : sprint ? 4 : 3;
+  const indexUrl = base + "/final-exams" + (listening ? "" : "?set=" + set);
+  const back = listening ? "全部试卷" : source ? "原题卷目录" : "无听力卷目录";
+  const banks = paper.sections.map(questionBank);
+  const skills = source ? paper.sections.map(section => section.title)
+    : listening ? listeningSkills.slice(0, 3) : sprint ? sprintSkills : writtenSkills;
+  const bands = source ? paper.sections.map(section => section.questions.reduce((sum, q) => sum + q.points, 0))
+    : listening ? listeningBands : sprint ? sprintBands : writtenBands;
+  const skillFor = source ? (i: number) => i : listening ? listeningSkillFor : writtenSkillFor;
   const count = answers.length + (listening ? 1 : 0);
   const total = score(attempt, paper.number);
   const [syncFailed, setSyncFailed] = useState(false);
@@ -127,7 +143,8 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [confirm, setConfirm] = useState(false);
-  const unanswered = (listening ? [...answers, essay] : answers).flatMap((entry, i) => entry.trim() ? [] : [i + 1]);
+  const unanswered = (listening ? [...answers, essay] : answers).flatMap((entry, i) =>
+    answerComplete(entry, source) ? [] : [i + 1]);
   const mistakes = report?.marks.flatMap((mark, index) => mark.correct ? [] : [index + 1]) ?? [];
   const blocked = busy || !ready || !!report;
   const subtotals = skills.map((_, area) => paper.sections
@@ -169,16 +186,17 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
 
   return <main className={s.page} data-english-paper={paper.number} data-written-paper={listening ? undefined : paper.number}>
     <nav className={s.back}>
-      <Link href={indexUrl}>← {listening ? "全部试卷" : "无听力卷目录"}</Link>
+      <Link href={indexUrl}>← {back}</Link>
       {listening ? <button onClick={() => window.print()}>打印空白卷</button>
-        : <a href={writtenPdf(paper.number)} download>下载学生卷 · A4 四页 ↓</a>}
+        : <a href={writtenPdf(paper.number)} download>下载学生卷 · {source ? "A4" : `PDF 原第 ${paper.number} 卷`} ↓</a>}
     </nav>
     <header className={s.paperHead}>
-      <p className={s.kicker}>{listening
-        ? "译林六上英语　/　修订版 · 期末模拟卷 " + String(paper.number).padStart(2, "0")
-        : "译林六上 · 第 " + paper.number + " 卷　/　无听力 · " + (sprint ? "考前冲刺" : advanced ? "综合提高" : "语法强化")}</p>
+      <p className={s.kicker}>{source ? `译林六上 · 教辅原题 · 第 ${number} 卷` : listening
+        ? "译林六上英语　/　修订版 · 期末模拟卷 " + String(number).padStart(2, "0")
+        : "译林六上 · 第 " + number + " 卷　/　无听力 · " + (sprint ? "考前冲刺" : advanced ? "综合提高" : "语法强化")}</p>
       <h1>{paper.title}</h1>
-      <p>建议 60 分钟　·　满分 100 分　·　{sprint ? "八单元综合" : advanced ? "综合提高" : "中等偏难"}</p>
+      <p>{source ? "八单元笔试 · 60 分钟 · 100 分" :
+        <>建议 60 分钟　·　满分 100 分　·　{sprint ? "八单元综合" : advanced ? "综合提高" : "中等偏难"}</>}</p>
       <div className={s.print}>班级 __________　姓名 __________　得分 ________</div>
     </header>
     {sharedScore && (!report || (sharedScore.attemptId !== "legacy" && sharedScore.attemptId !== (attempt.attemptId ?? "legacy"))) && <section className={s.result} aria-label="最近一次交卷">
@@ -186,6 +204,7 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
     </section>}
     <div id="previous-attempts"><PreviousAttempt profile={profile} number={paper.number} /></div>
     {!report && <p className={s.note}>{listening ? "听力可分段播放，每段读两遍。首字母填空请写完整单词。" :
+      source ? "共 40 题，交卷后可查看逐题解析和原题出处。" :
       "25 道单选，15 道填空。每空填 1–2 个单词，交卷后自动评分。"}草稿保存在本机。交卷后可在英语首页和试卷列表查看成绩。</p>}
     {temporary && <p role="alert" className={s.warning}>浏览器禁止保存，关闭本页会丢失本次作答。</p>}
     <div className={s.jump}>
@@ -198,7 +217,7 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
       <button onClick={() => target(report ? "result" : "submit")}>{report ? "成绩" : "交卷"}</button>
     </div>
     {report && <section className={s.result} id="result" aria-live="polite">
-      <p className={s.kicker}>模拟卷 {paper.number} · 本次成绩</p>
+      <p className={s.kicker}>模拟卷 {number} · 本次成绩</p>
       {syncFailed && <p role="status">成绩已保存在本机，联网后会再次同步。</p>}
       <h2>{total === null ? "客观题 " + report.score + " / 90" : "总分 " + total + " / 100"}</h2>
       <div className={s.distribution}>
@@ -217,12 +236,15 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
         }}>重新作答</button>
       </div>
     </section>}
-    {skills.map((label, area) => <div key={label} className={s.area}>
+    {skills.map((label, area) => <div key={area} className={s.area}>
       {listening && <h2><span>0{area + 1}</span>{label} · {bands[area]} 分</h2>}
       {listening && area === 0 && <AudioPlayer paper={paper} />}
       {paper.sections.map((section, index) => skillFor(index) !== area ? null
         : <section key={index} id={"sec-" + index} className={s.section}>
-          <h3>{numerals[index]}、{section.title}<small>每题 {section.questions[0].points} 分，共 {section.questions.length * section.questions[0].points} 分</small></h3>
+          <h3>{numerals[index]}、{section.title}<small>
+            {section.questions.every(q => q.points === section.questions[0].points) && <>每题 {section.questions[0].points} 分，</>}
+            共 {section.questions.reduce((sum, q) => sum + q.points, 0)} 分
+          </small></h3>
           <p className={s.instruction}>{section.instruction}</p>
           {section.passage && <div className={s.passage} lang="en">
             {!listening && index === gapSection && !report
@@ -234,12 +256,12 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
                 </span>)
               : section.passage}
           </div>}
-          {section.bank.length > 0 && <div className={s.bank}>{section.bank.map((entry, i) =>
+          {banks[index].length > 0 && <div className={s.bank}>{banks[index].map((entry, i) =>
             <p key={entry}><b>{letter(i)}.</b> {entry}</p>)}</div>}
           {report?.scripts[index] && <div className={s.transcript}><strong>听力原文</strong><p lang="en">{report.scripts[index]}</p></div>}
           {(listening || index !== gapSection || report) && section.questions.map(q =>
             <Item key={q.id} paperNumber={paper.number} question={q} response={answers[q.id - 1]} set={value => answer(q.id, value)}
-              mark={report?.marks[q.id - 1]} base={base} disabled={blocked} matching={section.bank.length > 0} written={!listening} />)}
+              mark={report?.marks[q.id - 1]} base={base} disabled={blocked} matching={banks[index].length > 0} written={!listening} />)}
         </section>)}
     </div>)}
     {listening && <div className={s.area} id="q-71">
@@ -291,8 +313,8 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
       {!listening && <Link className={s.download} prefetch={false}
         href={base + "/final-exams/" + paper.number + "?review=1"}>纸上做完了，查看答案与解析 →</Link>}
     </section> : <nav className={s.back}>
-      <Link href={indexUrl}>← {listening ? "全部试卷" : "无听力卷目录"}</Link>
-      {paper.number < (listening ? 10 : sprint ? 40 : advanced ? 30 : 20) && <Link href={base + "/final-exams/" + (paper.number + 1)} prefetch={false}>下一套 →</Link>}
+      <Link href={indexUrl}>← {back}</Link>
+      {nextPaper && <Link href={base + "/final-exams/" + nextPaper} prefetch={false}>下一套 →</Link>}
     </nav>}
   </main>;
 }

@@ -55,8 +55,19 @@ export async function checkSubjectNavigation(base, headers) {
       const html = await list.text();
       const rows = html.match(/<ol[^>]+aria-label="模拟试卷"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
       assert.ok(rows, 'Missing English exam directory');
-      for (let paper = 1; paper <= 40; paper++) assert.ok(rows.includes('href="' + path + '/' + paper + '"'));
-      assert.equal((rows.match(/<li>/g) ?? []).length, 40);
+      const entries = [...rows.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+      assert.equal(entries.length, 55);
+      for (const [index, entry] of entries.entries()) {
+        const id = index < 15 ? index + 41 : index - 14;
+        assert.ok(entry.includes('href="' + path + '/' + id + '"'), 'Wrong link at position ' + (index + 1));
+        assert.equal(entry.match(/<span\b[^>]*>(\d+)<\/span>/)?.[1], String(index + 1).padStart(2, "0"));
+      }
+      const source = await fetch(base + path + "?set=source", { headers, signal: AbortSignal.timeout(15000) });
+      assert.equal(source.status, 200);
+      const sourceRows = (await source.text()).match(/<ol[^>]+aria-label="模拟试卷"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+      assert.ok(sourceRows);
+      assert.equal((sourceRows.match(/<li\b/g) ?? []).length, 15);
+      for (let id = 41; id <= 55; id++) assert.ok(sourceRows.includes('href="' + path + '/' + id + '"'));
       assert.ok(!rows.includes('download=') && html.includes('打印试卷') && html.includes('按作答状态筛选'));
       const scoresUrl = base + '/api/english/final-exams/scores';
       const scores = await fetch(scoresUrl, { headers, signal: AbortSignal.timeout(10000) });

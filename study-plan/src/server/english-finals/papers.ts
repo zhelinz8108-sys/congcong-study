@@ -5,6 +5,8 @@ import { createHash } from "node:crypto";
 import { catalogue } from "@/lib/english-term/detail/catalogue";
 import { itemCount, letter, type Assessment, type EnglishPaper, type ExamSection, type Explanation } from "@/lib/english-finals";
 import { examTargets } from "@/lib/english-focus";
+import { sourceExam } from "./source";
+export { sourceSummaries } from "./source";
 import { writing } from "./writing";
 import { listeningPictures } from "./pictures";
 import sprint from "./sprint.json";
@@ -103,20 +105,22 @@ function parseWritten({ number, title, focus, sections }: typeof written.papers[
 }
 const papers = [...summaries.map(s => parse(s.number)), ...written.papers.map(parseWritten), ...sprint.papers.map(parseWritten)];
 export function getPaper(number: number) {
-  return papers[number - 1].paper;
+  return number > 40 ? sourceExam(number).paper : papers[number - 1].paper;
 }
 const normal = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[‘’]/g, "'")
   .replace(/\s+/g, " ").trim().replace(/[.!?。]+$/, "").trim();
 
 export function assess(number: number, responses: string[]): Assessment {
-  const { paper, key, solution } = papers[number - 1];
+  const { paper, key, solution } = number > 40 ? sourceExam(number) : papers[number - 1];
   const questions = paper.sections.flatMap(section => section.questions);
   let score = 0;
   const marks = key.map((entry, index) => {
-    const given = responses[index];
+    const given = entry.source && !questions[index].options.length
+      ? responses[index].split("|").map(normal).join(" | ") : responses[index];
     const correct = entry.answers.some(answer => questions[index].options.length
       ? given === answer : normal(given) === normal(answer));
     if (correct) score += questions[index].points;
+    if (entry.source) return { ...entry, correct };
     const [unit, point] = entry.point.split(".").map(Number);
     const category = catalogue[unit - 1].points[point - 1].category;
     return { ...entry, correct, ...(!correct ? { focus: examTargets(number, index + 1, entry.point, category, questions[index].stem) } : {}) };

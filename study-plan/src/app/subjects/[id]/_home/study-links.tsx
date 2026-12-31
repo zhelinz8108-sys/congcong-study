@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { GradeSixReview } from "@/components/grade-six-review";
 import { scenes } from "@/lib/english-knowledge-guide";
 import { rememberEnglishUnit, selectedEnglishUnit } from "@/lib/english-unit-selection";
+import { displayNumber, orderedPaperNumbers } from "@/lib/english-finals";
 import { scoreChanged, useDirectoryRecords } from "../english/final-exams/progress";
 import { EnglishUnitCard } from "./english-unit-card";
 import s from "./english-home.module.css";
@@ -68,11 +69,11 @@ function FinalExams({ id }: { id: string }) {
     };
   }, []);
   const previous = Object.entries(records).find(([, row]) => row.oldScore);
-  const visibleScore = preview || (previous ? `第 ${previous[0]} 卷 · 旧版成绩 ${previous[1].oldScore}` : "");
+  const visibleScore = preview || (previous ? `第 ${displayNumber(Number(previous[0]))} 卷 · 旧版成绩 ${previous[1].oldScore}` : "");
   return <section className={s.finals} aria-labelledby="english-finals-title">
     <Image src="/english-knowledge/9.webp" width={762} height={506} unoptimized loading="eager" alt="" />
     <h2 id="english-finals-title">期末模拟卷</h2>
-    <p>共 40 套 · 满分 100 分</p>
+    <p>{`共 ${orderedPaperNumbers.length} 套`}<span>前 15 套为教辅原题</span></p>
     {visibleScore && <p>{visibleScore}</p>}
     <div className={s.examLinks}><Link href={directory} prefetch={false}>我的试卷与成绩 <span aria-hidden="true">→</span></Link></div>
   </section>;

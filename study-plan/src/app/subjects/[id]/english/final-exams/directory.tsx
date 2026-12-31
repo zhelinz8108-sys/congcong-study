@@ -2,20 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { examRevision, finalSet, finalTotal, writtenPdf, type ExamSummary, type FinalScore } from "@/lib/english-finals";
+import { displayNumber, examRevision, finalSet, finalTotal, orderedPaperNumbers, writtenPdf, type ExamSummary, type FinalScore } from "@/lib/english-finals";
 import { scoreChanged, useDirectoryRecords } from "./progress";
 import d from "./directory.module.css";
 
 const sets = [
-  { key:"all", name:"全部卷", range:"" }, { key:"listening", name:"含听力", range:"01–10" },
-  { key:"written", name:"笔试", range:"11–20" }, { key:"advanced", name:"提高", range:"21–30" },
-  { key:"sprint", name:"冲刺", range:"31–40" },
+  { key:"all", name:"全部卷", range:"01–55" }, { key:"source", name:"原题", range:"01–15" },
+  { key:"listening", name:"含听力", range:"16–25" }, { key:"written", name:"笔试", range:"26–35" },
+  { key:"advanced", name:"提高", range:"36–45" }, { key:"sprint", name:"冲刺", range:"46–55" },
 ];
 const statuses = ["全部", "待开始", "作答中", "已交卷"] as const;
 type Status = typeof statuses[number];
 
 function Downloads({ set }: { set: string }) {
-  const numbers = Array.from({ length: 30 }, (_, index) => index + 11).filter(n => set === "all" || finalSet(n) === set);
+  const numbers = orderedPaperNumbers.filter(n => finalSet(n) !== "listening" && (set === "all" || finalSet(n) === set));
   const [sheet, setSheet] = useState(numbers[0]);
   return <details className={d.downloads}>
     <summary>打印试卷 <span aria-hidden="true">↓</span></summary>
@@ -27,7 +27,10 @@ function Downloads({ set }: { set: string }) {
           : <><a href={writtenPdf(prefix + "student")} download>学生卷</a><a href={writtenPdf(prefix + "answers")} download>教师解析</a></>}
       </div>;
     })}{numbers.length > 0 && <div><select aria-label="选择单份试卷" value={sheet} onChange={e => setSheet(Number(e.target.value))}>
-      {numbers.map(n => <option value={n} key={n}>第 {n} 卷</option>)}</select><a href={writtenPdf(sheet)} download>下载单卷</a></div>}</div>
+      {numbers.map(n => <option value={n} key={n}>第 {displayNumber(n)} 卷{finalSet(n) === "source" ? " · 原题" : " · 原 " + n}</option>)}
+    </select><a href={writtenPdf(sheet)} download>下载单卷</a></div>}
+      {set !== "source" && <p>第 16–55 卷的 PDF 沿用原卷号 1–40。</p>}
+    </div>
   </details>;
 }
 
@@ -75,7 +78,7 @@ export function ExamDirectory({ directory, papers, initialScores, profile, set }
       : shared.attemptId === "legacy" && !rec.synced));
     const objective = useLocal ? rec.objective : shared?.objective;
     const total = useLocal ? rec.total : shared ? finalTotal(shared) : null;
-    const draft = !!rec?.answered && rec.objective === undefined;
+    const draft = !!rec?.started && rec.objective === undefined;
     const status: Status = draft ? "作答中" : objective !== undefined ? "已交卷" : "待开始";
     const grade = objective === undefined ? "" : total === null ? `客观 ${objective}/90` : `${total} 分`;
     return { ...p, status, grade, pending: objective !== undefined && total === null, answered: rec?.answered ?? 0,
@@ -88,9 +91,9 @@ export function ExamDirectory({ directory, papers, initialScores, profile, set }
   return <>
     <header className={d.cover}>
       <p>译林版 · 六年级上册</p><h1>英语期末模拟</h1>
-      <div className={d.spec}>40 套试卷 <span>·</span> 每卷 60 分钟 <span>·</span> 满分 100 分</div>
-      <div className={d.coverActions}>{resume && <Link href={resume.href} prefetch={false}>{resume.status === "作答中" ? "继续" : "开始"}第 {resume.number} 卷 <span aria-hidden="true">→</span></Link>}
-        {scoresAvailable && <span>已交 {rows.filter(row => row.grade).length} / 40 卷</span>}</div>
+      <div className={d.spec}>{papers.length} 套试卷 <span>·</span> 每卷 60 分钟 <span>·</span> 满分 100 分</div>
+      <div className={d.coverActions}>{resume && <Link href={resume.href} prefetch={false}>{resume.status === "作答中" ? "继续" : "开始"}第 {displayNumber(resume.number)} 卷 <span aria-hidden="true">→</span></Link>}
+        {scoresAvailable && <span>已交 {rows.filter(row => row.grade).length} / {rows.length} 卷</span>}</div>
     </header>
     <section className={d.library} aria-labelledby="english-paper-library">
       <div className={d.heading}><h2 id="english-paper-library">我的试卷</h2><Downloads key={set} set={set} /></div>
@@ -103,7 +106,7 @@ export function ExamDirectory({ directory, papers, initialScores, profile, set }
         <button type="button" key={status} onClick={() => setFilter(status)} aria-pressed={status === filter}>{status}<span>{count(status)}</span></button>)}</div>
       {visible.length > 0 ? <ol className={d.list} aria-label="模拟试卷">{visible.map(row =>
         <li key={row.number}><Link href={row.href} prefetch={false} className={d.paper} data-status={row.status}>
-          <span className={d.number}>{String(row.number).padStart(2,"0")}</span>
+          <span className={d.number}>{String(displayNumber(row.number)).padStart(2,"0")}</span>
           <span className={d.title}><strong>{row.title}</strong><small>{row.focus}</small>
             {row.oldScore && <small>旧版成绩 · {row.oldScore}</small>}</span>
           <span className={d.outcome}>

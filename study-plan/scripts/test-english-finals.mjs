@@ -95,7 +95,7 @@ const written = JSON.parse(readFileSync("src/server/english-finals/written.json"
 const sprint = JSON.parse(readFileSync("src/server/english-finals/sprint.json", "utf8"));
 const sprintPoints = new Set();
 const { catalogue } = await load("src/lib/english-term/detail/catalogue.ts");
-const { validPaper, writtenCount, writtenBands, sprintBands, writtenSkillFor } = await load("src/lib/english-finals.ts");
+const { validPaper, writtenCount, writtenBands, sprintBands, writtenSkillFor, displayNumber, orderedPaperNumbers, finalSet, examRevision } = await load("src/lib/english-finals.ts");
 const unique = new Set();
 async function booklet(name, pages) {
   const doc = await PDFDocument.load(readFileSync("content/english-finals/written-" + name + ".pdf"));
@@ -115,7 +115,16 @@ for (const group of [sprint.names, sprint.points, sprint.instructions]) assert.e
 assert.equal(sprint.papers.length, 10);
 for (const group of [written.names, written.points, written.instructions]) assert.equal(group.length, 7);
 assert.equal(written.papers.length, 20);
-for (const invalid of ["0", "01", "011", "20a", "41", "031", "021", "11.0"]) assert.equal(validPaper(invalid), false);
+// The existing 40 links, local records, uploads and grade IDs belong to revision 3.
+assert.equal(examRevision, 3);
+const ordered = Array.from({ length: 55 }, (_, i) => i < 15 ? i + 41 : i - 14);
+assert.deepEqual(orderedPaperNumbers, ordered);
+for (const [i, id] of ordered.entries()) {
+  assert.equal(validPaper(String(id)), true);
+  assert.equal(displayNumber(id), i + 1);
+  assert.equal(finalSet(id), i < 15 ? "source" : ["listening", "written", "advanced", "sprint"][Math.floor((i - 15) / 10)]);
+}
+for (const invalid of ["0", "01", "011", "20a", "56", "60", "031", "021", "041", "055", "11.0"]) assert.equal(validPaper(invalid), false);
 for (const [i, paper] of [...written.papers, ...sprint.papers].entries()) {
   const { number, sections } = paper;
   assert.equal(number, 11 + i);

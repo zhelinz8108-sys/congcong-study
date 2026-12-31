@@ -6,7 +6,7 @@ export type ExamSummary = { number: number; title: string; focus: string };
 export type WrittenPaper = ExamSummary & { sections: ExamSection[] };
 export type ListeningPaper = WrittenPaper & { times: number[]; task: string; targets: string[] };
 export type EnglishPaper = WrittenPaper | ListeningPaper;
-export type Explanation = { focus?: string[]; correct: boolean; answers: string[]; why: string; point: string; lesson: string; related?: { point: string; lesson: string }; script: string };
+export type Explanation = { source?: { title: string; href: string; unit: number; page: number }; focus?: string[]; correct: boolean; answers: string[]; why: string; point: string; lesson: string; related?: { point: string; lesson: string }; script: string };
 export type Assessment = { marks: Explanation[]; score: number; model: string; tip: string; point: string; scripts: string[] };
 
 // Bump together for browser drafts, submissions and cacheable exam media.
@@ -33,13 +33,18 @@ export function skillFor(index: number) {
 }
 export const letter = (index: number) => String.fromCharCode(65 + index);
 export function validPaper(value: string) {
-  return /^(?:[1-9]|[123][0-9]|40)$/.test(value);
+  return /^(?:[1-9]|[1-4][0-9]|5[0-5])$/.test(value);
 }
 
 export type FinalScore = {
   paper: number; objective: number; writing: number | null; attemptId: string; submittedAt: string;
 };
-export const finalSet = (number: number) => number <= 10 ? "listening" : number <= 20 ? "written" : number <= 30 ? "advanced" : "sprint";
+// Storage keys, audio, API routes and saved links use permanent IDs. Only the visible order changes.
+export const sourceCount = 15;
+export const orderedPaperNumbers = Array.from({ length: 40 + sourceCount }, (_, i) =>
+  i < sourceCount ? i + 41 : i - sourceCount + 1);
+export const displayNumber = (paper: number) => paper > 40 ? paper - 40 : paper + sourceCount;
+export const finalSet = (number: number) => number > 40 ? "source" : number <= 10 ? "listening" : number <= 20 ? "written" : number <= 30 ? "advanced" : "sprint";
 export function finalTotal(score: Pick<FinalScore, "paper" | "objective" | "writing">) {
   if (score.paper > 10) return score.objective;
   return score.writing === null ? null : score.objective + score.writing;

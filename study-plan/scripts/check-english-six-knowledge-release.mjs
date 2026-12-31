@@ -184,6 +184,43 @@ assert.equal((await fetch(writtenMedia + "sprint-answers.pdf", { method:"HEAD" }
 assert.doesNotMatch((await get(examPath + "/40?review=1", false)).text, /data-written-key=|参考范文/);
 console.log("Written exams verified: 30 papers, paired solutions and printable PDFs.");
 
+// These checks only read material. Never create an attempt in a release preflight.
+const sourceIndex = await get(examPath + "?set=source");
+assert.equal(sourceIndex.response.status, 200);
+const sourceIds = Array.from({ length: 15 }, (_, i) => 41 + i);
+const itemNumbers = Array.from({ length: 40 }, (_, i) => i + 1);
+for (const id of sourceIds) {
+  const path = examPath + "/" + id;
+  assert.ok(sourceIndex.text.includes('href="' + path + '"'));
+  const blank = await get(path);
+  assert.equal(blank.response.status, 200, path);
+  assert.ok(blank.text.includes("第 " + (id - 40) + " 卷"), "Displayed source paper " + (id - 40));
+  assert.deepEqual([...blank.text.matchAll(/data-question="(\d+)"/g)].map(m => Number(m[1])), itemNumbers, path);
+  assert.ok(!/data-written-key=|<audio|<textarea|"marks":\[|"why":|"answer":/.test(blank.text), "Unexpected fields on source exam " + id);
+  const review = await get(path + "?review=1");
+  assert.equal(review.response.status, 200, path);
+  const reviewBody = review.text.match(/<main\b[^>]*data-written-paper[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+  const units = [...reviewBody.replaceAll("<!-- -->", "").matchAll(/查看原题 · Unit ([1-8]) /g)].map(m => m[1]);
+  assert.equal(units.length, 40, "Missing source references at " + path);
+  assert.equal(new Set(units).size, 8, "Expected all eight source units at " + path);
+  assert.deepEqual([...review.text.matchAll(/data-written-key="(\d+)"/g)].map(m => Number(m[1])), itemNumbers, path);
+}
+for (const name of ["source-student", "source-answers", ...sourceIds]) {
+  const url = writtenMedia + name + ".pdf";
+  if (typeof name === "string") assert.ok(sourceIndex.text.includes("written-" + name + ".pdf"));
+  const res = await fetch(url, { headers: { ...headers, Range: "bytes=0-4" }, signal: AbortSignal.timeout(15000) });
+  assert.equal(res.status, 206, "Source print " + name);
+  assert.equal(res.headers.get("content-type"), "application/pdf");
+  assert.equal(await res.text(), "%PDF-");
+}
+for (const name of ["source-student", "source-answers", 41]) {
+  assert.equal((await fetch(writtenMedia + name + ".pdf", { method: "HEAD" })).status, 401);
+}
+for (const suffix of ["/41", "/55?review=1"]) {
+  assert.ok(!/data-question=|data-written-key=/.test((await get(examPath + suffix, false)).text));
+}
+console.log("Original English exams verified: 15 authenticated papers, 600 prompts and explanations, 17 PDFs.");
+
 const focusPath = `/subjects/${subject}/english/focus`;
 for (const [letter, size] of [["t",16], ["k",32]]) {
   const home = await get(focusPath + "?tab=" + letter);

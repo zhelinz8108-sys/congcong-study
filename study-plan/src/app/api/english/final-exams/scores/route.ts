@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { finalTotal } from "@/lib/english-finals";
+import { displayNumber, finalTotal } from "@/lib/english-finals";
 import { getFamilySession } from "@/server/family-session";
 import { readFinalScores } from "@/server/english-finals/scores";
 
@@ -10,6 +10,6 @@ export async function GET() {
   const scores = await readFinalScores(profile.id).catch(() => null);
   if (!scores) return NextResponse.json({ error: "成绩暂时无法同步。" }, { status: 503, headers });
   const latest = scores.slice().sort((a, b) => Number(a.attemptId === "legacy") - Number(b.attemptId === "legacy") || b.submittedAt.localeCompare(a.submittedAt))[0];
-  const preview = latest ? `第 ${latest.paper} 卷 · ${finalTotal(latest) === null ? `客观题 ${latest.objective}/90，作文待评` : finalTotal(latest) + " 分"}` : "";
+  const preview = latest ? `第 ${displayNumber(latest.paper)} 卷 · ${finalTotal(latest) === null ? `客观题 ${latest.objective}/90，作文待评` : finalTotal(latest) + " 分"}` : "";
   return NextResponse.json({ profile: profile.id, scores, preview }, { headers });
 }

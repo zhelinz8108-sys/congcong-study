@@ -108,6 +108,7 @@ test("English links to the unified exam and score directory directly after vocab
     "next/link": link,
     "./english-home.module.css": {},
     "../english/final-exams/progress": { scoreChanged: "english-final-score-synced", useDirectoryRecords: () => ({}) },
+    "@/lib/english-finals": load("../../../../lib/english-finals.ts"),
     "@/lib/english-knowledge-guide": load("../../../../lib/english-knowledge-guide.ts"),
     "@/lib/english-unit-selection": load("../../../../lib/english-unit-selection.ts"),
     "next/image": ({ src, alt }) => createElement("img", { src, alt }),
@@ -136,7 +137,7 @@ test("English links to the unified exam and score directory directly after vocab
   assert.ok(finals?.includes('<h2 id="english-finals-title">期末模拟卷</h2>'));
   assert.match(finals, /href="[^"]*final-exams">我的试卷与成绩/);
   assert.equal((finals.match(/<a href=/g) ?? []).length, 1);
-  assert.match(finals, /共 40 套/);
+  assert.match(finals, /共 55 套/);
   assert.ok(english.includes('/english-term/reading.webp'));
   assert.match(english, /english-knowledge\/1\.webp/);
   assert.equal((english.match(/aria-pressed=/g) ?? []).length, 8);

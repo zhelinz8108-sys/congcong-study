@@ -125,7 +125,9 @@ try {
   assert.match(directory, /<b>84 分<\/b>/);
   assert.match(directory, /<small>已交卷<\/small>/);
   const scoreDirectory = await (await check("/api/english/final-exams/scores", 200, { headers })).json();
-  assert.equal(scoreDirectory.preview, "第 31 卷 · 84 分");
+  assert.equal(scoreDirectory.preview, "第 46 卷 · 84 分");
+  assert.equal(scoreDirectory.scores[0].paper, 31);
+  assert.doesNotMatch((await (await check(englishDirectory + "?set=source", 200, { headers })).text()).split("</ol>")[0], /<b>84 分<\/b>/);
 
   for (const method of ["POST", "PATCH"]) {
     for (const track of ["open", "reason", "geometry", "transfer", "traps"]) {

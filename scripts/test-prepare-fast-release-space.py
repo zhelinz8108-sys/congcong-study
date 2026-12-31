@@ -528,8 +528,8 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
 
-    assert helper.PROTECTED == "previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1"
-    assert helper.OLDER == "previous-7654a6f44172747e077bb8a0a99f80380efade14-53011119138-1"
+    assert helper.PROTECTED == "previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1"
+    assert helper.OLDER == "previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1"
     assert helper.COVERAGE_BASELINE[1] == "previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1"
     assert helper.ENGLISH_IMAGES == helper.EDITION_IMAGES
     assert len({p for p, _ in helper.EDITION_IMAGES}) == len(helper.EDITION_IMAGES) == 23
@@ -1261,5 +1261,110 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, "PROTECTED", 
         before[str(packed.relative_to(root))] = ('file', packed.read_bytes(), packed.stat().st_mode)
     assert snapshot(root) == before
     checks.append('final-exam-deployment-lossless-packing-only-in-six-verified-nonrunnable-releases')
+
+# The disposable print inventory is bound to one retired build and its exact
+# deployment manifest. Temporary fixtures replace the digest, never production files.
+assert helper.PRINT_BASELINE == (helper.PROTECTED, helper.OLDER)
+assert helper.PRINT_MANIFEST == '758c730b511e7701dbc5df7f641b1d80ead93adb0dc8289838df86fff6459ece'
+assert helper.PRINT_COMMIT == '7654a6f44172747e077bb8a0a99f80380efade14'
+assert not set(helper.PRINT_DUPLICATES).intersection((*helper.PRINT_BASELINE, *helper.DUPLICATE_RELEASES))
+with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_inactive'), \
+        patch.object(helper, 'PRINT_OWNER', os.getuid()):
+    root = Path(directory)
+    live, releases, backups, protected, older, _ = fixture(root)
+    metadata = older / 'release-metadata.json'
+    write(metadata, json.dumps({'commit': helper.PRINT_COMMIT, 'buildId': 'older-build'}))
+    manifest = older / 'src/data/math-final-choice-print.json'
+    write(manifest, json.dumps({
+        'assets': [{'id': 'math-choice-print-' + kind, 'parts': 2}
+                   for kind in ('student', 'answers', 'pack')],
+        'papers': [{'number': n, 'files': {} if n < 7 else {
+            key: {'id': f'math-choice-paper-{n}-{key}', 'parts': 1} for key in ('student', 'answers')
+        }} for n in range(1, 41)]
+    }))
+    pin = helper.hashlib.sha256(manifest.read_bytes()).hexdigest()
+    review = older / 'content/grade-six-reviews'
+    chosen = [review / (name + '.encrypted.json') for name in
+              ('math-choice-print-pack-2', 'math-choice-paper-10-answers', 'math-choice-paper-40-student')]
+    keep = [review / (name + '.encrypted.json') for name in
+            ('math-final-original', 'math-final-assessment', 'math-final-student', 'math-choice-print-pack-3',
+             'math-choice-paper-6-student', 'math-choice-paper-41-answers', 'math-choice-print-assessment')]
+    for item in [*chosen, *keep]:
+        write(item, helper.PRINT_HEADER.decode() + '"synthetic":true}')
+        item.chmod(0o600)
+    def retire(limit):
+        return helper.recover_space(live, releases, backups, lambda: sum(not p.exists() for p in chosen),
+                                    apply=True, target=limit)
+    expect_rejected(lambda: retire(1), root)
+    with patch.object(helper, 'PRINT_MANIFEST', pin):
+        with patch.object(helper, 'PRINT_BASELINE', ('other', helper.OLDER)):
+            assert not helper.print_duplicates()
+            assert helper.retired_print_files(older, live.stat().st_dev) == []
+        with patch.object(helper, 'PRINT_COMMIT', '0' * 40):
+            expect_rejected(lambda: retire(1), root)
+        with patch.object(helper, 'PRINT_OWNER', os.getuid() + 1):
+            expect_rejected(lambda: retire(1), root)
+        original = chosen[1].read_bytes()
+        chosen[1].write_bytes(b'unrecognized bytes')
+        expect_rejected(lambda: retire(1), root)
+        chosen[1].write_bytes(original)
+        held = root / 'held'
+        chosen[1].rename(held)
+        for link in (os.link, os.symlink):
+            link(held, chosen[1])
+            expect_rejected(lambda: retire(1), root)
+            chosen[1].unlink()
+        held.rename(chosen[1])
+        before = snapshot(root)
+        dry = helper.recover_space(live, releases, backups, lambda: 0)
+        assert dry['generatedCandidates']['older-choice-print']['entries'] == 3 and snapshot(root) == before
+        expect_rejected(lambda: helper.remove_print_file(older, chosen[1], helper.identity(chosen[1].stat())), root)
+        retire(1)
+        assert not chosen[0].exists() and all(p.exists() for p in chosen[1:])
+        assert not retire(1)['changed']
+        expect_rejected(lambda: helper.remove_print_file(older, chosen[1], helper.identity(chosen[2].stat())), root)
+        assert retire(3)['removedTargets'] == 2 and not retire(3)['changed']
+        assert all(not p.exists() for p in chosen)
+        assert all(p.read_bytes() == before[str(p.relative_to(root))][1] for p in [*keep, manifest, metadata])
+        assert all(path in snapshot(root) and snapshot(root)[path] == info for path, info in before.items()
+                   if path.startswith(str(protected.relative_to(root)) + '/'))
+    checks.append('fixed-retired-print-cache-pins-build-manifest-safe-files-and-resumes-without-material-loss')
+
+with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_inactive'):
+    root = Path(directory)
+    live, releases, backups, protected, older, _ = fixture(root)
+    files = []
+    for i, name in enumerate(helper.print_duplicates()):
+        retired = releases / name
+        write(retired / '.next/BUILD_ID', 'stripped-' + str(i))
+        receipt = backups / ('before-main-' + name.removeprefix('previous-')) / 'receipt.json'
+        write(receipt, json.dumps({'status': 'deployed', 'previousDirectory': str(retired),
+                                   'commit': name.split('-')[1], 'oldBuildId': 'stripped-' + str(i)}))
+        receipt.chmod(0o600)
+        for directory in (live, protected, retired):
+            write(directory / 'content/shared.txt', 'third checked copy')
+        write(retired / 'content/unique.txt', 'unique')
+        files.append(retired / 'content/shared.txt')
+    assert len(files) == 2
+    targets = [p['paths'][0] for p in helper.duplicate_plan(live, releases, live.stat().st_dev)[0]] + files
+    budget = sum(path.stat().st_blocks * 512 for path in targets)
+    def extra():
+        return helper.prune_duplicates(live, releases, backups, live.stat().st_dev,
+                                       lambda: budget if all(not p.exists() for p in targets) else 0, budget)
+    for relative in ('node_modules', '.next/server'):
+        (retired / relative).mkdir()
+        expect_rejected(extra, root)
+        (retired / relative).rmdir()
+    receipt.chmod(0o644)
+    expect_rejected(extra, root)
+    receipt.chmod(0o600)
+    with patch.object(helper, 'PRINT_BASELINE', ('other', helper.OLDER)):
+        expect_rejected(extra, root)
+    before = snapshot(root)
+    assert extra()['duplicateFilesRemoved'] == len(targets)
+    for path in targets:
+        del before[str(path.relative_to(root))]
+    assert snapshot(root) == before
+    checks.append('two-stripped-predecessors-require-private-receipts-and-two-independent-retained-copies')
 
 print(json.dumps({'passed': True, 'checks': checks, 'productionWrites': 0, 'networkCalls': 0}))

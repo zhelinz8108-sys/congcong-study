@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { examRevision, itemCount, writtenCount, type Assessment } from "@/lib/english-finals";
+import { examRevision, finalSet, itemCount, orderedPaperNumbers, writtenCount, type Assessment } from "@/lib/english-finals";
 
 export type Attempt = {
   answers: string[]; essay: string; report: Assessment | null; rubric: string[]; attemptId?: string;
@@ -98,7 +98,10 @@ export function syncResult(profile: string, number: number, attempt: Attempt): P
   syncing.set(key, pending);
   return pending;
 }
-export type LocalPaper = { answered: number; objective?: number; total: number | null; attemptId?: string; oldScore?: string; synced?: boolean };
+export const answerComplete = (answer: string, source: boolean) =>
+  source ? answer.split(" | ").every(part => part.trim()) : !!answer.trim();
+
+export type LocalPaper = { started: boolean; answered: number; objective?: number; total: number | null; attemptId?: string; oldScore?: string; synced?: boolean };
 export function useDirectoryRecords(profile: string | null) {
   const [local, setLocal] = useState<Record<number, LocalPaper>>({});
   useEffect(() => {
@@ -108,24 +111,26 @@ export function useDirectoryRecords(profile: string | null) {
     function refresh(alsoSync = true) {
       const next: Record<number, LocalPaper> = {};
       const pending: [number, Attempt][] = [];
-      for (let n = 1; n <= 40; n++) {
+      for (const n of orderedPaperNumbers) {
         const count = n > 10 ? writtenCount : itemCount;
         const current = parseAttempt(raw(recordKey(profileId, n)), count);
-        const answered = current ? current.answers.filter(a => a.trim()).length + Number(n <= 10 && !!current.essay.trim()) : 0;
-        const row: LocalPaper = { answered, total: null };
+        const source = finalSet(n) === "source";
+        const answered = current ? current.answers.filter(a => answerComplete(a, source)).length + Number(n <= 10 && !!current.essay.trim()) : 0;
+        const started = answered > 0 || !!current?.answers.some(a => a.trim());
+        const row: LocalPaper = { started, answered, total: null };
         if (current?.report) {
           row.objective = current.report.score; row.total = score(current, n); row.attemptId = current.attemptId ?? "legacy";
           row.synced = raw(recordKey(profileId, n) + ":score:" + row.attemptId) === JSON.stringify([current.report.score, ...current.rubric]);
           if (!row.synced) pending.push([n, current]);
         }
-        for (const revision of (n <= 10 ? [2, 1] : [2])) {
+        for (const revision of (n <= 10 ? [2, 1] : source ? [] : [2])) {
           const previous = parseAttempt(raw(recordKey(profileId, n, revision)), revision === 1 ? 65 : count);
           if (!previous?.report) continue;
           const total = score(previous, n);
           row.oldScore = total === null ? `客观题 ${previous.report.score}/90` : `${total} 分`;
           break;
         }
-        if (answered || current?.report || row.oldScore) next[n] = row;
+        if (started || current?.report || row.oldScore) next[n] = row;
       }
       setLocal(next);
       // Older versions stored completed results only in this browser. Import
@@ -158,6 +163,7 @@ export function useDirectoryRecords(profile: string | null) {
 // Never score a previous edition against a new answer key, even if the lengths match.
 type HistoryProps = { profile: string; number: number };
 export function PreviousAttempt(props: HistoryProps) {
+  if (finalSet(props.number) === "source") return null;
   return <>
     <SavedPaper {...props} revision={2} />
     {props.number <= 10 && <SavedPaper {...props} revision={1} />}
