@@ -31,16 +31,6 @@ jobs:
           printf '[%s]:%s ssh-ed25519 %s\n' "$SERVER_HOST" "$SERVER_PORT" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' >> "$work/hosts"
           ssh_args=(-i "$work/key" -p "$SERVER_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o "UserKnownHostsFile=$work/hosts" -o GlobalKnownHostsFile=/dev/null)
 
-          timeout 45 ssh "${ssh_args[@]}" "$SERVER_USER@$SERVER_HOST" "sudo -n -u postgres psql -XqAt --no-password -v ON_ERROR_STOP=1 -d study_plan" <<'SQL'
-          BEGIN READ ONLY;
-          SET LOCAL statement_timeout='8s';
-          SELECT 'old-eligible='||count(*)::text,
-                 'with-answers='||count(*) FILTER (WHERE payload ? 'answers')::text
-          FROM student_cloud_state
-          WHERE scope ~ '^english:finals:score:v3:4[12]:' AND NOT (payload ? 'perBlank');
-          ROLLBACK;
-          SQL
-
           sed '/^if __name__/,$d' scripts/prepare-fast-release-space.py > "$work/prep"
           cat scripts/english-capacity.py >> "$work/prep"
           ssh "${ssh_args[@]}" "$SERVER_USER@$SERVER_HOST" "sudo -n python3 -" < "$work/prep"
