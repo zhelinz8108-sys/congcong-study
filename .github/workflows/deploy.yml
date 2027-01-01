@@ -1,32 +1,36 @@
-name: Verify public English grading release
+name: Check English final 1 and 2 regrade availability
 on:
   push:
     branches: [ops/english15-catalog]
 permissions: {}
 jobs:
-  https:
+  counts:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 13
     steps:
-      - name: Check HTTPS, version, redirected or gated directory and private documents
-        shell: bash
+      - name: Check pending count after enabling the new grading rule
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT || '22' }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
         run: |
           set -euo pipefail
-          base='https://congcong-study.cn'
-          opts=(--proto '=https' --connect-timeout 10 --max-time 25 --retry 2 --silent --show-error)
-          curl "${opts[@]}" --fail "$base/api/version" | jq -e '.commit == "9dfe432628cc8d04a963e15918e2a21bef624f58" and .buildId=="H2JP594x03pqXt63EjC2T"'
-          curl "${opts[@]}" --fail -o public-page -w 'English directory %{http_code} TLS %{ssl_verify_result}\n' "$base/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams?set=source"
-          test -s public-page
-          ! grep -q 'data-question=' public-page
-          code=$(curl "${opts[@]}" -o /dev/null -w '%{http_code}' -I "$base/api/english/final-exams/media/written-source-student.pdf")
-          echo "Anonymous PDF status $code"
-          test "$code" = 401
-          curl "${opts[@]}" --fail -o first-paper -w 'English exam 1 %{http_code} TLS %{ssl_verify_result}\n' "$base/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams/41"
-          test -s first-paper
-          ! grep -q 'data-question=' first-paper
-          curl "${opts[@]}" --fail -o second-paper -w 'English exam 2 %{http_code} TLS %{ssl_verify_result}\n' "$base/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams/42"
-          test -s second-paper
-          ! grep -q 'data-question=' second-paper
-          code=$(curl "${opts[@]}" -o /dev/null -w '%{http_code}' "$base/api/english/final-exams/scores")
-          echo "Anonymous results status $code"
-          test "$code" = 401
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          printf '%s\n' "$SERVER_SSH_KEY" > "$work/key"
+          printf '%s ssh-ed25519 %s\n' "$SERVER_HOST" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' > "$work/hosts"
+          printf '[%s]:%s ssh-ed25519 %s\n' "$SERVER_HOST" "$SERVER_PORT" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' >> "$work/hosts"
+          ssh_args=(-i "$work/key" -p "$SERVER_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o "UserKnownHostsFile=$work/hosts" -o GlobalKnownHostsFile=/dev/null)
+
+
+          timeout 45 ssh "${ssh_args[@]}" "$SERVER_USER@$SERVER_HOST" "sudo -n -u postgres psql -XqAt --no-password -v ON_ERROR_STOP=1 -d study_plan" <<'SQL'
+          BEGIN READ ONLY;
+          SET LOCAL statement_timeout='8s';
+          SELECT 'pending='||count(*) FILTER (WHERE NOT (payload ? 'perBlank'))::text,
+                 'regraded='||count(*) FILTER (WHERE payload ? 'previousObjective' AND payload->'perBlank'='true'::jsonb)::text
+          FROM student_cloud_state
+          WHERE scope ~ '^english:finals:score:v3:4[12]:';
+          ROLLBACK;
+          SQL
