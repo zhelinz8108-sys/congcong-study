@@ -29,7 +29,8 @@ jobs:
           from pathlib import Path
           folder=Path("/www/study-plan-releases/7bad5a9451588cfd67b63cdbd25fb2355ad90669-53109082967-1")
           targets={'scripts/test-english-finals-browser.mjs': 'dfeb1ca67fed2d3afa18e8e7af9eceef0a61a512393454f582f91e09aacff6b7', 'scripts/test-english-source-finals.mjs': 'a5ea4e27a943a51dba195197ffea9280f4af4c53d68eef11e1417ca3e0aabd5b', 'src/app/api/english/final-exams/[paper]/route.ts': '6e3b72fcafb14e313754add8169a47dbcb103305722d5a914d579345bc35f340', 'src/app/subjects/[id]/english/final-exams/[paper]/answer-sheet.tsx': 'd7687f7b9fda3d36ff63a4111771b1fab3f745dbd3359df5250fcb244f575893', 'src/app/subjects/[id]/english/final-exams/exams.module.css': 'da22416825f98402d460d6d0dc3679b07a194a58dab2589f2a710003d73e94e5', 'src/app/subjects/[id]/english/final-exams/progress.tsx': '62788560910f756082c8c06e11e8405c41070f86a2f3035658ba62a1f16e9631', 'src/lib/english-finals.ts': '14d3d4385cc86da212eee4868a048db91d1d81908d3682b794a5f4a508182c37', 'src/server/english-finals/papers.ts': '13b9cf260c4dd7e3848270a6e0d0567e2dfb246b10ef86afaa519146f01eb742', 'src/server/english-finals/scores.ts': '29f5712874d3ded70187d1d57cfdc4b97f75def5c272d3ffcacccdd9874b67ff'}
-          for delay in (0,30):
+          expected={'math-final-assessment.encrypted.json': (104734, 'e54070eb4947c6e6937e0269d5a8a4b571564e8e4400e7cde8c673572fceba10'), 'math-final-student.encrypted.json': (4248014, '94101d3334de57de9a782562bc8c97b982236c7d57c6cd7dae8f56740c3b1290'), 'math-final-answers.encrypted.json': (2684458, '60aabaa63e6383b87b3cb45b593c1b2c4dcf3296534dd82eb10f963f539ae7e6'), 'math-final-pack.encrypted.json': (7456814, 'b3d48f43d28e1d8ba75df2ed30bd82c6016d797537c003f2cac751ff97894c96'), 'math-final-pack-2.encrypted.json': (6496034, '1f2891a3617f1ab852a9f464f0533585dcaa6daaf5e26463f2de64a41d71acf2')}
+          for delay in (0,30,30):
               time.sleep(delay)
               if folder.is_symlink() or not folder.is_dir():
                   print('not in staging')
@@ -41,4 +42,13 @@ jobs:
                       matched+=1
               print('updated',matched,'of',len(targets),'files. rootMiB',shutil.disk_usage(folder).free//1048576, 'build started', (folder/'node_modules').is_dir(),flush=True)
               if (folder/'node_modules').is_dir(): break
+              prints=folder/'content/grade-six-reviews'
+              if prints.is_symlink() or not prints.is_dir(): break
+              have=0
+              for name,(size,digest) in expected.items():
+                  f=prints/name
+                  if f.is_file() and not f.is_symlink() and f.stat().st_size == size and hashlib.sha256(f.read_bytes()).hexdigest()==digest:
+                      have+=size
+              temps=[f for f in prints.iterdir() if f.name.startswith(".math-") and f.is_file() and not f.is_symlink()]
+              print("checked print bytes",have,"expected",sum(v[0] for v in expected.values()),"temporary bytes",sum(t.stat().st_size for t in temps),flush=True)
           PY
