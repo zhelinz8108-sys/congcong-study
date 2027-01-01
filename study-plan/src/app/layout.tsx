@@ -4,6 +4,7 @@ import { FamilyAccessGate } from "@/components/family-access-gate";
 import { FamilyProfileBar } from "@/components/family-profile-bar";
 import { ScrollToTopButton } from "@/components/scroll-to-top-button";
 import { DEFAULT_STUDENT_PROFILE } from "@/lib/family-access";
+import { SavedFinalRegrader } from "./subjects/[id]/english/final-exams/progress";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default async function RootLayout({
         {access.allowed ? (
           <>
             <FamilyProfileBar initialProfile={profile} />
+            <SavedFinalRegrader profile={profile.id} />
             {children}
             <ScrollToTopButton />
           </>

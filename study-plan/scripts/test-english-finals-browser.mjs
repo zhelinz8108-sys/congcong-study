@@ -21,12 +21,12 @@ const api = "/api/english/final-exams";
 const password = randomUUID();
 const root = await mkdtemp(path.join(tmpdir(), "english-finals-"));
 const stub = path.join(root, "fixture.cjs");
-const oldId = randomUUID();
+const oldIds = [randomUUID(), randomUUID(), randomUUID()];
 // The real scoring queries run against a new in-memory PostgreSQL database.
 await writeFile(stub, `
 const { PGlite } = require(${JSON.stringify(pglite)});
 const db = new PGlite();
-let seed = true;
+const seed = new Set(${JSON.stringify(oldIds)});
 globalThis.studyPlanPgPool = {
   async query(sql, args=[]) {
     if (sql.includes("study_subjects")) return {rows:[{id:"${home.split("/").pop()}",name:"英语",unit_count:8,material_count:0}]};
@@ -34,9 +34,8 @@ globalThis.studyPlanPgPool = {
       await db.exec(sql);
       return {rows:[]};
     }
-    if (seed && sql.includes("INSERT INTO student_cloud_state") && args[1]?.endsWith(":${oldId}")) {
+    if (sql.includes("INSERT INTO student_cloud_state") && seed.delete(args[1]?.split(":").pop())) {
       // Reproduce the pre-change row, which only stored an all-or-nothing score.
-      seed = false;
       const old = JSON.parse(args[2]);
       delete old.perBlank;
       args[2] = JSON.stringify(old);
@@ -182,60 +181,75 @@ try {
   // An already-synced historical submission: one of four fields was wrong.
   const { assess } = await loadHolidayTestModule("src/server/english-finals/papers.ts");
   const sample = paper => assess(paper, Array(40).fill("")).marks.map(m => m.answers[0]);
-  const answers = sample(43);
-  const changed = answers.findIndex(a => a.split(" | ").length === 4);
-  assert.ok(changed >= 0);
-  const partial = answers.slice();
-  const fields = partial[changed].split(" | ");
-  fields[1] = "";
-  partial[changed] = fields.join(" | ");
   const rubric = ["0","0","0","0"];
-  const original = { profile, revision: 3, answers: answers.map((a, i) => i === changed ? "" : a), rubric, attemptId: oldId };
-  const old = await phone.request.post(api + "/43", { data: original });
-  assert.ok(old.ok());
-  const report = await old.json();
-  assert.equal(report.score, 97);
-  assert.ok(report.scoreSaved);
-  delete report.perBlank;
-  for (const m of report.marks) { delete m.blanks; delete m.awarded; }
-  const before = (await scores()).scores.find(row => row.paper === 43);
-  assert.equal(before.objective, 97);
-  const upgrade = { ...original, answers: partial, previousScore: 97, regrade: true };
-  for (const data of [{ ...upgrade, previousScore: 100 }, { ...upgrade, answers, previousScore: 100 },
-    { ...upgrade, paper: 42, answers: sample(42), previousScore: 100 }]) {
-    const res = await phone.request.put(api + "/" + (data.paper ?? 43), { data });
-    assert.ok([400,409].includes(res.status()));
+  for (const [index, oldId] of oldIds.entries()) {
+    const paper = 41 + index;
+    const answers = sample(paper);
+    const changed = paper === 41 ? 17 : answers.findIndex(a => a.split(" | ").length === 4);
+    assert.ok(changed >= 0);
+    const partial = answers.slice();
+    const fields = partial[changed].split(" | ");
+    assert.equal(fields.length, 4);
+    if (paper === 41) {
+      // Reproduce the transposed letters in the fourth blank of question 18.
+      fields[3] = fields[3].replace(/^(.)(.)(.)/, "$1$3$2");
+    } else fields[1] = "";
+    partial[changed] = fields.join(" | ");
+    const original = { profile, revision: 3, answers: answers.map((a, i) => i === changed ? "" : a), rubric, attemptId: oldId };
+    const old = await phone.request.post(api + "/" + paper, { data: original });
+    assert.ok(old.ok());
+    const report = await old.json();
+    assert.equal(report.score, 97);
+    assert.ok(report.scoreSaved);
+    delete report.perBlank;
+    for (const m of report.marks) { delete m.blanks; delete m.awarded; }
+    const before = (await scores()).scores.find(row => row.paper === paper);
+    assert.equal(before.objective, 97);
+    assert.equal(before.pendingRegrade, true);
+    await other.goto(directory);
+    await row(other, paper).getByText("原分 · 待重算").waitFor();
+    const upgrade = { ...original, answers: partial, previousScore: 97, regrade: true };
+    for (const data of [{ ...upgrade, previousScore: 100 }, { ...upgrade, answers, previousScore: 100 },
+      { ...upgrade, paper: 11, answers: sample(11), previousScore: 100 }]) {
+      const res = await phone.request.put(api + "/" + (data.paper ?? paper), { data });
+      assert.ok([400,409].includes(res.status()));
+    }
+    const storageKey = "english:finals:2026:v3:" + profile + ":" + paper;
+    await phone.evaluate(({ storageKey, attempt }) => {
+      localStorage.setItem(storageKey, JSON.stringify(attempt));
+      localStorage.setItem(storageKey + ":score:" + attempt.attemptId, JSON.stringify([97, ...attempt.rubric]));
+    }, { storageKey, attempt: { answers: partial, essay: "", rubric, attemptId: oldId, report } });
+    let rechecks = 0;
+    phone.on("request", req => { if (req.method() === "PUT" && req.url().endsWith(api + "/" + paper)) rechecks++; });
+    // Even a visit away from the original paper must find the previously synced report.
+    await phone.goto(directory + "/55");
+    await phone.waitForFunction(k => JSON.parse(localStorage.getItem(k))?.report?.perBlank, storageKey);
+    await phone.goto(home);
+    await phone.getByText(`第 ${paper - 40} 卷 · 99.25 分`).waitFor();
+    const revised = (await scores()).scores.find(row => row.paper === paper);
+    assert.deepEqual(revised, { paper, objective: 99.25, writing: 0, attemptId: oldId, submittedAt: before.submittedAt });
+    await phone.goto(directory);
+    await row(phone, paper).getByText("99.25 分").waitFor();
+    await row(phone, paper).click();
+    await phone.locator("#result h2").filter({ hasText: "99.25" }).waitFor();
+    assert.match(await phone.locator("#result").innerText(), /14.25\/15/);
+    const item = phone.locator(`[data-question="${changed + 1}"]`);
+    assert.match(await item.innerText(), /答对 3\/4 空 · 2.25\/3 分/);
+    assert.equal(await item.locator("[data-correct=true]").count(), 3);
+    assert.equal(await item.locator("[data-correct=false]").count(), 1);
+    assert.equal(await item.locator("input:enabled").count(), 0);
+    assert.deepEqual(await item.locator("input").evaluateAll(inputs => inputs.map(e => e.value)), fields);
+    assert.equal(rechecks, 1);
+    if (paper === 41) assert.equal(await item.locator("input").nth(3).evaluate(input => input.parentElement.dataset.correct), "false");
+    await fits(phone);
+    await other.goto(directory);
+    await row(other, paper).getByText("99.25 分").waitFor();
+    assert.doesNotMatch(await row(other, paper).innerText(), /待重算/);
+    await fits(other);
+    assert.ok((await phone.request.put(api + "/" + paper, { data: upgrade })).ok());
+    assert.equal((await phone.request.put(api + "/" + paper, { data: { ...upgrade, answers: original.answers } })).status(), 409);
+    assert.deepEqual((await scores()).scores.find(row => row.paper === paper), revised);
   }
-  const storageKey = "english:finals:2026:v3:" + profile + ":43";
-  await phone.evaluate(({ storageKey, attempt }) => {
-    localStorage.setItem(storageKey, JSON.stringify(attempt));
-    localStorage.setItem(storageKey + ":score:" + attempt.attemptId, JSON.stringify([97, ...attempt.rubric]));
-  }, { storageKey, attempt: { answers: partial, essay: "", rubric, attemptId: oldId, report } });
-  let rechecks = 0;
-  phone.on("request", req => { if (req.method() === "PUT" && req.url().endsWith(api + "/43")) rechecks++; });
-  await phone.goto(home);
-  await phone.getByText("第 3 卷 · 99.25 分").waitFor();
-  const revised = (await scores()).scores.find(row => row.paper === 43);
-  assert.deepEqual(revised, { ...before, objective: 99.25 });
-  await phone.goto(directory);
-  await row(phone, 43).getByText("99.25 分").waitFor();
-  await row(phone, 43).click();
-  await phone.locator("#result h2").filter({ hasText: "99.25" }).waitFor();
-  assert.match(await phone.locator("#result").innerText(), /14.25\/15/);
-  const item = phone.locator(`[data-question="${changed + 1}"]`);
-  assert.match(await item.innerText(), /答对 3\/4 空 · 2.25\/3 分/);
-  assert.equal(await item.locator("[data-correct=true]").count(), 3);
-  assert.equal(await item.locator("[data-correct=false]").count(), 1);
-  assert.equal(await item.locator("input:enabled").count(), 0);
-  assert.deepEqual(await item.locator("input").evaluateAll(inputs => inputs.map(e => e.value)), fields);
-  assert.equal(rechecks, 1);
-  await fits(phone);
-  await other.goto(directory);
-  await row(other, 43).getByText("99.25 分").waitFor();
-  await fits(other);
-  assert.ok((await phone.request.put(api + "/43", { data: upgrade })).ok());
-  assert.equal((await phone.request.put(api + "/43", { data: { ...upgrade, answers: original.answers } })).status(), 409);
-  assert.deepEqual((await scores()).scores.find(row => row.paper === 43), revised);
 
   // A new submission gets partial credit on its first POST. A draft stays local.
   const freshAnswers = sample(45);

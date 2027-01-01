@@ -528,8 +528,8 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
 
-    assert helper.PROTECTED == "previous-4355090f583b894517e1e3fb44ebca7a1cf76be7-53041095631-1"
-    assert helper.OLDER == "previous-e59439b035269331b3d84441470856453bd20349-53036844860-1"
+    assert helper.PROTECTED == "previous-7bad5a9451588cfd67b63cdbd25fb2355ad90669-53109082967-1"
+    assert helper.OLDER == "previous-4355090f583b894517e1e3fb44ebca7a1cf76be7-53041095631-1"
     assert helper.COVERAGE_BASELINE[1] == "previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1"
     assert helper.ENGLISH_IMAGES == helper.EDITION_IMAGES
     assert len({p for p, _ in helper.EDITION_IMAGES}) == len(helper.EDITION_IMAGES) == 23
@@ -1265,8 +1265,8 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, "PROTECTED", 
 # The disposable print inventory is bound to one retired build and its exact
 # deployment manifest. Temporary fixtures replace the digest, never production files.
 assert helper.PRINT_BASELINE == (helper.PROTECTED, helper.OLDER)
-assert helper.PRINT_MANIFEST == '898a818695619d2b503f726d5523f27d260c7120722b43afe8e63807b08055c8'
-assert helper.PRINT_COMMIT == '83592730d3d6fff37ff656bb0df384977ba0b3ba'
+assert helper.PRINT_MANIFEST == '1a663639c505dcc9c385a1fcd7a96645012c74bd26919a7ca7f3c4eabf299d44'
+assert helper.PRINT_COMMIT == 'e59439b035269331b3d84441470856453bd20349'
 assert not set(helper.PRINT_DUPLICATES).intersection((*helper.PRINT_BASELINE, *helper.DUPLICATE_RELEASES))
 with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_inactive'), \
         patch.object(helper, 'PRINT_OWNER', os.getuid()):
@@ -1345,7 +1345,7 @@ with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_in
             write(directory / 'content/shared.txt', 'third checked copy')
         write(retired / 'content/unique.txt', 'unique')
         files.append(retired / 'content/shared.txt')
-    assert len(files) == 5
+    assert len(files) == 6
     targets = [p['paths'][0] for p in helper.duplicate_plan(live, releases, live.stat().st_dev)[0]] + files
     budget = sum(path.stat().st_blocks * 512 for path in targets)
     def extra():
@@ -1382,8 +1382,29 @@ with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_in
         assert print_fallback()['duplicateFilesRemoved'] == 1
         del before[str(selected.relative_to(root))]
         assert snapshot(root) == before
+    assert not helper.stripped_print_release(older)
+    assert not helper.stripped_print_release(protected)
+    assert not helper.stripped_print_release(live)
+    assert helper.stripped_print_release(retired)
+    for location in (live, protected, older):
+        write(location / helper.RETIRED_CLIP, 'pinned clip')
+    selected = older / helper.RETIRED_CLIP
+    clip_hash = helper.hashlib.sha256(selected.read_bytes()).hexdigest()
+    with patch.object(helper, 'RETIRED_CLIP_DIGEST', clip_hash):
+        expect_rejected(print_fallback, root)
+        shutil.rmtree(older / 'node_modules')
+        expect_rejected(print_fallback, root)
+        shutil.rmtree(older / '.next/server')
+        shutil.rmtree(older / '.next/cache')
+        assert helper.stripped_print_release(older)
+        with patch.object(helper, 'PRINT_BASELINE', ('other', helper.OLDER)):
+            expect_rejected(print_fallback, root)
+        before = snapshot(root)
+        assert print_fallback()['duplicateFilesRemoved'] == 1
+        del before[str(selected.relative_to(root))]
+        assert snapshot(root) == before
     checks.append('pinned-media-only-in-verified-stripped-releases-with-independent-originals')
-    checks.append('five-stripped-predecessors-require-private-receipts-and-two-independent-retained-copies')
+    checks.append('six-stripped-predecessors-require-private-receipts-and-two-independent-retained-copies')
 
 with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'assert_inactive'):
     root = Path(folder)

@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '4355090f583b894517e1e3fb44ebca7a1cf76be7'
-PROTECTED = 'previous-' + COMMIT + '-53041095631-1'
-OLDER = 'previous-e59439b035269331b3d84441470856453bd20349-53036844860-1'
+COMMIT = '7bad5a9451588cfd67b63cdbd25fb2355ad90669'
+PROTECTED = 'previous-' + COMMIT + '-53109082967-1'
+OLDER = 'previous-4355090f583b894517e1e3fb44ebca7a1cf76be7-53041095631-1'
 # Activation of this stage was rolled back after the old navigation log marker
 # was retired. Its private receipt must confirm restoration of this exact build.
 SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'
@@ -220,14 +220,15 @@ ENGLISH_IMAGES = EDITION_IMAGES
 COVERAGE_BASELINE = ('previous-11576d5585f47c964faa0b399908a4e9f98ef370-52695945541-1',
                      'previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1')
 # Only this audited release may retire the generated 52-paper print cache.
-# The old app metadata describes the build moved aside by e59439b.
-PRINT_BASELINE = ('previous-4355090f583b894517e1e3fb44ebca7a1cf76be7-53041095631-1',
-                  'previous-e59439b035269331b3d84441470856453bd20349-53036844860-1')
-PRINT_COMMIT = '83592730d3d6fff37ff656bb0df384977ba0b3ba'
-PRINT_MANIFEST = '898a818695619d2b503f726d5523f27d260c7120722b43afe8e63807b08055c8'
+# The old app metadata describes the build moved aside by 4355090.
+PRINT_BASELINE = ('previous-7bad5a9451588cfd67b63cdbd25fb2355ad90669-53109082967-1',
+                  'previous-4355090f583b894517e1e3fb44ebca7a1cf76be7-53041095631-1')
+PRINT_COMMIT = 'e59439b035269331b3d84441470856453bd20349'
+PRINT_MANIFEST = '1a663639c505dcc9c385a1fcd7a96645012c74bd26919a7ca7f3c4eabf299d44'
 PRINT_OWNER = 1000
 PRINT_HEADER = b'{"version":1,"algorithm":"X25519-HKDF-SHA256+A256GCM",'
-PRINT_DUPLICATES = ('previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1',
+PRINT_DUPLICATES = ('previous-e59439b035269331b3d84441470856453bd20349-53036844860-1',
+                    'previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1',
                     'previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1',
                     'previous-7654a6f44172747e077bb8a0a99f80380efade14-53011119138-1', *COVERAGE_BASELINE)
 ATLAS_PREDECESSOR = 'previous-5ef3149268356d9350e2aec255c9f1c191fbde48-52615672272-1'
@@ -697,6 +698,15 @@ def inspect_duplicate(paths, device, expected=None, remove=False):
     finally:
         for descriptor in descriptors + parents:
             os.close(descriptor)
+
+
+def stripped_print_release(directory):
+    # OLDER qualifies only after the generated trees have actually been
+    # retired. The live and newest rollback directories never qualify.
+    if (PROTECTED, OLDER) != PRINT_BASELINE or directory.name not in (OLDER, *PRINT_DUPLICATES):
+        return False
+    no_links(directory / '.next')
+    return not os.path.lexists(directory / 'node_modules') and os.listdir(directory / '.next') == ['BUILD_ID']
 
 
 def stripped_audio_release(directory):
@@ -1261,8 +1271,8 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         fixed.extend(pair for pair in (*COVERAGE_MEDIA, *review_extra) if pair not in fixed)
         directory_credit = 0
     elif (PROTECTED, OLDER) == PRINT_BASELINE and capacity + directory_bytes < target - available():
-        # Last resort for the five stripped releases already checked above.
-        # Reuse the pinned inventory and both independent retained copies.
+        # Only the seven reviewed releases after stripping. Include the
+        # independently pinned clip already present in the final fallback.
         review_extra = REVIEW_EXTRA
         fixed.extend(pair for pair in (*COVERAGE_MEDIA, *review_extra) if pair not in fixed)
         directory_credit = 0
@@ -1274,14 +1284,17 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
                 continue
             # The general plan already includes continuous.m4a in older
             # retired releases. Never count a file twice toward the budget.
-            if coverage_retired(older.name) or older.name in print_duplicates():
-                if (relative, digest) not in (*COVERAGE_MEDIA, *review_extra):
-                    continue
-            elif ((PROTECTED, OLDER) == PRINT_BASELINE and (relative, digest) in COVERAGE_MEDIA
-                  or relative == CONTINUOUS_TRACK or (relative, digest) in review_extra):
-                continue
             try:
-                if older.name not in print_duplicates() and not stripped_audio_release(older):
+                if stripped_print_release(older):
+                    if (relative, digest) not in (*COVERAGE_MEDIA, *review_extra, (RETIRED_CLIP, RETIRED_CLIP_DIGEST)):
+                        continue
+                elif not stripped_audio_release(older):
+                    continue
+                elif coverage_retired(older.name):
+                    if (relative, digest) not in (*COVERAGE_MEDIA, *review_extra):
+                        continue
+                elif ((PROTECTED, OLDER) == PRINT_BASELINE and (relative, digest) in COVERAGE_MEDIA
+                      or relative == CONTINUOUS_TRACK or (relative, digest) in review_extra):
                     continue
                 paths = tuple(root / relative for root in (older, live, releases / PROTECTED))
                 clip = inspect_duplicate(paths, device)
@@ -1352,7 +1365,7 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         if 'mediaRelease' in plan:
             release = plan['mediaRelease']
             require(validate_layout(live, releases, backups, release) == device
-                    and (release in print_duplicates() or stripped_audio_release(releases / release)),
+                    and (stripped_print_release(releases / release) or stripped_audio_release(releases / release)),
                     'Retired media release changed; remaining copies retained')
         inspect_duplicate(plan['paths'], device, expected=plan, remove=True)
         removed += 1

@@ -37,7 +37,7 @@ export function validPaper(value: string) {
 }
 
 export type FinalScore = {
-  paper: number; objective: number; writing: number | null; attemptId: string; submittedAt: string;
+  paper: number; objective: number; writing: number | null; attemptId: string; submittedAt: string; pendingRegrade?: true;
 };
 // Storage keys, audio, API routes and saved links use permanent IDs. Only the visible order changes.
 export const sourceCount = 15;
@@ -47,7 +47,7 @@ export const displayNumber = (paper: number) => paper > 40 ? paper - 40 : paper 
 export const finalSet = (number: number) => number > 40 ? "source" : number <= 10 ? "listening" : number <= 20 ? "written" : number <= 30 ? "advanced" : "sprint";
 // Only the source edition has questions with several separately entered blanks.
 // Keep the same revision and attempt IDs so completed papers can be rechecked.
-export const gradesByBlank = (paper: number) => displayNumber(paper) >= 3 && finalSet(paper) === "source";
+export const gradesByBlank = (paper: number) => finalSet(paper) === "source";
 export function earned(mark: Explanation | undefined, points: number) {
   return mark?.awarded ?? (mark?.correct ? points : 0);
 }

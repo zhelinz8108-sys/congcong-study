@@ -204,6 +204,7 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
     </header>
     {sharedScore && (!report || (sharedScore.attemptId !== "legacy" && sharedScore.attemptId !== (attempt.attemptId ?? "legacy"))) && <section className={s.result} aria-label="最近一次交卷">
       <strong>上次成绩 · {finalTotal(sharedScore) === null ? `客观题 ${sharedScore.objective}/90，作文待评` : `${finalTotal(sharedScore)} / 100 分`}</strong>
+      {sharedScore.pendingRegrade && <p>这里显示的是原分数。用交卷时的浏览器打开本站，系统会根据保存在那里的答卷逐空重算。</p>}
     </section>}
     <div id="previous-attempts"><PreviousAttempt profile={profile} number={paper.number} /></div>
     {!report && <p className={s.note}>{listening ? "听力可分段播放，每段读两遍。首字母填空请写完整单词。" :

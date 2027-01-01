@@ -4,11 +4,13 @@ import { ensureCloudProgressSchema } from "@/lib/cloud-progress-schema";
 import { examRevision, gradesByBlank, type FinalScore } from "@/lib/english-finals";
 
 const prefix = `english:finals:score:v${examRevision}:`;
-type ScoreRow = { scope: string; payload: { paper: number; objective: number; writing: number | null }; updated_at: Date };
+type ScoreRow = { scope: string; payload: { paper: number; objective: number; writing: number | null; perBlank?: boolean }; updated_at: Date };
 
 function fromRow(row: ScoreRow): FinalScore {
   const { paper, objective, writing } = row.payload;
-  return { paper, objective, writing, attemptId: row.scope.slice(row.scope.lastIndexOf(":") + 1), submittedAt: row.updated_at.toISOString() };
+  return { paper, objective, writing, attemptId: row.scope.slice(row.scope.lastIndexOf(":") + 1),
+    submittedAt: row.updated_at.toISOString(),
+    ...(gradesByBlank(paper) && !row.payload.perBlank && { pendingRegrade: true }) };
 }
 
 export async function readFinalScores(profile: string, paper?: number): Promise<FinalScore[]> {

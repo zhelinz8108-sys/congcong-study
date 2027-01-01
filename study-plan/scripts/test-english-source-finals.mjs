@@ -22,7 +22,7 @@ for (const [position, number] of orderedPaperNumbers.entries()) {
   const items = paper.sections.flatMap(s => s.questions);
   const empty = assess(number, Array(40).fill(""));
   assert.equal(empty.score, 0);
-  assert.equal(!!empty.perBlank, position >= 2);
+  assert.equal(empty.perBlank, true);
   const { marks } = empty;
   assert.equal(marks.length, 40);
   for (let u = 1; u <= 8; u++) assert.equal(marks.filter(m => m.source.unit === u).length, 5);
@@ -42,11 +42,9 @@ for (const [position, number] of orderedPaperNumbers.entries()) {
     const count = item.stem.split(/_{3,}/).length - 1;
     if (count > 1) {
       assert.ok([2, 3, 4].includes(count) && item.points === 3);
-      if (position >= 2) {
-        partial++;
-        assert.deepEqual(m.blanks, Array(count).fill(false));
-        assert.equal(m.awarded, 0);
-      } else assert.equal(m.blanks, undefined);
+      partial++;
+      assert.deepEqual(m.blanks, Array(count).fill(false));
+      assert.equal(m.awarded, 0);
       for (const answer of m.answers) {
         const fields = answer.split(" | ");
         assert.equal(fields.length, count);
@@ -55,13 +53,11 @@ for (const [position, number] of orderedPaperNumbers.entries()) {
           changed[i] = fields.map((field, j) => right[j] ? field.toUpperCase() + "." : j % 2 ? "" : "wrong").join(" | ");
           const hits = right.filter(Boolean).length;
           const result = assess(number, changed);
-          const awarded = position < 2 && hits < count ? 0 : item.points * hits / count;
+          const awarded = item.points * hits / count;
           assert.equal(result.score, 100 - item.points + awarded);
           assert.equal(result.marks[i].correct, hits === count);
-          if (position >= 2) {
-            assert.deepEqual(result.marks[i].blanks, right);
-            assert.equal(result.marks[i].awarded, awarded);
-          }
+          assert.deepEqual(result.marks[i].blanks, right);
+          assert.equal(result.marks[i].awarded, awarded);
         }
       }
     }
@@ -73,6 +69,6 @@ for (const [position, number] of orderedPaperNumbers.entries()) {
   }
 }
 assert.equal(passages.size, 60);
-assert.equal(partial, 65);
-console.log("Verified every blank pattern and variant of 65 split-credit questions, first two papers unchanged.");
+assert.equal(partial, 75);
+console.log("Verified every blank pattern and variant of all 75 split-credit questions.");
 console.log("Checked 15 English source exams, 600 individual score changes and", variants, "accepted fill responses.");

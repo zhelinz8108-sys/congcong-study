@@ -124,6 +124,32 @@ export function syncResult(profile: string, number: number, attempt: Attempt): P
 export const answerComplete = (answer: string, source: boolean) =>
   source ? answer.split(" | ").every(part => part.trim()) : !!answer.trim();
 
+// Only the submitting browser has the original answers. Recheck its completed
+// papers on any signed-in visit, including when the student opens another subject.
+export function SavedFinalRegrader({ profile }: { profile: string }) {
+  useEffect(() => {
+    let active = true;
+    async function refresh() {
+      for (const number of orderedPaperNumbers) {
+        if (!active) return;
+        if (!gradesByBlank(number)) continue;
+        const attempt = parseAttempt(raw(recordKey(profile, number)), writtenCount);
+        if (!attempt || !needsRegrade(number, attempt.report)) continue;
+        try { await syncResult(profile, number, attempt); } catch { if (!navigator.onLine) return; }
+      }
+    }
+    void refresh();
+    window.addEventListener("online", refresh);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      active = false;
+      window.removeEventListener("online", refresh);
+      window.removeEventListener("pageshow", refresh);
+    };
+  }, [profile]);
+  return null;
+}
+
 export type LocalPaper = { started: boolean; answered: number; objective?: number; total: number | null; attemptId?: string; oldScore?: string; synced?: boolean };
 export function useDirectoryRecords(profile: string | null) {
   const [local, setLocal] = useState<Record<number, LocalPaper>>({});
