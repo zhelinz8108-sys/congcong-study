@@ -1,36 +1,29 @@
-name: Confirm deployed English scoring coverage
+name: Verify public English grading release
 on:
   push:
     branches: [ops/english15-catalog]
 permissions: {}
 jobs:
-  counts:
+  https:
     runs-on: ubuntu-latest
-    timeout-minutes: 13
+    timeout-minutes: 3
     steps:
-      - name: Read aggregate availability of old scores for the new rubric
-        env:
-          SERVER_HOST: ${{ secrets.SERVER_HOST }}
-          SERVER_USER: ${{ secrets.SERVER_USER }}
-          SERVER_PORT: ${{ secrets.SERVER_PORT || '22' }}
-          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+      - name: Check HTTPS, version, redirected or gated directory and private documents
+        shell: bash
         run: |
           set -euo pipefail
-          umask 077
-          work=$(mktemp -d)
-          trap 'rm -rf -- "$work"' EXIT
-          printf '%s\n' "$SERVER_SSH_KEY" > "$work/key"
-          printf '%s ssh-ed25519 %s\n' "$SERVER_HOST" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' > "$work/hosts"
-          printf '[%s]:%s ssh-ed25519 %s\n' "$SERVER_HOST" "$SERVER_PORT" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' >> "$work/hosts"
-          ssh_args=(-i "$work/key" -p "$SERVER_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o "UserKnownHostsFile=$work/hosts" -o GlobalKnownHostsFile=/dev/null)
-
-
-          timeout 45 ssh "${ssh_args[@]}" "$SERVER_USER@$SERVER_HOST" "sudo -n -u postgres psql -XqAt --no-password -v ON_ERROR_STOP=1 -d study_plan" <<'SQL'
-          BEGIN READ ONLY;
-          SET LOCAL statement_timeout='8s';
-          SELECT 'old-eligible='||count(*)::text,
-                 'with-answers='||count(*) FILTER (WHERE payload ? 'answers')::text
-          FROM student_cloud_state
-          WHERE scope ~ '^english:finals:score:v3:(4[3-9]|5[0-5]):' AND NOT (payload ? 'perBlank');
-          ROLLBACK;
-          SQL
+          base='https://congcong-study.cn'
+          opts=(--proto '=https' --connect-timeout 10 --max-time 25 --retry 2 --silent --show-error)
+          curl "${opts[@]}" --fail "$base/api/version" | jq -e '.commit == "7bad5a9451588cfd67b63cdbd25fb2355ad90669" and .buildId=="vZ5GFWVWFwzXTPbRIqSbU"'
+          curl "${opts[@]}" --fail -o public-page -w 'English directory %{http_code} TLS %{ssl_verify_result}\n' "$base/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams?set=source"
+          test -s public-page
+          ! grep -q 'data-question=' public-page
+          code=$(curl "${opts[@]}" -o /dev/null -w '%{http_code}' -I "$base/api/english/final-exams/media/written-source-student.pdf")
+          echo "Anonymous PDF status $code"
+          test "$code" = 401
+          curl "${opts[@]}" --fail -o third-paper -w 'English exam 3 %{http_code} TLS %{ssl_verify_result}\n' "$base/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams/43"
+          test -s third-paper
+          ! grep -q 'data-question=' third-paper
+          code=$(curl "${opts[@]}" -o /dev/null -w '%{http_code}' "$base/api/english/final-exams/scores")
+          echo "Anonymous results status $code"
+          test "$code" = 401
