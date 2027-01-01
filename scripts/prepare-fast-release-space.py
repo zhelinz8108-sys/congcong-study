@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '83592730d3d6fff37ff656bb0df384977ba0b3ba'
-PROTECTED = 'previous-' + COMMIT + '-53028434555-1'
-OLDER = 'previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1'
+COMMIT = 'e59439b035269331b3d84441470856453bd20349'
+PROTECTED = 'previous-' + COMMIT + '-53036844860-1'
+OLDER = 'previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1'
 # Activation of this stage was rolled back after the old navigation log marker
 # was retired. Its private receipt must confirm restoration of this exact build.
 SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'
@@ -219,15 +219,16 @@ ENGLISH_IMAGES = EDITION_IMAGES
 # independently pinned so a future release cannot inherit this fallback.
 COVERAGE_BASELINE = ('previous-11576d5585f47c964faa0b399908a4e9f98ef370-52695945541-1',
                      'previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1')
-# Only this audited release may retire the generated 40-paper print cache.
-# The old app metadata describes the build moved aside by f585929.
-PRINT_BASELINE = ('previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1',
-                  'previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1')
-PRINT_COMMIT = '7654a6f44172747e077bb8a0a99f80380efade14'
-PRINT_MANIFEST = '758c730b511e7701dbc5df7f641b1d80ead93adb0dc8289838df86fff6459ece'
+# Only this audited release may retire the generated 44-paper print cache.
+# The old app metadata describes the build moved aside by 8359273.
+PRINT_BASELINE = ('previous-e59439b035269331b3d84441470856453bd20349-53036844860-1',
+                  'previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1')
+PRINT_COMMIT = 'f58592918f1ce477a16a5183d1ea645e282aa0ce'
+PRINT_MANIFEST = '73fa54f449c535a2658880f5b5621c6b71730671d01092a79713f3632b5e57a2'
 PRINT_OWNER = 1000
 PRINT_HEADER = b'{"version":1,"algorithm":"X25519-HKDF-SHA256+A256GCM",'
-PRINT_DUPLICATES = ('previous-' + PRINT_COMMIT + '-53011119138-1', COVERAGE_BASELINE[0])
+PRINT_DUPLICATES = ('previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1',
+                    'previous-7654a6f44172747e077bb8a0a99f80380efade14-53011119138-1', COVERAGE_BASELINE[0])
 ATLAS_PREDECESSOR = 'previous-5ef3149268356d9350e2aec255c9f1c191fbde48-52615672272-1'
 COVERAGE_RETIRED = (ATLAS_PREDECESSOR, ENGLISH_BASELINE[0], EDITION_BASELINE[0], TERM_BASELINE[0], SPRING_BASELINE[0],
                     DIRECTORY_BASELINE, SECTION_RELEASE_BASELINE)
@@ -493,11 +494,15 @@ def print_cache_spec(older):
     require(hashlib.sha256(raw).hexdigest() == PRINT_MANIFEST, 'Historical math print manifest changed')
     manifest = json.loads(raw)
     papers = manifest['papers']
-    require([p['number'] for p in papers] == list(range(1, 41)), 'Unexpected historical print count')
-    assets = list(manifest['assets'])
+    require([p['number'] for p in papers] == list(range(1, 45)), 'Unexpected historical print count')
+    # The fourth asset holds source questions and must stay in the retired build.
+    require([a['id'] for a in manifest['assets']] == [
+        'math-choice-print-student', 'math-choice-print-answers', 'math-choice-print-pack', 'math-source-assessment'
+    ], 'Unexpected historical print or assessment assets')
+    assets = manifest['assets'][:3]
     for paper in papers:
         assets.extend(paper['files'].values())
-    expected = {f'math-choice-paper-{n}-{kind}' for n in range(7, 41) for kind in ('student', 'answers')}
+    expected = {f'math-choice-paper-{n}-{kind}' for n in range(7, 45) for kind in ('student', 'answers')}
     expected.update(('math-choice-print-student', 'math-choice-print-answers', 'math-choice-print-pack'))
     require(len(assets) == len(expected) and {a['id'] for a in assets} == expected,
             'Unexpected historical print assets')
@@ -1088,7 +1093,12 @@ SPRING_PARTS = (
 
 
 def compact_spring_booklets(live, releases, backups, device, available, required, planned):
-    if (PROTECTED, OLDER) == SPRING_BASELINE:
+    print_release = (PROTECTED, OLDER) == PRINT_BASELINE
+    if print_release:
+        # The three retired builds still have independent, generated student,
+        # answer and pack exports. Preserve all bytes via the verified gzip path.
+        selected = (OLDER, *PRINT_DUPLICATES[:2])
+    elif (PROTECTED, OLDER) == SPRING_BASELINE:
         selected = (*SPRING_BOOKLETS, *SPRING_PARTS)
     elif (PROTECTED, OLDER) == COVERAGE_BASELINE:
         selected = REVIEW_BOOKLETS
@@ -1123,6 +1133,8 @@ def compact_spring_booklets(live, releases, backups, device, available, required
                     if available() >= required:
                         return saved
                     eligible = name in ('part-1.encrypted.json', 'part-2.encrypted.json') if part else BOOKLET_NAME.fullmatch(name)
+                    if print_release and not name.startswith(('math-final-student', 'math-final-answers', 'math-final-pack')):
+                        continue
                     if not eligible or name.endswith('.gz') or folder / name in planned:
                         continue
                     require(identity(folder.lstat())[:2] == identity(os.fstat(parent))[:2], 'Booklet directory changed')
