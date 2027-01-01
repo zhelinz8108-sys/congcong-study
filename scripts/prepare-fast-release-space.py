@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '4355090f583b894517e1e3fb44ebca7a1cf76be7'
-PROTECTED = 'previous-' + COMMIT + '-53041095631-1'
-OLDER = 'previous-e59439b035269331b3d84441470856453bd20349-53036844860-1'
+COMMIT = '83592730d3d6fff37ff656bb0df384977ba0b3ba'
+PROTECTED = 'previous-' + COMMIT + '-53028434555-1'
+OLDER = 'previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1'
 # Activation of this stage was rolled back after the old navigation log marker
 # was retired. Its private receipt must confirm restoration of this exact build.
 SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'
@@ -219,17 +219,15 @@ ENGLISH_IMAGES = EDITION_IMAGES
 # independently pinned so a future release cannot inherit this fallback.
 COVERAGE_BASELINE = ('previous-11576d5585f47c964faa0b399908a4e9f98ef370-52695945541-1',
                      'previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1')
-# Only this audited release may retire the generated 52-paper print cache.
-# The old app metadata describes the build moved aside by e59439b.
-PRINT_BASELINE = ('previous-4355090f583b894517e1e3fb44ebca7a1cf76be7-53041095631-1',
-                  'previous-e59439b035269331b3d84441470856453bd20349-53036844860-1')
-PRINT_COMMIT = '83592730d3d6fff37ff656bb0df384977ba0b3ba'
-PRINT_MANIFEST = '898a818695619d2b503f726d5523f27d260c7120722b43afe8e63807b08055c8'
+# Only this audited release may retire the generated 40-paper print cache.
+# The old app metadata describes the build moved aside by f585929.
+PRINT_BASELINE = ('previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1',
+                  'previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1')
+PRINT_COMMIT = '7654a6f44172747e077bb8a0a99f80380efade14'
+PRINT_MANIFEST = '758c730b511e7701dbc5df7f641b1d80ead93adb0dc8289838df86fff6459ece'
 PRINT_OWNER = 1000
 PRINT_HEADER = b'{"version":1,"algorithm":"X25519-HKDF-SHA256+A256GCM",'
-PRINT_DUPLICATES = ('previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1',
-                    'previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1',
-                    'previous-7654a6f44172747e077bb8a0a99f80380efade14-53011119138-1', *COVERAGE_BASELINE)
+PRINT_DUPLICATES = ('previous-' + PRINT_COMMIT + '-53011119138-1', COVERAGE_BASELINE[0])
 ATLAS_PREDECESSOR = 'previous-5ef3149268356d9350e2aec255c9f1c191fbde48-52615672272-1'
 COVERAGE_RETIRED = (ATLAS_PREDECESSOR, ENGLISH_BASELINE[0], EDITION_BASELINE[0], TERM_BASELINE[0], SPRING_BASELINE[0],
                     DIRECTORY_BASELINE, SECTION_RELEASE_BASELINE)
@@ -495,15 +493,11 @@ def print_cache_spec(older):
     require(hashlib.sha256(raw).hexdigest() == PRINT_MANIFEST, 'Historical math print manifest changed')
     manifest = json.loads(raw)
     papers = manifest['papers']
-    require([p['number'] for p in papers] == list(range(1, 53)), 'Unexpected historical print count')
-    # The fourth asset holds source questions and must stay in the retired build.
-    require([a['id'] for a in manifest['assets']] == [
-        'math-choice-print-student', 'math-choice-print-answers', 'math-choice-print-pack', 'math-source-assessment'
-    ], 'Unexpected historical print or assessment assets')
-    assets = manifest['assets'][:3]
+    require([p['number'] for p in papers] == list(range(1, 41)), 'Unexpected historical print count')
+    assets = list(manifest['assets'])
     for paper in papers:
         assets.extend(paper['files'].values())
-    expected = {f'math-choice-paper-{n}-{kind}' for n in range(7, 53) for kind in ('student', 'answers')}
+    expected = {f'math-choice-paper-{n}-{kind}' for n in range(7, 41) for kind in ('student', 'answers')}
     expected.update(('math-choice-print-student', 'math-choice-print-answers', 'math-choice-print-pack'))
     require(len(assets) == len(expected) and {a['id'] for a in assets} == expected,
             'Unexpected historical print assets')
@@ -1094,12 +1088,7 @@ SPRING_PARTS = (
 
 
 def compact_spring_booklets(live, releases, backups, device, available, required, planned):
-    print_release = (PROTECTED, OLDER) == PRINT_BASELINE
-    if print_release:
-        # The audited retired builds may have independent, generated student,
-        # answer and pack exports. Preserve all bytes via the verified gzip path.
-        selected = (OLDER, *PRINT_DUPLICATES[:3])
-    elif (PROTECTED, OLDER) == SPRING_BASELINE:
+    if (PROTECTED, OLDER) == SPRING_BASELINE:
         selected = (*SPRING_BOOKLETS, *SPRING_PARTS)
     elif (PROTECTED, OLDER) == COVERAGE_BASELINE:
         selected = REVIEW_BOOKLETS
@@ -1134,8 +1123,6 @@ def compact_spring_booklets(live, releases, backups, device, available, required
                     if available() >= required:
                         return saved
                     eligible = name in ('part-1.encrypted.json', 'part-2.encrypted.json') if part else BOOKLET_NAME.fullmatch(name)
-                    if print_release and not name.startswith(('math-final-student', 'math-final-answers', 'math-final-pack')):
-                        continue
                     if not eligible or name.endswith('.gz') or folder / name in planned:
                         continue
                     require(identity(folder.lstat())[:2] == identity(os.fstat(parent))[:2], 'Booklet directory changed')
@@ -1260,12 +1247,6 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         review_extra = REVIEW_EXTRA
         fixed.extend(pair for pair in (*COVERAGE_MEDIA, *review_extra) if pair not in fixed)
         directory_credit = 0
-    elif (PROTECTED, OLDER) == PRINT_BASELINE and capacity + directory_bytes < target - available():
-        # Last resort for the five stripped releases already checked above.
-        # Reuse the pinned inventory and both independent retained copies.
-        review_extra = REVIEW_EXTRA
-        fixed.extend(pair for pair in (*COVERAGE_MEDIA, *review_extra) if pair not in fixed)
-        directory_credit = 0
     for relative, digest in fixed:
         if capacity + directory_credit >= target - available():
             break
@@ -1274,14 +1255,13 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
                 continue
             # The general plan already includes continuous.m4a in older
             # retired releases. Never count a file twice toward the budget.
-            if coverage_retired(older.name) or older.name in print_duplicates():
+            if coverage_retired(older.name):
                 if (relative, digest) not in (*COVERAGE_MEDIA, *review_extra):
                     continue
-            elif ((PROTECTED, OLDER) == PRINT_BASELINE and (relative, digest) in COVERAGE_MEDIA
-                  or relative == CONTINUOUS_TRACK or (relative, digest) in review_extra):
+            elif relative == CONTINUOUS_TRACK or (relative, digest) in review_extra:
                 continue
             try:
-                if older.name not in print_duplicates() and not stripped_audio_release(older):
+                if not stripped_audio_release(older):
                     continue
                 paths = tuple(root / relative for root in (older, live, releases / PROTECTED))
                 clip = inspect_duplicate(paths, device)
@@ -1352,7 +1332,7 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         if 'mediaRelease' in plan:
             release = plan['mediaRelease']
             require(validate_layout(live, releases, backups, release) == device
-                    and (release in print_duplicates() or stripped_audio_release(releases / release)),
+                    and stripped_audio_release(releases / release),
                     'Retired media release changed; remaining copies retained')
         inspect_duplicate(plan['paths'], device, expected=plan, remove=True)
         removed += 1
