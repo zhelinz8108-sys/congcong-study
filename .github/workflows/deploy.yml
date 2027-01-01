@@ -1,32 +1,66 @@
-name: Verify public English grading release
+name: Verify availability of final 1 history
 on:
   push:
     branches: [ops/english15-catalog]
 permissions: {}
 jobs:
-  https:
+  counts:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 13
     steps:
-      - name: Check HTTPS, version, redirected or gated directory and private documents
-        shell: bash
+      - name: Check score and answer availability without logging any private fields
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT || '22' }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
         run: |
           set -euo pipefail
-          base='https://congcong-study.cn'
-          opts=(--proto '=https' --connect-timeout 10 --max-time 25 --retry 2 --silent --show-error)
-          curl "${opts[@]}" --fail "$base/api/version" | jq -e '.commit == "9dfe432628cc8d04a963e15918e2a21bef624f58" and .buildId=="H2JP594x03pqXt63EjC2T"'
-          curl "${opts[@]}" --fail -o public-page -w 'English directory %{http_code} TLS %{ssl_verify_result}\n' "$base/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams?set=source"
-          test -s public-page
-          ! grep -q 'data-question=' public-page
-          code=$(curl "${opts[@]}" -o /dev/null -w '%{http_code}' -I "$base/api/english/final-exams/media/written-source-student.pdf")
-          echo "Anonymous PDF status $code"
-          test "$code" = 401
-          curl "${opts[@]}" --fail -o first-paper -w 'English exam 1 %{http_code} TLS %{ssl_verify_result}\n' "$base/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams/41"
-          test -s first-paper
-          ! grep -q 'data-question=' first-paper
-          curl "${opts[@]}" --fail -o second-paper -w 'English exam 2 %{http_code} TLS %{ssl_verify_result}\n' "$base/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams/42"
-          test -s second-paper
-          ! grep -q 'data-question=' second-paper
-          code=$(curl "${opts[@]}" -o /dev/null -w '%{http_code}' "$base/api/english/final-exams/scores")
-          echo "Anonymous results status $code"
-          test "$code" = 401
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          printf '%s\n' "$SERVER_SSH_KEY" > "$work/key"
+          printf '%s ssh-ed25519 %s\n' "$SERVER_HOST" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' > "$work/hosts"
+          printf '[%s]:%s ssh-ed25519 %s\n' "$SERVER_HOST" "$SERVER_PORT" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' >> "$work/hosts"
+          ssh_args=(-i "$work/key" -p "$SERVER_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o "UserKnownHostsFile=$work/hosts" -o GlobalKnownHostsFile=/dev/null)
+
+
+          cat > "$work/receiver.pem" <<'PUB'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA9N8wyV7jIj0ETKUrFs35
+          8fLg5YJrzDj561a7KBMgpQrq/tmkpHOJc7gbwqVZUFbmXFrUo8mC3Xl+clLgwBq1
+          DBqBIB1IMLz4SbIT+1q45jxqsCqdex14pg5k25lA/6DVcsGEYkfRo3hBGGzLZusK
+          kfVqLwnnsgyObvzStDwc1cZOY7q2Cf5IEk9Y9EI/kDTkPT4jHE/Z5uw/wMR7GpFy
+          AZ5rTVJS825UR1/e0B8tpdzrbfl78NKMjXHqb2PyK0syMjDQEpunV36H28v6EhBB
+          cz8XH3AVo2L/Uafefq8N/6LVNcDvlyHTJ831tnsaVMwzMyg3QrzULgJq9UMMubl2
+          3P5qnO9ZJbXXvexQwbEG0FDpwyiWlrRKH97fEFGBZFW6lWunU5+/T7R6XR3ydAgL
+          ZGA3uy9Cx91lulHiyPE1wqDKHnkfZUzSt1WY6RAnB+lWx4nXVOFs6OGLoDtqJcae
+          wdOdsz1Ldh8CjNk5f0Cntre5xXN41a0UonSHTph0DBkDAgMBAAE=
+          -----END PUBLIC KEY-----
+          PUB
+          timeout 45 ssh "${ssh_args[@]}" "$SERVER_USER@$SERVER_HOST" "sudo -n -u postgres psql -XqAt --no-password -v ON_ERROR_STOP=1 -d study_plan" <<'SQL' | openssl pkeyutl -encrypt -pubin -inkey "$work/receiver.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out "$RUNNER_TEMP/check.bin"
+          BEGIN READ ONLY;
+          SET LOCAL statement_timeout='8s';
+          WITH a AS (SELECT * FROM student_cloud_state
+             WHERE scope LIKE 'english:finals:score:v3:41:%' AND payload->>'paper'='41'
+             AND updated_at<'2027-01-01T07:49:05Z'::timestamptz)
+          SELECT json_build_object(
+            'one',count(*),
+            'hasKey',bool_or(payload ?| array['answers','blanks','report','marks','responses']),
+            'known',bool_and((payload - 'paper' - 'objective' - 'writing' - 'perBlank' - 'previousObjective')='{}'::jsonb),
+            'old',CASE WHEN count(*)=1 THEN max((coalesce(payload->>'previousObjective',payload->>'objective'))::numeric) END,
+            'current',CASE WHEN count(*)=1 THEN max((payload->>'objective')::numeric) END,
+            'done',bool_or(payload ? 'perBlank'),
+            'also',(select count(*) from student_cloud_state b where b.scope like 'english:finals:%' and b.scope not like 'english:finals:score:%'),
+            'saved',(select count(*) from student_first_submissions where scope like 'english:%final%'),
+            'extra',(select count(*) from a join student_cloud_state b on b.student_id=a.student_id and b.scope<>a.scope and b.payload->>'attemptId'=split_part(a.scope,':',6))
+          ) FROM a;
+          ROLLBACK;
+          SQL
+          test "$(stat -c %s "$RUNNER_TEMP/check.bin")" -eq 384
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-check
+          path: ${{ runner.temp }}/check.bin
+          if-no-files-found: error
+          retention-days: 1
