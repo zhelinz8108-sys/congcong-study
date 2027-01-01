@@ -7,23 +7,33 @@ duplicate_plan.__defaults__=(OLDER,)
 device=validate_layout(LIVE,RELEASES,BACKUPS)
 pins=list(dict.fromkeys((*COVERAGE_MEDIA,*REVIEW_EXTRA,(RETIRED_CLIP,RETIRED_CLIP_DIGEST))))
 PRINT_DUPLICATES=tuple(dict.fromkeys((*PRINT_DUPLICATES,*COVERAGE_RETIRED)))
-totals=0
-additional=0
+from collections import Counter
+sizes=Counter()
 for entry in (OLDER,*PRINT_DUPLICATES,*DUPLICATE_RELEASES):
  if not (RELEASES/entry).is_dir():continue
  try:
   validate_layout(LIVE,RELEASES,BACKUPS,entry)
   if entry != OLDER and (os.path.lexists(RELEASES/entry/'node_modules') or os.listdir(RELEASES/entry/'.next')!=['BUILD_ID']): continue
  except (OSError,SpaceError):continue
- total=0
- for path,key in pins:
+ root=RELEASES/entry
+ for p in ('tsconfig.tsbuildinfo','scripts/print-font/SchoolPrint.woff','package-lock.json','README.md','CLOUD_DEPLOYMENT.md'):
   try:
-   candidate=inspect_duplicate(tuple(base/path for base in (RELEASES/entry,LIVE,RELEASES/PROTECTED)),device)
-   if candidate['sha256']==key and len({info[2:5] for info in candidate['signatures']})==1:total+=candidate['allocated']
+   info=(root/p).lstat()
+   if p=='tsconfig.tsbuildinfo' and stat.S_ISREG(info.st_mode) and info.st_nlink==1:
+    sizes['tscache']+=info.st_blocks*512
+   candidate=inspect_duplicate(tuple(base/p for base in (root,LIVE,RELEASES/PROTECTED)),device)
+   sizes[p]+=candidate['allocated']
   except (OSError,SpaceError):pass
- if total:
-  print('verified',entry[9:16],total//1024,flush=True)
-  totals+=total
-  if entry in DUPLICATE_RELEASES:additional+=total
-print('totals',totals//1024,additional//1024,flush=True)
+ for part in ('content','public','scripts','src'):
+  for folder,dirs,files in os.walk(root/part,followlinks=False):
+   dirs[:]=[name for name in dirs if not name.startswith('.') and name not in ('media','uploads','english-six','toefl-listening','listening','node_modules')]
+   if not files and not dirs:
+    sizes['empty-'+part]+=Path(folder).lstat().st_blocks*512
+   for name in files:
+    if name.startswith('.'):continue
+    p=Path(folder)/name
+    rel=p.relative_to(root)
+    if not duplicate_allowed(rel) and p.is_file() and not p.is_symlink():
+     sizes['other-'+part]+=p.lstat().st_blocks*512
+print('totals',[(k,v//1024) for k,v in sizes.items()],flush=True)
 print('space',shutil.disk_usage(LIVE).free//2**20,shutil.disk_usage(BACKUPS).free//2**20,flush=True)
