@@ -1,54 +1,32 @@
-name: Observe isolated English release transfer
+name: Verify public English grading release
 on:
   push:
     branches: [ops/english15-catalog]
 permissions: {}
 jobs:
-  counts:
+  https:
     runs-on: ubuntu-latest
-    timeout-minutes: 13
+    timeout-minutes: 3
     steps:
-      - name: Verify staging file progress without writing to the server
-        env:
-          SERVER_HOST: ${{ secrets.SERVER_HOST }}
-          SERVER_USER: ${{ secrets.SERVER_USER }}
-          SERVER_PORT: ${{ secrets.SERVER_PORT || '22' }}
-          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+      - name: Check HTTPS, version, redirected or gated directory and private documents
+        shell: bash
         run: |
           set -euo pipefail
-          umask 077
-          work=$(mktemp -d)
-          trap 'rm -rf -- "$work"' EXIT
-          printf '%s\n' "$SERVER_SSH_KEY" > "$work/key"
-          printf '%s ssh-ed25519 %s\n' "$SERVER_HOST" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' > "$work/hosts"
-          printf '[%s]:%s ssh-ed25519 %s\n' "$SERVER_HOST" "$SERVER_PORT" 'AAAAC3NzaC1lZDI1NTE5AAAAILhHI4cyauQRPMvmv+cz69EU3Txi13IfojtfKuQs6Mka' >> "$work/hosts"
-          ssh_args=(-i "$work/key" -p "$SERVER_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o "UserKnownHostsFile=$work/hosts" -o GlobalKnownHostsFile=/dev/null)
-
-          timeout 100 ssh "${ssh_args[@]}" "$SERVER_USER@$SERVER_HOST" "python3 -" <<'PY'
-          import hashlib, time, shutil
-          from pathlib import Path
-          folder=Path("/www/study-plan-releases/9dfe432628cc8d04a963e15918e2a21bef624f58-53113702855-1")
-          targets={'scripts/test-english-finals-browser.mjs': '92912c4bc6579ab3e6ee7614950eb07389eb0971853bc33b34562c0b94e06be3', 'scripts/test-english-source-finals.mjs': '67d78f4de91c0687fae6b631768c93692038569cfa3b0b5ffb04df0594f1615e', 'src/app/api/english/final-exams/scores/route.ts': '549a220c230247f2afd71978dabc98dce83cd9fb8b4fa87cb420d5732a238489', 'src/app/layout.tsx': '5124cc12537f29934eb62b7a017a4ab593fb3982190fc9385142d78b4424be87', 'src/app/subjects/[id]/english/final-exams/[paper]/answer-sheet.tsx': 'd484796dd1f99df4b3d3a4db7207e52ab4919ecf838b62f647de975a28ba5d14', 'src/app/subjects/[id]/english/final-exams/directory.tsx': '6998680db0f5d78b9a62e5c09004bb070a4cb48324cce7193a9b3b0371706696', 'src/app/subjects/[id]/english/final-exams/progress.tsx': '4b952c3b619f4f3259308c9b29e76c095cbef51164f458e7a488e833e2c62ad0', 'src/lib/english-finals.ts': '3bcb6c238b238acb8020cfc87ddf8ef415ba843b1a6c6670bc52b822b503a8a5', 'src/server/english-finals/scores.ts': '9463ec1232fea71ee3321e76919dd9b7ac1d50ce04f674550c30769d16ec1855'}
-          expected={'math-final-assessment.encrypted.json': (104734, 'e54070eb4947c6e6937e0269d5a8a4b571564e8e4400e7cde8c673572fceba10'), 'math-final-student.encrypted.json': (4248014, '94101d3334de57de9a782562bc8c97b982236c7d57c6cd7dae8f56740c3b1290'), 'math-final-answers.encrypted.json': (2684458, '60aabaa63e6383b87b3cb45b593c1b2c4dcf3296534dd82eb10f963f539ae7e6'), 'math-final-pack.encrypted.json': (7456814, 'b3d48f43d28e1d8ba75df2ed30bd82c6016d797537c003f2cac751ff97894c96'), 'math-final-pack-2.encrypted.json': (6496034, '1f2891a3617f1ab852a9f464f0533585dcaa6daaf5e26463f2de64a41d71acf2')}
-          for delay in (0,30,30):
-              time.sleep(delay)
-              if folder.is_symlink() or not folder.is_dir():
-                  print('not in staging')
-                  break
-              matched=0
-              for p,sha in targets.items():
-                  f=folder/p
-                  if f.is_file() and not f.is_symlink() and f.stat().st_size < 256000 and hashlib.sha256(f.read_bytes()).hexdigest()==sha:
-                      matched+=1
-              print('updated',matched,'of',len(targets),'files. rootMiB',shutil.disk_usage(folder).free//1048576, 'build started', (folder/'node_modules').is_dir(),flush=True)
-              if (folder/'node_modules').is_dir(): break
-              prints=folder/'content/grade-six-reviews'
-              if prints.is_symlink() or not prints.is_dir(): break
-              have=0
-              for name,(size,digest) in expected.items():
-                  f=prints/name
-                  if f.is_file() and not f.is_symlink() and f.stat().st_size == size and hashlib.sha256(f.read_bytes()).hexdigest()==digest:
-                      have+=size
-              temps=[f for f in prints.iterdir() if f.name.startswith(".math-") and f.is_file() and not f.is_symlink()]
-              print("checked print bytes",have,"expected",sum(v[0] for v in expected.values()),"temporary bytes",sum(t.stat().st_size for t in temps),flush=True)
-          PY
+          base='https://congcong-study.cn'
+          opts=(--proto '=https' --connect-timeout 10 --max-time 25 --retry 2 --silent --show-error)
+          curl "${opts[@]}" --fail "$base/api/version" | jq -e '.commit == "9dfe432628cc8d04a963e15918e2a21bef624f58" and .buildId=="H2JP594x03pqXt63EjC2T"'
+          curl "${opts[@]}" --fail -o public-page -w 'English directory %{http_code} TLS %{ssl_verify_result}\n' "$base/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams?set=source"
+          test -s public-page
+          ! grep -q 'data-question=' public-page
+          code=$(curl "${opts[@]}" -o /dev/null -w '%{http_code}' -I "$base/api/english/final-exams/media/written-source-student.pdf")
+          echo "Anonymous PDF status $code"
+          test "$code" = 401
+          curl "${opts[@]}" --fail -o first-paper -w 'English exam 1 %{http_code} TLS %{ssl_verify_result}\n' "$base/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams/41"
+          test -s first-paper
+          ! grep -q 'data-question=' first-paper
+          curl "${opts[@]}" --fail -o second-paper -w 'English exam 2 %{http_code} TLS %{ssl_verify_result}\n' "$base/subjects/8bd6f79b-99f5-4e68-a961-872d60d260b1/english/final-exams/42"
+          test -s second-paper
+          ! grep -q 'data-question=' second-paper
+          code=$(curl "${opts[@]}" -o /dev/null -w '%{http_code}' "$base/api/english/final-exams/scores")
+          echo "Anonymous results status $code"
+          test "$code" = 401
