@@ -82,7 +82,7 @@ export function ExamDirectory({ directory, papers, initialScores, profile, set }
     const status: Status = draft ? "作答中" : objective !== undefined ? "已交卷" : "待开始";
     const grade = objective === undefined ? "" : total === null ? `客观 ${objective}/90` : `${total} 分`;
     return { ...p, status, grade, pending: objective !== undefined && total === null,
-      pendingRegrade: !useLocal && shared?.pendingRegrade, answered: rec?.answered ?? 0,
+      pendingRegrade: !useLocal && shared?.pendingRegrade, adjusted: !useLocal && !!shared?.verifiedCredit, answered: rec?.answered ?? 0,
       oldScore: rec?.oldScore, href: directory + "/" + p.number };
   });
   const group = rows.filter(p => set === "all" || finalSet(p.number) === set);
@@ -113,7 +113,7 @@ export function ExamDirectory({ directory, papers, initialScores, profile, set }
           <span className={d.outcome}>
             <b>{row.status === "作答中" ? "继续作答" : row.grade || "开始答题"}</b>
             {row.status === "作答中" ? <small>已答 {row.answered}/{row.number <= 10 ? 71 : 40}{row.grade && " · 上次 " + row.grade}</small>
-              : row.grade && <small>{row.pendingRegrade ? "原分 · 待重算" : row.pending ? "作文待评" : "已交卷"}</small>}
+              : row.grade && <small>{row.adjusted ? "已补分 · 待核对" : row.pendingRegrade ? "原分 · 待重算" : row.pending ? "作文待评" : "已交卷"}</small>}
           </span><span className={d.arrow} aria-hidden="true">›</span>
         </Link></li>)}</ol> : <div className={d.empty}><p>{filter === "已交卷" ? "这一组还没有已提交的试卷。" : filter === "作答中" ? "这一组没有作答中的试卷。" : "这一组试卷都已开始。"}</p>
           <button type="button" onClick={() => setFilter("全部")}>查看全部试卷</button></div>}

@@ -38,6 +38,7 @@ export function validPaper(value: string) {
 
 export type FinalScore = {
   paper: number; objective: number; writing: number | null; attemptId: string; submittedAt: string; pendingRegrade?: true;
+  verifiedCredit?: { question: number; points: number };
 };
 // Storage keys, audio, API routes and saved links use permanent IDs. Only the visible order changes.
 export const sourceCount = 15;

@@ -38,6 +38,12 @@ globalThis.studyPlanPgPool = {
       // Reproduce the pre-change row, which only stored an all-or-nothing score.
       const old = JSON.parse(args[2]);
       delete old.perBlank;
+      if (old.paper === 41) {
+        // Only the server can record verified credit pending the full response.
+        old.previousObjective = old.objective;
+        old.verifiedCredit = { question: 18, points: 2.25 };
+        old.objective += old.verifiedCredit.points;
+      }
       args[2] = JSON.stringify(old);
     }
     return db.query(sql, args);
@@ -204,10 +210,18 @@ try {
     delete report.perBlank;
     for (const m of report.marks) { delete m.blanks; delete m.awarded; }
     const before = (await scores()).scores.find(row => row.paper === paper);
-    assert.equal(before.objective, 97);
+    assert.equal(before.objective, paper === 41 ? 99.25 : 97);
     assert.equal(before.pendingRegrade, true);
     await other.goto(directory);
-    await row(other, paper).getByText("原分 · 待重算").waitFor();
+    await row(other, paper).getByText(paper === 41 ? "已补分 · 待核对" : "原分 · 待重算").waitFor();
+    if (paper === 41) {
+      await row(other, paper).getByText("99.25 分").waitFor();
+      await row(other, paper).click();
+      await other.getByText(/第 18 题已补 2.25 分/).waitFor();
+      const lower = await phone.request.put(api + "/41", { data: { ...original, previousScore: 97, regrade: true } });
+      assert.equal(lower.status(), 409);
+      assert.deepEqual((await scores()).scores.find(row => row.paper === 41), before);
+    }
     const upgrade = { ...original, answers: partial, previousScore: 97, regrade: true };
     for (const data of [{ ...upgrade, previousScore: 100 }, { ...upgrade, answers, previousScore: 100 },
       { ...upgrade, paper: 11, answers: sample(11), previousScore: 100 }]) {
@@ -244,7 +258,7 @@ try {
     await fits(phone);
     await other.goto(directory);
     await row(other, paper).getByText("99.25 分").waitFor();
-    assert.doesNotMatch(await row(other, paper).innerText(), /待重算/);
+    assert.doesNotMatch(await row(other, paper).innerText(), /待重算|待核对/);
     await fits(other);
     assert.ok((await phone.request.put(api + "/" + paper, { data: upgrade })).ok());
     assert.equal((await phone.request.put(api + "/" + paper, { data: { ...upgrade, answers: original.answers } })).status(), 409);

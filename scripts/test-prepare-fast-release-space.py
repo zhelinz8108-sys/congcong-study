@@ -528,8 +528,8 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
 
-    assert helper.PROTECTED == "previous-7bad5a9451588cfd67b63cdbd25fb2355ad90669-53109082967-1"
-    assert helper.OLDER == "previous-4355090f583b894517e1e3fb44ebca7a1cf76be7-53041095631-1"
+    assert helper.PROTECTED == "previous-9dfe432628cc8d04a963e15918e2a21bef624f58-53113702855-1"
+    assert helper.OLDER == "previous-7bad5a9451588cfd67b63cdbd25fb2355ad90669-53109082967-1"
     assert helper.COVERAGE_BASELINE[1] == "previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1"
     assert helper.ENGLISH_IMAGES == helper.EDITION_IMAGES
     assert len({p for p, _ in helper.EDITION_IMAGES}) == len(helper.EDITION_IMAGES) == 23
@@ -1265,8 +1265,8 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, "PROTECTED", 
 # The disposable print inventory is bound to one retired build and its exact
 # deployment manifest. Temporary fixtures replace the digest, never production files.
 assert helper.PRINT_BASELINE == (helper.PROTECTED, helper.OLDER)
-assert helper.PRINT_MANIFEST == '1a663639c505dcc9c385a1fcd7a96645012c74bd26919a7ca7f3c4eabf299d44'
-assert helper.PRINT_COMMIT == 'e59439b035269331b3d84441470856453bd20349'
+assert helper.PRINT_MANIFEST == '9635cefd1d58d81a01d9ec57bd6b2717a58dac002e1b4d0a66ac17b60db9660b'
+assert helper.PRINT_COMMIT == '4355090f583b894517e1e3fb44ebca7a1cf76be7'
 assert not set(helper.PRINT_DUPLICATES).intersection((*helper.PRINT_BASELINE, *helper.DUPLICATE_RELEASES))
 with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_inactive'), \
         patch.object(helper, 'PRINT_OWNER', os.getuid()):
@@ -1345,7 +1345,7 @@ with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_in
             write(directory / 'content/shared.txt', 'third checked copy')
         write(retired / 'content/unique.txt', 'unique')
         files.append(retired / 'content/shared.txt')
-    assert len(files) == 6
+    assert len(files) == 7
     targets = [p['paths'][0] for p in helper.duplicate_plan(live, releases, live.stat().st_dev)[0]] + files
     budget = sum(path.stat().st_blocks * 512 for path in targets)
     def extra():
@@ -1404,7 +1404,38 @@ with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_in
         del before[str(selected.relative_to(root))]
         assert snapshot(root) == before
     checks.append('pinned-media-only-in-verified-stripped-releases-with-independent-originals')
-    checks.append('six-stripped-predecessors-require-private-receipts-and-two-independent-retained-copies')
+    font, digest = helper.PRINT_FONT
+    assert font == Path('scripts/print-font/SchoolPrint.woff') and not helper.duplicate_allowed(font)
+    for location in (live, protected, retired):
+        write(location / font, 'same test font')
+    selected = retired / font
+    expect_rejected(print_fallback, root)
+    with patch.object(helper, 'PRINT_FONT', (font, helper.hashlib.sha256(selected.read_bytes()).hexdigest())):
+        write(protected / font, 'modified font')
+        expect_rejected(print_fallback, root)
+        write(protected / font, 'same test font')
+        before = snapshot(root)
+        assert print_fallback()['duplicateFilesRemoved'] == 1
+        del before[str(selected.relative_to(root))]
+        assert snapshot(root) == before
+    checks.append('only-a-third-byte-identical-pinned-print-font-in-a-stripped-release')
+    empty = {'public/images/empty', 'public/images', 'content/course/empty', 'content/course'}
+    preserved = {'public/listening/empty', 'public/uploads/empty', 'public/.data', 'content/english-six/empty',
+                 'content/toefl-listening/empty', 'content/media/empty', 'content/.private/empty'}
+    for location in (older, protected, live):
+        for path in empty | preserved:
+            (location / path).mkdir(parents=True, exist_ok=True)
+    (older / 'content/junction').symlink_to(root / 'outside', target_is_directory=True)
+    trees = lambda location: {str(p.relative_to(location)) for p, _, _ in
+                              helper.empty_source_directories(location, location.stat().st_dev)}
+    assert trees(older) == empty
+    assert not trees(live) and not trees(protected)
+    with patch.object(helper, 'PRINT_BASELINE', ('wrong', helper.OLDER)):
+        assert not trees(older)
+    write(older / 'content/course/empty/keep.txt', 'keep')
+    assert trees(older) == {'public/images/empty', 'public/images'}
+    checks.append('stripped-empty-course-trees-skip-links-media-private-content-and-uploads')
+    checks.append('seven-stripped-predecessors-require-private-receipts-and-two-independent-retained-copies')
 
 with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'assert_inactive'):
     root = Path(folder)

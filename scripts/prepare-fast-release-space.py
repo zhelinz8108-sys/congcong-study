@@ -25,9 +25,9 @@ LIVE = Path('/www/study-plan')
 RELEASES = Path('/www/study-plan-releases')
 BACKUPS = Path('/www/study-plan-data/backups')
 LOCK = Path('/run/study-plan-release/lock')
-COMMIT = '7bad5a9451588cfd67b63cdbd25fb2355ad90669'
-PROTECTED = 'previous-' + COMMIT + '-53109082967-1'
-OLDER = 'previous-4355090f583b894517e1e3fb44ebca7a1cf76be7-53041095631-1'
+COMMIT = '9dfe432628cc8d04a963e15918e2a21bef624f58'
+PROTECTED = 'previous-' + COMMIT + '-53113702855-1'
+OLDER = 'previous-7bad5a9451588cfd67b63cdbd25fb2355ad90669-53109082967-1'
 # Activation of this stage was rolled back after the old navigation log marker
 # was retired. Its private receipt must confirm restoration of this exact build.
 SECTION_ROLLBACK = 'dfa4e0072a0e1a3122c4a71a2b68bfcb36c7fc4a-52498191240-1'
@@ -220,14 +220,17 @@ ENGLISH_IMAGES = EDITION_IMAGES
 COVERAGE_BASELINE = ('previous-11576d5585f47c964faa0b399908a4e9f98ef370-52695945541-1',
                      'previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1')
 # Only this audited release may retire the generated 52-paper print cache.
-# The old app metadata describes the build moved aside by 4355090.
-PRINT_BASELINE = ('previous-7bad5a9451588cfd67b63cdbd25fb2355ad90669-53109082967-1',
-                  'previous-4355090f583b894517e1e3fb44ebca7a1cf76be7-53041095631-1')
-PRINT_COMMIT = 'e59439b035269331b3d84441470856453bd20349'
-PRINT_MANIFEST = '1a663639c505dcc9c385a1fcd7a96645012c74bd26919a7ca7f3c4eabf299d44'
+# The old app metadata describes the build moved aside by 7bad5a9.
+PRINT_BASELINE = ('previous-9dfe432628cc8d04a963e15918e2a21bef624f58-53113702855-1',
+                  'previous-7bad5a9451588cfd67b63cdbd25fb2355ad90669-53109082967-1')
+PRINT_COMMIT = '4355090f583b894517e1e3fb44ebca7a1cf76be7'
+PRINT_MANIFEST = '9635cefd1d58d81a01d9ec57bd6b2717a58dac002e1b4d0a66ac17b60db9660b'
 PRINT_OWNER = 1000
+PRINT_FONT = (Path('scripts/print-font/SchoolPrint.woff'),
+              'e87db3ba7e49c37124fe6c4cce330029b27c5756773b3cdfd019ec6718312a59')
 PRINT_HEADER = b'{"version":1,"algorithm":"X25519-HKDF-SHA256+A256GCM",'
-PRINT_DUPLICATES = ('previous-e59439b035269331b3d84441470856453bd20349-53036844860-1',
+PRINT_DUPLICATES = ('previous-4355090f583b894517e1e3fb44ebca7a1cf76be7-53041095631-1',
+                    'previous-e59439b035269331b3d84441470856453bd20349-53036844860-1',
                     'previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1',
                     'previous-f58592918f1ce477a16a5183d1ea645e282aa0ce-53021354614-1',
                     'previous-7654a6f44172747e077bb8a0a99f80380efade14-53011119138-1', *COVERAGE_BASELINE)
@@ -766,8 +769,14 @@ def duplicate_plan(live, releases, device, older_release=OLDER):
 
 
 def empty_source_directories(older, device):
-    """Collect only already-empty branches below a reviewed inactive src tree."""
-    source = older / 'src'
+    """Also recover empty course directories in verified stripped releases."""
+    roots = ['src']
+    if (PROTECTED, OLDER) == PRINT_BASELINE and (stripped_print_release(older) or stripped_audio_release(older)):
+        roots.extend(('content', 'public'))
+    return [item for root in roots for item in empty_branches(older, older / root, device)]
+
+
+def empty_branches(older, source, device):
     if source.is_symlink() or not source.is_dir():
         return []
     plan = []
@@ -780,7 +789,8 @@ def empty_source_directories(older, device):
         with os.scandir(descriptor) as entries:
             for entry in entries:
                 child = path / entry.name
-                if not entry.is_dir(follow_symlinks=False) or not duplicate_allowed(child.relative_to(older)):
+                if (not entry.is_dir(follow_symlinks=False) or not duplicate_allowed(child.relative_to(older))
+                        or (source.name != 'src' and (entry.name.startswith('.') or entry.name == 'listening'))):
                     empty = False
                     continue
                 nested = os.open(entry.name, DIRECTORY_FLAGS, dir_fd=descriptor)
@@ -1271,9 +1281,9 @@ def prune_duplicates(live, releases, backups, device, available, target, apply=T
         fixed.extend(pair for pair in (*COVERAGE_MEDIA, *review_extra) if pair not in fixed)
         directory_credit = 0
     elif (PROTECTED, OLDER) == PRINT_BASELINE and capacity + directory_bytes < target - available():
-        # Only the seven reviewed releases after stripping. Include the
-        # independently pinned clip already present in the final fallback.
-        review_extra = REVIEW_EXTRA
+        # Only the eight reviewed releases after stripping. Recheck the
+        # pinned print font against both independent retained copies.
+        review_extra = (PRINT_FONT, *REVIEW_EXTRA)
         fixed.extend(pair for pair in (*COVERAGE_MEDIA, *review_extra) if pair not in fixed)
         directory_credit = 0
     for relative, digest in fixed:
