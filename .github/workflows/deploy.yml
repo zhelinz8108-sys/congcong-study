@@ -1,8 +1,11 @@
-name: Check the revision of one historical English final, read only
+name: Apply a single verified English adjustment only if the original row is unchanged
 on:
   push:
     branches: [ops/english15-catalog]
 permissions: {}
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
 jobs:
   counts:
     runs-on: ubuntu-latest
@@ -16,6 +19,8 @@ jobs:
           SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
         run: |
           set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          curl --proto '=https' --fail -sS --max-time 20 --retry 2 'https://congcong-study.cn/api/version' | jq -e '.commit == "ed3ed31842442612e7d0cdfc38538aae7092a592" and .buildId == "v2hqZuf_HftusWZQM3QwR"' >/dev/null
           umask 077
           work=$(mktemp -d)
           trap 'rm -rf -- "$work"' EXIT
@@ -39,21 +44,64 @@ jobs:
           -----END PUBLIC KEY-----
           PUB
           timeout 45 ssh "${ssh_args[@]}" "$SERVER_USER@$SERVER_HOST" "sudo -n -u postgres psql -XqAt --no-password -v ON_ERROR_STOP=1 -d study_plan" <<'SQL' | openssl pkeyutl -encrypt -pubin -inkey "$work/receiver.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out "$RUNNER_TEMP/check.bin"
+          BEGIN ISOLATION LEVEL SERIALIZABLE;
+          SET LOCAL ROLE study_plan;
+          SET LOCAL statement_timeout='8s';
+          SET LOCAL lock_timeout='3s';
+          SET LOCAL search_path=pg_catalog,public;
+          DO $check$
+          DECLARE
+           rec public.student_cloud_state%ROWTYPE;
+           saved public.student_cloud_state%ROWTYPE;
+           credit CONSTANT numeric := round(3::numeric * 3 / 4, 2);
+           expected_tag CONSTANT text := '6b10ee4a1300e8accfe66aa198c3413a6357b5bb9f84c6824d3867d2a9989c99';
+          BEGIN
+           SELECT * INTO STRICT rec FROM public.student_cloud_state
+           WHERE scope LIKE 'english:finals:score:v3:41:%' AND payload->>'paper'='41'
+             AND updated_at<'2027-01-01T07:49:05Z'::timestamptz FOR UPDATE;
+           IF rec.payload ?| array['perBlank','verifiedCredit','previousObjective'] THEN
+             RETURN;
+           END IF;
+           IF encode(sha256(convert_to(jsonb_build_array(rec.student_id,rec.scope,rec.payload,extract(epoch from rec.updated_at))::text,'UTF8')),'hex')
+               IS DISTINCT FROM expected_tag
+              OR rec.payload IS DISTINCT FROM jsonb_build_object('paper',41,'objective',rec.payload->'objective','writing',0)
+              OR jsonb_typeof(rec.payload->'objective') IS DISTINCT FROM 'number'
+              OR (rec.payload->>'objective')::numeric NOT BETWEEN 0 AND 100-credit
+           THEN RAISE EXCEPTION 'History was changed. No correction performed.';
+           END IF;
+           UPDATE public.student_cloud_state
+           SET payload = rec.payload || jsonb_build_object(
+                'previousObjective',rec.payload->'objective',
+                'objective',(rec.payload->>'objective')::numeric+credit,
+                'verifiedCredit',jsonb_build_object('question',18,'points',credit))
+           WHERE student_id=rec.student_id AND scope=rec.scope AND updated_at=rec.updated_at AND payload=rec.payload
+           RETURNING * INTO STRICT saved;
+           IF saved.updated_at IS DISTINCT FROM rec.updated_at OR saved.student_id IS DISTINCT FROM rec.student_id
+             OR saved.scope IS DISTINCT FROM rec.scope OR saved.payload->'previousObjective' IS DISTINCT FROM rec.payload->'objective'
+             OR (saved.payload->>'objective')::numeric IS DISTINCT FROM (rec.payload->>'objective')::numeric+credit
+             OR saved.payload->'verifiedCredit' IS DISTINCT FROM jsonb_build_object('question',18,'points',credit)
+             OR (saved.payload - 'verifiedCredit' - 'previousObjective' - 'objective') IS DISTINCT FROM (rec.payload-'objective')
+           THEN RAISE EXCEPTION 'Correction not verified. Rolling back.';
+           END IF;
+          END
+          $check$;
+          COMMIT;
           BEGIN READ ONLY;
+          SET LOCAL ROLE study_plan;
           SET LOCAL statement_timeout='8s';
           WITH a AS (
            SELECT * FROM public.student_cloud_state
            WHERE scope LIKE 'english:finals:score:v3:41:%' AND payload->>'paper'='41'
               AND updated_at<'2027-01-01T07:49:05Z'::timestamptz
           )
-          SELECT json_build_object('one', count(*),
-              'old',CASE WHEN count(*)=1 THEN max(coalesce(payload->>'previousObjective',payload->>'objective')::numeric) END,
-              'current',CASE WHEN count(*)=1 THEN max((payload->>'objective')::numeric) END,
-              'done',bool_or(payload ? 'perBlank'),
-              'exact',bool_and(payload=jsonb_build_object('paper',41,'objective',payload->'objective','writing',0)),
-              'tag',CASE WHEN count(*)=1 AND NOT bool_or(payload ? 'perBlank') THEN
-                  max(encode(sha256(convert_to(jsonb_build_array(student_id,scope,payload,extract(epoch from updated_at))::text,'UTF8')),'hex')) END,
-              'writer',exists(select 1 from pg_catalog.pg_roles where rolname='study_plan' and has_table_privilege(oid,'public.student_cloud_state','SELECT') and has_table_privilege(oid,'public.student_cloud_state','UPDATE'))
+          SELECT json_build_object('one',count(*),
+            'old', CASE WHEN count(*)=1 THEN max((payload->>'previousObjective')::numeric) END,
+            'current',CASE WHEN count(*)=1 THEN max((payload->>'objective')::numeric) END,
+            'done',bool_or(payload->'perBlank'='true'::jsonb AND payload ? 'perBlank'),
+            'credit',bool_or(payload->'verifiedCredit'=jsonb_build_object('question',18,'points',2.25)),
+            'originalIntact',bool_and(encode(sha256(convert_to(jsonb_build_array(student_id,scope,
+                   jsonb_build_object('paper',payload->'paper','objective',payload->'previousObjective','writing',payload->'writing'),
+                   extract(epoch from updated_at))::text,'UTF8')),'hex')='6b10ee4a1300e8accfe66aa198c3413a6357b5bb9f84c6824d3867d2a9989c99')
           ) FROM a;
           ROLLBACK;
           SQL
