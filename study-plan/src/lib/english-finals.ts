@@ -6,8 +6,8 @@ export type ExamSummary = { number: number; title: string; focus: string };
 export type WrittenPaper = ExamSummary & { sections: ExamSection[] };
 export type ListeningPaper = WrittenPaper & { times: number[]; task: string; targets: string[] };
 export type EnglishPaper = WrittenPaper | ListeningPaper;
-export type Explanation = { source?: { title: string; href: string; unit: number; page: number }; focus?: string[]; correct: boolean; answers: string[]; why: string; point: string; lesson: string; related?: { point: string; lesson: string }; script: string };
-export type Assessment = { marks: Explanation[]; score: number; model: string; tip: string; point: string; scripts: string[] };
+export type Explanation = { source?: { title: string; href: string; unit: number; page: number }; focus?: string[]; correct: boolean; blanks?: boolean[]; awarded?: number; answers: string[]; why: string; point: string; lesson: string; related?: { point: string; lesson: string }; script: string };
+export type Assessment = { marks: Explanation[]; score: number; perBlank?: boolean; model: string; tip: string; point: string; scripts: string[] };
 
 // Bump together for browser drafts, submissions and cacheable exam media.
 export const examRevision = 3;
@@ -45,6 +45,12 @@ export const orderedPaperNumbers = Array.from({ length: 40 + sourceCount }, (_, 
   i < sourceCount ? i + 41 : i - sourceCount + 1);
 export const displayNumber = (paper: number) => paper > 40 ? paper - 40 : paper + sourceCount;
 export const finalSet = (number: number) => number > 40 ? "source" : number <= 10 ? "listening" : number <= 20 ? "written" : number <= 30 ? "advanced" : "sprint";
+// Only the source edition has questions with several separately entered blanks.
+// Keep the same revision and attempt IDs so completed papers can be rechecked.
+export const gradesByBlank = (paper: number) => displayNumber(paper) >= 3 && finalSet(paper) === "source";
+export function earned(mark: Explanation | undefined, points: number) {
+  return mark?.awarded ?? (mark?.correct ? points : 0);
+}
 export function finalTotal(score: Pick<FinalScore, "paper" | "objective" | "writing">) {
   if (score.paper > 10) return score.objective;
   return score.writing === null ? null : score.objective + score.writing;

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { catalogue } from "@/lib/english-term/detail/catalogue";
-import { itemCount, letter, type Assessment, type EnglishPaper, type ExamSection, type Explanation } from "@/lib/english-finals";
+import { gradesByBlank, itemCount, letter, type Assessment, type EnglishPaper, type ExamSection, type Explanation } from "@/lib/english-finals";
 import { examTargets } from "@/lib/english-focus";
 import { sourceExam } from "./source";
 export { sourceSummaries } from "./source";
@@ -110,11 +110,40 @@ export function getPaper(number: number) {
 const normal = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[‘’]/g, "'")
   .replace(/\s+/g, " ").trim().replace(/[.!?。]+$/, "").trim();
 
+function gradeBlanks(response: string, answers: string[], count: number, points: number) {
+  const parts = response.split("|").map(normal);
+  let blanks = Array<boolean>(count).fill(false);
+  let hits = 0;
+  // Preserve empty positions. Use the best matching accepted sentence so that
+  // incompatible alternatives cannot be combined into a perfect answer.
+  for (const answer of answers) {
+    const expected = answer.split("|").map(normal);
+    if (expected.length !== count || expected.some(part => !part)) throw new Error("Invalid blank key");
+    const matches = expected.map((part, i) => parts.length <= count && parts[i] === part);
+    const matched = matches.filter(Boolean).length;
+    if (matched > hits) {
+      hits = matched;
+      blanks = matches;
+    }
+  }
+  return { correct: hits === count, blanks, awarded: points * hits / count };
+}
+
 export function assess(number: number, responses: string[]): Assessment {
   const { paper, key, solution } = number > 40 ? sourceExam(number) : papers[number - 1];
   const questions = paper.sections.flatMap(section => section.questions);
+  const perBlank = gradesByBlank(number);
   let score = 0;
   const marks = key.map((entry, index) => {
+    const question = questions[index];
+    if (perBlank && !question.options.length) {
+      const count = question.stem.match(/_{3,}/g)?.length ?? 0;
+      if (count > 1) {
+        const mark = gradeBlanks(responses[index], entry.answers, count, question.points);
+        score += mark.awarded;
+        return { ...entry, ...mark };
+      }
+    }
     const given = entry.source && !questions[index].options.length
       ? responses[index].split("|").map(normal).join(" | ") : responses[index];
     const correct = entry.answers.some(answer => questions[index].options.length
@@ -125,5 +154,5 @@ export function assess(number: number, responses: string[]): Assessment {
     const category = catalogue[unit - 1].points[point - 1].category;
     return { ...entry, correct, ...(!correct ? { focus: examTargets(number, index + 1, entry.point, category, questions[index].stem) } : {}) };
   });
-  return { marks, score, ...solution };
+  return { marks, score, ...solution, ...(perBlank && { perBlank }) };
 }

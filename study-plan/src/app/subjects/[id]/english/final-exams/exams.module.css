@@ -216,6 +216,15 @@
 .selection { margin-top:.5rem; padding:.45rem .7rem; color:var(--ink); background:#fff7eb; border-radius:.55rem }
 .gap input:focus-visible { outline:2px solid var(--rust);outline-offset:1px }
 .gap input:disabled { opacity:1;-webkit-text-fill-color:var(--ink) }
+@media screen {
+  .gap[data-correct] { display:inline-flex; align-items:center; max-width:100%; margin-inline:.1em; vertical-align:baseline }
+  .gap[data-correct] span { margin-inline:.15em; font-weight:700 }
+  .gap[data-correct="true"] { color:#206441 }
+  .gap[data-correct="true"] input { background:#eff8f1; border-color:#42805d }
+  .gap[data-correct="false"] { color:#9b3024 }
+  .gap[data-correct="false"] input { background:#fff2eb; border-color:#ad4836 }
+}
+@media print { .gap span { display:none } }
 .numberedGap input { width:7.5em }
 @media print {
   .gap { display:inline-block;min-width:7em;border-bottom:1px solid #555 }

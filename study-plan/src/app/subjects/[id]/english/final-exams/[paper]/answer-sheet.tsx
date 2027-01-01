@@ -3,11 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { bands as listeningBands, criteria, displayNumber, examRevision, finalSet, finalTotal, letter, orderedPaperNumbers, skillFor as listeningSkillFor, skills as listeningSkills,
+import { bands as listeningBands, criteria, displayNumber, earned, examRevision, finalSet, finalTotal, gradesByBlank, letter, orderedPaperNumbers, skillFor as listeningSkillFor, skills as listeningSkills,
   sprintBands, sprintSkills, writtenBands, writtenPdf, writtenSkillFor, writtenSkills, writingGuide, type ListeningPaper,
   type Assessment, type FinalScore, type EnglishPaper, type Explanation, type Prompt } from "@/lib/english-finals";
 import { examTargets, focusTitle } from "@/lib/english-focus";
-import { answerComplete, blank, markScoreSynced, score, syncResult, useAttempt, PreviousAttempt } from "../progress";
+import { answerComplete, blank, markScoreSynced, needsRegrade, score, syncResult, useAttempt, PreviousAttempt } from "../progress";
 import { AnswerText, questionBank, ReviewLinks, Topic } from "../review-links";
 import s from "../exams.module.css";
 
@@ -39,20 +39,21 @@ function AudioPlayer({ paper }: { paper: ListeningPaper }) {
   </div>;
 }
 
-function Gap({ id, value, disabled, set, index = 0, count = 1 }: {
-  id: number; value: string; disabled: boolean; set: (value: string) => void; index?: number; count?: number;
+function Gap({ id, value, disabled, set, index = 0, count = 1, correct }: {
+  id: number; value: string; disabled: boolean; set: (value: string) => void; index?: number; count?: number; correct?: boolean;
 }) {
   const label = count === 1 ? `第 ${id} 空` : `第 ${id} 题第 ${index + 1} 空`;
   const next = index + 1 < count ? `#gap-${id}-${index + 1}` : `#q-${id + 1} input`;
   // The API accepts 180 characters per question including slot separators.
   const limit = Math.min(64, Math.floor((180 - 3 * (count - 1)) / count));
-  return <span className={s.gap} data-multi={count > 1}>
+  return <span className={s.gap} data-multi={count > 1} data-correct={correct}>
     <input type="text" id={`gap-${id}-${index}`} lang="en" aria-label={label} autoCorrect="off" autoComplete="off"
       autoCapitalize="off" spellCheck={false} maxLength={limit} value={value} disabled={disabled}
       onChange={e => set(e.target.value)} enterKeyHint="next"
       onKeyDown={e => {
         if (e.key === "Enter" && !e.nativeEvent.isComposing) document.querySelector<HTMLInputElement>(next)?.focus();
       }} />
+    {correct !== undefined && <span role="img" aria-label={correct ? "正确" : value.trim() ? "错误" : "未填"}>{correct ? "✓" : "✗"}</span>}
   </span>;
 }
 
@@ -75,7 +76,8 @@ function Item({ paperNumber, question: q, response, set, mark, base, disabled, m
   return <div className={s.item} id={"q-" + q.id} data-question={q.id}>
     <div className={s.stem} id={group}><b>{q.id}.</b><span>{inline
       ? split.map((fragment, i) => <Fragment key={i}>{fragment}{i < slots &&
-          <Gap id={q.id} index={i} count={slots} value={values[i] ?? ""} disabled={disabled} set={value => fill(i, value)} />}</Fragment>)
+          <Gap id={q.id} index={i} count={slots} value={values[i] ?? ""} correct={mark?.blanks?.[i]}
+            disabled={disabled} set={value => fill(i, value)} />}</Fragment>)
       : q.stem}</span></div>
     {q.options.length
       ? <div role="radiogroup" aria-labelledby={group} className={matching ? s.match : q.pictures ? s.options + " " + s.pictures : s.options}>
@@ -94,7 +96,8 @@ function Item({ paperNumber, question: q, response, set, mark, base, disabled, m
         value={response} disabled={disabled} onChange={e => set(e.target.value)} />}
     {source && matching && response && <p className={s.selection}>{response}</p>}
     {mark && <div className={s.explain} data-wrong={!mark.correct}>
-      <strong>{mark.correct ? "答对了" : response.trim() ? "再想一想" : "未作答"} · {mark.correct ? q.points : 0}/{q.points} 分</strong>
+      <strong>{mark.blanks ? `答对 ${mark.blanks.filter(Boolean).length}/${mark.blanks.length} 空`
+        : mark.correct ? "答对了" : response.trim() ? "再想一想" : "未作答"} · {earned(mark, q.points)}/{q.points} 分</strong>
       <p>参考答案　<AnswerText mark={mark} options={written ? q.options : []} /></p>
       {mark.script && <p className={s.text} lang="en">{mark.script}</p>}
       <p>{mark.why}</p>
@@ -150,7 +153,7 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
   const subtotals = skills.map((_, area) => paper.sections
     .filter((_, i) => skillFor(i) === area)
     .flatMap(section => section.questions)
-    .reduce((sum, q) => sum + (report?.marks[q.id - 1].correct ? q.points : 0), 0));
+    .reduce((sum, q) => sum + earned(report?.marks[q.id - 1], q.points), 0));
 
   function answer(id: number, value: string) {
     const next = answers.slice();
@@ -218,7 +221,9 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
     </div>
     {report && <section className={s.result} id="result" aria-live="polite">
       <p className={s.kicker}>模拟卷 {number} · 本次成绩</p>
-      {syncFailed && <p role="status">成绩已保存在本机，联网后会再次同步。</p>}
+      {needsRegrade(paper.number, report)
+        ? <p role="status">{syncFailed ? "重算未完成，当前保留原分数。请联网后刷新重试。" : "正在按空重算，当前显示原分数。"}</p>
+        : syncFailed && <p role="status">成绩已保存在本机，联网后会再次同步。</p>}
       <h2>{total === null ? "客观题 " + report.score + " / 90" : "总分 " + total + " / 100"}</h2>
       <div className={s.distribution}>
         {subtotals.map((n, i) => <span key={i}>{skills[i]} {n}/{bands[i]}</span>)}
@@ -245,7 +250,9 @@ export function AnswerSheet({ paper, profile, subject, sharedScore }: { paper: E
             {section.questions.every(q => q.points === section.questions[0].points) && <>每题 {section.questions[0].points} 分，</>}
             共 {section.questions.reduce((sum, q) => sum + q.points, 0)} 分
           </small></h3>
-          <p className={s.instruction}>{section.instruction}</p>
+          <p className={s.instruction}>{section.instruction}
+            {gradesByBlank(paper.number) && section.questions.some(q => !q.options.length && q.stem.split(/_{3,}/).length > 2)
+              && "每题分值按空数均分，答对几空就得几空的分。"}</p>
           {section.passage && <div className={s.passage} lang="en">
             {!listening && index === gapSection && !report
               ? section.passage.split(/\((\d+)\) ___/).map((part, i) => i % 2 === 0 ? part :

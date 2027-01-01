@@ -528,8 +528,8 @@ with tempfile.TemporaryDirectory() as directory:
             assert snapshot(root) == before
     checks.append('term-selector-pinned-retired-images-require-matching-builds-and-preserve-both-originals')
 
-    assert helper.PROTECTED == "previous-e59439b035269331b3d84441470856453bd20349-53036844860-1"
-    assert helper.OLDER == "previous-83592730d3d6fff37ff656bb0df384977ba0b3ba-53028434555-1"
+    assert helper.PROTECTED == "previous-4355090f583b894517e1e3fb44ebca7a1cf76be7-53041095631-1"
+    assert helper.OLDER == "previous-e59439b035269331b3d84441470856453bd20349-53036844860-1"
     assert helper.COVERAGE_BASELINE[1] == "previous-34b642771161ccec045eba38f921bd3e888860b7-52689113528-1"
     assert helper.ENGLISH_IMAGES == helper.EDITION_IMAGES
     assert len({p for p, _ in helper.EDITION_IMAGES}) == len(helper.EDITION_IMAGES) == 23
@@ -1265,8 +1265,8 @@ with tempfile.TemporaryDirectory() as folder, patch.object(helper, "PROTECTED", 
 # The disposable print inventory is bound to one retired build and its exact
 # deployment manifest. Temporary fixtures replace the digest, never production files.
 assert helper.PRINT_BASELINE == (helper.PROTECTED, helper.OLDER)
-assert helper.PRINT_MANIFEST == '73fa54f449c535a2658880f5b5621c6b71730671d01092a79713f3632b5e57a2'
-assert helper.PRINT_COMMIT == 'f58592918f1ce477a16a5183d1ea645e282aa0ce'
+assert helper.PRINT_MANIFEST == '898a818695619d2b503f726d5523f27d260c7120722b43afe8e63807b08055c8'
+assert helper.PRINT_COMMIT == '83592730d3d6fff37ff656bb0df384977ba0b3ba'
 assert not set(helper.PRINT_DUPLICATES).intersection((*helper.PRINT_BASELINE, *helper.DUPLICATE_RELEASES))
 with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_inactive'), \
         patch.object(helper, 'PRINT_OWNER', os.getuid()):
@@ -1280,15 +1280,15 @@ with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_in
                    for kind in ('student', 'answers', 'pack')] + [{'id': 'math-source-assessment', 'parts': 1}],
         'papers': [{'number': n, 'files': {} if n < 7 else {
             key: {'id': f'math-choice-paper-{n}-{key}', 'parts': 1} for key in ('student', 'answers')
-        }} for n in range(1, 45)]
+        }} for n in range(1, 53)]
     }))
     pin = helper.hashlib.sha256(manifest.read_bytes()).hexdigest()
     review = older / 'content/grade-six-reviews'
     chosen = [review / (name + '.encrypted.json') for name in
-              ('math-choice-print-pack-2', 'math-choice-paper-10-answers', 'math-choice-paper-44-student')]
+              ('math-choice-print-pack-2', 'math-choice-paper-10-answers', 'math-choice-paper-52-student')]
     keep = [review / (name + '.encrypted.json') for name in
             ('math-final-original', 'math-final-assessment', 'math-final-student', 'math-choice-print-pack-3',
-             'math-choice-paper-6-student', 'math-choice-paper-45-answers', 'math-source-assessment', 'math-choice-print-assessment')]
+             'math-choice-paper-6-student', 'math-choice-paper-53-answers', 'math-source-assessment', 'math-choice-print-assessment')]
     for item in [*chosen, *keep]:
         write(item, helper.PRINT_HEADER.decode() + '"synthetic":true}')
         item.chmod(0o600)
@@ -1345,7 +1345,7 @@ with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_in
             write(directory / 'content/shared.txt', 'third checked copy')
         write(retired / 'content/unique.txt', 'unique')
         files.append(retired / 'content/shared.txt')
-    assert len(files) == 3
+    assert len(files) == 5
     targets = [p['paths'][0] for p in helper.duplicate_plan(live, releases, live.stat().st_dev)[0]] + files
     budget = sum(path.stat().st_blocks * 512 for path in targets)
     def extra():
@@ -1365,7 +1365,25 @@ with tempfile.TemporaryDirectory() as directory, patch.object(helper, 'assert_in
     for path in targets:
         del before[str(path.relative_to(root))]
     assert snapshot(root) == before
-    checks.append('three-stripped-predecessors-require-private-receipts-and-two-independent-retained-copies')
+    path = helper.CONTINUOUS_TRACK
+    for location in (live, protected, retired):
+        write(location / path, 'paired and pinned')
+    selected = retired / path
+    pin = (path, helper.hashlib.sha256(selected.read_bytes()).hexdigest())
+    def print_fallback():
+        return helper.prune_duplicates(live, releases, backups, live.stat().st_dev,
+                                       lambda: 0 if selected.exists() else budget, 1)
+    expect_rejected(print_fallback, root)
+    with patch.object(helper, 'COVERAGE_MEDIA', (pin,)):
+        write(protected / path, 'changed')
+        expect_rejected(print_fallback, root)
+        write(protected / path, 'paired and pinned')
+        before = snapshot(root)
+        assert print_fallback()['duplicateFilesRemoved'] == 1
+        del before[str(selected.relative_to(root))]
+        assert snapshot(root) == before
+    checks.append('pinned-media-only-in-verified-stripped-releases-with-independent-originals')
+    checks.append('five-stripped-predecessors-require-private-receipts-and-two-independent-retained-copies')
 
 with tempfile.TemporaryDirectory() as folder, patch.object(helper, 'assert_inactive'):
     root = Path(folder)

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { examRevision, finalSet, itemCount, orderedPaperNumbers, writtenCount, type Assessment } from "@/lib/english-finals";
+import { examRevision, finalSet, gradesByBlank, itemCount, orderedPaperNumbers, writtenCount, type Assessment } from "@/lib/english-finals";
 
 export type Attempt = {
   answers: string[]; essay: string; report: Assessment | null; rubric: string[]; attemptId?: string;
@@ -49,20 +49,23 @@ function useStoredAttempt(key: string, count: number) {
   const attempt = useMemo(() => parseAttempt(data, count) ?? blank(count), [data, count]);
   return { data, attempt };
 }
+function saveAttempt(key: string, value: Attempt) {
+  const encoded = JSON.stringify(value);
+  try {
+    localStorage.setItem(key, encoded);
+    temporary.delete(key);
+  } catch {
+    temporary.set(key, encoded);
+  }
+  window.dispatchEvent(new Event(event));
+}
 export function useAttempt(profile: string, number: number) {
   const key = recordKey(profile, number);
   const { data, attempt } = useStoredAttempt(key, number > 10 ? writtenCount : itemCount);
-  function save(value: Attempt) {
-    const encoded = JSON.stringify(value);
-    try {
-      localStorage.setItem(key, encoded);
-      temporary.delete(key);
-    } catch {
-      temporary.set(key, encoded);
-    }
-    window.dispatchEvent(new Event(event));
-  }
-  return { attempt, save, ready: data !== null, temporary: data !== null && temporary.has(key) };
+  return { attempt, save: (value: Attempt) => saveAttempt(key, value), ready: data !== null, temporary: data !== null && temporary.has(key) };
+}
+export function needsRegrade(number: number, report: Assessment | null) {
+  return gradesByBlank(number) && !!report && !report.perBlank;
 }
 // Store only verified marks in the learning profile. The essay and full report stay on the device.
 const syncing = new Map<string, Promise<void>>();
@@ -76,10 +79,18 @@ export function markScoreSynced(profile: string, number: number, attempt: Attemp
 export function syncResult(profile: string, number: number, attempt: Attempt): Promise<void> {
   if (!attempt.report) return Promise.resolve();
   const id = attempt.attemptId ?? "legacy";
-  const key = recordKey(profile, number) + ":score:" + id;
+  const record = recordKey(profile, number);
+  const key = record + ":score:" + id;
+  const regrade = needsRegrade(number, attempt.report);
+  const original = regrade ? raw(record) : "";
   const mark = JSON.stringify([attempt.report.score, ...attempt.rubric]);
   const inFlight = syncing.get(key);
-  if (raw(key) === mark) return Promise.resolve();
+  if (regrade) {
+    // A directory refresh can queue the same copy twice. Never resurrect a
+    // report after a retake or post an older snapshot over a newer one.
+    if (!original || JSON.stringify(parseAttempt(original, writtenCount)) !== JSON.stringify(attempt)) return Promise.resolve();
+    if (inFlight) return inFlight;
+  } else if (raw(key) === mark) return Promise.resolve();
   if (inFlight) return inFlight.catch(() => {}).then(() => {
     const current = parseAttempt(raw(recordKey(profile, number)), number > 10 ? writtenCount : itemCount);
     if (!current?.report || (current.attemptId ?? "legacy") !== id || JSON.stringify([current.report.score, ...current.rubric]) !== mark) return;
@@ -88,11 +99,23 @@ export function syncResult(profile: string, number: number, attempt: Attempt): P
   const write = async () => {
     const response = await fetch("/api/english/final-exams/" + number, {
       method: "PUT", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ profile, revision: examRevision, attemptId: id, answers: attempt.answers, rubric: attempt.rubric }),
+      body: JSON.stringify({ profile, revision: examRevision, attemptId: id, answers: attempt.answers, rubric: attempt.rubric,
+        ...(regrade && { regrade: true, previousScore: attempt.report?.score }) }),
       signal: AbortSignal.timeout(18000),
     });
     if (!response.ok) throw new Error("成绩尚未同步");
-    markScoreSynced(profile, number, attempt);
+    const { score, report } = await response.json();
+    if (!score || score.paper !== number || score.attemptId !== id) throw new Error("成绩尚未同步");
+    if (regrade) {
+      if (!report?.perBlank || report.marks?.length !== attempt.answers.length || report.score !== score.objective)
+        throw new Error("未收到逐空评分");
+      if (raw(record) !== original) return;
+      const updated = { ...attempt, report };
+      markScoreSynced(profile, number, updated);
+      saveAttempt(record, updated);
+    } else {
+      markScoreSynced(profile, number, attempt);
+    }
   };
   const pending = write().finally(() => syncing.delete(key));
   syncing.set(key, pending);
@@ -120,7 +143,8 @@ export function useDirectoryRecords(profile: string | null) {
         const row: LocalPaper = { started, answered, total: null };
         if (current?.report) {
           row.objective = current.report.score; row.total = score(current, n); row.attemptId = current.attemptId ?? "legacy";
-          row.synced = raw(recordKey(profileId, n) + ":score:" + row.attemptId) === JSON.stringify([current.report.score, ...current.rubric]);
+          row.synced = !needsRegrade(n, current.report) &&
+            raw(recordKey(profileId, n) + ":score:" + row.attemptId) === JSON.stringify([current.report.score, ...current.rubric]);
           if (!row.synced) pending.push([n, current]);
         }
         for (const revision of (n <= 10 ? [2, 1] : source ? [] : [2])) {
@@ -139,7 +163,7 @@ export function useDirectoryRecords(profile: string | null) {
       void (async () => {
         for (const [n, attempt] of pending) {
           if (!alive) break;
-          try { await syncResult(profileId, n, attempt); } catch { break; }
+          try { await syncResult(profileId, n, attempt); } catch { if (!navigator.onLine) break; }
         }
       })();
     }

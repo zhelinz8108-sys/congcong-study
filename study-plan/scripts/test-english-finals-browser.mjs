@@ -10,6 +10,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+import { loadHolidayTestModule } from "./holiday-math-test-utils.mjs";
 
 const resolve = createRequire(import.meta.url);
 const { chromium } = resolve("playwright");
@@ -20,16 +21,25 @@ const api = "/api/english/final-exams";
 const password = randomUUID();
 const root = await mkdtemp(path.join(tmpdir(), "english-finals-"));
 const stub = path.join(root, "fixture.cjs");
+const oldId = randomUUID();
 // The real scoring queries run against a new in-memory PostgreSQL database.
 await writeFile(stub, `
 const { PGlite } = require(${JSON.stringify(pglite)});
 const db = new PGlite();
+let seed = true;
 globalThis.studyPlanPgPool = {
   async query(sql, args=[]) {
     if (sql.includes("study_subjects")) return {rows:[{id:"${home.split("/").pop()}",name:"英语",unit_count:8,material_count:0}]};
     if (sql.trimStart().startsWith("CREATE TABLE") && sql.includes("student_cloud_state")) {
       await db.exec(sql);
       return {rows:[]};
+    }
+    if (seed && sql.includes("INSERT INTO student_cloud_state") && args[1]?.endsWith(":${oldId}")) {
+      // Reproduce the pre-change row, which only stored an all-or-nothing score.
+      seed = false;
+      const old = JSON.parse(args[2]);
+      delete old.perBlank;
+      args[2] = JSON.stringify(old);
     }
     return db.query(sql, args);
   }
@@ -168,6 +178,83 @@ try {
   await desktop.locator('[data-question="40"]').waitFor();
   await fits(desktop);
   assert.match(await desktop.locator("main header").innerText(), /第 15 卷/);
+
+  // An already-synced historical submission: one of four fields was wrong.
+  const { assess } = await loadHolidayTestModule("src/server/english-finals/papers.ts");
+  const sample = paper => assess(paper, Array(40).fill("")).marks.map(m => m.answers[0]);
+  const answers = sample(43);
+  const changed = answers.findIndex(a => a.split(" | ").length === 4);
+  assert.ok(changed >= 0);
+  const partial = answers.slice();
+  const fields = partial[changed].split(" | ");
+  fields[1] = "";
+  partial[changed] = fields.join(" | ");
+  const rubric = ["0","0","0","0"];
+  const original = { profile, revision: 3, answers: answers.map((a, i) => i === changed ? "" : a), rubric, attemptId: oldId };
+  const old = await phone.request.post(api + "/43", { data: original });
+  assert.ok(old.ok());
+  const report = await old.json();
+  assert.equal(report.score, 97);
+  assert.ok(report.scoreSaved);
+  delete report.perBlank;
+  for (const m of report.marks) { delete m.blanks; delete m.awarded; }
+  const before = (await scores()).scores.find(row => row.paper === 43);
+  assert.equal(before.objective, 97);
+  const upgrade = { ...original, answers: partial, previousScore: 97, regrade: true };
+  for (const data of [{ ...upgrade, previousScore: 100 }, { ...upgrade, answers, previousScore: 100 },
+    { ...upgrade, paper: 42, answers: sample(42), previousScore: 100 }]) {
+    const res = await phone.request.put(api + "/" + (data.paper ?? 43), { data });
+    assert.ok([400,409].includes(res.status()));
+  }
+  const storageKey = "english:finals:2026:v3:" + profile + ":43";
+  await phone.evaluate(({ storageKey, attempt }) => {
+    localStorage.setItem(storageKey, JSON.stringify(attempt));
+    localStorage.setItem(storageKey + ":score:" + attempt.attemptId, JSON.stringify([97, ...attempt.rubric]));
+  }, { storageKey, attempt: { answers: partial, essay: "", rubric, attemptId: oldId, report } });
+  let rechecks = 0;
+  phone.on("request", req => { if (req.method() === "PUT" && req.url().endsWith(api + "/43")) rechecks++; });
+  await phone.goto(home);
+  await phone.getByText("第 3 卷 · 99.25 分").waitFor();
+  const revised = (await scores()).scores.find(row => row.paper === 43);
+  assert.deepEqual(revised, { ...before, objective: 99.25 });
+  await phone.goto(directory);
+  await row(phone, 43).getByText("99.25 分").waitFor();
+  await row(phone, 43).click();
+  await phone.locator("#result h2").filter({ hasText: "99.25" }).waitFor();
+  assert.match(await phone.locator("#result").innerText(), /14.25\/15/);
+  const item = phone.locator(`[data-question="${changed + 1}"]`);
+  assert.match(await item.innerText(), /答对 3\/4 空 · 2.25\/3 分/);
+  assert.equal(await item.locator("[data-correct=true]").count(), 3);
+  assert.equal(await item.locator("[data-correct=false]").count(), 1);
+  assert.equal(await item.locator("input:enabled").count(), 0);
+  assert.deepEqual(await item.locator("input").evaluateAll(inputs => inputs.map(e => e.value)), fields);
+  assert.equal(rechecks, 1);
+  await fits(phone);
+  await other.goto(directory);
+  await row(other, 43).getByText("99.25 分").waitFor();
+  await fits(other);
+  assert.ok((await phone.request.put(api + "/43", { data: upgrade })).ok());
+  assert.equal((await phone.request.put(api + "/43", { data: { ...upgrade, answers: original.answers } })).status(), 409);
+  assert.deepEqual((await scores()).scores.find(row => row.paper === 43), revised);
+
+  // A new submission gets partial credit on its first POST. A draft stays local.
+  const freshAnswers = sample(45);
+  const q = freshAnswers.findIndex(a => a.split(" | ").length === 4);
+  await phone.evaluate(({ profile, freshAnswers, rubric }) => {
+    localStorage.setItem("english:finals:2026:v3:" + profile + ":45",
+      JSON.stringify({ answers: freshAnswers, essay: "", rubric, report: null }));
+  }, { profile, freshAnswers, rubric });
+  await phone.goto(directory + "/45");
+  await phone.getByText("已答 40/40", { exact: true }).waitFor();
+  await phone.locator(`#gap-${q + 1}-3`).fill("incorrect");
+  assert.equal(await phone.locator("[data-correct]").count(), 0);
+  assert.ok(!(await scores()).scores.some(r => r.paper === 45));
+  await phone.getByRole("button", { name: "提交答卷", exact: true }).click();
+  await phone.getByRole("button", { name: "确认交卷", exact: true }).click();
+  await phone.locator("#result h2").filter({ hasText: "99.25" }).waitFor();
+  assert.equal((await scores()).preview, "第 5 卷 · 99.25 分");
+  await fits(phone);
+  console.log("Checked old synced and new split-credit scores, timestamps, individual blanks, locking, cross-device results and retry protection.");
   assert.deepEqual(errors, []);
   console.log("Verified all 55 labels, legacy draft and score, original paper, lock, explanations and synchronized results in isolated Chromium at 390, 320 and 1366px.");
 } finally {

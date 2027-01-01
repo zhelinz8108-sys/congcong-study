@@ -52,7 +52,17 @@ async function grade(request: NextRequest, { params }: { params: Promise<{ paper
     const saved = await saveFinalScore(profile.id, Number(paper), attemptId, result.score, writing).catch(() => null);
     return response({ ...result, attemptId, scoreSaved: saved !== null });
   }
-  return response({ score: await saveFinalScore(profile.id, Number(paper), attemptId, result.score, writing) });
+  // Recheck a completed local copy against the same edition on the server.
+  // An old all-or-nothing total is only a consistency check, never a score input.
+  let previous: number | undefined;
+  if (data.regrade === true) {
+    if (!result.perBlank) return response({ error: "此卷不需要重算。" }, 400);
+    previous = questions.reduce((sum, q, i) => sum + (result.marks[i].correct ? q.points : 0), 0);
+    if (previous !== data.previousScore) return response({ error: "原成绩与答卷不符，已保留原记录。" }, 409);
+  }
+  const score = await saveFinalScore(profile.id, Number(paper), attemptId, result.score, writing, previous);
+  if (!score) return response({ error: "原成绩与答卷不符，已保留原记录。" }, 409);
+  return response({ score, ...(previous !== undefined && { report: result }) });
 }
 
 export { grade as POST, grade as PUT };
